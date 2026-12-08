@@ -9,11 +9,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f5c46'/%3E%3Cpath d='M29 8h6v10h12v6H35v32h-6V24H17v-6h12z' fill='%23f3efe4'/%3E%3Cpath d='M21 36h22v5H21z' fill='%23f3efe4'/%3E%3C/svg%3E">
 <style>
   html, body { margin: 0; height: 100%; background: #0a1411; overflow: hidden; }
-  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  #site { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+  /* камера порта Уранополиса — поверх места для неё на табло (место сообщает табло) */
+  #cam { position: fixed; z-index: 5; overflow: hidden; background: #101a1f; visibility: hidden; }
+  #cam.on { visibility: visible; }
+  #cam iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #cam .lv, #cam .tap { position: absolute; z-index: 2; border-radius: 999px; background: rgba(13,33,48,.85); color: #EEF1EE;
+    font-family: "Fira Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; white-space: nowrap; pointer-events: none; }
+  #cam .lv { left: calc(var(--u)*1.2); top: calc(var(--u)*1.2); display: flex; align-items: center; gap: calc(var(--u)*.7);
+    padding: calc(var(--u)*.4) calc(var(--u)*1.2); border: 1px solid rgba(238,241,238,.2); font-size: calc(var(--u)*1.5); font-weight: 600; }
+  #cam .lv::before { content: ""; flex: none; width: calc(var(--u)*.9); height: calc(var(--u)*.9); border-radius: 50%; background: #FF4D4D; animation: lv 1.6s ease-out infinite; }
+  @keyframes lv { 0% { box-shadow: 0 0 0 0 rgba(255,77,77,.6); } 100% { box-shadow: 0 0 0 calc(var(--u)*.9) rgba(255,77,77,0); } }
+  #cam .tap { left: 50%; bottom: calc(var(--u)*1.6); transform: translateX(-50%); padding: calc(var(--u)*.5) calc(var(--u)*1.4); font-size: calc(var(--u)*1.6); }
+  #cam .tap[hidden] { display: none; }
 </style>
 </head>
 <body>
 <iframe id="site" title="Экран архондарика" allow="autoplay; fullscreen; screen-wake-lock"></iframe>
+<div id="cam" aria-hidden="true"><span class="lv"></span><span class="tap"></span></div>
 <script>
   /* Экран для архондарика: тот же сайт обители, но сразу страница-табло (параметр tv=1) — часы, распорядок,
      колокол за 30 минут до службы, погода, изречения. Пока сайт закрыт, ключ k берётся из памяти браузера
@@ -27,6 +40,40 @@
     try { if (k) localStorage.setItem("k", k); else k = localStorage.getItem("k") || ""; } catch (e) { /* без памяти */ }
     document.getElementById("site").src = SITE + "?w=1&tv=1" + (k ? "&k=" + encodeURIComponent(k) : "") +
       (/^[0-9a-z]{1,8}$/.test(bg) ? "&bg=" + bg : "") + (foto ? "&foto=" + foto : "");
+    /* Папа 08.12, 13:23: камера порта Уранополиса должна работать всё время. Внутри окна Google плеер Cybex касанием
+       не включается, поэтому плеер стоит здесь, на странице stpanteleimon.gr, ровно поверх места для камеры на табло.
+       Табло раз в секунду сообщает: где это место, размер надписей и сами надписи на языке экрана; {tvcam: 0} — место
+       скрыто (например, окно колокола) — тогда камеру прячем, но не выключаем: после касания она играет дальше.
+       Адрес плеера — только этот, из сообщений берутся лишь числа и надписи (textContent). */
+    var CAMU = "https://www.meteocam.gr/iframe.php?id=mc154&html5";
+    var site = document.getElementById("site"), cam = document.getElementById("cam");
+    var lv = cam.querySelector(".lv"), tap = cam.querySelector(".tap"), camf = null, seen = 0;
+    function num(v) { v = +v; return isFinite(v) ? v : 0; }
+    window.addEventListener("message", function (ev) {
+      var d = ev.data;
+      if (!d || (d.tvcam !== 1 && d.tvcam !== 0)) return;
+      if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin)) return;
+      try { ev.source.postMessage({ tvcamAck: 1 }, ev.origin); } catch (e) { /* ignore */ }
+      seen = Date.now();
+      if (d.tvcam !== 1 || !d.r) { cam.classList.remove("on"); return; }
+      if (!camf) {
+        camf = document.createElement("iframe");
+        camf.src = CAMU; camf.setAttribute("scrolling", "no"); camf.setAttribute("allow", "autoplay; fullscreen"); camf.setAttribute("allowfullscreen", "");
+        cam.insertBefore(camf, cam.firstChild);
+      }
+      // окна Google занимают всё окно табло; если Google покажет сверху свою полосу — табло сдвинется вниз на её высоту
+      var sr = site.getBoundingClientRect(), dy = num(d.vh) > 0 ? Math.max(0, sr.height - num(d.vh)) : 0;
+      cam.style.left = (sr.left + num(d.r.x)) + "px"; cam.style.top = (sr.top + dy + num(d.r.y)) + "px";
+      cam.style.width = num(d.r.w) + "px"; cam.style.height = num(d.r.h) + "px";
+      cam.style.setProperty("--u", (num(d.u) || 10) + "px");
+      if (typeof d.rad === "string" && /^[0-9.]+px$/.test(d.rad)) cam.style.borderRadius = d.rad;
+      lv.textContent = String(d.live || ""); tap.textContent = String(d.tap || ""); camf.title = String(d.title || "");
+      cam.classList.add("on");
+    });
+    setInterval(function () {
+      if (camf && document.activeElement === camf) tap.hidden = true;   // коснулись камеры — подсказка больше не нужна
+      if (seen && Date.now() - seen > 20000) cam.classList.remove("on");   // табло молчит (перезагружается) — прячем
+    }, 500);
     if (q.has("k")) { try { q.delete("k"); var r = q.toString(); history.replaceState(null, "", location.pathname + (r ? "?" + r : "")); } catch (e) { /* ignore */ } }
   })();
 </script>
