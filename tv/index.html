@@ -13,7 +13,8 @@
   /* камера порта Уранополиса — поверх места для неё на табло (место сообщает табло) */
   #cam { position: fixed; z-index: 5; overflow: hidden; background: #101a1f; visibility: hidden; }
   #cam.on { visibility: visible; }
-  #cam iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #cam iframe, #cam video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #cam video { object-fit: cover; background: #101a1f; }
   #cam .lv, #cam .tap { position: absolute; z-index: 2; border-radius: 999px; background: rgba(13,33,48,.85); color: #EEF1EE;
     font-family: "Fira Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; white-space: nowrap; pointer-events: none; }
   #cam .lv { left: calc(var(--u)*1.2); top: calc(var(--u)*1.2); display: flex; align-items: center; gap: calc(var(--u)*.7);
@@ -46,9 +47,56 @@
        скрыто (например, окно колокола) — тогда камеру прячем, но не выключаем: после касания она играет дальше.
        Адрес плеера — только этот, из сообщений берутся лишь числа и надписи (textContent). */
     var CAMU = "https://www.meteocam.gr/iframe.php?id=mc154&html5";
+    /* Папа 08.12, 16:01: «пустить видеопоток без звука». Сначала пробуем прямой поток камеры в своём видео без звука —
+       такое видео браузер запускает сам, без касания. Сейчас Cybex этот поток для stpanteleimon.gr не открыл (проверено 16:05),
+       тогда — их плеер (касание ▶, звук убавить на телевизоре). Каждые 30 мин пробуем снова: как только Cybex разрешит —
+       экран сам перейдёт на беззвучное видео. */
+    var HLS = "https://pluto13.cybex.gr/hls/mc154cx936045.m3u8";
     var site = document.getElementById("site"), cam = document.getElementById("cam");
-    var lv = cam.querySelector(".lv"), tap = cam.querySelector(".tap"), camf = null, seen = 0;
+    var lv = cam.querySelector(".lv"), tap = cam.querySelector(".tap"), camf = null, camv = null, mode = "", seen = 0, title = "";
     function num(v) { v = +v; return isFinite(v) ? v : 0; }
+    function useFrame() {
+      if (camf) return;
+      camf = document.createElement("iframe");
+      camf.src = CAMU; camf.setAttribute("scrolling", "no"); camf.setAttribute("allow", "autoplay; fullscreen"); camf.setAttribute("allowfullscreen", "");
+      camf.title = title; cam.insertBefore(camf, cam.firstChild); mode = "frame"; tap.hidden = false;
+    }
+    function tryVideo(cb) {
+      var v = document.createElement("video"), done = false, t;
+      if (!v.canPlayType || !v.canPlayType("application/vnd.apple.mpegurl")) return cb(false);
+      v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.autoplay = true; v.playsInline = true; v.setAttribute("playsinline", "");
+      v.className = "v"; v.style.visibility = "hidden"; cam.insertBefore(v, cam.firstChild);
+      function fin(ok) {
+        if (done) return; done = true; clearTimeout(t);
+        if (!ok) { v.removeAttribute("src"); try { v.load(); } catch (e) { /* ignore */ } v.remove(); }
+        cb(ok, v);
+      }
+      v.addEventListener("playing", function () { fin(true); });
+      v.addEventListener("error", function () { fin(false); });
+      t = setTimeout(function () { fin(v.readyState >= 2 && !v.paused); }, 15000);
+      v.src = HLS; var p = v.play(); if (p && p.catch) p.catch(function () { /* ждём «playing» или ошибку */ });
+    }
+    function useVideo(v) {
+      if (camv && camv !== v) camv.remove();
+      camv = v; v.style.visibility = ""; mode = "video"; tap.hidden = true;
+      if (camf) { camf.remove(); camf = null; }   // их плеер со звуком больше не нужен
+    }
+    function startCam() {
+      mode = "test"; tap.hidden = true;
+      tryVideo(function (ok, v) { if (ok) useVideo(v); else useFrame(); });
+    }
+    var lastT = -1, stall = 0, fails = 0;
+    setInterval(function () {   // беззвучное видео встало (связь) — перезапускаем; не выходит — их плеер
+      if (mode !== "video" || !camv) return;
+      if (camv.currentTime !== lastT && !camv.paused) { lastT = camv.currentTime; stall = 0; fails = 0; return; }
+      if (++stall < 3) return;
+      stall = 0; fails++;
+      if (fails > 5) { camv.remove(); camv = null; useFrame(); return; }
+      camv.src = HLS; var p = camv.play(); if (p && p.catch) p.catch(function () { /* ignore */ });
+    }, 10000);
+    setInterval(function () {   // на их плеере — раз в 30 мин тихо пробуем беззвучный поток
+      if (mode === "frame") tryVideo(function (ok, v) { if (ok) useVideo(v); });
+    }, 1800000);
     window.addEventListener("message", function (ev) {
       var d = ev.data;
       if (!d || (d.tvcam !== 1 && d.tvcam !== 0)) return;
@@ -56,22 +104,19 @@
       try { ev.source.postMessage({ tvcamAck: 1 }, ev.origin); } catch (e) { /* ignore */ }
       seen = Date.now();
       if (d.tvcam !== 1 || !d.r) { cam.classList.remove("on"); return; }
-      if (!camf) {
-        camf = document.createElement("iframe");
-        camf.src = CAMU; camf.setAttribute("scrolling", "no"); camf.setAttribute("allow", "autoplay; fullscreen"); camf.setAttribute("allowfullscreen", "");
-        cam.insertBefore(camf, cam.firstChild);
-      }
+      title = String(d.title || "");
+      if (!mode) startCam();
       // окна Google занимают всё окно табло; если Google покажет сверху свою полосу — табло сдвинется вниз на её высоту
       var sr = site.getBoundingClientRect(), dy = num(d.vh) > 0 ? Math.max(0, sr.height - num(d.vh)) : 0;
       cam.style.left = (sr.left + num(d.r.x)) + "px"; cam.style.top = (sr.top + dy + num(d.r.y)) + "px";
       cam.style.width = num(d.r.w) + "px"; cam.style.height = num(d.r.h) + "px";
       cam.style.setProperty("--u", (num(d.u) || 10) + "px");
-      if (typeof d.rad === "string" && /^[0-9.]+px$/.test(d.rad)) cam.style.borderRadius = d.rad;
-      lv.textContent = String(d.live || ""); tap.textContent = String(d.tap || ""); camf.title = String(d.title || "");
+      if (typeof d.rad === "string" && /^([0-9.]+px ?){1,4}$/.test(d.rad.trim())) cam.style.borderRadius = d.rad;
+      lv.textContent = String(d.live || ""); tap.textContent = String(d.tap || ""); if (camf) camf.title = title;
       cam.classList.add("on");
     });
     setInterval(function () {
-      if (camf && document.activeElement === camf) tap.hidden = true;   // коснулись камеры — подсказка больше не нужна
+      if (mode === "frame" && camf && document.activeElement === camf) tap.hidden = true;   // коснулись камеры — подсказка больше не нужна
       if (seen && Date.now() - seen > 20000) cam.classList.remove("on");   // табло молчит (перезагружается) — прячем
     }, 500);
     if (q.has("k")) { try { q.delete("k"); var r = q.toString(); history.replaceState(null, "", location.pathname + (r ? "?" + r : "")); } catch (e) { /* ignore */ } }
