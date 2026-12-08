@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0F3D5E">
+<meta name="theme-color" content="#1F7DC8">
 <title>Морская служба — Свято-Пантелеимонов монастырь</title>
 <!-- Папа 08.12, 17:08: приложение «Морская служба» для человека в Уранополисе (оформляет диамонитирионы, ему под 70):
      на одном экране — сегодня и завтра, пять судов. Нажал на кнопку — выбрал «будет», «будет позже — во сколько» или «не будет».
@@ -14,17 +14,18 @@
      18:24, 18:31: «Одигитрия» и «София» — одного цвета, фиолетового: «София» её заменяет и ходит тем же путём. -->
 <style>
   :root { --bg: #F4F6F3; --ink: #14211B; --mut: #5A6A62; --line: #D5DDD7; --yes: #1E8A4C; --yes-bg: #E3F4EA; --no: #C62828; --no-bg: #FBE6E4;
-    --late: #A65A00; --late-line: #D98200; --late-bg: #FFF1D6; --blue: #0F3D5E; }
+    --late: #A65A00; --late-line: #D98200; --late-bg: #FFF1D6; --blue: #1F7DC8; }   /* голубой Морской службы (Папа 08.12, 18:55) */
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
   body { padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   /* шапка: печать с орлом; строка 1 — «Морская служба» и золотом «Святая Гора Афон», строка 2 — «Свято-Пантелеимонова монастыря».
-     Сверху запас — камера телефона не закрывает буквы; размеры по ширине экрана, чтобы строки помещались на любом телефоне */
-  header { background: var(--blue); color: #fff; padding: calc(env(safe-area-inset-top) + 22px) 8px 12px; display: flex; align-items: center; gap: 8px; }
-  header .seal { flex: none; width: min(15vw, 76px); height: min(15vw, 76px); border-radius: 50%; background: #fff; padding: 1px; object-fit: contain; }
+     Размеры по ширине экрана, чтобы строки помещались на любом телефоне. Папа 18:56: орёл крупнее, строка ближе к верху (камера телефона буквы не закрывает) */
+  header { background: var(--blue); color: #fff; padding: calc(env(safe-area-inset-top) + 5px) 8px 10px; display: flex; align-items: center; gap: 8px; }
+  header .seal { flex: none; width: min(17vw, 84px); height: min(17vw, 84px); border-radius: 50%; background: #fff; padding: 1px; object-fit: contain; }
   header .ttl { flex: 1; min-width: 0; }
+  header h1, header .mon { text-shadow: 0 1px 2px rgba(0, 40, 80, .35); }
   header h1 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 6px; font-size: min(5vw, 28px); line-height: 1.2; font-weight: 700; }
-  header h1 .gold { font-size: min(3vw, 17px); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #F2CF6B; white-space: nowrap; }
+  header h1 .gold { font-size: min(3vw, 17px); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: #FFE08A; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 40, 80, .45); }
   header .mon { margin: 3px 0 0; font-size: min(4.3vw, 24px); line-height: 1.2; font-weight: 500; color: #fff; }
   main { padding: 6px 8px 16px; max-width: 760px; margin: 0 auto; }
   .days { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 0 0 4px; position: sticky; top: 0; background: var(--bg); padding: 4px 0; z-index: 2; }
@@ -89,7 +90,7 @@
 </head>
 <body>
 <header>
-  <img class="seal" src="/logo.webp" alt="" width="60" height="60">
+  <img class="seal" src="/logo.webp" alt="" width="67" height="67">
   <div class="ttl"><h1><span>Морская служба</span><span class="gold">Святая Гора Афон</span></h1><p class="mon">Свято-Пантелеимонова монастыря</p></div>
 </header>
 <main>
