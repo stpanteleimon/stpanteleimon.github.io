@@ -110,7 +110,9 @@
       var sr = site.getBoundingClientRect(), dy = num(d.vh) > 0 ? Math.max(0, sr.height - num(d.vh)) : 0;
       cam.style.left = (sr.left + num(d.r.x)) + "px"; cam.style.top = (sr.top + dy + num(d.r.y)) + "px";
       cam.style.width = num(d.r.w) + "px"; cam.style.height = num(d.r.h) + "px";
-      cam.style.setProperty("--u", (num(d.u) || 10) + "px");
+      // единица табло — min(1vh, .5625vw) окна табло (как у самого табло); надписи камеры — в тех же размерах
+      var uu = Math.min(num(d.vh) / 100, num(d.vw) * 0.005625) || num(d.u) || 10;
+      cam.style.setProperty("--u", uu + "px");
       if (typeof d.rad === "string" && /^([0-9.]+px ?){1,4}$/.test(d.rad.trim())) cam.style.borderRadius = d.rad;
       lv.textContent = String(d.live || ""); tap.textContent = String(d.tap || ""); if (camf) camf.title = title;
       cam.classList.add("on");
