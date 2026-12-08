@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F3D5E">
+<title>Морская служба — Свято-Пантелеимонов монастырь</title>
+<!-- Папа 08.12, 17:08: приложение «Морская служба» для человека в Уранополисе (оформляет диамонитирионы, ему под 70):
+     на одном экране — сегодня и завтра, пять судов. Нажал на кнопку — выбрал «будет», «будет позже — во сколько» или «не будет».
+     Это сразу видно на карте «Паром сегодня», в кораблике в шапке сайта и на табло в архондарике. Сервер: apiUrLogin, apiUrState, apiUrSet.
+     Папа 08.12, 18:19: внизу ничего лишнего (нет «Выйти», «Обновлено», зелёных плашек), без подписей «большой паром» / «скоростная»;
+     «будет позже» — с временем выхода из Уранополиса. 18:22: шапка ниже и шире (камера телефона не закрывает буквы), печать и буквы крупнее.
+     18:24, 18:31: «Одигитрия» и «София» — одного цвета, фиолетового: «София» её заменяет и ходит тем же путём. -->
+<style>
+  :root { --bg: #F4F6F3; --ink: #14211B; --mut: #5A6A62; --line: #D5DDD7; --yes: #1E8A4C; --yes-bg: #E3F4EA; --no: #C62828; --no-bg: #FBE6E4;
+    --late: #A65A00; --late-line: #D98200; --late-bg: #FFF1D6; --blue: #0F3D5E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  /* шапка: печать с орлом; строка 1 — «Морская служба» и золотом «Святая Гора Афон», строка 2 — «Свято-Пантелеимонова монастыря».
+     Сверху запас — камера телефона не закрывает буквы; размеры по ширине экрана, чтобы строки помещались на любом телефоне */
+  header { background: var(--blue); color: #fff; padding: calc(env(safe-area-inset-top) + 22px) 8px 12px; display: flex; align-items: center; gap: 8px; }
+  header .seal { flex: none; width: min(15vw, 76px); height: min(15vw, 76px); border-radius: 50%; background: #fff; padding: 1px; object-fit: contain; }
+  header .ttl { flex: 1; min-width: 0; }
+  header h1 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 6px; font-size: min(5vw, 28px); line-height: 1.2; font-weight: 700; }
+  header h1 .gold { font-size: min(3vw, 17px); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #F2CF6B; white-space: nowrap; }
+  header .mon { margin: 3px 0 0; font-size: min(4.3vw, 24px); line-height: 1.2; font-weight: 500; color: #fff; }
+  main { padding: 6px 8px 16px; max-width: 760px; margin: 0 auto; }
+  .days { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 0 0 4px; position: sticky; top: 0; background: var(--bg); padding: 4px 0; z-index: 2; }
+  .day { text-align: center; }
+  .day b { display: block; font-size: 20px; letter-spacing: .04em; }
+  .day span { display: block; font-size: 16px; color: var(--mut); }
+  .boat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px 8px 8px; margin: 0 0 6px; }
+  .boat h2 { margin: 0 0 5px 2px; font-size: 19px; line-height: 1.2; display: flex; align-items: center; gap: 8px; }
+  .boat h2 i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  button.t { position: relative; min-height: 58px; width: 100%; border-radius: 12px; border: 3px solid; font: inherit; font-size: 21px; font-weight: 800;
+    letter-spacing: .02em; cursor: pointer; padding: 4px; line-height: 1.1; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  button.t.on { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
+  button.t.off { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+  button.t.late { background: var(--late-bg); border-color: var(--late-line); color: var(--late); }
+  button.t small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .03em; }
+  button.t:active { transform: scale(.98); }
+  button.t.busy { color: transparent; }
+  button.t.busy::after, .pan .go.busy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    border: 4px solid rgba(0,0,0,.15); border-top-color: var(--blue); animation: r .8s linear infinite; }
+  @keyframes r { to { transform: rotate(360deg); } }
+  /* только ошибки — красная плашка («не сохранилось»); об удачном сохранении говорит сама кнопка */
+  .msg { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 20; padding: 14px 16px; border-radius: 14px;
+    font-size: 20px; font-weight: 600; text-align: center; color: #fff; background: #C62828; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .login { max-width: 420px; margin: 24px auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px; }
+  .login label { display: block; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
+  .login input { width: 100%; font-size: 34px; letter-spacing: .25em; text-align: center; padding: 12px; border: 3px solid var(--line); border-radius: 14px; }
+  .login input:focus { outline: none; border-color: var(--blue); }
+  .login button { margin-top: 14px; width: 100%; min-height: 64px; font: inherit; font-size: 24px; font-weight: 800; color: #fff; background: var(--blue); border: 0; border-radius: 14px; position: relative; }
+  .login button.busy { color: transparent; }
+  .login button.busy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.35); border-top-color: #fff; animation: r .8s linear infinite; }
+  .login p { font-size: 18px; color: var(--mut); line-height: 1.35; margin: 12px 0 0; }
+  .login .bad { color: var(--no); font-weight: 600; }
+  /* окно выбора: будет / будет позже — во сколько / не будет */
+  .sh { position: fixed; inset: 0; z-index: 10; background: rgba(8, 20, 14, .55); display: flex; align-items: flex-end; justify-content: center; }
+  .pan { background: #fff; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; border-radius: 20px 20px 0 0;
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 28px rgba(0,0,0,.25); }
+  .pan h3 { margin: 0 2px; font-size: 22px; line-height: 1.2; display: flex; align-items: center; gap: 9px; }
+  .pan h3 i { flex: none; width: 18px; height: 18px; border-radius: 50%; }
+  .pan .when { margin: 3px 2px 10px; font-size: 18px; color: var(--mut); }
+  .pan .when b { color: var(--ink); letter-spacing: .04em; }
+  .pan button { font: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  .pan .ch { display: block; width: 100%; min-height: 64px; margin: 0 0 9px; border: 3px solid; border-radius: 14px; font-size: 23px; font-weight: 800; letter-spacing: .02em; }
+  .pan .ch.on { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
+  .pan .ch.late { background: var(--late-bg); border-color: var(--late-line); color: var(--late); }
+  .pan .ch.off { background: var(--no-bg); border-color: var(--no); color: var(--no); }
+  .pan .ch.cur { box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px currentColor; }
+  .pan .x { display: block; width: 100%; min-height: 56px; margin: 4px 0 0; border: 2px solid var(--line); border-radius: 14px; background: #F1F3F1; color: var(--ink); font-size: 21px; font-weight: 700; }
+  .pan .q { margin: 0 2px 6px; font-size: 20px; font-weight: 700; }
+  .pan .tm { text-align: center; font-size: 44px; font-weight: 800; letter-spacing: .04em; color: var(--late); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+  .pan .lb { margin: 6px 2px 4px; font-size: 16px; color: var(--mut); font-weight: 600; }
+  .pan .g { display: grid; gap: 6px; }
+  .pan .g.h { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pan .g.m { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pan .g button { min-height: 50px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 22px; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; }
+  .pan .g button.sel { background: var(--late-line); border-color: var(--late-line); color: #fff; }
+  .pan .go { position: relative; display: block; width: 100%; min-height: 64px; margin: 12px 0 0; border: 0; border-radius: 14px; background: var(--late-line); color: #fff; font-size: 23px; font-weight: 800; }
+  .pan .go:disabled { background: #E3E6E3; color: #8A958F; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img class="seal" src="/logo.webp" alt="" width="60" height="60">
+  <div class="ttl"><h1><span>Морская служба</span><span class="gold">Святая Гора Афон</span></h1><p class="mon">Свято-Пантелеимонова монастыря</p></div>
+</header>
+<main>
+  <form class="login" id="login" hidden autocomplete="off">
+    <label for="code">Введите код</label>
+    <input id="code" type="tel" inputmode="numeric" maxlength="12" autocomplete="one-time-code">
+    <button type="submit" id="go">Войти</button>
+    <p id="lmsg">Код дают в обители. Вводить нужно один раз — телефон запомнит.</p>
+  </form>
+  <section id="app" hidden>
+    <div class="days" id="days"></div>
+    <div id="boats"></div>
+  </section>
+</main>
+<div class="sh" id="sh" hidden><div class="pan" id="pan" role="dialog" aria-modal="true"></div></div>
+<div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbw8GeiHe-gKmS68FWwlqcJmy8rU77qDIHDe_XTDARqmdjhct2NqODonH3mpOKLEUhL4/exec';
+  /* суда — цвета как на карте «Паром сегодня»; «София» заменяет «Одигитрию» и ходит тем же путём — обе фиолетовые (Папа 08.12, 18:31) */
+  var BOATS = [
+    { k: 'eng', n: 'Паром «Панагия Энгитрия»', c: '#1FA463' },
+    { k: 'odig', n: '«Одигитрия»', c: '#8E44AD' },
+    { k: 'sof', n: '«София»', c: '#8E44AD' },
+    { k: 'aa', n: '«Агия Анна»', c: '#1E6FD9' },
+    { k: 'maa', n: '«Микра Агия Анна»', c: '#F08C00' }
+  ];
+  var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var HOURS = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], MINS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'sudna-token', token = '', st = null, pend = {}, msgT = 0, pick = null;
+  var busy = function () { return Object.keys(pend).length; };
+  try { token = localStorage.getItem(KEY) || ''; } catch (e) { token = ''; }
+  var p2 = function (n) { return ('0' + n).slice(-2); };
+  var isT = function (v) { return typeof v === 'string' && /^\d\d:\d\d$/.test(v); };
+
+  function call(fn, args) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.err) || 'нет ответа'); return j.r; });
+  }
+  function err(t) {   // только ошибки
+    var m = $('msg');
+    m.textContent = t; m.hidden = false;
+    clearTimeout(msgT); msgT = setTimeout(function () { m.hidden = true; }, 6000);
+  }
+  function dayLbl(ymd) {
+    var p = ymd.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return WD[d.getUTCDay()] + ', ' + (+p[2]) + ' ' + MON[+p[1] - 1];
+  }
+  function val(d, k) { var v = st && st.v[d] ? st.v[d][k] : 1; return isT(v) ? v : v ? 1 : 0; }
+  function showLogin(text, bad) {
+    closeSheet();
+    $('app').hidden = true; $('login').hidden = false;
+    if (text) { $('lmsg').textContent = text; $('lmsg').className = bad ? 'bad' : ''; }
+    setTimeout(function () { try { $('code').focus(); } catch (e) { /* ignore */ } }, 50);
+  }
+  function btn(d, k) {
+    var v = val(d, k), cls = isT(v) ? 'late' : v ? 'on' : 'off';
+    var txt = isT(v) ? '<small>БУДЕТ ПОЗЖЕ</small>в ' + v : v ? '✓ БУДЕТ' : '✕ НЕ БУДЕТ';
+    if (pend[d + '|' + k]) cls += ' busy';
+    return '<button type="button" class="t ' + cls + '" data-d="' + d + '" data-k="' + k + '">' + txt + '</button>';
+  }
+  function render() {
+    if (!st) return;
+    $('login').hidden = true; $('app').hidden = false;
+    $('days').innerHTML = st.days.map(function (d, i) { return '<div class="day"><b>' + (i ? 'ЗАВТРА' : 'СЕГОДНЯ') + '</b><span>' + dayLbl(d) + '</span></div>'; }).join('');
+    $('boats').innerHTML = BOATS.map(function (b) {
+      return '<section class="boat"><h2><i style="background:' + b.c + '"></i><span>' + b.n + '</span></h2><div class="row">' +
+        st.days.map(function (d) { return btn(d, b.k); }).join('') + '</div></section>';
+    }).join('');
+  }
+  function load(quiet) {
+    if (!token) { showLogin(); return; }
+    call('apiUrState', [token]).then(function (r) {
+      if (r && r.auth) { token = ''; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } showLogin('Код сменили. Введите новый код.', true); return; }
+      if (r && r.ok) { st = r; if (!busy() && !pick) render(); }
+    }).catch(function () { if (!quiet) err('Нет связи. Проверьте интернет — экран обновится сам.'); if (st && !pick) render(); });
+  }
+  function save(d, k, v) {
+    var key = d + '|' + k;
+    pend[key] = 1; render();   // колесико на кнопке, пока сохраняется
+    call('apiUrSet', [token, d, k, v]).then(function (r) {
+      delete pend[key];
+      if (r && r.auth) { token = ''; try { localStorage.removeItem(KEY); } catch (e2) { /* ignore */ } showLogin('Код сменили. Введите новый код.', true); return; }
+      if (r && r.days) st = r;
+      if (!pick) render();
+      if (!r || !r.ok) err((r && r.msg) || 'Не сохранилось. Нажмите ещё раз.');
+    }).catch(function () { delete pend[key]; if (!pick) render(); err('Нет связи — не сохранилось. Нажмите ещё раз.'); });
+  }
+  /* окно выбора */
+  function boatOf(k) { return BOATS.filter(function (x) { return x.k === k; })[0]; }
+  function head() {
+    var b = boatOf(pick.k);
+    return '<h3><i style="background:' + b.c + '"></i><span>' + b.n + '</span></h3><p class="when"><b>' + (pick.d === st.days[0] ? 'СЕГОДНЯ' : 'ЗАВТРА') + '</b>, ' + dayLbl(pick.d) + '</p>';
+  }
+  function openSheet(d, k) {
+    var v = val(d, k);
+    pick = { d: d, k: k, step: 'ch', h: isT(v) ? +v.slice(0, 2) : null, m: isT(v) ? +v.slice(3) : null };
+    drawSheet(); $('sh').hidden = false;
+    try { history.pushState({ sh: 1 }, ''); } catch (e) { /* ignore */ }   // кнопка «Назад» телефона закрывает окно
+  }
+  function shut() { pick = null; $('sh').hidden = true; $('pan').innerHTML = ''; if (st && !$('app').hidden) render(); }
+  function closeSheet() {
+    if (!pick) return;
+    shut();
+    try { if (history.state && history.state.sh) history.back(); } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('popstate', function () { if (pick) shut(); });
+  function drawSheet() {
+    var v = val(pick.d, pick.k), h = head();
+    if (pick.step === 'ch') {
+      h += '<button type="button" class="ch on' + (v === 1 ? ' cur' : '') + '" data-a="on">✓ БУДЕТ</button>' +
+        '<button type="button" class="ch late' + (isT(v) ? ' cur' : '') + '" data-a="late">⏱ БУДЕТ ПОЗЖЕ' + (isT(v) ? ' — в ' + v : '') + '</button>' +
+        '<button type="button" class="ch off' + (v === 0 ? ' cur' : '') + '" data-a="off">✕ НЕ БУДЕТ</button>' +
+        '<button type="button" class="x" data-a="x">Отмена</button>';
+    } else {
+      var t = (pick.h === null ? '__' : p2(pick.h)) + ':' + (pick.m === null ? '__' : p2(pick.m)), ready = pick.h !== null && pick.m !== null;
+      h += '<p class="q">Во сколько выйдет из Уранополиса?</p><div class="tm" id="tm">' + t + '</div>' +
+        '<p class="lb">Час</p><div class="g h">' + HOURS.map(function (x) { return '<button type="button" data-h="' + x + '"' + (x === pick.h ? ' class="sel"' : '') + '>' + p2(x) + '</button>'; }).join('') + '</div>' +
+        '<p class="lb">Минуты</p><div class="g m">' + MINS.map(function (x) { return '<button type="button" data-m="' + x + '"' + (x === pick.m ? ' class="sel"' : '') + '>' + p2(x) + '</button>'; }).join('') + '</div>' +
+        '<button type="button" class="go" data-a="go"' + (ready ? '' : ' disabled') + '>' + (ready ? '✓ Сохранить — в ' + t : 'Выберите час и минуты') + '</button>' +
+        '<button type="button" class="x" data-a="back">Назад</button>';
+    }
+    $('pan').innerHTML = h;
+  }
+  $('sh').addEventListener('click', function (e) {
+    if (e.target === $('sh')) { closeSheet(); return; }
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b || !pick) return;
+    var a = b.getAttribute('data-a'), d = pick.d, k = pick.k;
+    if (b.hasAttribute('data-h')) { pick.h = +b.getAttribute('data-h'); drawSheet(); return; }
+    if (b.hasAttribute('data-m')) { pick.m = +b.getAttribute('data-m'); drawSheet(); return; }
+    if (a === 'x') { closeSheet(); return; }
+    if (a === 'back') { pick.step = 'ch'; drawSheet(); return; }
+    if (a === 'late') { pick.step = 'time'; drawSheet(); return; }
+    if (a === 'on' || a === 'off') { closeSheet(); save(d, k, a === 'on'); return; }
+    if (a === 'go' && pick.h !== null && pick.m !== null) { var t = p2(pick.h) + ':' + p2(pick.m); closeSheet(); save(d, k, t); }
+  });
+  $('boats').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button.t') : null;
+    if (!b || b.classList.contains('busy') || !st) return;
+    openSheet(b.getAttribute('data-d'), b.getAttribute('data-k'));
+  });
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('code').value.replace(/\D/g, ''), go = $('go');
+    if (code.length < 6) { showLogin('В коде 6 цифр или больше.', true); return; }
+    go.classList.add('busy'); go.disabled = true;
+    call('apiUrLogin', [code]).then(function (r) {
+      go.classList.remove('busy'); go.disabled = false;
+      if (!r || !r.ok) { showLogin((r && r.msg) || 'Неверный код.', true); return; }
+      token = r.token; try { localStorage.setItem(KEY, token); } catch (e2) { /* ignore */ }
+      st = r; $('code').value = ''; render();
+    }).catch(function () { go.classList.remove('busy'); go.disabled = false; showLogin('Нет связи. Проверьте интернет и нажмите «Войти» ещё раз.', true); });
+  });
+  load();
+  setInterval(function () { if (!busy() && !pick && document.visibilityState !== 'hidden') load(true); }, 60000);   // сменился день или паром отметил архондарик
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !pick) load(true); });
+})();
+</script>
+</body>
+</html>
