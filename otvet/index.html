@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Свято-Пантелеимонов монастырь</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Папа 08.12: ответ паломника на предложенную дату («Да, приеду» / «Нет, не приеду») — на сайте, без полосы Google Apps Script.
+     Сведения о заявке и ответ — у сервера (apiRqOffer / apiRqAnswer); ссылка из письма подписана, без подписи сервер ничего не меняет. -->
+<style>
+:root{--bg:#F3F4EF;--card:#FCFCFA;--ink:#1D2420;--muted:#5D6B63;--line:#D9DED8;--acc:#1C6650;--acc-ink:#FFFFFF;--no:#B3261E;--ok-bg:#E4F1EA;--bad-bg:#FBE6E3;--gold:#8A6A1F}
+@media (prefers-color-scheme:dark){:root{--bg:#121715;--card:#1A211E;--ink:#E6EBE7;--muted:#9EABA4;--line:#2C3631;--acc:#3F9C7C;--acc-ink:#0D1411;--no:#F08C84;--ok-bg:#1D3A2E;--bad-bg:#3B2422;--gold:#C9A24E}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{display:flex;align-items:center;gap:14px;max-width:620px;margin:0 auto;padding:18px 18px 6px}
+.top img{width:60px;height:60px;flex:0 0 60px;border-radius:50%}
+.top .nm{font:19px/1.3 Georgia,"Times New Roman",serif}
+.top .sub{margin-top:3px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+main{max-width:620px;margin:0 auto;padding:10px 14px 40px}
+.card{min-height:290px;padding:24px 22px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+h1{margin:0 0 14px;font:600 24px/1.3 Georgia,"Times New Roman",serif}
+p{margin:0 0 18px}
+.b{position:relative;display:block;width:100%;margin:0 0 12px;padding:15px 18px;border-radius:12px;font-family:inherit;font-size:18px;font-weight:700;line-height:1.3;cursor:pointer;-webkit-appearance:none;appearance:none}
+.y{background:var(--acc);color:var(--acc-ink);border:2px solid var(--acc)}
+.n{background:transparent;color:var(--no);border:2px solid var(--no)}
+.b:disabled{opacity:.55;cursor:default}
+/* Папа 08.12, 12:43: нажатая кнопка — колесико прямо на ней, пока сервер не ответит (как на всех кнопках службы) */
+.b.is-spin{color:transparent!important}
+.b.is-spin:disabled{opacity:1}
+.b.is-spin::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(128,128,128,.3);border:3px solid color-mix(in srgb,var(--spin-c,#1C6650) 28%,transparent);border-top-color:var(--spin-c,#1C6650);animation:r .75s linear infinite}
+.b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{padding:14px 16px;border-radius:12px;background:var(--ok-bg)}
+.msg.bad{background:var(--bad-bg)}
+.msg a{color:inherit;font-weight:600}
+.w{min-height:1.55em;margin:0 0 12px;color:var(--muted)}
+.ld{display:flex;align-items:center;justify-content:center;min-height:200px}
+.ld i{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (max-width:420px){.top{padding:14px 14px 4px}.top img{width:52px;height:52px;flex-basis:52px}.top .nm{font-size:17px}.card{padding:20px 18px 10px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top"><img src="/logo.webp" alt="" width="60" height="60"><div><div class="nm" id="nm"></div><div class="sub" id="sub"></div></div></header>
+<main><div class="card" id="m" aria-live="polite"><div class="ld"><i></i></div></div></main>
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbw8GeiHe-gKmS68FWwlqcJmy8rU77qDIHDe_XTDARqmdjhct2NqODonH3mpOKLEUhL4/exec";
+  var L = {"ru":{"sign":"Паломническая служба Русского на Афоне Свято-Пантелеимонова монастыря","sub":"Святая Гора Афон · Удел Богородицы","err":"Нет связи — попробуйте ещё раз.","bad":"Ссылка неверна или устарела. Пожалуйста, ответьте на письмо обители — паломническая служба поможет."},"el":{"sign":"Υπηρεσία Προσκυνητών της Ιεράς Μονής Αγίου Παντελεήμονος, Άγιον Όρος","sub":"Άγιον Όρος · Περιβόλι της Παναγίας","err":"Δεν υπάρχει σύνδεση — δοκιμάστε ξανά.","bad":"Ο σύνδεσμος δεν είναι έγκυρος ή έχει λήξει. Παρακαλούμε απαντήστε στο μήνυμα της Μονής — η υπηρεσία προσκυνητών θα σας βοηθήσει."},"en":{"sign":"Pilgrim Service of the Holy Monastery of Saint Panteleimon, Mount Athos","sub":"Mount Athos · The Garden of the Mother of God","err":"No connection — please try again.","bad":"This link is invalid or has expired. Please reply to the monastery’s e-mail — the pilgrims’ office will help."},"uk":{"sign":"Паломницька служба Свято-Пантелеймонового монастиря на Афоні","sub":"Свята Гора Афон · Уділ Богородиці","err":"Немає зв’язку — спробуйте ще раз.","bad":"Посилання недійсне або застаріле. Будь ласка, дайте відповідь на лист обителі — паломницька служба допоможе."},"sr":{"sign":"Поклоничка служба манастира Светог Пантелејмона, Света Гора","sub":"Света Гора Атонска · Врт Пресвете Богородице","err":"Нема везе — покушајте поново.","bad":"Веза није исправна или је застарела. Молимо одговорите на писмо манастира — служба за поклонике ће вам помоћи."},"ro":{"sign":"Serviciul pentru pelerini al Mănăstirii Sfântul Pantelimon, Sfântul Munte Athos","sub":"Sfântul Munte Athos · Grădina Maicii Domnului","err":"Nu există conexiune — încercați din nou.","bad":"Linkul nu este valid sau a expirat. Vă rugăm să răspundeți la e-mailul mănăstirii — serviciul pentru pelerini vă va ajuta."},"de":{"sign":"Pilgerdienst des Klosters des hl. Panteleimon, Heiliger Berg Athos","sub":"Heiliger Berg Athos · Garten der Gottesmutter","err":"Keine Verbindung — bitte versuchen Sie es erneut.","bad":"Dieser Link ist ungültig oder abgelaufen. Bitte antworten Sie auf die E-Mail des Klosters — das Pilgerbüro hilft Ihnen."},"fr":{"sign":"Service des pèlerins du monastère Saint-Panteleimon, Mont Athos","sub":"Mont Athos · Jardin de la Mère de Dieu","err":"Pas de connexion — veuillez réessayer.","bad":"Ce lien n’est pas valide ou a expiré. Merci de répondre au courriel du monastère — le service des pèlerins vous aidera."}};
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('otv') || '').trim(), sig = q.get('s') || '', pre = q.get('a') === 'n' ? 'n' : 'y', lang = q.get('l') || 'ru';
+  if (!L[lang]) lang = 'ru';
+  var T = L[lang], C = null, m = document.getElementById('m');
+  document.documentElement.lang = lang;
+  document.getElementById('nm').textContent = T.sign;
+  document.getElementById('sub').textContent = T.sub;
+  document.title = T.sign;
+  function e(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function call(fn, args) {
+    return fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
+      .then(function (r) { return r.json(); })
+      .then(function (o) { if (!o || !o.ok) throw new Error((o && o.err) || 'err'); return o.r; });
+  }
+  function head() { return '<h1>' + e(C ? C.W.otvTitle : '') + '</h1>'; }
+  function done(t, bad, link) {
+    m.innerHTML = head() + '<p class="msg' + (bad ? ' bad' : '') + '">' + e(t) +
+      (link && C && C.url ? '<br><a href="' + e(C.url) + '">' + e(C.urlText || C.url) + '</a>' : '') + '</p>';
+  }
+  function fail(retry) {
+    m.innerHTML = '<p class="msg bad">' + e(T.err) + '</p><button type="button" class="b n" id="again">↻</button>';
+    var b = document.getElementById('again');
+    b.onclick = function () { b.style.setProperty('--spin-c', getComputedStyle(b).color); b.classList.add('is-spin'); b.disabled = true; setTimeout(retry, 150); };
+  }
+  function ask() {
+    var y = '<button type="button" class="b y" id="y">' + e(C.W.offYes) + '</button>', n = '<button type="button" class="b n" id="n">' + e(C.W.offNo) + '</button>';
+    m.innerHTML = head() + '<p>' + e(C.W.otvAsk) + '</p>' + (pre === 'n' ? n + y : y + n) + '<p class="w" id="w"></p>';
+    document.getElementById('y').onclick = function () { go('y'); };
+    document.getElementById('n').onclick = function () { go('n'); };
+  }
+  function show() {
+    if (C.st === 'offer') ask();
+    else if (C.st === 'approved') done(C.W.otvWasYes);
+    else if (C.st === 'declined') done(C.W.otvNoDone, false, true);
+    else done(C.W.otvBad, true);
+  }
+  function go(a) {
+    var bs = m.querySelectorAll('.b'), w = document.getElementById('w'), p = document.getElementById(a);
+    p.style.setProperty('--spin-c', getComputedStyle(p).color);
+    p.classList.add('is-spin'); p.setAttribute('aria-busy', 'true');
+    for (var i = 0; i < bs.length; i++) bs[i].disabled = true;
+    w.textContent = '';
+    call('apiRqAnswer', [id, sig, a]).then(function (r) {
+      if (!r || r.bad) return done(C.W.otvBad, true);
+      if (r.quota) return done(C.W.otvQuota, true);
+      if (r.status === 'approved') return done(r.already ? C.W.otvWasYes : C.W.otvYesDone);
+      if (r.status === 'declined') return done(C.W.otvNoDone, false, true);
+      done(C.W.otvBad, true);
+    }).catch(function () {
+      p.classList.remove('is-spin'); p.removeAttribute('aria-busy');
+      for (var i = 0; i < bs.length; i++) bs[i].disabled = false;
+      w.textContent = C.W.otvErr;
+    });
+  }
+  function load() {
+    m.innerHTML = '<div class="ld"><i></i></div>';
+    if (!/^\d{4}\/\d{1,6}$/.test(id) || !sig) { C = { W: { otvTitle: '' } }; return done(T.bad, true); }
+    call('apiRqOffer', [id, sig, lang]).then(function (r) {
+      if (!r || !r.W) throw new Error('empty');
+      C = r; if (C.sign) { document.getElementById('nm').textContent = C.sign; document.title = C.sign; }
+      show();
+    }).catch(function () { fail(load); });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
