@@ -127,6 +127,10 @@
   var KEY = 'sudna-token', token = '', st = null, pend = {}, msgT = 0, pick = null;
   var busy = function () { return Object.keys(pend).length; };
   try { token = localStorage.getItem(KEY) || ''; } catch (e) { token = ''; }
+  /* Папа 09.12: «знакомое устройство» — прежний вход хранится и после смены кода; при входе он показывает серверу,
+     что на этом телефоне уже входили, — тогда чужие неверные попытки вход на нём не закрывают */
+  var DEV = 'sudna-dev', devKeep = function (t) { if (t) { try { localStorage.setItem(DEV, t); } catch (e) { /* ignore */ } } };
+  devKeep(token);
   var p2 = function (n) { return ('0' + n).slice(-2); };
   var isT = function (v) { return typeof v === 'string' && /^\d\d:\d\d$/.test(v); };
 
@@ -243,10 +247,11 @@
     var code = $('code').value.replace(/\D/g, ''), go = $('go');
     if (code.length < 6) { showLogin('В коде 6 цифр или больше.', true); return; }
     go.classList.add('busy'); go.disabled = true;
-    call('apiUrLogin', [code]).then(function (r) {
+    var dev = ''; try { dev = localStorage.getItem(DEV) || ''; } catch (e2) { dev = ''; }
+    call('apiUrLogin', [code, dev]).then(function (r) {
       go.classList.remove('busy'); go.disabled = false;
       if (!r || !r.ok) { showLogin((r && r.msg) || 'Неверный код.', true); return; }
-      token = r.token; try { localStorage.setItem(KEY, token); } catch (e2) { /* ignore */ }
+      token = r.token; devKeep(token); try { localStorage.setItem(KEY, token); } catch (e2) { /* ignore */ }
       st = r; $('code').value = ''; render();
     }).catch(function () { go.classList.remove('busy'); go.disabled = false; showLogin('Нет связи. Проверьте интернет и нажмите «Войти» ещё раз.', true); });
   });
