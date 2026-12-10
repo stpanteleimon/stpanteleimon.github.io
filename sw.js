@@ -1,7 +1,7 @@
 /* Приложение «Свято-Пантелеимонов монастырь» (ставится прямо с сайта, без магазина приложений).
    Здесь хранится только оболочка: заставка, герб, значки. Сам сайт (Google) и снимки идут мимо — они всегда свежие.
    Без связи открывается сохранённая оболочка или страница «Нет связи с интернетом». */
-const CACHE = 'filox-shell-v5';
+const CACHE = 'filox-shell-v6';   // Папа 10.12: v6 — главная для приложения из сети
 const SITE = 'filox-site-v1';   // файлы самого сайта (/s/…): у каждого в имени отпечаток
 /* у каждой части сайта держим две последние копии (нынешнюю и прежнюю), остальные — удаляем */
 const prune = (c, path) => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
-  if (r.mode === 'navigate') {
+  if (r.mode === 'navigate' || SHELL_PAGE[u.pathname]) {   // Папа 10.12: и запрос страницы из приложения (/app/ → fetch('/')) — из сети
     // страница — всегда из сети (свежая); без связи — сохранённая оболочка
     e.respondWith(fetch(r).then(res => {
       const key = SHELL_PAGE[u.pathname];
