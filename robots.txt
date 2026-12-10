@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /sluzhba/
+Disallow: /arch/
+Disallow: /tv/
+Disallow: /sudna/
+Disallow: /otvet/
+Disallow: /glogin/
+Disallow: /workers/
+Disallow: /w/
+Disallow: /app/
+Disallow: /mr/
+Disallow: /v3.html
+
+Sitemap: https://stpanteleimon.gr/sitemap.xml

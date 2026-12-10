@@ -11,7 +11,7 @@ const prune = (c, path) => {
 const KEEP = ['filox-off'];   // копии экранов архондарика и службы для работы без связи — их кладут сами приложения
 const SHELL = ['/', '/app/', '/logo.webp', '/manifest.webmanifest', '/app/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png', '/favicon-32.png', '/offline.html'];
 /* страницы-оболочки: главная и приложения (/app/, /arch/, /sluzhba/, /workers/) — без связи открываются сохранённые */
-const SHELL_PAGE = { '/': '/', '/index.html': '/', '/app/': '/app/', '/app/index.html': '/app/', '/arch/': '/arch/', '/arch/index.html': '/arch/',
+const SHELL_PAGE = { '/': '/', '/index.html': '/', '/el/': '/el/', '/el/index.html': '/el/', '/en/': '/en/', '/en/index.html': '/en/', '/uk/': '/uk/', '/uk/index.html': '/uk/', '/sr/': '/sr/', '/sr/index.html': '/sr/', '/ro/': '/ro/', '/ro/index.html': '/ro/', '/de/': '/de/', '/de/index.html': '/de/', '/fr/': '/fr/', '/fr/index.html': '/fr/', '/app/': '/app/', '/app/index.html': '/app/', '/arch/': '/arch/', '/arch/index.html': '/arch/',
   '/sluzhba/': '/sluzhba/', '/sluzhba/index.html': '/sluzhba/', '/workers/': '/workers/', '/workers/index.html': '/workers/' };
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
