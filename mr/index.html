@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свято-Пантелеимонов монастырь — Святая Гора Афон</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1C6650">
+
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://media.stpanteleimon.gr">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0B130F; }
+  #splash { position: fixed; inset: 0; display: grid; place-items: center; background: #0B130F; color: #F4EFE4; text-align: center;
+    font-family: "Old Standard TT", Georgia, "Times New Roman", serif; }
+  #splash .in { display: grid; justify-items: center; gap: 14px; padding: 24px; }
+  #splash img { width: min(132px, 34vw); height: auto; animation: breathe 2.6s ease-in-out infinite; border-radius: 50%; box-shadow: 0 8px 30px rgba(0,0,0,.35); }   /* знак как есть — белый круг с зелёным орлом (фильтр делал из него белое пятно) */
+  #splash .n { font-size: clamp(1.35rem, 3.2vw, 2rem); line-height: 1.2; }
+  #splash .s { font: 500 clamp(.72rem, 1.6vw, .85rem)/1.3 "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #E9C46A; }
+  #splash .off { max-width: 22rem; font: 1rem/1.5 "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif; color: rgba(244,239,228,.75); }
+  #splash .off[hidden] { display: none; }
+  @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  #splash .w { display: flex; align-items: center; gap: 10px; margin-top: 6px; font: 500 1rem/1.4 "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif; color: #E9C46A; }
+  #splash .w[hidden] { display: none; }
+  #splash .w i { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(233,196,106,.3); border-top-color: #E9C46A; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #splash .go { display: inline-block; margin-top: 4px; padding: 12px 22px; border-radius: 999px; background: #1C6650; color: #fff; text-decoration: none; font: 600 15px/1.3 "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif; }
+  #soon { position: fixed; inset: 0; display: grid; place-items: center; font: 17px/1.55 Georgia, "Times New Roman", serif; color: #fff; background: #1c2b25; }
+  #soon[hidden] { display: none; }
+  #soon .c { max-width: 34rem; margin: 24px; padding: 32px 28px; text-align: center; border: 1px solid rgba(255,255,255,.25); border-radius: 14px; }
+  #soon h1 { font-size: 1.45rem; font-weight: normal; margin: 0 0 4px; }
+  #soon p { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<div id="splash" role="status"><div class="in"><img src="/logo.webp" alt="" width="132" height="132"><div class="n" id="sp-n">Свято-Пантелеимонов монастырь</div><div class="s" id="sp-s">Святая Гора Афон · Удел Богородицы</div><div class="w" id="sp-w" hidden><i></i><span></span></div><div class="off" id="sp-off" hidden>Нет связи с интернетом — сайт откроется, как только связь появится.</div></div></div>
+<div id="soon" hidden><div class="c"><div style="font-size:2rem">☦</div><h1 id="so-n">Свято-Пантелеимонов монастырь</h1><p id="so-s">Святая Гора Афон</p><p id="so-t">Сайт обители готовится к открытию.</p></div></div>
+<noscript><p>Свято-Пантелеимонов монастырь. Для сайта нужен JavaScript.</p></noscript>
+<script>
+/* Сайт обители (stpanteleimon.gr; Папа 25.11: вторая версия — главная и единственная, /v2/ больше нет). Пока сайт закрыт,
+   страница зашифрована и открывается ключом просмотра (из ссылки ?k=… или сохранённым на этом устройстве). */
+(function () {
+  var CFG = {"a": {}, "v": {}, "sp": {"ru": ["Свято-Пантелеимонов монастырь", "Святая Гора Афон · Удел Богородицы", "Святая Гора Афон", "Нет связи с интернетом — сайт откроется, как только связь появится.", "Сайт обители готовится к открытию."], "el": ["Ιερά Μονή Αγίου Παντελεήμονος", "Άγιον Όρος · Περιβόλι της Παναγίας", "Άγιον Όρος", "Δεν υπάρχει σύνδεση στο διαδίκτυο — ο ιστότοπος θα ανοίξει μόλις επανέλθει η σύνδεση.", "Ο ιστότοπος της Μονής ετοιμάζεται να ανοίξει."], "en": ["Saint Panteleimon Monastery", "Mount Athos · The Garden of the Mother of God", "Mount Athos", "No internet connection — the site will open as soon as you are back online.", "The monastery’s website is being prepared for opening."], "uk": ["Свято-Пантелеймонів монастир", "Свята Гора Афон · Уділ Богородиці", "Свята Гора Афон", "Немає зв’язку з інтернетом — сайт відкриється, щойно зв’язок з’явиться.", "Сайт обителі готується до відкриття."], "sr": ["Манастир Светог Пантелејмона", "Света Гора Атонска · Врт Пресвете Богородице", "Света Гора Атонска", "Нема везе са интернетом — сајт ће се отворити чим се веза успостави.", "Сајт манастира се припрема за отварање."], "ro": ["Mănăstirea Sfântul Pantelimon", "Sfântul Munte Athos · Grădina Maicii Domnului", "Sfântul Munte Athos", "Nu există conexiune la internet — site-ul se va deschide imediat ce revine conexiunea.", "Site-ul mănăstirii se pregătește de deschidere."], "de": ["Kloster des hl. Panteleimon", "Heiliger Berg Athos · Garten der Gottesmutter", "Heiliger Berg Athos", "Keine Internetverbindung – die Seite öffnet sich, sobald die Verbindung wieder besteht.", "Die Website des Klosters wird für die Eröffnung vorbereitet."], "fr": ["Monastère Saint-Panteleimon", "Mont Athos · Jardin de la Mère de Dieu", "Mont Athos", "Pas de connexion internet — le site s’ouvrira dès que la connexion sera rétablie.", "Le site du monastère est en préparation."]}, "api": "https://script.google.com/macros/s/AKfycbw8GeiHe-gKmS68FWwlqcJmy8rU77qDIHDe_XTDARqmdjhct2NqODonH3mpOKLEUhL4/exec"};
+  var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* без памяти */ } return ""; };
+  var q = new URLSearchParams(location.search);
+  /* язык (Папа 18.11: 8 языков): ?hl=… → выбранный раньше (общий с первой версией сайта) → язык устройства → русский */
+  var PAGES = typeof CFG.a === "string" ? { ru: CFG.a } : CFG.a, LG = Object.keys(PAGES), lg = (q.get("hl") || "").toLowerCase();
+  if (LG.indexOf(lg) >= 0) ls("filox-lang", JSON.stringify(lg));
+  else { try { lg = JSON.parse(ls("filox-lang") || "null"); } catch (e) { lg = null; } }
+  if (LG.indexOf(lg) < 0) { var nv = (navigator.language || "ru").slice(0, 2).toLowerCase(); lg = LG.indexOf(nv) >= 0 ? nv : "ru"; }
+  document.documentElement.lang = lg;
+  var SP = (CFG.sp || {})[lg];
+  if (SP) { var st = function (id, x) { var el = document.getElementById(id); if (el && x) el.textContent = x; };
+    st("sp-n", SP[0]); st("so-n", SP[0]); st("sp-s", SP[1]); st("so-s", SP[2]); st("sp-off", SP[3]); st("so-t", SP[4]); }
+  var k = q.get("k") || "";
+  if (k && !/^[A-Za-z0-9_-]{8,64}$/.test(k)) k = "";
+  if (k) ls("k", k); else k = ls("k");
+  var soon = function () { var s = document.getElementById("splash"); s.style.display = "none"; document.getElementById("soon").hidden = false; };
+  if (location.pathname === "/mr/") {
+    /* вход через Google / Mail.ru начат в приложении (/app/) — Google и Mail.ru вернули на главную: обратно в приложение, с той же меткой */
+    try { var rv = JSON.parse(ls("sp-ret") || "null"); if (rv && rv.p === "/app/" && Date.now() - rv.t < 1800000 && (q.get("gt") || q.get("mt"))) {
+      ls("sp-ret", null); location.replace(rv.p + location.search + location.hash); return; } } catch (e) { /* как обычно */ }
+    /* Mail.ru возвращает сюда (?code=…&state=mr.…): код сразу уходит на сервер (apiMailruCode), дальше — по ссылке с меткой ?gt=… */
+    var mrSt = q.get("state") || "";
+    if (window.fetch && /^mr\./.test(mrSt) && (q.get("code") || q.get("error"))) {
+      var MR = {"ru":["Входим через Mail.ru…","Не удалось войти через Mail.ru. Вернитесь на сайт и попробуйте ещё раз или войдите по e-mail и паролю.","Продолжить на сайте обители"],"el":["Σύνδεση μέσω Mail.ru…","Δεν ήταν δυνατή η σύνδεση μέσω Mail.ru. Επιστρέψτε στον ιστότοπο και δοκιμάστε ξανά ή συνδεθείτε με το e-mail και τον κωδικό σας.","Συνέχεια στον ιστότοπο της Μονής"],"en":["Signing in with Mail.ru…","Could not sign in with Mail.ru. Go back to the website and try again, or sign in with your e-mail and password.","Continue to the monastery website"],"uk":["Входимо через Mail.ru…","Не вдалося увійти через Mail.ru. Поверніться на сайт і спробуйте ще раз або увійдіть за e-mail і паролем.","Продовжити на сайті обителі"],"sr":["Пријављујемо вас преко Mail.ru…","Пријава преко Mail.ru није успела. Вратите се на сајт и покушајте поново или уђите са имејлом и лозинком.","Наставите на сајт манастира"],"ro":["Conectare cu Mail.ru…","Conectarea cu Mail.ru nu a reușit. Reveniți pe site și încercați din nou sau autentificați-vă cu e-mailul și parola.","Continuați pe site-ul mănăstirii"],"de":["Anmeldung mit Mail.ru…","Die Anmeldung mit Mail.ru ist fehlgeschlagen. Kehren Sie zur Website zurück und versuchen Sie es erneut oder melden Sie sich mit E-Mail-Adresse und Passwort an.","Weiter zur Website des Klosters"],"fr":["Connexion avec Mail.ru…","Impossible de se connecter avec Mail.ru. Revenez sur le site et réessayez, ou connectez-vous avec votre e-mail et votre mot de passe.","Continuer vers le site du monastère"]};
+      var mrL = mrSt.split(".")[1], mrSP = (CFG.sp || {})[mrL];
+      if (MR[mrL]) { lg = mrL; document.documentElement.lang = lg; if (mrSP) { document.getElementById("sp-n").textContent = mrSP[0]; document.getElementById("sp-s").textContent = mrSP[1]; } }
+      var mrT = MR[lg] || MR.ru, mrW = document.getElementById("sp-w"), splash = document.getElementById("splash");
+      mrW.lastChild.textContent = mrT[0]; mrW.hidden = false;
+      var mrCode = q.get("code") || "", mrErr = q.get("error") || "";
+      try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }   // одноразовый код не оставляем в адресе
+      var mrSafe = function (u) { u = String(u || ""); return /^https:\/\/(www\.)?stpanteleimon\.gr\//.test(u) || /^https:\/\/script\.google\.com\/macros\/s\//.test(u) ? u : ""; };
+      var mrFail = function (r) {
+        r = r || {}; mrW.hidden = true;
+        var box = splash.querySelector(".in"), p = document.createElement("div"), a = document.createElement("a");
+        p.className = "off"; p.textContent = r.msg || mrT[1];
+        a.className = "go"; a.href = mrSafe(r.url) || "/"; a.textContent = r.go || mrT[2];
+        box.appendChild(p); box.appendChild(a);
+      };
+      fetch(CFG.api, { method: "POST", body: JSON.stringify({ fn: "apiMailruCode", args: [mrCode, mrSt, mrErr] }),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, credentials: "omit", redirect: "follow", cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (o) { var r = o && o.ok ? o.r : null, u = r && r.ok ? mrSafe(r.url) : ""; if (u) location.replace(u); else mrFail(r); })
+        .catch(function () { mrFail(null); });
+      return;
+    }
+  }
+  location.replace("/"); return;
+  if (!k) { soon(); return; }
+  var b64 = function (s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var saved = null;
+  try { saved = JSON.parse(ls("kk") || "null"); } catch (e) { saved = null; }
+  var keyP = (saved && saved.s === CFG.salt && saved.k === k)
+    ? crypto.subtle.importKey("raw", b64(saved.r), "AES-GCM", false, ["decrypt"])
+    : crypto.subtle.importKey("raw", new TextEncoder().encode(k), "PBKDF2", false, ["deriveBits"])
+      .then(function (base) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64(CFG.salt), iterations: CFG.it, hash: "SHA-256" }, base, 256); })
+      .then(function (bits) {
+        var u = new Uint8Array(bits), s = "";
+        for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+        ls("kk", JSON.stringify({ s: CFG.salt, k: k, r: btoa(s) }));
+        return crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["decrypt"]);
+      });
+  var raw = function (key, url) {
+    return fetch("/" + url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then(function (buf) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(buf, 0, 12) }, key, new Uint8Array(buf, 12)); });
+  };
+  /* видео трапезы — по запросу страницы (когда до него доходят), расшифрованным */
+  var vids = {};
+  window.__V2 = { k: k, vid: function (n) {
+    if (!CFG.v[n]) return Promise.reject(new Error("no video"));
+    if (!vids[n]) vids[n] = keyP.then(function (key) { return raw(key, CFG.v[n]); });
+    return vids[n];
+  } };
+  window.__V2.lang = lg;
+  keyP.then(function (key) { return raw(key, PAGES[lg] || PAGES.ru); })
+    .then(function (gz) { return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).text(); })
+    .then(function (html) { document.open(); document.write(html); document.close(); }, function (err) {
+      var msg = String((err && (err.name + " " + err.message)) || err);
+      if (/OperationError|decrypt/i.test(msg)) { ls("k", null); ls("kk", null); soon(); return; }   // ключ не подошёл
+      if (navigator.onLine === false || /fetch|network|HTTP 0/i.test(msg)) { document.getElementById("sp-off").hidden = false; window.addEventListener("online", function () { location.reload(); }); return; }
+      setTimeout(function () { location.reload(); }, 4000);
+    });
+})();
+</script>
+</body>
+</html>
