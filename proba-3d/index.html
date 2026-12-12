@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Проба 3D-тура — Свято-Пантелеимонов монастырь</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="lib/psv.min.css">
+<style>
+  html,body{margin:0;height:100%;background:#0f1a15;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #tour{position:fixed;inset:0}
+  .top{position:fixed;z-index:120;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;
+       background:rgba(255,255,255,.92);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 4px 18px rgba(0,0,0,.25);text-decoration:none;color:#1C6650;max-width:calc(100vw - 24px)}
+  .top img{width:40px;height:40px;border-radius:50%;flex:none}
+  .top b{font:600 15px/1.2 Georgia,"Times New Roman",serif;display:block}
+  .top span{font-size:12px;color:#5d6b64;display:block}
+  .hint{position:fixed;z-index:110;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,26,21,.78);color:#fff;
+        padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;max-width:min(92vw,520px);transition:opacity .6s}
+  .hint.off{opacity:0;pointer-events:none}
+  .top.off{opacity:0;pointer-events:none}
+  .top{transition:opacity .3s}
+  @media (max-width:700px){.hint{bottom:auto;top:calc(76px + env(safe-area-inset-top));font-size:13px}}
+  /* стрелки переходов — зелёные, как на сайте */
+  .psv-virtual-tour-arrow svg path,.psv-virtual-tour-link svg path{fill:#fff}
+  .psv-navbar{background:rgba(15,26,21,.72)}
+  .psv-caption-content{font-size:15px}
+  .psv-loader-container{color:#fff}
+</style>
+</head>
+<body>
+<div id="tour"></div>
+<a class="top" href="https://stpanteleimon.gr/" title="На сайт обители">
+  <img src="logo.webp" alt="">
+  <div><b>Проба 3D-тура</b><span>Наш офис · 16 точек</span></div>
+</a>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Нажмите на стрелку на полу — перейдёте дальше.</div>
+<script type="module">
+import { Viewer, VirtualTourPlugin, MarkersPlugin, GalleryPlugin } from './lib/psv.min.js';
+const nodes = await fetch('tour.json').then(r => r.json());
+const viewer = new Viewer({
+  container: 'tour',
+  loadingTxt: 'Загрузка…',
+  defaultYaw: 0.26, defaultPitch: -0.05, defaultZoomLvl: 10,
+  touchmoveTwoFingers: false, mousewheelCtrlKey: false,
+  navbar: ['zoom', 'move', 'gallery', 'caption', 'fullscreen'],
+  lang: { zoom: 'Масштаб', zoomOut: 'Отдалить', zoomIn: 'Приблизить', moveUp: 'Вверх', moveDown: 'Вниз', moveLeft: 'Влево', moveRight: 'Вправо',
+          description: 'Описание', download: 'Скачать', fullscreen: 'Во весь экран', loading: 'Загрузка…', menu: 'Меню', close: 'Закрыть',
+          twoFingers: 'Двумя пальцами', ctrlZoom: 'Ctrl + колесо — масштаб', loadError: 'Снимок не загрузился', webglError: 'Браузер не поддерживает WebGL', gallery: 'Все точки' },
+  plugins: [
+    MarkersPlugin,
+    [GalleryPlugin, { thumbnailSize: { width: 160, height: 80 }, hideOnClick: true }],
+    [VirtualTourPlugin, { positionMode: 'manual', renderMode: '3d', nodes, startNodeId: 'p01', preload: true,
+      transitionOptions: { showLoader: true, speed: '20rpm', effect: 'fade', rotation: true } }],
+  ],
+});
+window.__tour = viewer;
+const top = document.querySelector('.top'), gal = viewer.getPlugin(GalleryPlugin);
+gal.addEventListener('show-gallery', () => top.classList.add('off'));
+gal.addEventListener('hide-gallery', () => top.classList.remove('off'));
+const hint = document.getElementById('hint');
+let n = 0;
+viewer.addEventListener('position-updated', () => { if (++n > 25) hint.classList.add('off'); });
+viewer.getPlugin(VirtualTourPlugin).addEventListener('node-changed', e => { if (e.node.id !== 'p01') hint.classList.add('off'); });
+</script>
+</body>
+</html>
