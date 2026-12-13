@@ -8598,7 +8598,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   const LM = southLane(MAWP, D.LD.k_aa.map(k => k + 7), COL.maa, 'maa');   // «Микра Агия Анна» — дальше всех от берега
   const LD = southLane(AAWP, D.LD.k_aa, COL.aa, 'aa');
   // Папа 13.12, 20:30: на путях «Агии Анны» и «Микры» — те же пристани западного берега, что у парома (доля пути от Уранополиса до Дафни)
-  for (const ln of [LD, LM]) for (const k in LC.at) if (ln.at[k] === undefined) ln.at[k] = LC.at[k] / LC.at.daf * ln.at.daf;
+  // Папа 13.12, 20:30 (уточнено 20:50): место пристани на пути «Агии Анны» / «Микры» — та же точка пути, что напротив причала (как черта причала на схеме),
+  // а не доля длины пути: иначе лодка в 08:10 уже ниже причала, к Дафни
+  const westAt = (W, k) => { const n = Math.min(W.length - 1, Math.round(LC.at[k])); let L = Math.hypot(W[0][0] - P.ou[0], W[0][1] - P.ou[1]); for (let i = 1; i <= n; i++) L += Math.hypot(W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1]); return L; };
+  for (const [ln, W] of [[LD, AAWP], [LM, MAWP]]) for (const k in LC.at) if (ln.at[k] === undefined) ln.at[k] = Math.min(westAt(W, k), ln.at.daf);
   const polyD = pts => polyLine([P.ou].concat(pts, [P.daf]));
   el('path', { d: polyD(SPDP), fill: 'none', stroke: COL.spd, 'stroke-opacity': .9, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   el('path', { d: polyD(FERP), fill: 'none', stroke: COL.fer, 'stroke-opacity': .9, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
