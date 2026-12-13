@@ -8597,6 +8597,8 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   }
   const LM = southLane(MAWP, D.LD.k_aa.map(k => k + 7), COL.maa, 'maa');   // «Микра Агия Анна» — дальше всех от берега
   const LD = southLane(AAWP, D.LD.k_aa, COL.aa, 'aa');
+  // Папа 13.12, 20:30: на путях «Агии Анны» и «Микры» — те же пристани западного берега, что у парома (доля пути от Уранополиса до Дафни)
+  for (const ln of [LD, LM]) for (const k in LC.at) if (ln.at[k] === undefined) ln.at[k] = LC.at[k] / LC.at.daf * ln.at.daf;
   const polyD = pts => polyLine([P.ou].concat(pts, [P.daf]));
   el('path', { d: polyD(SPDP), fill: 'none', stroke: COL.spd, 'stroke-opacity': .9, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   el('path', { d: polyD(FERP), fill: 'none', stroke: COL.fer, 'stroke-opacity': .9, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
@@ -8687,7 +8689,27 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     }
     return t;
   }
-  const kfOf = (v, day) => (v.id === 'fer' ? FER : v.id === 'spd' ? SPD : v.id === 'maa' ? MAA : AA[day].kf).map(([t, k]) => ({ t: mn(t), f: v.ln.at[k], k }));
+  /* Папа 13.12, 20:30: «Агия Анна» на схеме — у нашего причала тогда же, когда в табло (утром ≈ на 20 мин позже: будни ≈ 08:10, не 07:50).
+     Из Уранополиса выходит по расписанию; от нашего причала опоздание идёт дальше по рейсу и «съедается» стоянками (Дафни, скиты). */
+  function aaKf(day) {
+    const a = AA[day], K = a.kf.map(([t, k]) => [mn(t), k]);
+    const i = K.findIndex((x, j) => x[1] === 'ou' && K[j + 1] && K[j + 1][1] === 'daf');
+    if (i < 0) return a.kf;
+    const tp = mn(aaUs(a)), d0 = tp - (K[i][0] + (K[i + 1][0] - K[i][0]) * PANF);
+    if (d0 <= 0) return a.kf;
+    const out = K.slice(0, i + 1).map(x => x.slice());
+    out.push([tp, 'pan']);
+    let d = d0;
+    for (let j = i + 1; j < K.length; j++) {
+      const [t, k] = K[j];
+      if (K[j - 1][1] === k) { const dep = Math.max(t, out[out.length - 1][0]); d = dep - t; out.push([dep, k]); }   // стоянка: уходит по расписанию, если успела
+      else out.push([t + d, k]);
+    }
+    return out.map(([t, k]) => [hm(t), k]);
+  }
+  const AAK = {};
+  const aaKfC = day => AAK[day] || (AAK[day] = aaKf(day));
+  const kfOf = (v, day) => (v.id === 'fer' ? FER : v.id === 'spd' ? SPD : v.id === 'maa' ? MAA : aaKfC(day)).map(([t, k]) => ({ t: mn(t), f: v.ln.at[k], k }));
   function place(v, t, day, st, ymd) {
     const k = kfOf(v, day);
     t = warp(v.id, t, day, ymd);
@@ -8977,7 +8999,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     if (ln.at[k] !== undefined) return ln.at[k];
     return LC.at[k] !== undefined ? LC.at[k] / LC.at.daf * ln.at.daf : undefined;
   }
-  const kfRaw = (v, day) => v === 'fer' ? FER : v === 'spd' ? SPD : v === 'maa' ? MAA : AA[day].kf;
+  const kfRaw = (v, day) => v === 'fer' ? FER : v === 'spd' ? SPD : v === 'maa' ? MAA : aaKfC(day);   // «Агия Анна» — как на схеме (Папа 13.12, 20:30)
   // рейсы судна за день — отрезки в одну сторону; у каждого — пристани по порядку с временем прихода (ta) и отхода (td)
   function runsOf(v, day, ymd) {
     if (bOff(v, ymd)) return [];
@@ -8994,10 +9016,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
         .sort((p, q) => d * (posOn(v, p) - posOn(v, q)));
       for (const k of mids) { const tt = a.t + (b.t - a.t) * (posOn(v, k) - a.f) / (b.f - a.f); cur.st.push({ k, ta: tt, td: tt }); }
     }
-    if (v === 'aa') {   // утром «Агия Анна» опаздывает — от нашего причала и дальше по этому рейсу
-      const r = runs.find(x => x.dir > 0 && x.st.some(s => s.k === 'pan'));
-      if (r) { let on = false; for (const s of r.st) { if (s.k === 'pan') on = true; if (on) { s.ta += AA_LATE; s.td += AA_LATE; } } }
-    }
+    // «Агия Анна» утром опаздывает — это уже в её расписании (aaKf), так же, как на схеме и в табло
     // опоздал — следующий рейс того же судна не раньше, чем оно пришло; стоянка (Дафни, конец рейса) съедает опоздание
     for (let i = 1; i < runs.length; i++) {
       const p = runs[i - 1].st, z = p[p.length - 1], f = runs[i].st[0], dl = z.ta - f.td;
