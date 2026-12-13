@@ -722,7 +722,7 @@ html.js .in[data-r="lines"] .ln:nth-child(2) > span{transition-delay:.1s}html.js
 .ferry-st.is-off{color:#E0645A}
 .ferry-st-l{position:absolute;top:calc(100% + 10px);right:-8px;z-index:30;display:none;padding:7px 11px;border-radius:8px;background:rgba(14,24,19,.95);color:#F4EFE4;border:1px solid rgba(201,160,74,.6);
   font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-shadow:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.ferry-st:hover .ferry-st-l,.ferry-st.show-l .ferry-st-l,.ferry-st:focus-visible .ferry-st-l{display:block}
+.ferry-st.show-l .ferry-st-l,.ferry-st:focus-visible .ferry-st-l{display:block} @media (hover:hover) and (pointer:fine){.ferry-st:hover .ferry-st-l{display:block}}
 .ferry-st.is-off .ferry-st-l{color:#FFB4A8;border-color:#E0645A}
 .ferry-st.is-wx{color:#F2B33D}
 .ferry-st.is-wx .ferry-st-l{color:#FFD98F;border-color:#E3A43A}
@@ -7482,7 +7482,9 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     $('#ad-sunset').textContent = tf.format(sunsetOn(ymd));
   }
   /* ===== Часы: мирское время Греции (по серверу Google) и византийское ===== */
-  let clockSkew = 0;                                  // время сервера минус время этого устройства
+  let clockSkew = 0;
+  /* Папа 13.12: поправку часов этого устройства помним — страница сразу открывается с верным временем (телефон может стоять на времени обители) */
+  try { const cs0 = JSON.parse(localStorage.getItem('clock-skew') || 'null'); if (cs0 && typeof cs0.k === 'number' && Math.abs(cs0.k) < 2 * 86400e3 && Math.abs(Date.now() - cs0.at) < 30 * 86400e3) clockSkew = cs0.k; } catch (e) { /* нет хранилища */ }                                  // время сервера минус время этого устройства
   let clockOk = false;                                // точное время с сервера уже получено
   let byzSet = { mode: 'auto', off: 0, adj: 0, dif: 0 };   // настройка архондарика (страница администратора или таблица)
   const readByz = b => ({ mode: b.mode, off: Number(b.off) || 0, adj: Number(b.adj) || 0, dif: Number(b.dif) || 0 });
@@ -8366,12 +8368,13 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     const t0 = Date.now();
     gas('apiClock', []).then(r => {
       const t1 = Date.now();
-      if (r && typeof r.now === 'number' && t1 - t0 < 15000) { clockSkew = r.now - (t0 + t1) / 2; clockOk = true; }
+      if (r && typeof r.now === 'number' && t1 - t0 < 15000) { clockSkew = r.now - (t0 + t1) / 2; clockOk = true; try { localStorage.setItem('clock-skew', JSON.stringify({ k: Math.round(clockSkew), at: Date.now() })); } catch (e) { /* нет хранилища */ } }
       if (r && r.byz && ['auto', 'manual', 'offset'].indexOf(r.byz.mode) >= 0) {
         byzSet = readByz(r.byz);
         store.set('localStorage', 'byz-set', { b: byzSet, at: Date.now() });
       }
       tickClocks(); appBellSync();
+      if (window.PZ_refresh) { try { window.PZ_refresh(); } catch (e) { /* схема ещё не готова */ } }   // схема парома — сразу по точному времени
     }).catch(() => { /* остаются часы устройства */ });
   }
   /* ---- Табло в архондарике (телевизор): паром и колокол — отсюда (вкладка «Часы»), табло только показывает ---- */
@@ -8440,7 +8443,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     if (fb) {
       let tT = 0;
       /* Папа 23.11, 18:31: навели — подпись; нажали — переходим к парому на «Паломникам» (там всё объяснено). 07.12: прямо к «Паром сегодня» */
-      const go = () => { fb.classList.remove('show-l'); clearTimeout(tT); if (window.SPT_goSec) window.SPT_goSec('pilgrims', document.getElementById('pz') ? 'pz' : 'boats'); else { fb.classList.add('show-l'); tT = setTimeout(() => fb.classList.remove('show-l'), 3000); } };
+      const go = () => { fb.classList.remove('show-l'); clearTimeout(tT); if (window.SPT_goSec) { window.SPT_goSec('pilgrims', document.getElementById('pz') ? 'pz' : 'boats'); try { fb.blur(); } catch (e) { /* ignore */ } } else { fb.classList.add('show-l'); tT = setTimeout(() => fb.classList.remove('show-l'), 3000); } };
       fb.addEventListener('click', go);
       fb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     }
@@ -8971,6 +8974,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es.some(x => x.isIntersecting); if (seen && !playing) render(); }, { rootMargin: '200px 0px' }).observe(root);
   else seen = true;
   setInterval(() => { if (seen && !playing && !document.hidden) render(); }, 15000);
+  window.PZ_refresh = () => { if (!playing) render(); };   // Папа 13.12: пришло точное время с сервера — суда и «Сейчас» сразу по нему
   render();
 })();
 
