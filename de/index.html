@@ -3293,7 +3293,13 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-v{position:relative;margin:0 0 14px;border-radius:10px;overflow:hidden;background:#16211D;max-height:80vh}
 .vst-v > img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
 .vst-v.on{background:transparent}
-.vst-v iframe{display:block;width:100%;height:100%;border:0}
+.vst-v iframe,.vst-v video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000}
+.vst-v video{object-fit:contain}
+a.vst-play{text-decoration:none}
+.vst-play .vst-sp{position:absolute;width:64px;height:64px;border-width:3px;border-color:#fff;border-right-color:transparent;top:50%;left:50%;margin:-32px 0 0 -32px;box-sizing:border-box}
+.vst-play.busy{cursor:progress}
+.vst-play.busy .vst-pi{opacity:.35}
+.vst-play .vst-pl{position:relative;top:auto}
 .vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(0,0,0,.18);color:#fff;font:600 .95rem/1.2 var(--f-ui,system-ui);cursor:pointer}
 .vst-play:hover,.vst-play:focus-visible{background:rgba(0,0,0,.32)}
 .vst-pi{width:64px;height:64px;border-radius:50%;background:rgba(251,250,246,.94);position:relative}
@@ -10808,20 +10814,20 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
 </script>
 <script id="vst-js">/* «Вести Афона» (Папа 14.12.2026): лента новостей из Telegram-канала @vestiafona.
    Посты забирает наш сервер «Вести Афона» (Google), он же переводит их на 7 языков — на сайте с пометкой «Автоматический перевод».
-   Снимки — с Google Диска (открываются в общем просмотре сайта), видео — проигрыватель Telegram по нажатию. */
+   Снимки — с Google Диска (открываются в общем просмотре сайта), видео — с нашего Google Диска прямо на сайте (до 20 МБ), большее — ссылка на пост в Telegram. */
 (function () {
   var M = document.querySelector('main.pg[data-pg="vesti"]'); if (!M) return;
   var API = M.getAttribute('data-api') || '', CH = 'vestiafona';
   var lang = (document.documentElement.lang || 'ru').slice(0, 2);
   var LL = {
-    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок'],
-    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία'],
-    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo'],
-    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок'],
-    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија'],
-    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie'],
-    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto'],
-    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo']
+    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок', 'Смотреть в Telegram'],
+    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία', 'Δείτε στο Telegram'],
+    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo', 'Watch in Telegram'],
+    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок', 'Дивитися в Telegram'],
+    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија', 'Гледајте у Telegram-у'],
+    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie', 'Vizionează în Telegram'],
+    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto', 'In Telegram ansehen'],
+    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'Voir dans Telegram']
   };
   var L = LL[lang] || LL.ru;
   var feed = M.querySelector('.vst-feed'), moreB = M.querySelector('.vst-more'), state = M.querySelector('.vst-st');
@@ -10865,9 +10871,15 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     }
     var v = vd.map(function (x) {
       var ar = (x.w && x.h) ? (x.w / x.h) : (16 / 9);
-      return '<div class="vst-v" style="aspect-ratio:' + Math.max(0.56, Math.min(ar, 1.9)).toFixed(3) + '">'
-        + (x.p ? '<img src="' + lh(x.p, 900) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '')
-        + '<button type="button" class="vst-play" data-m="' + Number(x.m) + '"><span class="vst-pi" aria-hidden="true"></span><span>' + esc(L[8]) + '</span></button></div>';
+      /* обложка: кадр Google Диска (чётче), если его нет — маленькая обложка Telegram */
+      var img = x.f ? '<img src="' + lh(x.f, 900) + '"' + (x.p ? ' data-alt="' + lh(x.p, 900) + '"' : '') : (x.p ? '<img src="' + lh(x.p, 900) + '"' : '');
+      if (img) img += ' alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
+      var inner = '<span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(x.f ? L[8] : L[11] + ' ↗') + '</span>';
+      /* видео до 20 МБ лежит на нашем Диске — смотрим прямо на сайте; большее бот скачать не может — открываем пост в Telegram */
+      var btn = x.f
+        ? '<button type="button" class="vst-play" data-f="' + esc(x.f) + '">' + inner + '</button>'
+        : '<a class="vst-play" href="https://t.me/' + CH + '/' + Number(x.m) + '" target="_blank" rel="noopener">' + inner + '</a>';
+      return '<div class="vst-v" style="aspect-ratio:' + Math.max(0.56, Math.min(ar, 1.9)).toFixed(3) + '">' + img + btn + '</div>';
     }).join('');
     var txt = clean(p.html), long = plain(p.html).length > 700;
     return '<article class="vst-c" id="vesti-' + Number(p.id) + '" data-lbs>'
@@ -10917,20 +10929,40 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     var rm = t.closest('.vst-rm');
     if (rm) { var tx = rm.previousElementSibling, open = tx.classList.toggle('open'); rm.textContent = open ? L[6] : L[5]; rm.setAttribute('aria-expanded', String(open)); return; }
     var pl = t.closest('.vst-play');
-    if (pl) {
-      var box = pl.parentNode, m = pl.getAttribute('data-m');
-      box.classList.add('on');
-      box.innerHTML = '<iframe src="https://t.me/' + CH + '/' + m + '?embed=1&amp;userpic=false" title="' + esc(L[8]) + '" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>';
-      box.style.aspectRatio = ''; box.style.height = '420px';
+    if (pl && !pl.classList.contains('busy')) {
+      var box = pl.parentNode, f = pl.getAttribute('data-f');
+      pl.classList.add('busy'); pl.insertAdjacentHTML('afterbegin', '<span class="vst-sp" aria-hidden="true"></span>');
+      if (!f) { setTimeout(function () { pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove(); }, 1500); return; }
+      e.preventDefault();
+      play(box, f, pl);
     }
   });
-  /* проигрыватель Telegram сам сообщает свою высоту */
-  addEventListener('message', function (e) {
-    if (e.origin !== 'https://t.me') return;
-    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (er) { return; }
-    if (!d || d.event !== 'resize' || !d.height) return;
-    Array.prototype.forEach.call(M.querySelectorAll('.vst-v iframe'), function (f) { if (f.contentWindow === e.source) f.parentNode.style.height = Math.ceil(d.height) + 'px'; });
-  });
+  /* видео с Google Диска: сначала обычный проигрыватель браузера, если Диск его не отдаёт — проигрыватель Google */
+  function play(box, f, pl) {
+    var done = function () { box.classList.add('on'); if (pl.parentNode) pl.remove(); var im = box.querySelector('img'); if (im) im.remove(); };
+    var vd = document.createElement('video');
+    vd.controls = true; vd.playsInline = true; vd.preload = 'auto'; vd.setAttribute('playsinline', '');
+    var im = box.querySelector('img'); if (im && im.complete && im.naturalWidth) vd.poster = im.currentSrc || im.src;
+    var fallback = function () {
+      if (vd.dataset.fb) return; vd.dataset.fb = '1'; if (vd.parentNode) vd.remove();
+      var fr = document.createElement('iframe');
+      fr.src = 'https://drive.google.com/file/d/' + encodeURIComponent(f) + '/preview'; fr.title = L[8];
+      fr.allow = 'autoplay; fullscreen'; fr.setAttribute('allowfullscreen', '');
+      fr.addEventListener('load', done); box.insertBefore(fr, pl.parentNode === box ? pl : null);
+      setTimeout(done, 8000);
+    };
+    vd.addEventListener('loadeddata', done);
+    vd.addEventListener('error', fallback);
+    setTimeout(function () { if (vd.readyState < 2) fallback(); }, 12000);
+    vd.src = 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(f) + '&export=download';
+    vd.className = 'vst-vid'; box.insertBefore(vd, pl);
+    var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});   /* ещё в нажатии — браузер разрешает звук */
+  }
+  /* кадр Диска ещё не готов — показываем обложку Telegram */
+  M.addEventListener('error', function (e) {
+    var im = e.target; if (!im || im.tagName !== 'IMG' || !im.getAttribute('data-alt')) return;
+    var a = im.getAttribute('data-alt'); im.removeAttribute('data-alt'); im.src = a;
+  }, true);
 })();
 </script><script>/* Виноград из знака «Крумицы».
    Папа 11.12: 14:52 — «интегрировать в наш логотип — там ведь виноградная гроздь»;
