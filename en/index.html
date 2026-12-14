@@ -6541,6 +6541,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   /* ================= филоксения: вкладки ================= */
   var tabsBox = $('#fxtabs');
   function setTab(t) {
+    if (t !== 'request' && window.fxIn && window.fxIn()) t = 'request';   /* Папа 14.12: вошедшему — только «Заявка» (кроме правки анкеты) */
     $$('[role="tab"]', tabsBox).forEach(function (b) { b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
     $$('.fx-p').forEach(function (p) { p.hidden = p.dataset.p !== t; });
     moveBar();
@@ -10278,6 +10279,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   /* ===== Папа 04.12, 20:57: «Редактировать анкету» — вошедший паломник сам правит свою анкету (новый паспорт и т. п.).
      Та же форма, что при регистрации, заполненная его сведениями; e-mail (вход) и пароль здесь не меняются. ===== */
   let prof = null;
+  window.fxIn = () => !!session && !prof;   /* вошёл и не правит анкету — только «Заявка» */
   function profMode(on, email) {
     prof = on ? { email } : null;
     const reg = $('#reg-form'), wrap = $('#reg-form-wrap');
@@ -10290,7 +10292,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     let cb = $('#prof-cancel');
     if (on && !cb) { cb = document.createElement('button'); cb.type = 'button'; cb.className = 'btn'; cb.id = 'prof-cancel'; cb.innerHTML = '<span data-i18n="btnCancel"></span>'; $('.form-foot', reg).appendChild(cb); cb.addEventListener('click', () => { profMode(false); go('request'); }); }
     if (cb) { cb.hidden = !on; applyI18nIn(cb); }
-    const tabs = $('#fxtabs'); if (tabs) tabs.hidden = on;
+    const tabs = $('#fxtabs'); if (tabs) tabs.hidden = on || !!session;
     if (!on) { reg.reset(); setErrors(reg, 'reg', {}); setFormErr('reg-form-err', null); $$('[data-touched]', reg).forEach(el => { delete el.dataset.touched; }); toggleClergy(); }
   }
   async function openProfile(btn) {
@@ -10439,6 +10441,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   function renderSession() {
     const on = !!session;
     $('#req-guest').hidden = on; $('#req-user').hidden = !on;
+    /* Папа 14.12, 08:02: вошёл — вкладки «Регистрация / Вход» и «Как подать заявку» пропадают, сразу «Заявка» (там же «Выйти») */
+    const tabs = $('#fxtabs'); if (tabs) tabs.hidden = on || !!prof;
+    const how = $('#fx-how'); if (how) how.hidden = on;
+    if (on && !prof) go('request');
     fxBare();
     if (on) { $('#session-name').textContent = ((session.name || '') + ' ' + (session.surname || '')).trim(); $('#session-regnum').textContent = '№ ' + session.regnum; loadMine(); }
     else { mine = []; renderMine(); }
