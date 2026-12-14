@@ -3157,6 +3157,21 @@ main[data-pg="filoxenia"] .btn{font-size:.86rem}
 .v3-pop-sh:hover,.v3-pop-sh:focus-visible{background:#1C6650;color:#FBFAF6;border-color:#1C6650}
 .v3-toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);max-width:min(92vw,560px);padding:11px 18px;border-radius:999px;background:#16211D;color:#FBFAF6;font:500 .92rem/1.3 var(--f-ui,system-ui);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:1200;overflow-wrap:anywhere}
 .v3-toast.on{opacity:1;transform:translate(-50%,0)}
+/* Папа 14.12: окошко «Поделиться» */
+.v3-shp{position:fixed;z-index:20;width:min(300px,calc(100vw - 24px));box-sizing:border-box;background:#FBFAF6;color:#16211D;border:1px solid rgba(22,33,29,.18);border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.28);padding:12px 14px 14px;font:500 .95rem/1.3 var(--f-ui,system-ui)}
+.v3-shp-t{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v3-shp-h{margin:0;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#1C6650}
+.v3-shp-x{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#16211D;font:400 1.4rem/1 system-ui;cursor:pointer;margin-right:-6px}
+.v3-shp-x:hover,.v3-shp-x:focus-visible{background:rgba(22,33,29,.08)}
+.v3-shp-n{margin:2px 0 10px;font-size:.88rem;color:#3a4a44;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3-shp-l{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.v3-shp-l a,.v3-shp-c,.v3-shp-m{display:block;width:100%;box-sizing:border-box;text-align:center;padding:10px 8px;min-height:44px;border-radius:999px;border:1px solid rgba(22,33,29,.2);background:#fff;color:#16211D;text-decoration:none;font:inherit;cursor:pointer}
+.v3-shp-l a:hover,.v3-shp-l a:focus-visible,.v3-shp-m:hover,.v3-shp-m:focus-visible{background:#1C6650;color:#FBFAF6;border-color:#1C6650}
+.v3-shp-u{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 10px;border:1px solid rgba(22,33,29,.15);border-radius:10px;background:#fff;color:#3a4a44;font:400 .8rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace}
+.v3-shp-c{background:#1C6650;color:#FBFAF6;border-color:#1C6650}
+.v3-shp-c:hover,.v3-shp-c:focus-visible{background:#16533F}
+.v3-shp-c.ok{background:#E7F1EC;color:#1C6650}
+.v3-shp-m{margin-top:8px}
 
 /* Папа 02.12, 05:15: подразделы в меню (раскрываются по нажатию) и на главной под каждой вкладкой «Что есть на сайте» */
 .menu a.mn-p .mn-ch{margin-left:auto;margin-right:4px;width:8px;height:8px;flex:none;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.65;transition:transform .25s ease}
@@ -7078,7 +7093,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   /* ===== «Поделиться» (Папа 01.12, 22:45): ссылка прямо на это окошко — #вкладка/окошко; с ключом сайта и языком страницы,
      чтобы у получателя открылось то же самое. На телефоне — окно «Поделиться» системы, на компьютере — ссылка копируется ===== */
   var shId = '';
-  function shareSet(id) { var b = pop && $('.v3-pop-sh', pop); shId = id || ''; if (b) b.hidden = !shId; }
+  function shareSet(id) { var b = pop && $('.v3-pop-sh', pop); shId = id || ''; if (b) { b.hidden = !shId; b.setAttribute('aria-haspopup', 'dialog'); } if (typeof shClose === 'function') shClose(); }
   function shareUrl() {
     var q = [], k = ''; try { k = localStorage.getItem('k') || ''; } catch (e) { /* без памяти */ }
     /* открытый сайт: ссылка без ключа */
@@ -7096,14 +7111,67 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       pop.appendChild(ta); ta.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) { r = false; } pop.removeChild(ta); r ? ok() : no();
     });
   }
+  /* Папа 14.12, 21:06: «Поделиться не работает» — теперь окошко с выбором: Telegram, WhatsApp, Viber, почта, ссылка (копировать), на телефоне — «Другие приложения…» */
+  var SHL = {
+    ru: ['Поделиться', 'Скопировать ссылку', 'Скопировано', 'Другие приложения…', 'Почта', 'Закрыть'],
+    el: ['Κοινοποίηση', 'Αντιγραφή συνδέσμου', 'Αντιγράφηκε', 'Άλλες εφαρμογές…', 'Email', 'Κλείσιμο'],
+    en: ['Share', 'Copy link', 'Copied', 'More apps…', 'Email', 'Close'],
+    uk: ['Поділитися', 'Скопіювати посилання', 'Скопійовано', 'Інші застосунки…', 'Пошта', 'Закрити'],
+    sr: ['Подели', 'Копирај везу', 'Копирано', 'Друге апликације…', 'Пошта', 'Затвори'],
+    ro: ['Distribuie', 'Copiază linkul', 'Copiat', 'Alte aplicații…', 'E-mail', 'Închide'],
+    de: ['Teilen', 'Link kopieren', 'Kopiert', 'Weitere Apps…', 'E-Mail', 'Schließen'],
+    fr: ['Partager', 'Copier le lien', 'Copié', 'Autres applications…', 'E-mail', 'Fermer']
+  };
+  function shL(i) { var d = SHL[(document.documentElement.lang || 'ru').slice(0, 2)] || SHL.ru; return d[i]; }
+  function shEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var shBox = null;
+  function shClose() {
+    if (!shBox) return; shBox.remove(); shBox = null;
+    var b = pop && $('.v3-pop-sh', pop); if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  function shPlace(b) {
+    if (!shBox) return;
+    var r = b.getBoundingClientRect(), w = shBox.offsetWidth, hh = shBox.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight;
+    var left = Math.min(Math.max(12, r.right - w), vw - w - 12), top = r.bottom + 8;
+    if (top + hh > vh - 12) top = Math.max(12, r.top - hh - 8);
+    shBox.style.left = left + 'px'; shBox.style.top = top + 'px';
+  }
+  function shOpen(b) {
+    var u = shareUrl(), h = $('#v3-pop-h', pop) || $('.v3-pop-c h2, .v3-pop-c h3, .v3-pop-c h4', pop);
+    var ttl = ((h && h.textContent) || document.title).replace(/\s*\[\d+\]\s*$/, '').trim(), enc = encodeURIComponent;
+    var L = [['Telegram', 'https://t.me/share/url?url=' + enc(u) + '&text=' + enc(ttl), 1], ['WhatsApp', 'https://wa.me/?text=' + enc(ttl + ' ' + u), 1],
+             ['Viber', 'viber://forward?text=' + enc(ttl + ' ' + u), 0], [shL(4), 'mailto:?subject=' + enc(ttl) + '&body=' + enc(ttl + '\n' + u), 0]];
+    shBox = document.createElement('div'); shBox.className = 'v3-shp'; shBox.setAttribute('role', 'dialog'); shBox.setAttribute('aria-label', shL(0));
+    shBox.innerHTML = '<div class="v3-shp-t"><p class="v3-shp-h">' + shEsc(shL(0)) + '</p><button type="button" class="v3-shp-x" aria-label="' + shEsc(shL(5)) + '">×</button></div>'
+      + '<p class="v3-shp-n">' + shEsc(ttl) + '</p><div class="v3-shp-l">'
+      + L.map(function (x) { return '<a href="' + shEsc(x[1]) + '"' + (x[2] ? ' target="_blank" rel="noopener"' : '') + '>' + shEsc(x[0]) + '</a>'; }).join('') + '</div>'
+      + '<input class="v3-shp-u" type="text" readonly value="' + shEsc(u) + '" aria-label="' + shEsc(shL(1)) + '">'
+      + '<button type="button" class="v3-shp-c">' + shEsc(shL(1)) + '</button>'
+      + (navigator.share ? '<button type="button" class="v3-shp-m">' + shEsc(shL(3)) + '</button>' : '');
+    pop.appendChild(shBox); b.setAttribute('aria-expanded', 'true'); shPlace(b);
+    shBox.addEventListener('click', function (e) {
+      if (e.target.closest('.v3-shp-x')) { shClose(); b.focus(); return; }
+      var c = e.target.closest('.v3-shp-c');
+      if (c) {
+        var inp = $('.v3-shp-u', shBox);
+        copyTxt(u).then(function () { c.textContent = shL(2) + ' ✓'; c.classList.add('ok'); toast(LT.copied || shL(2)); },
+          function () { if (inp) { inp.focus(); inp.select(); } });
+        return;
+      }
+      if (e.target.closest('.v3-shp-m')) { navigator.share({ title: ttl, url: u }).catch(function () { /* закрыли окно системы */ }); return; }
+      if (e.target.closest('.v3-shp-l a')) setTimeout(shClose, 300);
+    });
+    var inp = $('.v3-shp-u', shBox); if (inp) inp.addEventListener('focus', function () { inp.select(); });
+  }
   if (pop) pop.addEventListener('click', function (e) {
     var b = e.target.closest('.v3-pop-sh'); if (!b || !shId) return;
-    var u = shareUrl(), h = $('#v3-pop-h', pop) || $('.v3-pop-c h2, .v3-pop-c h3, .v3-pop-c h4', pop);
-    var ttl = ((h && h.textContent) || document.title).replace(/\s*\[\d+\]\s*$/, '').trim();
-    var copy = function () { copyTxt(u).then(function () { toast(LT.copied || 'Ссылка скопирована'); }, function () { toast(u); }); };
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: ttl, url: u }).catch(function (er) { if (er && er.name !== 'AbortError') copy(); });
-    else copy();
+    if (shBox) { shClose(); return; }
+    shOpen(b);
   });
+  document.addEventListener('click', function (e) { if (shBox && !shBox.contains(e.target) && !e.target.closest('.v3-pop-sh')) { e.stopPropagation(); e.preventDefault(); shClose(); } }, true);   /* щелчок мимо — закрывает только окошко, а не памятку */
+  document.addEventListener('keydown', function (e) { if (shBox && e.key === 'Escape') { e.stopPropagation(); shClose(); } }, true);
+  addEventListener('resize', function () { shClose(); });
+  if (pop) pop.addEventListener('scroll', function (e) { if (shBox && !shBox.contains(e.target)) shClose(); }, true);
   function progInit() {
     var w = pop && $('.v3-pop-w', pop); if (!w) return;
     if (!$('.v3-rp', w)) {
