@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Проба 3D-тура — Свято-Пантелеимонов монастырь</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root{--g:#1C6650;--gd:#0f1a15;--au:#E2C47A}
+  html,body{margin:0;height:100%;background:var(--gd);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+  #view{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #view.drag{cursor:grabbing}
+  #view.ptr{cursor:pointer}
+  #view canvas{display:block;width:100%;height:100%}
+  .top{position:fixed;z-index:120;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;
+       background:rgba(255,255,255,.92);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 4px 18px rgba(0,0,0,.25);text-decoration:none;color:var(--g);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .top img{width:40px;height:40px;border-radius:50%;flex:none}
+  .top b{font:600 15px/1.2 Georgia,"Times New Roman",serif;display:block}
+  .top span{font-size:12px;color:#5d6b64;display:block}
+  .top.off{opacity:0;pointer-events:none}
+  .hint{position:fixed;z-index:110;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,26,21,.78);color:#fff;
+        padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;max-width:min(92vw,520px);transition:opacity .6s;pointer-events:none}
+  .hint.off{opacity:0}
+  @media (max-width:700px){.hint{bottom:auto;top:calc(76px + env(safe-area-inset-top));font-size:13px}}
+
+  /* нижняя строка: название точки и кнопки */
+  .bar{position:fixed;z-index:115;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+       background:linear-gradient(to top,rgba(15,26,21,.82),rgba(15,26,21,.55));color:#fff}
+  .bar .nm{flex:1;min-width:0;font:600 15px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+  .bb{flex:none;height:40px;min-width:40px;border-radius:20px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;position:relative;-webkit-tap-highlight-color:transparent}
+  .bb:hover{background:rgba(28,102,80,.75);border-color:var(--au)}
+  .bb svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:520px){.bb .tx{display:none}.bb{padding:0}.bar .zm{display:none}}
+
+  /* колесико на кнопке, пока идёт действие */
+  .busy{color:transparent!important}
+  .busy>*{visibility:hidden}
+  .busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite;visibility:visible}
+  @keyframes stp-sp{to{transform:rotate(360deg)}}
+  .wait{position:fixed;z-index:130;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;
+        animation:stp-sp .8s linear infinite;pointer-events:none;transition:opacity .2s}
+  .wait[hidden]{display:block;opacity:0}
+
+  /* подпись у круга на полу */
+  .tip{position:fixed;z-index:116;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:rgba(15,26,21,.92);color:var(--au);border-radius:12px;padding:8px 10px;
+       font:600 14px Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .15s;white-space:nowrap}
+  .tip img{display:block;width:150px;height:75px;object-fit:cover;border-radius:7px;margin:0 auto 6px}
+  .tip[hidden]{display:block;opacity:0}
+
+  /* все точки */
+  .gal{position:fixed;z-index:118;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));display:flex;gap:10px;overflow-x:auto;padding:12px;background:rgba(15,26,21,.9);
+       transition:transform .3s,opacity .3s;scrollbar-width:thin}
+  .gal[hidden]{display:flex;transform:translateY(20px);opacity:0;pointer-events:none}
+  .gal button{flex:none;width:160px;border:2px solid transparent;border-radius:10px;background:none;padding:0;cursor:pointer;color:#fff;text-align:left;position:relative;overflow:hidden}
+  .gal button img{display:block;width:100%;height:80px;object-fit:cover}
+  .gal button span{display:block;font-size:12px;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.35)}
+  .gal button.cur{border-color:var(--au)}
+  .gal button:hover{border-color:#fff}
+  .gal button.busy::after{width:26px;height:26px;margin:-15px 0 0 -15px}
+
+  /* значок на предмете (икона, престол…) */
+  .spot{position:fixed;z-index:112;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.95);background:rgba(15,26,21,.35);
+        backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s,background .25s,opacity .25s}
+  .spot i{width:12px;height:12px;border-radius:50%;background:var(--au);box-shadow:0 0 0 3px rgba(226,196,122,.25)}
+  .spot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:stp-pu2 2.8s ease-out infinite}
+  .spot:hover{transform:scale(1.15);background:rgba(28,102,80,.7)}
+  .spot.off{opacity:0;pointer-events:none}
+  @keyframes stp-pu2{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+
+  /* карточка: снимок, рассказ, «Слушать» */
+  .card{position:fixed;z-index:200;right:16px;top:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4);
+        display:flex;flex-direction:column;overflow:hidden;transform:translateX(0);transition:transform .35s ease,opacity .35s}
+  .card[hidden]{display:flex;transform:translateX(110%);opacity:0;pointer-events:none}
+  .card .ph{flex:none;background:#111;height:46%;min-height:200px;position:relative;overflow:hidden}
+  .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .card .bd{padding:16px 20px 20px;overflow:auto;flex:1}
+  .card .nt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a07d2c;margin-bottom:4px}
+  .card h2{margin:0 0 8px;font:600 21px/1.25 Georgia,"Times New Roman",serif;color:var(--g)}
+  .card p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#33403a}
+  .card .x{position:absolute;z-index:2;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+  .pl{display:flex;align-items:center;gap:14px;background:#f3f1ea;border-radius:14px;padding:12px 14px}
+  .pb{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--au);background:var(--g);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
+  .pb svg{width:22px;height:22px;fill:#fff}
+  .pb .i-pa,.pb.on .i-pl{display:none}.pb.on .i-pa{display:block}
+  .pb.ld svg{visibility:hidden}
+  .pb.ld::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  .pi{flex:1;min-width:0}
+  .pi .pt{font-weight:600;color:var(--g);font-size:15px;margin-bottom:6px}
+  .pbar{height:6px;border-radius:3px;background:#dcd6c5;cursor:pointer;position:relative}
+  .pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#b8902f}
+  .tm{font-size:12px;color:#6b7670;margin-top:5px;font-variant-numeric:tabular-nums}
+  @media (max-width:700px){
+    .card{left:0;right:0;bottom:0;top:auto;width:auto;max-height:78vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    .card[hidden]{transform:translateY(110%)}
+    .card .ph{height:34vh;min-height:0}
+  }
+  .mini{position:fixed;z-index:190;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+        background:rgba(15,26,21,.9);color:#fff;border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .mini[hidden]{display:flex;opacity:0;pointer-events:none}
+  .mini .pb{width:40px;height:40px}.mini .pb svg{width:16px;height:16px}
+  .mini span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+  .mini .mx{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+  .err{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div class="wait" id="wait"></div>
+<a class="top" href="https://stpanteleimon.gr/" title="На сайт обители">
+  <img src="../logo.webp" alt="">
+  <div><b>Проба 3D-тура</b><span>Наш офис · вариант 3</span></div>
+</a>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Круг на полу — шаг туда. Значок на предмете — снимок и рассказ.</div>
+<div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
+
+<nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
+<div class="bar">
+  <div class="nm" id="nm"></div>
+  <button class="bb" id="bGal" aria-label="Все точки"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="tx">Все точки</span></button>
+  <button class="bb zm" id="bOut" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="bb zm" id="bIn" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button class="bb" id="bFull" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<aside class="card" id="card" hidden aria-live="polite">
+  <button class="x" id="cardX" aria-label="Закрыть">✕</button>
+  <div class="ph"><img id="cImg" alt=""></div>
+  <div class="bd">
+    <div class="nt" id="cNote"></div>
+    <h2 id="cTitle"></h2>
+    <p id="cText"></p>
+    <div class="pl">
+      <button class="pb" id="cPlay" aria-label="Слушать рассказ">
+        <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <div class="pi"><div class="pt">Слушать рассказ</div><div class="pbar" id="cBar"><i></i></div><div class="tm" id="cTime">0:00</div></div>
+    </div>
+  </div>
+</aside>
+<div class="mini" id="mini" hidden>
+  <button class="pb" id="mPlay" aria-label="Пауза">
+    <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <span id="mTitle"></span>
+  <button class="mx" id="mX" aria-label="Остановить рассказ">✕</button>
+</div>
+
+<script type="module">
+/* Вариант 3 (Папа 13.12, 21:20): объёмные переходы между точками — у каждого снимка своя глубина (модель Depth Anything V2),
+   снимок натянут на эту форму, и при переходе камера по-настоящему идёт вперёд (как в туре Mitsis Rodos Village на Matterport).
+   Круги — на полу, в том месте, где стояла камера соседней точки. */
+import * as T from './lib/three.min.js';
+const $ = id => document.getElementById(id);
+const TOUR = await fetch('tour3.json').then(r => r.json());
+const NODES = Object.fromEntries(TOUR.nodes.map(n => [n.id, n]));
+const CAMH = TOUR.camH, [Z0, ZR] = TOUR.zEnc;
+const DW = 512, DH = 256, GW = 192, GH = 96;   // карта глубины и сетка формы
+
+/* Значки на предметах. Пока один — пример; в храме: иконы, престол, подсвечники (снимки с фотоаппарата, подписи и рассказы — от Папы) */
+const DET = {
+  primer: { node: 'p06', x: 1180, y: 1830, title: 'Портрет на стене кабинета', note: 'Пример',
+            img: 'd/primer.jpg', audio: 'a/primer.mp3', audioTitle: 'Проба голоса: краткое житие',
+            text: 'Здесь будет чёткий снимок этой вещи с фотоаппарата и короткий рассказ о ней. Рассказ можно послушать — нажмите ▶. Для пробы звучит краткое житие Святаго великомученика и целителя Пантелеимона с нашего сайта, читает синтетический голос.' },
+};
+
+/* ── рисование ── */
+const host = $('view');
+let renderer;
+try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { host.innerHTML = '<div class="err">Браузер не поддерживает WebGL — 3D-тур не открыть.</div>'; throw e; }
+renderer.outputColorSpace = T.LinearSRGBColorSpace;   // снимки рисуются как есть, без пересчёта цвета
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(DPR);
+host.appendChild(renderer.domElement);
+const BIG = !/lite/.test(location.search) && renderer.capabilities.maxTextureSize >= 8192 && Math.min(screen.width, screen.height) >= 700;   // крупные снимки — только на компьютере
+const cam = new T.PerspectiveCamera(75, 1, 0.03, 300);
+cam.rotation.order = 'YXZ';
+const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matches ? 82 : 74 };
+const center = n => new T.Vector3(n.pos[0], CAMH, n.pos[1]);
+const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const setCam = (pos, yaw, pitch, fov) => {
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix();
+  cam.lookAt(pos.clone().add(dirOf(yaw, pitch)));
+};
+
+const VS = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const FS = `precision highp float; varying vec3 vW; uniform sampler2D map; uniform vec3 uC; uniform float uH; uniform float uA;
+  void main(){ vec3 d = normalize(vW - uC); float phi = atan(d.x, d.z) + uH;
+    vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+    gl_FragColor = vec4(texture2D(map, uv).rgb, uA); }`;
+
+/* ── загрузка точки: снимок + глубина → форма ── */
+const cache = {};   // id → { tex, level: 'm'|'p', mesh, depth(Uint8Array), ready }
+const loadBitmap = async url => {
+  const b = await fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.blob(); });
+  return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+};
+const mkTex = bmp => {
+  const t = new T.Texture(bmp); t.flipY = false; t.colorSpace = T.NoColorSpace; t.generateMipmaps = false;
+  t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true;
+  return t;
+};
+const depthAt = (D, u, v) => {   // u,v ∈ [0,1) — сглаженно
+  const x = u * DW - .5, y = Math.min(Math.max(v * DH - .5, 0), DH - 1.001);
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, X0 = (x0 % DW + DW) % DW, X1 = (X0 + 1) % DW, Y1 = Math.min(y0 + 1, DH - 1);
+  const q = (D[y0 * DW + X0] * (1 - fx) + D[y0 * DW + X1] * fx) * (1 - fy) + (D[Y1 * DW + X0] * (1 - fx) + D[Y1 * DW + X1] * fx) * fy;
+  return Z0 * Math.exp(q / 255 * Math.log(ZR));
+};
+const depthDir = (n, d) => {   // расстояние от точки n по мировому направлению d
+  const D = cache[n.id] && cache[n.id].depth; if (!D) return 50;
+  const phi = Math.atan2(d.x, d.z) + n.h * Math.PI / 180;
+  const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, d.y))) / Math.PI;
+  return depthAt(D, u, v);
+};
+function buildMesh(n, D, tex) {
+  const C = center(n), hr = n.h * Math.PI / 180, pos = new Float32Array((GW + 1) * (GH + 1) * 3), idx = [];
+  for (let j = 0, k = 0; j <= GH; j++) {
+    const v = j / GH, lat = Math.PI / 2 - v * Math.PI;
+    for (let i = 0; i <= GW; i++, k += 3) {
+      const u = i / GW, psi = (u - 0.5) * 2 * Math.PI - hr, r = depthAt(D, u, Math.min(Math.max(v, 0.002), 0.998));
+      pos[k] = C.x + Math.cos(lat) * Math.sin(psi) * r; pos[k + 1] = C.y + Math.sin(lat) * r; pos[k + 2] = C.z + Math.cos(lat) * Math.cos(psi) * r;
+    }
+  }
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const a = j * (GW + 1) + i, b = a + GW + 1;
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, transparent: false, depthWrite: true,
+    uniforms: { map: { value: tex }, uC: { value: C }, uH: { value: hr }, uA: { value: 1 } } });
+  const mesh = new T.Mesh(g, m); mesh.frustumCulled = false;
+  return mesh;
+}
+async function ensure(id) {
+  if (cache[id] && cache[id].ready) return cache[id];
+  if (cache[id] && cache[id].p) return cache[id].p;
+  const n = NODES[id], c = cache[id] = cache[id] || {};
+  c.p = (async () => {
+    const [bmp, dbmp] = await Promise.all([loadBitmap('m/' + id + '.jpg'), loadBitmap('z/' + id + '.png')]);
+    const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
+    const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(dbmp, 0, 0, DW, DH); dbmp.close();
+    const px = cx.getImageData(0, 0, DW, DH).data, D = new Uint8Array(DW * DH);
+    for (let i = 0; i < D.length; i++) D[i] = px[i * 4];
+    c.depth = D; c.tex = mkTex(bmp); c.level = 'm'; c.mesh = buildMesh(n, D, c.tex);
+    renderer.initTexture(c.tex);
+    c.ready = true; delete c.p; return c;
+  })();
+  return c.p;
+}
+async function upgrade(id) {   // на компьютере после остановки — полный снимок 7760×3880
+  const c = cache[id]; if (!BIG || !c || c.level !== 'm' || c.up) return;
+  c.up = true;
+  try {
+    const bmp = await loadBitmap('../p/' + id + '.jpg'); if (cur !== id) { bmp.close(); c.up = false; return; }
+    const t = mkTex(bmp); renderer.initTexture(t);
+    const old = c.tex; c.tex = t; c.level = 'p'; c.mesh.material.uniforms.map.value = t; old.dispose(); need = true;
+  } catch (e) { c.up = false; }
+}
+function prune(keep) {   // лишнее из памяти — прочь (телефоны)
+  for (const id in cache) if (!keep.has(id) && cache[id].ready) {
+    const c = cache[id]; c.tex.dispose(); c.mesh.geometry.dispose(); c.mesh.material.dispose(); delete cache[id];
+  }
+}
+
+/* ── сцены ── */
+const sA = new T.Scene(), sB = new T.Scene(), sUI = new T.Scene();
+let rtA, rtB;
+const mixMat = new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } }, depthTest: false, depthWrite: false,
+  vertexShader: `varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `varying vec2 vU; uniform sampler2D a; uniform sampler2D b; uniform float k; void main(){ gl_FragColor = vec4(mix(texture2D(a, vU).rgb, texture2D(b, vU).rgb, k), 1.0); }` });
+const sMix = new T.Scene(); sMix.add(new T.Mesh(new T.PlaneGeometry(2, 2), mixMat)); const oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const W = Math.round(w * DPR), H = Math.round(h * DPR);
+  if (rtA) { rtA.dispose(); rtB.dispose(); }
+  const o = { depthBuffer: true, colorSpace: T.NoColorSpace }; rtA = new T.WebGLRenderTarget(W, H, o); rtB = new T.WebGLRenderTarget(W, H, o);
+  need = true;
+}
+
+/* круги на полу: светлое кольцо с лёгкой заливкой и мягкой «волной», под мышью — золотые */
+const ringMat = () => new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide });
+function mkRing(id) {
+  const g = new T.Group(); g.userData.id = id;
+  const fill = new T.Mesh(new T.CircleGeometry(1, 48), ringMat()); fill.material.opacity = 0.16;
+  const edge = new T.Mesh(new T.RingGeometry(0.86, 1, 64), ringMat()); edge.material.opacity = 0.95;
+  const shadow = new T.Mesh(new T.RingGeometry(1, 1.12, 64), ringMat()); shadow.material.color = new T.Color(0x000000); shadow.material.opacity = 0.22;
+  const pulse = new T.Mesh(new T.RingGeometry(0.93, 1, 64), ringMat()); pulse.material.opacity = 0;
+  for (const m of [shadow, fill, edge, pulse]) { m.rotation.x = -Math.PI / 2; g.add(m); }
+  g.userData.parts = { fill, edge, shadow, pulse };
+  return g;
+}
+const cursor = mkRing('cursor'); cursor.userData.parts.fill.material.opacity = 0.08; cursor.userData.parts.pulse.visible = false; cursor.visible = false; sUI.add(cursor);
+let rings = [];
+function placeRings(id, alpha) {
+  rings.forEach(r => sUI.remove(r)); rings = [];
+  const n = NODES[id], C = center(n);
+  for (const lid of n.links) {
+    const m = NODES[lid], p = new T.Vector3(m.pos[0], 0.012, m.pos[1]);
+    const d = p.clone().sub(C), dist = d.length(); d.normalize();
+    let seen = dist <= depthDir(n, d) * 1.12;
+    if (!seen) {   // соседняя точка за дверью или углом — круг ставим на пол перед проходом, в её сторону (Папа 13.12: круги — на полу)
+      const hx = (p.x - C.x), hz = (p.z - C.z), L = Math.hypot(hx, hz);
+      for (let s = L - 0.1; s > 0.6; s -= 0.1) {
+        const q = new T.Vector3(C.x + hx / L * s, 0.012, C.z + hz / L * s), dq = q.clone().sub(C), lq = dq.length(); dq.normalize();
+        if (lq <= depthDir(n, dq) * 0.97) { p.copy(q); seen = true; break; }
+      }
+    }
+    const r = mkRing(lid); r.position.copy(p);
+    const s = 0.2 + 0.035 * Math.hypot(p.x - C.x, p.z - C.z); r.scale.setScalar(s);
+    r.userData.base = seen ? 1 : 0.4; r.userData.a = alpha; r.userData.dist = dist; sUI.add(r); rings.push(r);
+  }
+}
+function paintRings(t) {
+  for (const r of rings) {
+    const P = r.userData.parts, a = r.userData.base * r.userData.a, hot = r === hover;
+    P.edge.material.opacity = 0.95 * a; P.fill.material.opacity = (hot ? 0.38 : 0.16) * a; P.shadow.material.opacity = 0.22 * a;
+    P.edge.material.color.set(hot ? 0xE2C47A : 0xffffff); P.fill.material.color.set(hot ? 0x1C6650 : 0xffffff);
+    const k = ((t / 2800) + r.userData.dist * 0.13) % 1;  // мягкая волна
+    P.pulse.scale.setScalar(1 + 0.45 * k); P.pulse.material.opacity = hot ? 0 : 0.7 * (1 - k) * a;
+    r.scale.setScalar((0.2 + 0.035 * r.userData.distXZ0) * (hot ? 1.18 : 1));
+  }
+}
+
+/* ── состояние и отрисовка ── */
+let cur = null, busy = false, need = true, trans = null, hover = null;
+function render(t) {
+  if (trans) {
+    const q = Math.min(1, (t - trans.t0) / trans.T), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    const pos = trans.walk ? trans.pA.clone().lerp(trans.pB, e) : null;
+    const ry = Math.min(1, q / 0.55), ey = 1 - Math.pow(1 - ry, 3);
+    view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey;
+    const k = Math.min(1, Math.max(0, (q - trans.k0) / (trans.k1 - trans.k0))), ks = k * k * (3 - 2 * k);
+    setCam(pos || trans.pA, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(sA, cam);
+    setCam(pos || trans.pB, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
+    renderer.setRenderTarget(null); mixMat.uniforms.a.value = rtA.texture; mixMat.uniforms.b.value = rtB.texture; mixMat.uniforms.k.value = ks;
+    renderer.autoClear = true; renderer.render(sMix, oCam);
+    rings.forEach(r => r.userData.a = q < 0.2 ? 1 - q / 0.2 : 0);
+    renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+    if (q >= 1) { const f = trans.done; trans = null; f(); }
+    spots(); return;
+  }
+  if (!cur) return;
+  setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(sA, cam);
+  renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+  spots();
+}
+function loop(t) { requestAnimationFrame(loop); if (need || trans || rings.length || cursor.visible) { render(t); need = false; } }
+
+function show(id) {   // поставить точку в сцену A
+  sA.clear(); sA.add(cache[id].mesh); cur = id;
+  $('nm').textContent = NODES[id].caption;
+  placeRings(id, 1); rings.forEach(r => r.userData.distXZ0 = Math.hypot(r.position.x - NODES[id].pos[0], r.position.z - NODES[id].pos[1]));
+  [...$('gal').children].forEach(b => b.classList.toggle('cur', b.dataset.id === id));
+  need = true;
+  const keep = new Set([id, ...NODES[id].links]);
+  NODES[id].links.forEach(l => ensure(l).catch(() => {}));
+  prune(new Set([...keep, ...(BIG ? [] : [])]));
+  clearTimeout(show.t); show.t = setTimeout(() => upgrade(id), 400);
+}
+const angd = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+async function go(id, btn) {
+  if (busy || id === cur || trans) return;
+  busy = true; const wait = $('wait'); let tmo;
+  const spin = () => { if (btn) btn.classList.add('busy'); else wait.hidden = false; };
+  if (!(cache[id] && cache[id].ready)) tmo = setTimeout(spin, 120);
+  try { await ensure(id); } catch (e) { busy = false; clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true; return; }
+  clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true;
+  closeCard(); if (playing) { au.pause(); playing = null; sync(); }
+  hint.classList.add('off'); $('tip').hidden = true; hover = null; cursor.visible = false;
+  const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B), walk = A.links.includes(id);
+  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), yaw1 = Math.atan2(v.x, v.z);
+  sB.clear(); sB.add(cache[id].mesh);
+  await new Promise(done => {
+    trans = { t0: performance.now(), walk, pA, pB, done,
+      T: walk ? Math.min(1900, Math.max(950, 700 + dist * 260)) : 900,
+      y0: view.yaw, dy: walk ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: walk ? -0.07 : view.pitch,
+      k0: walk ? 0.40 : 0, k1: walk ? 0.70 : 1 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
+  });
+  sB.clear(); show(id); busy = false;
+}
+
+/* ── управление ── */
+const ptr = { down: false, x: 0, y: 0, moved: 0, pinch: 0, f0: 0, pts: new Map() };
+const ndc = (x, y) => { const r = host.getBoundingClientRect(); return [(x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1]; };
+function rayAt(x, y) {
+  const [nx, ny] = ndc(x, y); setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  return new T.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize();
+}
+function pick(x, y) {   // что под пальцем: круг или пол
+  if (!cur || trans) return { ring: null, floor: null };
+  const d = rayAt(x, y), C = center(NODES[cur]);
+  let floor = null;
+  if (d.y < -0.03) { const t = CAMH / -d.y; if (t <= depthDir(NODES[cur], d) * 1.08 && t < 25) floor = C.clone().addScaledVector(d, t); }
+  let ring = null, best = 1e9;
+  for (const r of rings) {   // попадание в круг: по полу и по экрану
+    const p = r.position.clone().project(cam); if (p.z > 1) continue;
+    const rr = host.getBoundingClientRect(), sx = (p.x + 1) / 2 * rr.width + rr.left, sy = (1 - p.y) / 2 * rr.height + rr.top;
+    const e = r.position.clone().add(new T.Vector3(r.scale.x, 0, 0)).project(cam), rad = Math.max(26, Math.hypot((e.x - p.x) / 2 * rr.width, (e.y - p.y) / 2 * rr.height) * 1.3);
+    const dd = Math.hypot(x - sx, y - sy);
+    if (dd < rad && dd < best) { best = dd; ring = r; }
+  }
+  return { ring, floor };
+}
+function hoverAt(x, y) {
+  const { ring, floor } = pick(x, y);
+  hover = ring; host.classList.toggle('ptr', !!ring);
+  const tip = $('tip');
+  if (ring) {
+    const n = NODES[ring.userData.id]; $('tipTx').textContent = n.name; $('tipImg').src = '../t/' + n.id + '.jpg';
+    const p = ring.position.clone().project(cam), r = host.getBoundingClientRect();
+    tip.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; tip.style.top = ((1 - p.y) / 2 * r.height + r.top - 18) + 'px'; tip.hidden = false;
+  } else tip.hidden = true;
+  if (floor && !ring && matchMedia('(hover:hover)').matches) {
+    cursor.visible = true; cursor.position.set(floor.x, 0.012, floor.z);
+    const s = 0.16 + 0.02 * Math.hypot(floor.x - center(NODES[cur]).x, floor.z - center(NODES[cur]).z); cursor.scale.setScalar(s);
+    const P = cursor.userData.parts; P.edge.material.opacity = 0.55; P.shadow.material.opacity = 0.15;
+  } else cursor.visible = false;
+  need = true;
+}
+function clickAt(x, y) {
+  const { ring, floor } = pick(x, y);
+  if (ring) return go(ring.userData.id);
+  if (floor) {   // нажали на пол — к ближайшей соседней точке в ту сторону
+    const C = center(NODES[cur]); let bestId = null, best = 1e9;
+    for (const lid of NODES[cur].links) {
+      const m = NODES[lid], dx = m.pos[0] - floor.x, dz = m.pos[1] - floor.z, dd = Math.hypot(dx, dz);
+      const a1 = Math.atan2(floor.x - C.x, floor.z - C.z), a2 = Math.atan2(m.pos[0] - C.x, m.pos[1] - C.z);
+      const score = dd + 2.2 * Math.abs(angd(a1, a2));
+      if (Math.abs(angd(a1, a2)) < 0.45 && score < best) { best = score; bestId = lid; }
+    }
+    if (bestId) go(bestId);
+  }
+}
+host.addEventListener('pointerdown', e => {
+  host.setPointerCapture(e.pointerId); ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) { const [a, b] = [...ptr.pts.values()]; ptr.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); ptr.f0 = view.fov; }
+  ptr.down = true; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = 0; ptr.vx = 0; ptr.vy = 0;
+});
+host.addEventListener('pointermove', e => {
+  if (ptr.pts.has(e.pointerId)) ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) {
+    const [a, b] = [...ptr.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    view.fov = Math.min(100, Math.max(28, ptr.f0 * ptr.pinch / Math.max(d, 1))); ptr.moved = 99; need = true; return;
+  }
+  if (ptr.down && !trans) {
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved += Math.abs(dx) + Math.abs(dy);
+    if (ptr.moved > 6) host.classList.add('drag');
+    const k = view.fov / host.clientHeight * Math.PI / 180;
+    view.yaw -= dx * k; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + dy * k)); ptr.vx = -dx * k; ptr.vy = dy * k;
+    if (ptr.moved > 6) { cursor.visible = false; $('tip').hidden = true; hover = null; }
+    need = true; if (ptr.moved > 40) hint.classList.add('off');
+  } else if (e.pointerType === 'mouse') hoverAt(e.clientX, e.clientY);
+});
+const up = e => {
+  ptr.pts.delete(e.pointerId); if (!ptr.down) return;
+  if (ptr.pts.size === 0) { ptr.down = false; host.classList.remove('drag'); if (ptr.moved <= 6) clickAt(e.clientX, e.clientY); else glide(); }
+};
+host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { ptr.pts.delete(e.pointerId); ptr.down = false; host.classList.remove('drag'); });
+host.addEventListener('pointerleave', () => { if (!ptr.down) { cursor.visible = false; hover = null; $('tip').hidden = true; host.classList.remove('ptr'); need = true; } });
+function glide() {   // инерция после броска
+  let vx = ptr.vx, vy = ptr.vy;
+  const step = () => { if (ptr.down || trans || (Math.abs(vx) < 1e-4 && Math.abs(vy) < 1e-4)) return; view.yaw += vx; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + vy)); vx *= .9; vy *= .9; need = true; requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+host.addEventListener('wheel', e => { e.preventDefault(); view.fov = Math.min(100, Math.max(28, view.fov * Math.exp(e.deltaY * 0.0012))); need = true; }, { passive: false });
+$('bIn').onclick = () => { view.fov = Math.max(28, view.fov * 0.8); need = true; };
+$('bOut').onclick = () => { view.fov = Math.min(100, view.fov * 1.25); need = true; };
+$('bFull').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(() => {}); };
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') view.yaw -= 0.08; else if (e.key === 'ArrowRight') view.yaw += 0.08;
+  else if (e.key === 'ArrowUp') view.pitch = Math.min(1.45, view.pitch + 0.06); else if (e.key === 'ArrowDown') view.pitch = Math.max(-1.45, view.pitch - 0.06);
+  else if (e.key === 'Escape') { closeCard(); $('gal').hidden = true; } else return;
+  need = true;
+});
+addEventListener('resize', resize);
+
+/* все точки */
+const gal = $('gal');
+for (const n of TOUR.nodes) {
+  const b = document.createElement('button'); b.dataset.id = n.id; b.innerHTML = `<img src="../t/${n.id}.jpg" alt="" loading="lazy"><span></span>`;
+  b.querySelector('span').textContent = n.caption;
+  b.onclick = async () => { if (n.id === cur) { gal.hidden = true; return; } await go(n.id, b); gal.hidden = true; top.classList.remove('off'); };
+  gal.appendChild(b);
+}
+const top = document.querySelector('.top');
+$('bGal').onclick = () => { gal.hidden = !gal.hidden; top.classList.toggle('off', !gal.hidden && innerWidth < 700); };
+
+/* значки на предметах */
+const spotEls = Object.entries(DET).map(([id, d]) => {
+  const b = document.createElement('button'); b.className = 'spot off'; b.innerHTML = '<i></i>'; b.title = d.title; b.setAttribute('aria-label', d.title);
+  b.onclick = () => openCard(id); document.body.appendChild(b);
+  return { id, d, b };
+});
+function spots() {
+  const r = host.getBoundingClientRect();
+  for (const s of spotEls) {
+    if (s.d.node !== cur || trans) { s.b.classList.add('off'); continue; }
+    const n = NODES[cur], phi = (s.d.x / 7760 - 0.5) * 2 * Math.PI, lat = (0.5 - s.d.y / 3880) * Math.PI, psi = phi - n.h * Math.PI / 180;
+    const p = center(n).add(new T.Vector3(Math.cos(lat) * Math.sin(psi), Math.sin(lat), Math.cos(lat) * Math.cos(psi)).multiplyScalar(5)).project(cam);
+    if (p.z > 1 || Math.abs(p.x) > 1.1 || Math.abs(p.y) > 1.1) { s.b.classList.add('off'); continue; }
+    s.b.classList.remove('off'); s.b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; s.b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px';
+  }
+}
+
+/* ── карточка и рассказ ── */
+const hint = $('hint');
+const card = $('card'), mini = $('mini'), au = new Audio(); au.preload = 'none';
+let curCard = null, playing = null;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+const btns = () => [$('cPlay'), $('mPlay')];
+const sync = () => {
+  const on = !!playing && !au.paused;
+  btns().forEach(b => b.classList.toggle('on', on));
+  const mine = curCard && playing === curCard;
+  $('cBar').firstElementChild.style.width = mine && au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
+  $('cTime').textContent = mine ? fmt(au.currentTime) + ' / ' + fmt(au.duration) : '';
+  mini.hidden = !playing || !card.hidden;
+  if (playing) $('mTitle').textContent = 'Рассказ: ' + DET[playing].title;
+};
+const loading = v => btns().forEach(b => b.classList.toggle('ld', v));
+['timeupdate', 'durationchange', 'pause', 'play', 'ended'].forEach(e => au.addEventListener(e, sync));
+au.addEventListener('waiting', () => loading(true));
+au.addEventListener('playing', () => loading(false));
+au.addEventListener('ended', () => { playing = null; au.currentTime = 0; sync(); });
+au.addEventListener('error', () => { loading(false); playing = null; sync(); });
+const toggle = id => {
+  if (playing === id) { au.paused ? au.play() : au.pause(); return; }
+  playing = id; loading(true); au.src = DET[id].audio; au.play().catch(() => { loading(false); playing = null; sync(); });
+  sync();
+};
+const openCard = id => {
+  const d = DET[id]; curCard = id;
+  $('cImg').src = d.img; $('cImg').alt = d.title; $('cNote').textContent = d.note || ''; $('cTitle').textContent = d.title; $('cText').textContent = d.text;
+  card.hidden = false; hint.classList.add('off'); sync();
+};
+function closeCard() { card.hidden = true; sync(); }
+$('cPlay').onclick = () => curCard && toggle(curCard);
+$('mPlay').onclick = () => playing && toggle(playing);
+$('mX').onclick = () => { au.pause(); playing = null; sync(); };
+$('cardX').onclick = closeCard;
+$('cBar').onclick = e => { if (playing === curCard && au.duration) { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; } };
+
+/* ── старт ── */
+resize();
+$('wait').hidden = false;
+const START = 'p01';
+await ensure(START);
+{ const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.32; }   // чуть вниз — круг на полу виден сразу
+show(START); $('wait').hidden = true;
+requestAnimationFrame(loop);
+window.__t3 = { go, view, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings };
+</script>
+</body>
+</html>
