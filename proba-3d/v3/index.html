@@ -112,7 +112,7 @@
   <img src="../logo.webp" alt="">
   <div><b>Проба 3D-тура</b><span>Наш офис · вариант 3</span></div>
 </a>
-<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Нажмите на круг, на пол или на стену — пройдёте туда. Значок на предмете — снимок и рассказ.</div>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Нажмите на круг или на пол — пройдёте туда; на любую вещь — подойдёте к ней. Значок на предмете — снимок и рассказ.</div>
 <div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
 
 <nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
@@ -180,6 +180,7 @@ const BIG = !/lite/.test(location.search) && renderer.capabilities.maxTextureSiz
 const cam = new T.PerspectiveCamera(75, 1, 0.03, 300);
 cam.rotation.order = 'YXZ';
 const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matches ? 82 : 74 };
+const FOV0 = view.fov;
 const center = n => new T.Vector3(n.pos[0], CAMH, n.pos[1]);
 const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
 const fixProj = () => { cam.projectionMatrix.elements[0] *= -1; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
@@ -211,8 +212,18 @@ const depthAt = (D, u, v) => {   // u,v ∈ [0,1) — сглаженно
   const q = (D[y0 * DW + X0] * (1 - fx) + D[y0 * DW + X1] * fx) * (1 - fy) + (D[Y1 * DW + X0] * (1 - fx) + D[Y1 * DW + X1] * fx) * fy;
   return Z0 * Math.exp(q / 255 * Math.log(ZR));
 };
+let PTS = null;   // опорные точки вещей (pts.bin: x, y, z в см + какие снимки их видят) — по совпадениям между снимками
+fetch('pts.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) PTS = new Int16Array(b); }).catch(() => {});
+const DEP = {}, DEPP = {};   // глубина всех точек (z/*.png, ~25 КБ каждая) — откуда какая вещь видна
+const loadDep = id => DEPP[id] || (DEPP[id] = loadBitmap('z/' + id + '.png').then(dbmp => {
+  const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(dbmp, 0, 0, DW, DH); dbmp.close();
+  const px = cx.getImageData(0, 0, DW, DH).data, D = new Uint8Array(DW * DH);
+  for (let i = 0; i < D.length; i++) D[i] = px[i * 4];
+  return (DEP[id] = { D, cv });
+}).catch(e => { delete DEPP[id]; throw e; }));
 const depthDir = (n, d) => {   // расстояние от точки n по мировому направлению d
-  const D = cache[n.id] && cache[n.id].depth; if (!D) return 50;
+  const D = (cache[n.id] && cache[n.id].depth) || (DEP[n.id] && DEP[n.id].D); if (!D) return 50;
   const phi = Math.atan2(d.x, d.z) + n.h * Math.PI / 180;
   const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, d.y))) / Math.PI;
   return depthAt(D, u, v);
@@ -241,12 +252,10 @@ async function ensure(id) {
   if (cache[id] && cache[id].p) return cache[id].p;
   const n = NODES[id], c = cache[id] = cache[id] || {};
   c.p = (async () => {
-    const [bmp, dbmp] = await Promise.all([loadBitmap('m/' + id + '.jpg'), loadBitmap('z/' + id + '.png')]);
-    const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
-    const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(dbmp, 0, 0, DW, DH); dbmp.close();
-    const px = cx.getImageData(0, 0, DW, DH).data, D = new Uint8Array(DW * DH);
-    for (let i = 0; i < D.length; i++) D[i] = px[i * 4];
+    const [bmp, dp] = await Promise.all([loadBitmap('m/' + id + '.jpg'), loadDep(id)]);
+    const D = dp.D, cv = dp.cv;
     c.depth = D; c.tex = mkTex(bmp); c.level = 'm'; c.mesh = buildMesh(n, D, c.tex);
+    c.dtex = mkTex(cv);   // та же глубина — текстурой, для кругов
     renderer.initTexture(c.tex);
     c.ready = true; delete c.p; return c;
   })();
@@ -263,7 +272,7 @@ async function upgrade(id) {   // на компьютере после оста�
 }
 function prune(keep) {   // лишнее из памяти — прочь (телефоны)
   for (const id in cache) if (!keep.has(id) && cache[id].ready) {
-    const c = cache[id]; c.tex.dispose(); c.mesh.geometry.dispose(); c.mesh.material.dispose(); delete cache[id];
+    const c = cache[id]; c.tex.dispose(); c.dtex && c.dtex.dispose(); c.mesh.geometry.dispose(); c.mesh.material.dispose(); delete cache[id];
   }
 }
 
@@ -283,19 +292,33 @@ function resize() {
 }
 
 /* круги на полу: светлое кольцо с лёгкой заливкой и мягкой «волной», под мышью — золотые */
-const ringMat = () => new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide });
+const RU = { uD: { value: null }, uC: { value: new T.Vector3() }, uH: { value: 0 }, uZ: { value: [Z0, Math.log(ZR)] } };   // глубина текущей точки
+const ringMat = (k) => {   // Папа 14.12, 13:31: круг не заезжает на предметы — где перед кругом предмет ближе, чем пол, круг не рисуем
+  const u = { uD: RU.uD, uC: RU.uC, uH: RU.uH, uZ: RU.uZ, uK: k, uCol: { value: new T.Color(0xffffff) }, uO: { value: 1 } };
+  const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `precision highp float; varying vec3 vW; uniform sampler2D uD; uniform vec3 uC; uniform float uH; uniform vec2 uZ; uniform float uK; uniform vec3 uCol; uniform float uO;
+      void main(){ vec3 r = vW - uC; float L = length(r); vec3 d = r / L; float phi = atan(d.x, d.z) + uH;
+        vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+        float z = uZ.x * exp(texture2D(uD, uv).r * uZ.y) / uK;
+        if (L > z * 1.06 + 0.12) discard;
+        gl_FragColor = vec4(uCol, uO); }` });
+  m.color = u.uCol.value; Object.defineProperty(m, 'opacity', { get: () => u.uO.value, set: v => { u.uO.value = v; } });
+  return m;
+};
 function mkRing(id) {
-  const g = new T.Group(); g.userData.id = id;
-  const fill = new T.Mesh(new T.CircleGeometry(1, 48), ringMat()); fill.material.opacity = 0.16;
-  const edge = new T.Mesh(new T.RingGeometry(0.86, 1, 64), ringMat()); edge.material.opacity = 0.95;
-  const shadow = new T.Mesh(new T.RingGeometry(1, 1.12, 64), ringMat()); shadow.material.color = new T.Color(0x000000); shadow.material.opacity = 0.22;
-  const pulse = new T.Mesh(new T.RingGeometry(0.93, 1, 64), ringMat()); pulse.material.opacity = 0;
+  const g = new T.Group(); g.userData.id = id; const k = g.userData.k = { value: 1 };   // k — насколько глубина у этого круга занижена (дальний пол)
+  const fill = new T.Mesh(new T.CircleGeometry(1, 48), ringMat(k)); fill.material.opacity = 0.16;
+  const edge = new T.Mesh(new T.RingGeometry(0.86, 1, 64), ringMat(k)); edge.material.opacity = 0.95;
+  const shadow = new T.Mesh(new T.RingGeometry(1, 1.12, 64), ringMat(k)); shadow.material.color.set(0x000000); shadow.material.opacity = 0.22;
+  const pulse = new T.Mesh(new T.RingGeometry(0.93, 1, 64), ringMat(k)); pulse.material.opacity = 0;
   for (const m of [shadow, fill, edge, pulse]) { m.rotation.x = -Math.PI / 2; g.add(m); }
   g.userData.parts = { fill, edge, shadow, pulse };
   return g;
 }
 const cursor = mkRing('cursor'); cursor.userData.parts.fill.material.opacity = 0.08; cursor.userData.parts.pulse.visible = false; cursor.visible = false; sUI.add(cursor);
 let rings = [];
+const RING_R = 0.24;   // радиус круга на полу, м — один для всех
 function placeRings(id, alpha) {
   rings.forEach(r => sUI.remove(r)); rings = [];
   const n = NODES[id], C = center(n);
@@ -317,8 +340,22 @@ function placeRings(id, alpha) {
       }
     }
     const r = mkRing(lid); r.position.copy(p);
-    const s = 0.2 + 0.035 * Math.hypot(p.x - C.x, p.z - C.z); r.scale.setScalar(s);
-    r.userData.base = (seen ? 1 : 0.4) * (dist > 8 ? 0.8 : 1); r.userData.a = alpha; r.userData.dist = dist; r.userData.link = link; sUI.add(r); rings.push(r);
+    const pd = p.clone().sub(C), pL = pd.length(); pd.normalize();
+    const kk = Math.min(1, Math.max(0.6, depthDir(n, pd) / pL)); r.userData.k.value = kk;   // дальний пол модель глубины чуть «приближает» — допуск свой у каждого круга
+    const free = q => { const dq = q.clone().sub(C), L = dq.length(); dq.normalize(); return L <= depthDir(n, dq) / kk * 1.06 + 0.12; };
+    const fits = s => { let ok = 0; for (let j = 0; j < 16; j++) { const a = j / 16 * 2 * Math.PI; if (free(new T.Vector3(p.x + Math.sin(a) * s * 1.12, 0.012, p.z + Math.cos(a) * s * 1.12))) ok++; } return ok / 16; };
+    const s = RING_R;   // Папа 14.12, 14:26: все круги одного размера на полу — дальние меньше только по перспективе, ровно
+    if (fits(s) < 0.95) {   // круг упирается в косяк или стену — на ближайшее свободное место пола рядом (до 0,7 м)
+      let moved = false; const p0 = p.clone();
+      for (let rr = 0.1; rr <= 0.71 && !moved; rr += 0.1) for (let j = 0; j < 16; j++) {
+        const a = j / 16 * 2 * Math.PI; p.set(p0.x + Math.sin(a) * rr, 0.012, p0.z + Math.cos(a) * rr);
+        if (free(p) && fits(s) >= 0.95) { moved = true; break; }
+      }
+      if (!moved) p.copy(p0);
+    }
+    r.position.copy(p); r.scale.setScalar(s); r.userData.s0 = s;   // если места нет — часть круга за косяком просто не видна, как у настоящего круга на полу
+    r.userData.base = (seen ? 1 : 0.4) * (1 - 0.25 * Math.min(1, Math.max(0, (dist - 5) / 8)));   // дальние чуть бледнее — плавно
+    r.userData.a = alpha; r.userData.dist = dist; r.userData.link = link; sUI.add(r); rings.push(r);
   }
 }
 function paintRings(t) {
@@ -328,7 +365,7 @@ function paintRings(t) {
     P.edge.material.color.set(hot ? 0xE2C47A : 0xffffff); P.fill.material.color.set(hot ? 0x1C6650 : 0xffffff);
     const k = ((t / 2800) + r.userData.dist * 0.13) % 1;  // мягкая волна
     P.pulse.scale.setScalar(1 + 0.45 * k); P.pulse.material.opacity = hot ? 0 : 0.7 * (1 - k) * a;
-    r.scale.setScalar((0.2 + 0.035 * r.userData.distXZ0) * (hot ? 1.18 : 1));
+    r.scale.setScalar(r.userData.s0 * (hot ? 1.18 : 1));
   }
 }
 
@@ -340,7 +377,7 @@ function render(t) {
     const e = E === 'l' ? q : E === 'i' ? q * q : E === 'o' ? 1 - (1 - q) * (1 - q) : q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;   // дальний путь: разгон — ровно — торможение
     const pos = trans.walk ? trans.pA.clone().lerp(trans.pB, e) : null;
     const ry = Math.min(1, q / (trans.yf || 0.55)), ey = 1 - Math.pow(1 - ry, 3);
-    view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey;
+    view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey; if (trans.f1 != null) view.fov = trans.f0 + (trans.f1 - trans.f0) * ey;
     const k = Math.min(1, Math.max(0, (q - trans.k0) / (trans.k1 - trans.k0))), ks = k * k * (3 - 2 * k);
     setCam(pos || trans.pA, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(sA, cam);
     setCam(pos || trans.pB, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
@@ -362,7 +399,8 @@ function loop() { requestAnimationFrame(loop); const t = performance.now(); if (
 function show(id) {   // поставить точку в сцену A
   sA.clear(); sA.add(cache[id].mesh); cur = id;
   $('nm').textContent = NODES[id].caption;
-  placeRings(id, 1); rings.forEach(r => r.userData.distXZ0 = Math.hypot(r.position.x - NODES[id].pos[0], r.position.z - NODES[id].pos[1]));
+  RU.uD.value = cache[id].dtex; RU.uC.value.copy(center(NODES[id])); RU.uH.value = NODES[id].h * Math.PI / 180;
+  placeRings(id, 1);
   [...$('gal').children].forEach(b => b.classList.toggle('cur', b.dataset.id === id));
   need = true;
   const keep = new Set([id, ...NODES[id].links]);
@@ -382,22 +420,33 @@ function route(a, b) {   // кратчайший путь по соседним 
   const p = []; for (let x = b; x !== a; x = prev[x]) p.unshift(x); return p;
 }
 const SPEED = 5;   // м/с на дальнем пути
-function hop(id, walk, first, last, multi) {   // один шаг: из текущей точки в id
+const facing = (from, P) => {   // взгляд из точки на вещь P: поворот, наклон и приближение (как будто подошли на ~1,6 м)
+  const w = P.clone().sub(from), D = w.length(), z = Math.min(2, Math.max(1, D / 1.6));
+  return { yaw: Math.atan2(w.x, w.z), pitch: Math.max(-1.1, Math.min(1.1, Math.asin(w.y / D))), fov: 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) / z) * 180 / Math.PI };
+};
+function hop(id, walk, first, last, multi, P) {   // один шаг: из текущей точки в id; P — вещь, на которую в конце смотреть
   const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B);
-  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), yaw1 = Math.atan2(v.x, v.z);
+  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), F = P && last ? facing(pB, P) : null, yaw1 = F ? F.yaw : Math.atan2(v.x, v.z);
   sB.clear(); sB.add(cache[id].mesh);
   const T = !walk ? 900 : !multi ? Math.min(2600, Math.max(950, 700 + dist * 230)) : Math.max(220, dist / SPEED * 1000 * (first || last ? 2 : 1));
   return new Promise(done => {
     trans = { t0: performance.now(), walk, pA, pB, done, T, fr: first, ease: !multi ? 'io' : first ? 'i' : last ? 'o' : 'l', yf: multi ? 0.9 : 0.55,
-      y0: view.yaw, dy: walk ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: walk ? -0.07 : view.pitch,
+      y0: view.yaw, dy: walk || F ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: F ? F.pitch : walk ? -0.07 : view.pitch, f0: view.fov, f1: F ? F.fov : walk ? FOV0 : null,
       k0: !walk ? 0 : multi ? 0.30 : 0.40, k1: !walk ? 1 : multi ? 0.70 : 0.70 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
   });
 }
-async function go(id, btn) {
-  if (busy || id === cur || trans) return;
+function lookAt(P) {   // остаться на месте: повернуться к вещи и приблизить
+  const F = facing(center(NODES[cur]), P), y0 = view.yaw, dy = angd(y0, F.yaw), p0 = view.pitch, f0 = view.fov, t0 = performance.now(), T = 650;
+  const step = () => { if (trans || busy) return; const q = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - q, 3);
+    view.yaw = y0 + dy * e; view.pitch = p0 + (F.pitch - p0) * e; view.fov = f0 + (F.fov - f0) * e; need = true; if (q < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+async function go(id, btn, P, force) {   // P — вещь, к которой подходим (Папа 14.12, 14:35): идём пешком и в конце смотрим на неё
+  if (busy || trans) return;
+  if (id === cur) { if (P) lookAt(P); return; }
   busy = true; const wait = $('wait'); let tmo;
   // Папа 14.12: к дальней точке — не прыжком, а проходом через все точки по пути (картинка не тянется)
-  const walk = NODES[cur].links.includes(id) || (!btn && rings.some(r => r.userData.id === id));
+  const walk = !!P || !!force || NODES[cur].links.includes(id) || (!btn && rings.some(r => r.userData.id === id));
   const path = walk && !NODES[cur].links.includes(id) ? (route(cur, id) || [id]) : [id];
   const spin = () => { if (btn) btn.classList.add('busy'); else wait.hidden = false; };
   if (!path.every(p => cache[p] && cache[p].ready)) tmo = setTimeout(spin, 120);
@@ -406,7 +455,7 @@ async function go(id, btn) {
   closeCard(); if (playing) { au.pause(); playing = null; sync(); }
   hint.classList.add('off'); $('tip').hidden = true; hover = null; cursor.visible = false;
   for (let i = 0; i < path.length; i++) {
-    await hop(path[i], walk, i === 0, i === path.length - 1, path.length > 1);
+    await hop(path[i], walk, i === 0, i === path.length - 1, path.length > 1, P);
     if (i < path.length - 1) { sB.clear(); sA.clear(); sA.add(cache[path[i]].mesh); cur = path[i]; if (!BIG) prune(new Set(path.slice(i))); }   // телефон: пройденное — из памяти
   }
   sB.clear(); show(id); busy = false;
@@ -449,9 +498,52 @@ function aim(x, y) {   // куда приведёт нажатие: прямо �
   }
   return { ring: best, floor: pk.floor, auto: !!best };
 }
+function objTarget(x, y) {   // Папа 14.12, 14:35: на что нажали (дверь, диван, икона…) и с какой точки её видно ближе всего
+  if (!cur || trans) return null;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y), r0 = depthDir(n, d);
+  const onFloor = d.y < -0.03 && CAMH / -d.y <= r0 * 1.08;
+  let P0 = C.clone().addScaledVector(d, onFloor ? CAMH / -d.y : r0 * 0.97), exact = false;
+  if (!onFloor && PTS) {   // есть опорная точка вещи прямо на луче — берём её (точнее глубины)
+    let bt = 1e9;
+    for (let i = 0; i < PTS.length; i += 4) {
+      const qx = PTS[i] / 100 - C.x, qy = PTS[i + 1] / 100 - C.y, qz = PTS[i + 2] / 100 - C.z, t = qx * d.x + qy * d.y + qz * d.z;
+      if (t < 0.5 * r0 || t > r0 * 1.6 + 0.4) continue;
+      const L = Math.hypot(qx, qy, qz); if (t / L < 0.9992) continue;   // не дальше ~2,3° от луча
+      if (t < bt) { bt = t; P0 = new T.Vector3(PTS[i] / 100, PTS[i + 1] / 100, PTS[i + 2] / 100); exact = true; }
+    }
+  }
+  let best = null, bs = 1e9;
+  for (const m of TOUR.nodes) {
+    if (!((cache[m.id] && cache[m.id].depth) || (DEP[m.id] && DEP[m.id].D))) continue;
+    const M = center(m); let P = P0;
+    if (m.id !== cur && !onFloor && !exact) {
+      // где луч от нас упирается в вещь — по глубине той точки: первое место, где луч уходит «за» видимую из неё поверхность
+      // (своя глубина вдали занижена — так вещь находится точнее; если та точка вещь не видит, переход будет раньше — такую точку не берём)
+      let tc = null, prev = null;
+      for (let t = 0.5 * r0; t <= 2.2 * r0; t += 0.03 * r0) {
+        const Q = C.clone().addScaledVector(d, t), v = Q.clone().sub(M), L = v.length(); v.normalize();
+        const front = L <= depthDir(m, v) * 1.04 + 0.05;
+        if (prev === true && !front) { tc = t; break; }
+        prev = front;
+      }
+      if (tc === null || tc < 0.85 * r0) continue;
+      P = C.clone().addScaledVector(d, tc);
+    } else if (m.id !== cur) {
+      const v = P.clone().sub(M), L = v.length(); v.normalize();
+      if (L > depthDir(m, v) * (exact ? 1.3 : 1.15) + 0.2) continue;   // пол там из той точки заслонён
+    }
+    // ближе к вещи и примерно с той же стороны, откуда на неё смотрели (подходим к ней, а не смотрим вскользь сбоку)
+    const L3 = P.distanceTo(M), da = Math.abs(angd(Math.atan2(P.x - C.x, P.z - C.z), Math.atan2(P.x - M.x, P.z - M.z)));
+    const sc = (L3 < 0.9 ? L3 + 1.5 : L3) + 1.5 * da - (m.id === cur ? 0.35 : 0);
+    if (sc < bs) { bs = sc; best = { id: m.id, P, floor: onFloor, exact }; }
+  }
+  return best;
+}
 function hoverAt(x, y) {
-  const { ring, floor, auto } = aim(x, y);
-  hover = ring; host.classList.toggle('ptr', !!ring);
+  let { ring, floor, auto } = aim(x, y), obj = null;
+  if (ring && auto && !floor) ring = null;   // стена или вещь — к ней подходим по-другому: к лучшей точке перед ней
+  if (!ring) { obj = objTarget(x, y); if (obj) { ring = rings.find(r => r.userData.id === obj.id) || null; auto = true; } }   // подсветить круг, куда приведёт
+  hover = ring; host.classList.toggle('ptr', !!ring || !!obj);
   const tip = $('tip');
   if (ring && !auto) {
     const n = NODES[ring.userData.id]; $('tipTx').textContent = n.name; $('tipImg').src = '../t/' + n.id + '.jpg';
@@ -460,14 +552,17 @@ function hoverAt(x, y) {
   } else tip.hidden = true;
   if (floor && !ring && matchMedia('(hover:hover)').matches) {
     cursor.visible = true; cursor.position.set(floor.x, 0.012, floor.z);
-    const s = 0.16 + 0.02 * Math.hypot(floor.x - center(NODES[cur]).x, floor.z - center(NODES[cur]).z); cursor.scale.setScalar(s);
+    cursor.scale.setScalar(RING_R);
     const P = cursor.userData.parts; P.edge.material.opacity = 0.55; P.shadow.material.opacity = 0.15;
   } else cursor.visible = false;
   need = true;
 }
 function clickAt(x, y) {
-  const { ring } = aim(x, y);
-  if (ring) go(ring.userData.id);
+  const { ring, floor, auto } = aim(x, y);
+  if (ring && (!auto || floor)) return go(ring.userData.id);   // круг или пол в его сторону — как было
+  const o = objTarget(x, y); if (!o) return;
+  if (o.floor) { if (o.id !== cur) go(o.id, null, null, true); return; }
+  go(o.id, null, o.P);   // вещь: подойти, посмотреть на неё, приблизить
 }
 host.addEventListener('pointerdown', e => {
   host.setPointerCapture(e.pointerId); ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -585,8 +680,9 @@ const START = 'p01';
 await ensure(START);
 { const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.32; }   // чуть вниз — круг на полу виден сразу
 show(START); $('wait').hidden = true;
+setTimeout(() => TOUR.nodes.forEach(n => loadDep(n.id).catch(() => {})), 1200);
 requestAnimationFrame(loop);
-window.__t3 = { go, view, aim, clickAt, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings };
+window.__t3 = { go, view, aim, clickAt, objTarget, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings };
 </script>
 </body>
 </html>
