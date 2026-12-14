@@ -3272,12 +3272,15 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 
 </style>
 <style id="vst-css">/* «Вести Афона» (Папа 14.12) */
-.vst-w{max-width:760px}
+.vst-w{max-width:1320px}
+.vst-lead{max-width:44em}
 .vst-lead{margin:.4em 0 1.2em}
 .vst-sub{margin:0 0 clamp(28px,5vw,48px)}
 .vst-st{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8em;padding:48px 0;color:#3a4a44;font:500 1rem/1.4 var(--f-ui,system-ui);text-align:center}
 .vst-sp{width:22px;height:22px;border:2.5px solid #1C6650;border-right-color:transparent;border-radius:50%;animation:bzSpin .75s linear infinite;flex:none}
-.vst-feed{display:grid;gap:clamp(22px,4vw,36px)}
+.vst-feed{display:flex;align-items:flex-start;gap:clamp(22px,2.6vw,34px)}
+.vst-col{flex:1 1 0;min-width:0;display:grid;align-content:start;gap:clamp(22px,4vw,36px)}
+.vst-feed:not(.mc){max-width:760px}
 .vst-c{background:#FBFAF6;border:1px solid rgba(22,33,29,.12);border-radius:14px;padding:clamp(16px,3vw,26px);box-shadow:0 6px 24px rgba(22,33,29,.06);scroll-margin-top:90px}
 .vst-d{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .9em;margin:0 0 12px;font:600 .78rem/1.3 var(--f-ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#1C6650}
 .vst-auto{font-weight:500;letter-spacing:.02em;text-transform:none;color:#6b5a2e;background:#F3EBD6;border-radius:999px;padding:3px 10px}
@@ -3290,7 +3293,7 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-g.n3 .vst-ph:first-child{aspect-ratio:16/9}
 .vst-ph img{display:block;width:100%;height:100%;object-fit:cover}
 .vst-g.n1 .vst-ph img{height:auto;max-height:78vh;object-fit:contain;background:#e9e5dc}
-.vst-v{position:relative;margin:0 0 14px;border-radius:10px;overflow:hidden;background:#16211D;max-height:80vh}
+.vst-v{position:relative;margin:0 auto 14px;border-radius:10px;overflow:hidden;background:#16211D;max-height:80vh}
 .vst-v > img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
 .vst-v.on{background:transparent}
 .vst-v iframe,.vst-v video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000}
@@ -10962,22 +10965,38 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   function load(before, btn) {
     if (busy || !API) { if (!API) setState('err'); return; }
     busy = true; btnBusy(btn, true);
-    if (!before && !feed.children.length) setState('load');
+    if (!before && !cards.length) setState('load');
     fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + '&n=10' + (before ? '&before=' + before : ''), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
         var ps = (j && j.posts) || [];
-        if (!before) feed.innerHTML = '';
-        feed.insertAdjacentHTML('beforeend', ps.map(card).join(''));
+        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(card).join('');
+        var add = Array.prototype.slice.call(tmp.children);
+        if (!before) cards = [];
+        cards = cards.concat(add); place(add, !before);
         if (ps.length) last = ps[ps.length - 1].id;
         moreB.hidden = !(j && j.more);
-        setState(feed.children.length ? '' : 'empty');
+        setState(cards.length ? '' : 'empty');
         var h = (location.hash || '').split('/')[1];
         if (h && /^\d+$/.test(h) && !before) { var t = document.getElementById('vesti-' + h); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 300); }
       })
-      .catch(function () { if (!feed.children.length) setState('err'); })
+      .catch(function () { if (!cards.length) setState('err'); })
       .then(function () { busy = false; btnBusy(btn, false); });
   }
+  /* Папа 14.12, 23:33: на компьютере шире — вести в две колонки (на очень широком экране — в три), каждая следующая — в ту колонку, что короче */
+  var cards = [], cols = null, ncol = 0;
+  function wantCols() { var w = feed.parentNode.clientWidth; return w >= 1500 ? 3 : w >= 900 ? 2 : 1; }   // ширина страницы, не ленты
+  function build() {
+    ncol = wantCols(); feed.innerHTML = ''; cols = []; feed.classList.toggle('mc', ncol > 1);
+    for (var i = 0; i < ncol; i++) { var c = document.createElement('div'); c.className = 'vst-col'; feed.appendChild(c); cols.push(c); }
+  }
+  function put(el) { var b = cols[0]; for (var i = 1; i < cols.length; i++) if (cols[i].offsetHeight < b.offsetHeight - 2) b = cols[i]; b.appendChild(el); }
+  function place(list, reset) {
+    if (reset || !cols || wantCols() !== ncol) { build(); list = cards; }
+    list.forEach(put);
+  }
+  var rzT = 0;
+  addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { if (cols && !M.hidden && cards.length && wantCols() !== ncol) place([], true); }, 150); });
   function maybe() { if (!started && !M.hidden) { started = true; load(0); } }
   new MutationObserver(maybe).observe(M, { attributes: true, attributeFilter: ['hidden'] });
   setTimeout(maybe, 300);
