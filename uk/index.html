@@ -3271,7 +3271,45 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .fxw .done .btn{color:#10301F;border-color:#146C43}
 
 </style>
-<style>.kg-w{display:inline-block;position:relative;line-height:0;vertical-align:top}
+<style id="vst-css">/* «Вести Афона» (Папа 14.12) */
+.vst-w{max-width:760px}
+.vst-lead{margin:.4em 0 1.2em}
+.vst-sub{margin:0 0 clamp(28px,5vw,48px)}
+.vst-st{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8em;padding:48px 0;color:#3a4a44;font:500 1rem/1.4 var(--f-ui,system-ui);text-align:center}
+.vst-sp{width:22px;height:22px;border:2.5px solid #1C6650;border-right-color:transparent;border-radius:50%;animation:bzSpin .75s linear infinite;flex:none}
+.vst-feed{display:grid;gap:clamp(22px,4vw,36px)}
+.vst-c{background:#FBFAF6;border:1px solid rgba(22,33,29,.12);border-radius:14px;padding:clamp(16px,3vw,26px);box-shadow:0 6px 24px rgba(22,33,29,.06);scroll-margin-top:90px}
+.vst-d{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .9em;margin:0 0 12px;font:600 .78rem/1.3 var(--f-ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#1C6650}
+.vst-auto{font-weight:500;letter-spacing:.02em;text-transform:none;color:#6b5a2e;background:#F3EBD6;border-radius:999px;padding:3px 10px}
+.vst-g{display:grid;gap:4px;border-radius:10px;overflow:hidden;margin:0 0 14px;grid-template-columns:1fr 1fr}
+.vst-g.n1{grid-template-columns:1fr}
+.vst-g.n3 .vst-ph:first-child{grid-column:1 / -1}
+.vst-g.n5{grid-template-columns:repeat(3,1fr)}
+.vst-ph{display:block;padding:0;border:0;background:#e9e5dc;cursor:zoom-in;aspect-ratio:1/1;overflow:hidden}
+.vst-g.n1 .vst-ph{aspect-ratio:auto;max-height:78vh}
+.vst-g.n3 .vst-ph:first-child{aspect-ratio:16/9}
+.vst-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.vst-g.n1 .vst-ph img{height:auto;max-height:78vh;object-fit:contain;background:#e9e5dc}
+.vst-v{position:relative;margin:0 0 14px;border-radius:10px;overflow:hidden;background:#16211D;max-height:80vh}
+.vst-v > img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vst-v.on{background:transparent}
+.vst-v iframe{display:block;width:100%;height:100%;border:0}
+.vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(0,0,0,.18);color:#fff;font:600 .95rem/1.2 var(--f-ui,system-ui);cursor:pointer}
+.vst-play:hover,.vst-play:focus-visible{background:rgba(0,0,0,.32)}
+.vst-pi{width:64px;height:64px;border-radius:50%;background:rgba(251,250,246,.94);position:relative}
+.vst-pi::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1C6650}
+.vst-t{font-size:1.06rem;line-height:1.6;color:#16211D;overflow-wrap:anywhere}
+.vst-t a{color:#1C6650;text-decoration:underline;text-underline-offset:2px}
+.vst-t blockquote{margin:.6em 0;padding:.2em 0 .2em 1em;border-left:3px solid #C9B27A;color:#3a4a44}
+.vst-t.cl{max-height:14.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.vst-t.cl.open{max-height:none;-webkit-mask-image:none;mask-image:none}
+.vst-rm{margin:8px 0 0;padding:6px 0;border:0;background:none;color:#1C6650;font:600 .95rem/1.3 var(--f-ui,system-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vst-src{margin:12px 0 0;font:500 .85rem/1.3 var(--f-ui,system-ui)}
+.vst-src a{color:#5b6b65;text-decoration:none}
+.vst-src a:hover{color:#1C6650;text-decoration:underline}
+.vst-more-w{text-align:center;margin:clamp(24px,4vw,40px) 0 0}
+@media (max-width:560px){.vst-g.n5{grid-template-columns:1fr 1fr}.vst-c{border-radius:12px}}
+</style><style>.kg-w{display:inline-block;position:relative;line-height:0;vertical-align:top}
 .kg-lg{position:absolute;left:12%;top:0;width:76%;height:57%;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
 .kg-lg:focus-visible{outline:2px solid #D2A955;outline-offset:4px}
@@ -3428,6 +3466,17 @@ html[data-pg="kromitsa"] .end .cont{margin-top:clamp(6px,1.4svh,20px)}
       <div class="track"><figure class="card"><button type="button" class="zoom" data-pid="f07" aria-label="Відкрити знімок: Обитель біля моря при місяці"><div class="im"><img src="https://media.stpanteleimon.gr/p/1RK-CTlDfo17cEry7RNC8918XhKySyV0p-1200.webp" srcset="https://media.stpanteleimon.gr/p/1RK-CTlDfo17cEry7RNC8918XhKySyV0p-1200.webp 1200w, https://media.stpanteleimon.gr/p/1RK-CTlDfo17cEry7RNC8918XhKySyV0p-2400.webp 2400w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1RK-CTlDfo17cEry7RNC8918XhKySyV0p" alt="Обитель біля моря при місяці" width="1920" height="1081" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">01</b><span>Обитель біля моря при місяці</span></figcaption></figure><figure class="card fact ph"><button type="button" class="zoom" data-pid="g02" aria-label="Відкрити знімок: Бані та дахи обителі над морем"><div class="im"><img src="https://media.stpanteleimon.gr/p/10lUVtFUrK-WfVNOeULYidPSV2ehpNKE1-1200.webp" srcset="https://media.stpanteleimon.gr/p/10lUVtFUrK-WfVNOeULYidPSV2ehpNKE1-1200.webp 1200w, https://media.stpanteleimon.gr/p/10lUVtFUrK-WfVNOeULYidPSV2ehpNKE1-2400.webp 2400w" sizes="(max-width: 700px) 80vw, 620px" data-fid="10lUVtFUrK-WfVNOeULYidPSV2ehpNKE1" alt="Бані та дахи обителі над морем" width="1920" height="1444" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><span class="big">8</span><p>бань собору Святого великомученика і цілителя Пантелеймона здіймаються над обителлю.</p><small>Бані та дахи обителі над морем</small></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="c0dbcb80" aria-label="Відкрити знімок: Синя година біля моря"><div class="im"><img src="https://media.stpanteleimon.gr/p/12Q3hsGtE4GfTb00BZLeWkj1MF-bIv4Xc-1200.webp" srcset="https://media.stpanteleimon.gr/p/12Q3hsGtE4GfTb00BZLeWkj1MF-bIv4Xc-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 620px" data-fid="12Q3hsGtE4GfTb00BZLeWkj1MF-bIv4Xc" alt="Синя година біля моря" width="1445" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">02</b><span>Синя година біля моря</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="f16" aria-label="Відкрити знімок: Вечірня заграва"><div class="im"><img src="https://media.stpanteleimon.gr/p/1Vld04IZv5REw-9lcguGvHPF73ewfTm3k-1200.webp" srcset="https://media.stpanteleimon.gr/p/1Vld04IZv5REw-9lcguGvHPF73ewfTm3k-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1Vld04IZv5REw-9lcguGvHPF73ewfTm3k" alt="Вечірня заграва" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">03</b><span>Вечірня заграва</span></figcaption></figure><figure class="card fact ph por"><button type="button" class="zoom" data-pid="6b73b91f" aria-label="Відкрити знімок: Храм уночі"><div class="im"><img src="https://media.stpanteleimon.gr/p/1t_ZuPguoxXD4LMNQoRGp4ByObv48bD0d-850.webp" srcset="https://media.stpanteleimon.gr/p/1t_ZuPguoxXD4LMNQoRGp4ByObv48bD0d-850.webp 850w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1t_ZuPguoxXD4LMNQoRGp4ByObv48bD0d" alt="Храм уночі" width="1275" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><span class="big">33</span><p>храми в монастирі; бібліотека — одна з найбагатших на Афоні.</p><small>Храм уночі</small></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="3efa7ff1" aria-label="Відкрити знімок: Хрест і місяць"><div class="im"><img src="https://media.stpanteleimon.gr/p/1ZAWNDdrAn9lMuJBixX9XaX4JhlejYrWD-1200.webp" srcset="https://media.stpanteleimon.gr/p/1ZAWNDdrAn9lMuJBixX9XaX4JhlejYrWD-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1ZAWNDdrAn9lMuJBixX9XaX4JhlejYrWD" alt="Хрест і місяць" width="1364" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">04</b><span>Хрест і місяць</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="ec4d33cf" aria-label="Відкрити знімок: Собор під зоряним небом"><div class="im"><img src="https://media.stpanteleimon.gr/p/1QuvxHxIioCBnzbD6XmonTdf1Ockuq162-1200.webp" srcset="https://media.stpanteleimon.gr/p/1QuvxHxIioCBnzbD6XmonTdf1Ockuq162-1200.webp 1200w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1QuvxHxIioCBnzbD6XmonTdf1Ockuq162" alt="Собор під зоряним небом" width="1920" height="1080" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">05</b><span>Собор під зоряним небом</span></figcaption></figure><div class="card fact"><span class="big">300</span><p>святих — частки їхніх мощей зберігаються в обителі; головна святиня — чесна глава Святого великомученика і цілителя Пантелеймона.</p></div><figure class="card"><button type="button" class="zoom" data-pid="6063b517" aria-label="Відкрити знімок: Обитель уночі згори"><div class="im"><img src="https://media.stpanteleimon.gr/p/1fKkASwO1UZ9TSjLvsR19ei0-74sISGJc-960.webp" srcset="https://media.stpanteleimon.gr/p/1fKkASwO1UZ9TSjLvsR19ei0-74sISGJc-960.webp 960w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1fKkASwO1UZ9TSjLvsR19ei0-74sISGJc" alt="Обитель уночі згори" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">06</b><span>Обитель уночі згори</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="05596a52" aria-label="Відкрити знімок: Дзвіниця під зорями"><div class="im"><img src="https://media.stpanteleimon.gr/p/1-tRBLoBxa_2LkALxy0Eax3oGdWRoqn9P-981.webp" srcset="https://media.stpanteleimon.gr/p/1-tRBLoBxa_2LkALxy0Eax3oGdWRoqn9P-981.webp 981w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1-tRBLoBxa_2LkALxy0Eax3oGdWRoqn9P" alt="Дзвіниця під зорями" width="1472" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">07</b><span>Дзвіниця під зорями</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="f14" aria-label="Відкрити знімок: Хмари над Святою Горою"><div class="im"><img src="https://media.stpanteleimon.gr/p/1mAtgwBUQcEHy0d5ZqE9fa59SobZ6Nd1v-1200.webp" srcset="https://media.stpanteleimon.gr/p/1mAtgwBUQcEHy0d5ZqE9fa59SobZ6Nd1v-1200.webp 1200w, https://media.stpanteleimon.gr/p/1mAtgwBUQcEHy0d5ZqE9fa59SobZ6Nd1v-2400.webp 2400w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1mAtgwBUQcEHy0d5ZqE9fa59SobZ6Nd1v" alt="Хмари над Святою Горою" width="1920" height="1440" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">08</b><span>Хмари над Святою Горою</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-pid="ac18937f" aria-label="Відкрити знімок: Дзвіниця місячної ночі"><div class="im"><img src="https://media.stpanteleimon.gr/p/1bH-Xf9N8F49tw3lsPrL_Q7pdIrADKmmW-960.webp" srcset="https://media.stpanteleimon.gr/p/1bH-Xf9N8F49tw3lsPrL_Q7pdIrADKmmW-960.webp 960w" sizes="(max-width: 700px) 80vw, 620px" data-fid="1bH-Xf9N8F49tw3lsPrL_Q7pdIrADKmmW" alt="Дзвіниця місячної ночі" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button><figcaption><b class="num">09</b><span>Дзвіниця місячної ночі</span></figcaption></figure></div>
     </div>
   </section>
+</main>
+<main class="pg" data-pg="vesti" data-title="Вісті Афона" data-api="https://script.google.com/macros/s/AKfycbwndp7VHHqVOCEn8ykkuDAhe1PmcvDJuIQ9IupyAxJ4yT1HkIzTQyDt6-Q7pBghPMk/exec" hidden>
+  <section class="hero vst-h0" aria-hidden="true" style="height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden"></section>
+  <section class="pad vst" data-tone="parch" aria-label="Вісті Афона" style="padding-top:clamp(120px,18vh,200px)"><div class="wrap vst-w">
+    <p class="eyebrow">З життя обителі</p>
+    <h1 class="ptl" tabindex="-1">Вісті Афона</h1>
+    <p class="lead vst-lead">Новини Руського Свято-Пантелеймонового монастиря на Святій Горі Афон — з нашого каналу в Telegram.</p>
+    <p class="vst-sub"><a class="btn" href="https://t.me/vestiafona" target="_blank" rel="noopener"><span>Підписатися в Telegram ↗</span></a></p>
+    <div class="vst-feed" aria-live="polite"></div><p class="vst-st" role="status" hidden></p>
+    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Показати ще</span><span class="bz"></span></button></p>
+  </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="Обитель" hidden>
   <section class="hero sub" data-tone="night">
@@ -10757,7 +10806,133 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
 })();
 
 </script>
-<script>/* Виноград из знака «Крумицы».
+<script id="vst-js">/* «Вести Афона» (Папа 14.12.2026): лента новостей из Telegram-канала @vestiafona.
+   Посты забирает наш сервер «Вести Афона» (Google), он же переводит их на 7 языков — на сайте с пометкой «Автоматический перевод».
+   Снимки — с Google Диска (открываются в общем просмотре сайта), видео — проигрыватель Telegram по нажатию. */
+(function () {
+  var M = document.querySelector('main.pg[data-pg="vesti"]'); if (!M) return;
+  var API = M.getAttribute('data-api') || '', CH = 'vestiafona';
+  var lang = (document.documentElement.lang || 'ru').slice(0, 2);
+  var LL = {
+    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок'],
+    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία'],
+    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo'],
+    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок'],
+    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија'],
+    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie'],
+    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto'],
+    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo']
+  };
+  var L = LL[lang] || LL.ru;
+  var feed = M.querySelector('.vst-feed'), moreB = M.querySelector('.vst-more'), state = M.querySelector('.vst-st');
+  var started = false, busy = false, last = 0;
+  window.FIDS = window.FIDS || {}; window.CAPS = window.CAPS || {};
+
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function lh(d, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(d) + '=w' + w; }
+  function date(ts) {
+    var d = new Date(ts * 1000);
+    try { return new Intl.DateTimeFormat(lang === 'sr' ? 'sr-Cyrl' : lang, { day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+    catch (e) { return d.toLocaleDateString(); }
+  }
+  function plain(html) { var x = document.createElement('div'); x.innerHTML = html; return (x.textContent || '').replace(/\s+/g, ' ').trim(); }
+  /* текст с сервера уже очищен (жирный, курсив, ссылки); на всякий случай — ещё раз: только разрешённые теги */
+  function clean(html) {
+    var x = document.createElement('div'); x.innerHTML = html || '';
+    (function walk(n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType !== 1) return;
+        var t = c.tagName.toLowerCase();
+        if (['b', 'strong', 'i', 'em', 'u', 's', 'br', 'blockquote', 'a'].indexOf(t) < 0) { walk(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) { if (!(t === 'a' && a.name === 'href')) c.removeAttribute(a.name); });
+        if (t === 'a') { var h = c.getAttribute('href') || ''; if (!/^(https?:|mailto:|tg:)/i.test(h)) c.removeAttribute('href'); c.target = '_blank'; c.rel = 'noopener'; }
+        walk(c);
+      });
+    })(x);
+    return x.innerHTML;
+  }
+  function card(p) {
+    var cap = plain(p.html).slice(0, 140), ph = p.photos || [], vd = p.videos || [], n = ph.length;
+    var g = '';
+    if (n) {
+      g = '<div class="vst-g n' + Math.min(n, 5) + '">' + ph.map(function (f, i) {
+        var pid = 'vn_' + f.d; window.FIDS[pid] = f.d; window.CAPS[pid] = cap;
+        var w = n === 1 ? 1200 : 700;
+        return '<button type="button" class="zoom vst-ph" data-pid="' + esc(pid) + '" aria-label="' + esc(L[10] + (n > 1 ? ' ' + (i + 1) + '/' + n : '')) + '">'
+          + '<img src="' + lh(f.d, w) + '" srcset="' + lh(f.d, w) + ' 1x, ' + lh(f.d, w * 2) + ' 2x" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'
+          + (f.w && f.h ? ' width="' + f.w + '" height="' + f.h + '"' : '') + '></button>';
+      }).join('') + '</div>';
+    }
+    var v = vd.map(function (x) {
+      var ar = (x.w && x.h) ? (x.w / x.h) : (16 / 9);
+      return '<div class="vst-v" style="aspect-ratio:' + Math.max(0.56, Math.min(ar, 1.9)).toFixed(3) + '">'
+        + (x.p ? '<img src="' + lh(x.p, 900) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '')
+        + '<button type="button" class="vst-play" data-m="' + Number(x.m) + '"><span class="vst-pi" aria-hidden="true"></span><span>' + esc(L[8]) + '</span></button></div>';
+    }).join('');
+    var txt = clean(p.html), long = plain(p.html).length > 700;
+    return '<article class="vst-c" id="vesti-' + Number(p.id) + '" data-lbs>'
+      + '<p class="vst-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
+      + (p.auto ? '<span class="vst-auto">' + esc(L[7]) + '</span>' : '') + '</p>'
+      + g + v
+      + (txt ? '<div class="vst-t' + (long ? ' cl' : '') + '">' + txt + '</div>' : '')
+      + (long ? '<button type="button" class="vst-rm" aria-expanded="false">' + esc(L[5]) + '</button>' : '')
+      + '<p class="vst-src"><a href="https://t.me/' + CH + '/' + Number(p.id) + '" target="_blank" rel="noopener">' + esc(L[9]) + ' ↗</a></p>'
+      + '</article>';
+  }
+  function setState(kind) {
+    if (!state) return;
+    if (!kind) { state.hidden = true; state.innerHTML = ''; return; }
+    state.hidden = false;
+    if (kind === 'load') state.innerHTML = '<span class="vst-sp" aria-hidden="true"></span>' + esc(L[0]);
+    else if (kind === 'err') state.innerHTML = esc(L[1]) + ' <button type="button" class="btn vst-retry"><span>' + esc(L[2]) + '</span><span class="bz"></span></button>';
+    else if (kind === 'empty') state.textContent = L[3];
+  }
+  function btnBusy(b, on) { if (!b) return; var z = b.querySelector('.bz'); b.classList.toggle('busy', on); b.disabled = on; if (z) z.textContent = on ? L[0] : ''; }
+  function load(before, btn) {
+    if (busy || !API) { if (!API) setState('err'); return; }
+    busy = true; btnBusy(btn, true);
+    if (!before && !feed.children.length) setState('load');
+    fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + '&n=10' + (before ? '&before=' + before : ''), { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var ps = (j && j.posts) || [];
+        if (!before) feed.innerHTML = '';
+        feed.insertAdjacentHTML('beforeend', ps.map(card).join(''));
+        if (ps.length) last = ps[ps.length - 1].id;
+        moreB.hidden = !(j && j.more);
+        setState(feed.children.length ? '' : 'empty');
+        var h = (location.hash || '').split('/')[1];
+        if (h && /^\d+$/.test(h) && !before) { var t = document.getElementById('vesti-' + h); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 300); }
+      })
+      .catch(function () { if (!feed.children.length) setState('err'); })
+      .then(function () { busy = false; btnBusy(btn, false); });
+  }
+  function maybe() { if (!started && !M.hidden) { started = true; load(0); } }
+  new MutationObserver(maybe).observe(M, { attributes: true, attributeFilter: ['hidden'] });
+  setTimeout(maybe, 300);
+  M.addEventListener('click', function (e) {
+    var t = e.target;
+    var r = t.closest('.vst-retry'); if (r) { load(0, r); return; }
+    if (t.closest('.vst-more')) { load(last, moreB); return; }
+    var rm = t.closest('.vst-rm');
+    if (rm) { var tx = rm.previousElementSibling, open = tx.classList.toggle('open'); rm.textContent = open ? L[6] : L[5]; rm.setAttribute('aria-expanded', String(open)); return; }
+    var pl = t.closest('.vst-play');
+    if (pl) {
+      var box = pl.parentNode, m = pl.getAttribute('data-m');
+      box.classList.add('on');
+      box.innerHTML = '<iframe src="https://t.me/' + CH + '/' + m + '?embed=1&amp;userpic=false" title="' + esc(L[8]) + '" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+      box.style.aspectRatio = ''; box.style.height = '420px';
+    }
+  });
+  /* проигрыватель Telegram сам сообщает свою высоту */
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://t.me') return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (er) { return; }
+    if (!d || d.event !== 'resize' || !d.height) return;
+    Array.prototype.forEach.call(M.querySelectorAll('.vst-v iframe'), function (f) { if (f.contentWindow === e.source) f.parentNode.style.height = Math.ceil(d.height) + 'px'; });
+  });
+})();
+</script><script>/* Виноград из знака «Крумицы».
    Папа 11.12: 14:52 — «интегрировать в наш логотип — там ведь виноградная гроздь»;
    16:28–16:31 — лист пусть летит именно наш, с логотипа; нажимать можно, пока весь экран не заполнится;
    18:04 — живой знак на последнем экране вкладки (по центру); 18:07 — как у Gemini: дошли до конца — знак сам задрожал
