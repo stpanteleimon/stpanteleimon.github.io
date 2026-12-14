@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Проба 3D-тура — Свято-Пантелеимонов монастырь</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root{--g:#1C6650;--gd:#0f1a15;--au:#E2C47A}
+  html,body{margin:0;height:100%;background:var(--gd);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+  #view{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #view.drag{cursor:grabbing}
+  #view.ptr{cursor:pointer}
+  #view canvas{display:block;width:100%;height:100%}
+  .top{position:fixed;z-index:120;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;
+       background:rgba(255,255,255,.92);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 4px 18px rgba(0,0,0,.25);text-decoration:none;color:var(--g);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .top img{width:40px;height:40px;border-radius:50%;flex:none}
+  .top b{font:600 15px/1.2 Georgia,"Times New Roman",serif;display:block}
+  .top span{font-size:12px;color:#5d6b64;display:block}
+  .top.off{opacity:0;pointer-events:none}
+  .hint{position:fixed;z-index:110;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,26,21,.78);color:#fff;
+        padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;max-width:min(92vw,520px);transition:opacity .6s;pointer-events:none}
+  .hint.off{opacity:0}
+  @media (max-width:700px){.hint{bottom:auto;top:calc(76px + env(safe-area-inset-top));font-size:13px}}
+
+  /* нижняя строка: название точки и кнопки */
+  .bar{position:fixed;z-index:115;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+       background:linear-gradient(to top,rgba(15,26,21,.82),rgba(15,26,21,.55));color:#fff}
+  .bar .nm{flex:1;min-width:0;font:600 15px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+  .bb{flex:none;height:40px;min-width:40px;border-radius:20px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;position:relative;-webkit-tap-highlight-color:transparent}
+  .bb:hover{background:rgba(28,102,80,.75);border-color:var(--au)}
+  .bb svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:520px){.bb .tx{display:none}.bb{padding:0}.bar .zm{display:none}}
+
+  /* колесико на кнопке, пока идёт действие */
+  .busy{color:transparent!important}
+  .busy>*{visibility:hidden}
+  .busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite;visibility:visible}
+  @keyframes stp-sp{to{transform:rotate(360deg)}}
+  .wait{position:fixed;z-index:130;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;
+        animation:stp-sp .8s linear infinite;pointer-events:none;transition:opacity .2s}
+  .wait[hidden]{display:block;opacity:0}
+
+  /* подпись у круга на полу */
+  .tip{position:fixed;z-index:116;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:rgba(15,26,21,.92);color:var(--au);border-radius:12px;padding:8px 10px;
+       font:600 14px Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .15s;white-space:nowrap}
+  .tip img{display:block;width:150px;height:75px;object-fit:cover;border-radius:7px;margin:0 auto 6px}
+  .tip[hidden]{display:block;opacity:0}
+
+  /* все точки */
+  .gal{position:fixed;z-index:118;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));display:flex;gap:10px;overflow-x:auto;padding:12px;background:rgba(15,26,21,.9);
+       transition:transform .3s,opacity .3s;scrollbar-width:thin}
+  .gal[hidden]{display:flex;transform:translateY(20px);opacity:0;pointer-events:none}
+  .gal button{flex:none;width:160px;border:2px solid transparent;border-radius:10px;background:none;padding:0;cursor:pointer;color:#fff;text-align:left;position:relative;overflow:hidden}
+  .gal button img{display:block;width:100%;height:80px;object-fit:cover}
+  .gal button span{display:block;font-size:12px;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.35)}
+  .gal button.cur{border-color:var(--au)}
+  .gal button:hover{border-color:#fff}
+  .gal button.busy::after{width:26px;height:26px;margin:-15px 0 0 -15px}
+
+  /* значок на предмете (икона, престол…) */
+  .spot,.door{position:fixed;z-index:112;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.95);background:rgba(15,26,21,.35);
+        backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s,background .25s,opacity .25s}
+  .spot i,.door i{width:9px;height:9px;border-radius:50%;background:var(--au);box-shadow:0 0 0 3px rgba(226,196,122,.25)}
+  .door i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .spot::before,.door::before{content:"";position:absolute;inset:-9px;border-radius:50%}   /* пальцем попасть легче, чем видно */
+  .spot::after,.door::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:stp-pu2 2.8s ease-out infinite}
+  .spot:hover,.door:hover{transform:scale(1.15);background:rgba(28,102,80,.7)}
+  .spot.off,.door.off{opacity:0;pointer-events:none}
+  .door.busy i{visibility:hidden}
+  .door.busy::after{inset:auto;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -10px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  @keyframes stp-pu2{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+
+  /* карточка: снимок, рассказ, «Слушать» */
+  .card{position:fixed;z-index:200;right:16px;top:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4);
+        display:flex;flex-direction:column;overflow:hidden;transform:translateX(0);transition:transform .35s ease,opacity .35s}
+  .card[hidden]{display:flex;transform:translateX(110%);opacity:0;pointer-events:none}
+  .card .ph{flex:none;background:#111;height:46%;min-height:200px;position:relative;overflow:hidden}
+  .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .card .bd{padding:16px 20px 20px;overflow:auto;flex:1}
+  .card .nt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a07d2c;margin-bottom:4px}
+  .card h2{margin:0 0 8px;font:600 21px/1.25 Georgia,"Times New Roman",serif;color:var(--g)}
+  .card p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#33403a}
+  .card .x{position:absolute;z-index:2;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+  .pl{display:flex;align-items:center;gap:14px;background:#f3f1ea;border-radius:14px;padding:12px 14px}
+  .pb{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--au);background:var(--g);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
+  .pb svg{width:22px;height:22px;fill:#fff}
+  .pb .i-pa,.pb.on .i-pl{display:none}.pb.on .i-pa{display:block}
+  .pb.ld svg{visibility:hidden}
+  .pb.ld::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  .pi{flex:1;min-width:0}
+  .pi .pt{font-weight:600;color:var(--g);font-size:15px;margin-bottom:6px}
+  .pbar{height:6px;border-radius:3px;background:#dcd6c5;cursor:pointer;position:relative}
+  .pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#b8902f}
+  .tm{font-size:12px;color:#6b7670;margin-top:5px;font-variant-numeric:tabular-nums}
+  @media (max-width:700px){
+    .card{left:0;right:0;bottom:0;top:auto;width:auto;max-height:78vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    .card[hidden]{transform:translateY(110%)}
+    .card .ph{height:34vh;min-height:0}
+  }
+  .mini{position:fixed;z-index:190;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+        background:rgba(15,26,21,.9);color:#fff;border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .mini[hidden]{display:flex;opacity:0;pointer-events:none}
+  .mini .pb{width:40px;height:40px}.mini .pb svg{width:16px;height:16px}
+  .mini span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+  .mini .mx{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+  .err{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div class="wait" id="wait"></div>
+<a class="top" href="https://stpanteleimon.gr/" title="На сайт обители">
+  <img src="../logo.webp" alt="">
+  <div><b>Проба 3D-тура</b><span>Наш офис · вариант 4: кружки и ниточка</span></div>
+</a>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Нажимайте на любую вещь или на пол — подойдёте туда, как в жизни. Светлая ниточка на полу ведёт дальше по пути. Точка на двери — выйти дальше; точка у вещи — снимок и рассказ.</div>
+<div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
+
+<nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
+<div class="bar">
+  <div class="nm" id="nm"></div>
+  <button class="bb" id="bGal" aria-label="Все точки"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="tx">Все точки</span></button>
+  <button class="bb zm" id="bOut" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="bb zm" id="bIn" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button class="bb" id="bFull" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<aside class="card" id="card" hidden aria-live="polite">
+  <button class="x" id="cardX" aria-label="Закрыть">✕</button>
+  <div class="ph"><img id="cImg" alt=""></div>
+  <div class="bd">
+    <div class="nt" id="cNote"></div>
+    <h2 id="cTitle"></h2>
+    <p id="cText"></p>
+    <div class="pl">
+      <button class="pb" id="cPlay" aria-label="Слушать рассказ">
+        <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <div class="pi"><div class="pt">Слушать рассказ</div><div class="pbar" id="cBar"><i></i></div><div class="tm" id="cTime">0:00</div></div>
+    </div>
+  </div>
+</aside>
+<div class="mini" id="mini" hidden>
+  <button class="pb" id="mPlay" aria-label="Пауза">
+    <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <span id="mTitle"></span>
+  <button class="mx" id="mX" aria-label="Остановить рассказ">✕</button>
+</div>
+
+<script type="module">
+/* Вариант 3 (Папа 13.12, 21:20): объёмные переходы между точками — у каждого снимка своя глубина (модель Depth Anything V2),
+   снимок натянут на эту форму, и при переходе камера по-настоящему идёт вперёд (как в туре Mitsis Rodos Village на Matterport).
+   Круги — на полу, в том месте, где стояла камера соседней точки. */
+import * as T from '../v3/lib/three.min.js';
+const $ = id => document.getElementById(id);
+const TOUR = await fetch('../v3/tour3.json').then(r => r.json());
+const NODES = Object.fromEntries(TOUR.nodes.map(n => [n.id, n]));
+const CAMH = TOUR.camH, [Z0, ZR] = TOUR.zEnc;
+const DW = 512, DH = 256, GW = 192, GH = 96;   // карта глубины и сетка формы
+
+/* Значки на предметах. Пока один — пример; в храме: иконы, престол, подсвечники (снимки с фотоаппарата, подписи и рассказы — от Папы) */
+const DET = {
+  primer: { node: 'p06', x: 1398, y: 2288, title: 'Портрет на стене кабинета', note: 'Пример',
+            img: '../v3/d/primer.jpg', audio: '../v3/a/primer-golos.mp3', audioTitle: 'Краткое житие',
+            text: 'Здесь будет чёткий снимок этой вещи с фотоаппарата и короткий рассказ о ней. Рассказ можно послушать — нажмите ▶. Для пробы звучит краткое житие Святаго великомученика и целителя Пантелеимона с нашего сайта.' },
+};
+
+/* ── рисование ── */
+const host = $('view');
+let renderer;
+try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { host.innerHTML = '<div class="err">Браузер не поддерживает WebGL — 3D-тур не открыть.</div>'; throw e; }
+renderer.outputColorSpace = T.LinearSRGBColorSpace;   // снимки рисуются как есть, без пересчёта цвета
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(DPR);
+host.appendChild(renderer.domElement);
+const BIG = !/lite/.test(location.search) && renderer.capabilities.maxTextureSize >= 8192 && Math.min(screen.width, screen.height) >= 700;   // крупные снимки — только на компьютере
+const cam = new T.PerspectiveCamera(75, 1, 0.03, 300);
+cam.rotation.order = 'YXZ';
+const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matches ? 82 : 74 };
+const FOV0 = view.fov;
+const center = n => new T.Vector3(n.pos[0], CAMH, n.pos[1]);
+const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const fixProj = () => { cam.projectionMatrix.elements[0] *= -1; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
+const setCam = (pos, yaw, pitch, fov) => {
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); fixProj();
+  cam.lookAt(pos.clone().add(dirOf(yaw, pitch))); cam.updateMatrixWorld();
+};
+
+const VS = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const FS = `precision highp float; varying vec3 vW; uniform sampler2D map; uniform vec3 uC; uniform float uH; uniform float uA;
+  void main(){ vec3 d = normalize(vW - uC); float phi = atan(d.x, d.z) + uH;
+    vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+    gl_FragColor = vec4(texture2D(map, uv).rgb, uA); }`;
+
+/* ── загрузка точки: снимок + глубина → форма ── */
+const cache = {};   // id → { tex, level: 'm'|'p', mesh, depth(Uint8Array), ready }
+const loadBitmap = async url => {
+  const b = await fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.blob(); });
+  return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+};
+const mkTex = bmp => {
+  const t = new T.Texture(bmp); t.flipY = false; t.colorSpace = T.NoColorSpace; t.generateMipmaps = false;
+  t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true;
+  return t;
+};
+const depthAt = (D, u, v) => {   // u,v ∈ [0,1) — сглаженно
+  const x = u * DW - .5, y = Math.min(Math.max(v * DH - .5, 0), DH - 1.001);
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, X0 = (x0 % DW + DW) % DW, X1 = (X0 + 1) % DW, Y1 = Math.min(y0 + 1, DH - 1);
+  const q = (D[y0 * DW + X0] * (1 - fx) + D[y0 * DW + X1] * fx) * (1 - fy) + (D[Y1 * DW + X0] * (1 - fx) + D[Y1 * DW + X1] * fx) * fy;
+  return Z0 * Math.exp(q / 255 * Math.log(ZR));
+};
+let PTS = null;   // опорные точки вещей (pts.bin: x, y, z в см + какие снимки их видят) — по совпадениям между снимками
+fetch('../v3/pts.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) PTS = new Int16Array(b); }).catch(() => {});
+const DEP = {}, DEPP = {};   // глубина всех точек (z/*.png, ~25 КБ каждая) — откуда какая вещь видна
+const loadDep = id => DEPP[id] || (DEPP[id] = loadBitmap('../v3/z/' + id + '.png').then(dbmp => {
+  const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(dbmp, 0, 0, DW, DH); dbmp.close();
+  const px = cx.getImageData(0, 0, DW, DH).data, D = new Uint8Array(DW * DH);
+  for (let i = 0; i < D.length; i++) D[i] = px[i * 4];
+  return (DEP[id] = { D, cv });
+}).catch(e => { delete DEPP[id]; throw e; }));
+const depthDir = (n, d) => {   // расстояние от точки n по мировому направлению d
+  const D = (cache[n.id] && cache[n.id].depth) || (DEP[n.id] && DEP[n.id].D); if (!D) return 50;
+  const phi = Math.atan2(d.x, d.z) + n.h * Math.PI / 180;
+  const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, d.y))) / Math.PI;
+  return depthAt(D, u, v);
+};
+function buildMesh(n, D, tex) {
+  const C = center(n), hr = n.h * Math.PI / 180, pos = new Float32Array((GW + 1) * (GH + 1) * 3), idx = [];
+  for (let j = 0, k = 0; j <= GH; j++) {
+    const v = j / GH, lat = Math.PI / 2 - v * Math.PI;
+    for (let i = 0; i <= GW; i++, k += 3) {
+      const u = i / GW, psi = (u - 0.5) * 2 * Math.PI - hr, r = depthAt(D, u, Math.min(Math.max(v, 0.002), 0.998));
+      pos[k] = C.x + Math.cos(lat) * Math.sin(psi) * r; pos[k + 1] = C.y + Math.sin(lat) * r; pos[k + 2] = C.z + Math.cos(lat) * Math.cos(psi) * r;
+    }
+  }
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const a = j * (GW + 1) + i, b = a + GW + 1;
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, transparent: false, depthWrite: true,
+    uniforms: { map: { value: tex }, uC: { value: C }, uH: { value: hr }, uA: { value: 1 } } });
+  const mesh = new T.Mesh(g, m); mesh.frustumCulled = false;
+  return mesh;
+}
+async function ensure(id) {
+  if (cache[id] && cache[id].ready) return cache[id];
+  if (cache[id] && cache[id].p) return cache[id].p;
+  const n = NODES[id], c = cache[id] = cache[id] || {};
+  c.p = (async () => {
+    const [bmp, dp] = await Promise.all([loadBitmap('../v3/m/' + id + '.jpg'), loadDep(id)]);
+    const D = dp.D, cv = dp.cv;
+    c.depth = D; c.tex = mkTex(bmp); c.level = 'm'; c.mesh = buildMesh(n, D, c.tex);
+    c.dtex = mkTex(cv);   // та же глубина — текстурой, для кругов
+    renderer.initTexture(c.tex);
+    c.ready = true; delete c.p; return c;
+  })();
+  return c.p;
+}
+async function upgrade(id) {   // на компьютере после остановки — полный снимок 7760×3880
+  const c = cache[id]; if (!BIG || !c || c.level !== 'm' || c.up) return;
+  c.up = true;
+  try {
+    const bmp = await loadBitmap('../p/' + id + '.jpg'); if (cur !== id) { bmp.close(); c.up = false; return; }
+    const t = mkTex(bmp); renderer.initTexture(t);
+    const old = c.tex; c.tex = t; c.level = 'p'; c.mesh.material.uniforms.map.value = t; old.dispose(); need = true;
+  } catch (e) { c.up = false; }
+}
+function prune(keep) {   // лишнее из памяти — прочь (телефоны)
+  for (const id in cache) if (!keep.has(id) && cache[id].ready) {
+    const c = cache[id]; c.tex.dispose(); c.dtex && c.dtex.dispose(); c.mesh.geometry.dispose(); c.mesh.material.dispose(); delete cache[id];
+  }
+}
+
+/* ── сцены ── */
+const sA = new T.Scene(), sB = new T.Scene(), sUI = new T.Scene();
+let rtA, rtB;
+const mixMat = new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } }, depthTest: false, depthWrite: false,
+  vertexShader: `varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `varying vec2 vU; uniform sampler2D a; uniform sampler2D b; uniform float k; void main(){ gl_FragColor = vec4(mix(texture2D(a, vU).rgb, texture2D(b, vU).rgb, k), 1.0); }` });
+const sMix = new T.Scene(); sMix.add(new T.Mesh(new T.PlaneGeometry(2, 2), mixMat)); const oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fixProj();
+  const W = Math.round(w * DPR), H = Math.round(h * DPR);
+  if (rtA) { rtA.dispose(); rtB.dispose(); }
+  const o = { depthBuffer: true, colorSpace: T.NoColorSpace }; rtA = new T.WebGLRenderTarget(W, H, o); rtB = new T.WebGLRenderTarget(W, H, o);
+  need = true;
+}
+
+/* круги на полу: светлое кольцо с лёгкой заливкой и мягкой «волной», под мышью — золотые */
+const RU = { uD: { value: null }, uC: { value: new T.Vector3() }, uH: { value: 0 }, uZ: { value: [Z0, Math.log(ZR)] } };   // глубина текущей точки
+const ringMat = (k) => {   // Папа 14.12, 13:31: круг не заезжает на предметы — где перед кругом предмет ближе, чем пол, круг не рисуем
+  const u = { uD: RU.uD, uC: RU.uC, uH: RU.uH, uZ: RU.uZ, uK: k, uCol: { value: new T.Color(0xffffff) }, uO: { value: 1 } };
+  const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `precision highp float; varying vec3 vW; uniform sampler2D uD; uniform vec3 uC; uniform float uH; uniform vec2 uZ; uniform float uK; uniform vec3 uCol; uniform float uO;
+      void main(){ vec3 r = vW - uC; float L = length(r); vec3 d = r / L; float phi = atan(d.x, d.z) + uH;
+        vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+        float z = uZ.x * exp(texture2D(uD, uv).r * uZ.y) / uK;
+        if (L > z * 1.06 + 0.12) discard;
+        gl_FragColor = vec4(uCol, uO); }` });
+  m.color = u.uCol.value; Object.defineProperty(m, 'opacity', { get: () => u.uO.value, set: v => { u.uO.value = v; } });
+  return m;
+};
+function mkRing(id) {
+  const g = new T.Group(); g.userData.id = id; const k = g.userData.k = { value: 1 };   // k — насколько глубина у этого круга занижена (дальний пол)
+  const fill = new T.Mesh(new T.CircleGeometry(1, 48), ringMat(k)); fill.material.opacity = 0.16;
+  const edge = new T.Mesh(new T.RingGeometry(0.86, 1, 64), ringMat(k)); edge.material.opacity = 0.95;
+  const shadow = new T.Mesh(new T.RingGeometry(1, 1.12, 64), ringMat(k)); shadow.material.color.set(0x000000); shadow.material.opacity = 0.22;
+  const pulse = new T.Mesh(new T.RingGeometry(0.93, 1, 64), ringMat(k)); pulse.material.opacity = 0;
+  for (const m of [shadow, fill, edge, pulse]) { m.rotation.x = -Math.PI / 2; g.add(m); }
+  g.userData.parts = { fill, edge, shadow, pulse };
+  return g;
+}
+const cursor = mkRing('cursor'); cursor.userData.parts.fill.material.opacity = 0.08; cursor.userData.parts.pulse.visible = false; cursor.visible = false; sUI.add(cursor);
+let rings = [];
+const RING_R = 0.24;
+const NAV = (() => { const v = (new URLSearchParams(location.search).get('nav') || 'kn').toLowerCase(); return { k: v.includes('k'), n: v.includes('n') }; })();   // Папа 14.12, 19:12: кружки нужны, но не толпой; ниточка по полу
+const RING_V = 0.16;   // видимый кружок — меньше прежнего (0,24 м)   // радиус круга на полу, м — один для всех
+function placeRings(id, alpha) {
+  rings.forEach(r => sUI.remove(r)); rings = [];
+  const n = NODES[id], C = center(n);
+  for (const m of TOUR.nodes) {
+    if (m.id === id) continue;
+    const lid = m.id, link = n.links.includes(lid), p = new T.Vector3(m.pos[0], 0.012, m.pos[1]);
+    const d = p.clone().sub(C), dist = d.length(); d.normalize();
+    let seen = dist <= depthDir(n, d) * 1.12; const vis0 = seen;
+    if (!link) {   // Папа 14.12: круги и дальше по коридору — если пол там виден отсюда (и на высоте глаз ничто не заслоняет)
+      const hz = new T.Vector3(p.x - C.x, 0, p.z - C.z), L = hz.length(); hz.normalize();
+      if (!(dist < 14 && dist <= depthDir(n, d) / 0.75 && L <= depthDir(n, hz))) continue;
+      seen = true;
+    }
+    if (!seen) {   // соседняя точка за дверью или углом — круг ставим на пол перед проходом, в её сторону (Папа 13.12: круги — на полу)
+      const hx = (p.x - C.x), hz = (p.z - C.z), L = Math.hypot(hx, hz);
+      for (let s = L - 0.1; s > 0.6; s -= 0.1) {
+        const q = new T.Vector3(C.x + hx / L * s, 0.012, C.z + hz / L * s), dq = q.clone().sub(C), lq = dq.length(); dq.normalize();
+        if (lq <= depthDir(n, dq) * 0.97) { p.copy(q); seen = true; break; }
+      }
+    }
+    const r = mkRing(lid); r.position.copy(p);
+    const pd = p.clone().sub(C), pL = pd.length(); pd.normalize();
+    const kk = Math.min(1, Math.max(0.6, depthDir(n, pd) / pL)); r.userData.k.value = kk;   // дальний пол модель глубины чуть «приближает» — допуск свой у каждого круга
+    const free = q => { const dq = q.clone().sub(C), L = dq.length(); dq.normalize(); return L <= depthDir(n, dq) / kk * 1.06 + 0.12; };
+    const fits = s => { let ok = 0; for (let j = 0; j < 16; j++) { const a = j / 16 * 2 * Math.PI; if (free(new T.Vector3(p.x + Math.sin(a) * s * 1.12, 0.012, p.z + Math.cos(a) * s * 1.12))) ok++; } return ok / 16; };
+    const s = RING_R;   // Папа 14.12, 14:26: все круги одного размера на полу — дальние меньше только по перспективе, ровно
+    if (fits(s) < 0.95) {   // круг упирается в косяк или стену — на ближайшее свободное место пола рядом (до 0,7 м)
+      let moved = false; const p0 = p.clone();
+      for (let rr = 0.1; rr <= 0.71 && !moved; rr += 0.1) for (let j = 0; j < 16; j++) {
+        const a = j / 16 * 2 * Math.PI; p.set(p0.x + Math.sin(a) * rr, 0.012, p0.z + Math.cos(a) * rr);
+        if (free(p) && fits(s) >= 0.95) { moved = true; break; }
+      }
+      if (!moved) p.copy(p0);
+    }
+    r.position.copy(p); r.scale.setScalar(s); r.userData.s0 = s;   // если места нет — часть круга за косяком просто не видна, как у настоящего круга на полу
+    r.userData.base = (seen ? 1 : 0.4) * (1 - 0.25 * Math.min(1, Math.max(0, (dist - 5) / 8)));   // дальние чуть бледнее — плавно
+    r.userData.a = alpha; r.userData.dist = dist; r.userData.link = link; rings.push(r);
+    if (NAV.k && link && vis0) { r.userData.s0 = RING_V; sUI.add(r); }   // видны только соседние точки, куда можно шагнуть прямо отсюда (за дверью — точка на двери)
+  }
+}
+function paintRings(t) {
+  for (const r of rings) {
+    const P = r.userData.parts, a = r.userData.base * r.userData.a, hot = r === hover;
+    P.edge.material.opacity = 0.8 * a; P.fill.material.opacity = (hot ? 0.38 : 0.1) * a; P.shadow.material.opacity = 0.18 * a;
+    P.edge.material.color.set(hot ? 0xE2C47A : 0xffffff); P.fill.material.color.set(hot ? 0x1C6650 : 0xffffff);
+    const k = ((t / 2800) + r.userData.dist * 0.13) % 1;  // мягкая волна
+    P.pulse.scale.setScalar(1 + 0.45 * k); P.pulse.material.opacity = hot ? 0 : 0.45 * (1 - k) * a;
+    r.scale.setScalar(r.userData.s0 * (hot ? 1.18 : 1));
+  }
+}
+
+/* Папа 14.12, 19:12: «ниточка» — тонкая бледно-белая линия по полу между точками; по пути к следующей точке маршрута медленно бегут светлые штрихи */
+const TH = { uT: { value: 0 }, uO: { value: 0 }, tA: 0 }, TW = 0.03;   // ширина нитки, м
+const thMat = len => new T.ShaderMaterial({ uniforms: { uD: RU.uD, uC: RU.uC, uH: RU.uH, uZ: RU.uZ, uLen: { value: len }, uDir: { value: 0 }, uInc: { value: 0 }, uT: TH.uT, uO: TH.uO },
+  transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+  vertexShader: `varying vec3 vW; varying vec2 vUv; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `precision highp float; varying vec3 vW; varying vec2 vUv; uniform sampler2D uD; uniform vec3 uC; uniform float uH; uniform vec2 uZ; uniform float uLen; uniform float uDir; uniform float uInc; uniform float uT; uniform float uO;
+    void main(){ vec3 r = vW - uC; float L = length(r); vec3 d = r / L; float phi = atan(d.x, d.z) + uH;
+      vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+      float z = uZ.x * exp(texture2D(uD, uv).r * uZ.y), hd = length(vW.xz - uC.xz);
+      // за стеной или вещью нитку не видно; своя нитка (от точки, где стоим, к соседней) — с запасом: она на виду, её заслоняет разве что косяк
+      if (L > z * (uInc > 0.5 ? mix(1.15, 1.8, smoothstep(2.5, 4.5, hd)) : mix(1.06, 1.3, smoothstep(2.0, 4.0, hd))) + 0.12) discard;
+      float w = 1.0 - smoothstep(0.35, 1.0, abs(vUv.x * 2.0 - 1.0));
+      float a = (uDir != 0.0 ? 0.26 : 0.12) * w;   // путь вперёд — заметнее, остальные — едва
+      if (uDir != 0.0) { float s = uDir > 0.0 ? vUv.y * uLen : (1.0 - vUv.y) * uLen;
+        float ph = fract((s - uT * 0.45) / 1.2);                       // штрих раз в 1,2 м, идёт 0,45 м/с
+        a += 0.62 * w * smoothstep(0.0, 0.32, ph) * (1.0 - smoothstep(0.32, 0.4, ph)); }
+      a *= smoothstep(0.45, 1.1, hd) * (1.0 - smoothstep(uInc > 0.5 ? 5.5 : 3.2, uInc > 0.5 ? 7.0 : 4.6, hd));   // у ног тише; чужие нитки — на 3–4 м, своя — до соседней точки
+      gl_FragColor = vec4(1.0, 1.0, 1.0, a * uO); }` });
+const thGroup = new T.Group(), EDGES = {};
+for (const a of TOUR.nodes) for (const bId of a.links) {
+  const b = NODES[bId]; if (!b || EDGES[bId + '|' + a.id]) continue;
+  const ax = a.pos[0], az = a.pos[1], bx = b.pos[0], bz = b.pos[1], len = Math.hypot(bx - ax, bz - az); if (len < 0.05) continue;
+  const nx = -(bz - az) / len * TW / 2, nz = (bx - ax) / len * TW / 2, y = 0.006, g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array([ax - nx, y, az - nz, ax + nx, y, az + nz, bx - nx, y, bz - nz, bx + nx, y, bz + nz]), 3));
+  g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), 2)); g.setIndex([0, 1, 2, 2, 1, 3]);
+  const m = new T.Mesh(g, thMat(len)); m.frustumCulled = false; m.userData = { a: a.id, b: bId }; thGroup.add(m); EDGES[a.id + '|' + bId] = m;
+}
+if (NAV.n) sUI.add(thGroup);
+const ORDER = TOUR.nodes.map(n => n.id);
+function setFlow(id) {   // штрихи бегут по пути к следующей точке маршрута (и ещё на одну дальше)
+  thGroup.children.forEach(m => { m.material.uniforms.uDir.value = 0; m.material.uniforms.uInc.value = (m.userData.a === id || m.userData.b === id) ? 1 : 0; });
+  const i = ORDER.indexOf(id), path = [id], P = n => NODES[n].pos, len = p => p.slice(1).reduce((s, n, j) => s + Math.hypot(P(n)[0] - P(p[j])[0], P(n)[1] - P(p[j])[1]), 0);
+  for (const nx of ORDER.slice(i + 1, i + 3)) { if (path.length > 1 && len(path) >= 3) break; const r = route(path[path.length - 1], nx); if (!r || (path.length > 1 && r[0] === path[path.length - 2])) break; path.push(...r); }   // второй отрезок — только если не назад
+  const used = new Set();
+  for (let j = 0; j + 1 < path.length; j++) {
+    const u = path[j], v = path[j + 1], e = EDGES[u + '|' + v] || EDGES[v + '|' + u]; if (!e || used.has(e)) continue; used.add(e);
+    e.material.uniforms.uDir.value = e.userData.a === u ? 1 : -1;
+  }
+}
+
+/* ── состояние и отрисовка ── */
+let cur = null, busy = false, need = true, trans = null, hover = null;
+function render(t) {
+  if (trans) {
+    const q = Math.min(1, (t - trans.t0) / trans.T), E = trans.ease || 'io';
+    const e = E === 'l' ? q : E === 'i' ? q * q : E === 'o' ? 1 - (1 - q) * (1 - q) : q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;   // дальний путь: разгон — ровно — торможение
+    const pos = trans.walk ? trans.pA.clone().lerp(trans.pB, e) : null;
+    const ry = Math.min(1, q / (trans.yf || 0.55)), ey = 1 - Math.pow(1 - ry, 3);
+    view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey; if (trans.f1 != null) view.fov = trans.f0 + (trans.f1 - trans.f0) * ey;
+    const k = Math.min(1, Math.max(0, (q - trans.k0) / (trans.k1 - trans.k0))), ks = k * k * (3 - 2 * k);
+    setCam(pos || trans.pA, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(sA, cam);
+    setCam(pos || trans.pB, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
+    renderer.setRenderTarget(null); mixMat.uniforms.a.value = rtA.texture; mixMat.uniforms.b.value = rtB.texture; mixMat.uniforms.k.value = ks;
+    renderer.autoClear = true; renderer.render(sMix, oCam);
+    rings.forEach(r => r.userData.a = trans.fr && q < 0.2 ? 1 - q / 0.2 : 0); TH.uO.value = trans.fr && q < 0.2 ? 1 - q / 0.2 : 0; TH.uT.value = t / 1000;
+    renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+    if (q >= 1) { const f = trans.done; trans = null; f(); }
+    spots(); return;
+  }
+  if (!cur) return;
+  TH.uT.value = t / 1000; TH.uO.value = Math.min(1, Math.max(0, (t - TH.tA) / 500));
+  setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(sA, cam);
+  renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+  spots();
+}
+let lastR = 0; const ANIM = NAV.k || NAV.n;   // штрихи и волна кружков движутся — рисуем ~30 раз в секунду
+function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || cursor.visible || (ANIM && !document.hidden && t - lastR > 32)) { render(t); need = false; lastR = t; } }
+
+function show(id) {   // поставить точку в сцену A
+  sA.clear(); sA.add(cache[id].mesh); cur = id;
+  $('nm').textContent = NODES[id].caption;
+  RU.uD.value = cache[id].dtex; RU.uC.value.copy(center(NODES[id])); RU.uH.value = NODES[id].h * Math.PI / 180;
+  placeRings(id, 1); setFlow(id); TH.tA = performance.now();
+  [...$('gal').children].forEach(b => b.classList.toggle('cur', b.dataset.id === id));
+  need = true;
+  const keep = new Set([id, ...NODES[id].links]);
+  NODES[id].links.forEach(l => ensure(l).catch(() => {}));
+  prune(new Set([...keep, ...(BIG ? [] : [])]));
+  clearTimeout(show.t); show.t = setTimeout(() => upgrade(id), 400);
+}
+const angd = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+function route(a, b) {   // кратчайший путь по соседним точкам (по полу, через двери)
+  const D = { [a]: 0 }, prev = {}, todo = new Set(Object.keys(NODES));
+  while (todo.size) {
+    let u = null; for (const k of todo) if (D[k] != null && (u === null || D[k] < D[u])) u = k;
+    if (u === null) break; todo.delete(u); if (u === b) break;
+    for (const v of NODES[u].links) { const d = D[u] + Math.hypot(NODES[u].pos[0] - NODES[v].pos[0], NODES[u].pos[1] - NODES[v].pos[1]); if (D[v] == null || d < D[v]) { D[v] = d; prev[v] = u; } }
+  }
+  if (D[b] == null) return null;
+  const p = []; for (let x = b; x !== a; x = prev[x]) p.unshift(x); return p;
+}
+const SPEED = 5;   // м/с на дальнем пути
+const facing = (from, P) => {   // взгляд из точки на вещь P: поворот, наклон и приближение (как будто подошли на ~1,6 м)
+  const w = P.clone().sub(from), D = w.length(), z = Math.min(2, Math.max(1, D / 1.6));
+  return { yaw: Math.atan2(w.x, w.z), pitch: Math.max(-1.1, Math.min(1.1, Math.asin(w.y / D))), fov: 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) / z) * 180 / Math.PI };
+};
+function hop(id, walk, first, last, multi, P) {   // один шаг: из текущей точки в id; P — вещь, на которую в конце смотреть
+  const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B);
+  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), F = P && last ? facing(pB, P) : null, yaw1 = F ? F.yaw : Math.atan2(v.x, v.z);
+  sB.clear(); sB.add(cache[id].mesh);
+  const T = !walk ? 900 : !multi ? Math.min(2600, Math.max(950, 700 + dist * 230)) : Math.max(220, dist / SPEED * 1000 * (first || last ? 2 : 1));
+  return new Promise(done => {
+    trans = { t0: performance.now(), walk, pA, pB, done, T, fr: first, ease: !multi ? 'io' : first ? 'i' : last ? 'o' : 'l', yf: multi ? 0.9 : 0.55,
+      y0: view.yaw, dy: walk || F ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: F ? F.pitch : walk ? -0.07 : view.pitch, f0: view.fov, f1: F ? F.fov : walk ? FOV0 : null,
+      k0: !walk ? 0 : multi ? 0.30 : 0.40, k1: !walk ? 1 : multi ? 0.70 : 0.70 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
+  });
+}
+function lookAt(P) {   // остаться на месте: повернуться к вещи и приблизить
+  const F = facing(center(NODES[cur]), P), y0 = view.yaw, dy = angd(y0, F.yaw), p0 = view.pitch, f0 = view.fov, t0 = performance.now(), T = 650;
+  const step = () => { if (trans || busy) return; const q = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - q, 3);
+    view.yaw = y0 + dy * e; view.pitch = p0 + (F.pitch - p0) * e; view.fov = f0 + (F.fov - f0) * e; need = true; if (q < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function turnTo(yaw) {   // повернуться на месте, без приближения
+  const y0 = view.yaw, dy = angd(y0, yaw), p0 = view.pitch, t0 = performance.now(), T = 800;
+  const step = () => { if (trans || busy) return; const q = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - q, 3);
+    view.yaw = y0 + dy * e; view.pitch = p0 + (-0.05 - p0) * e; need = true; if (q < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+async function go(id, btn, P, force) {   // P — вещь, к которой подходим (Папа 14.12, 14:35): идём пешком и в конце смотрим на неё
+  if (busy || trans) return;
+  if (id === cur) { if (P) lookAt(P); return; }
+  busy = true; const wait = $('wait'); let tmo;
+  // Папа 14.12: к дальней точке — не прыжком, а проходом через все точки по пути (картинка не тянется)
+  const walk = !!P || !!force || NODES[cur].links.includes(id) || (!btn && rings.some(r => r.userData.id === id));
+  const path = walk && !NODES[cur].links.includes(id) ? (route(cur, id) || [id]) : [id];
+  const spin = () => { if (btn) btn.classList.add('busy'); else wait.hidden = false; };
+  if (!path.every(p => cache[p] && cache[p].ready)) tmo = setTimeout(spin, 120);
+  try { await Promise.all(path.map(p => ensure(p))); } catch (e) { busy = false; clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true; return; }
+  clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true;
+  closeCard(); if (playing) { au.pause(); playing = null; sync(); }
+  hint.classList.add('off'); $('tip').hidden = true; hover = null; cursor.visible = false;
+  for (let i = 0; i < path.length; i++) {
+    await hop(path[i], walk, i === 0, i === path.length - 1, path.length > 1, P);
+    if (i < path.length - 1) { sB.clear(); sA.clear(); sA.add(cache[path[i]].mesh); cur = path[i]; if (!BIG) prune(new Set(path.slice(i))); }   // телефон: пройденное — из памяти
+  }
+  sB.clear(); show(id); busy = false;
+}
+
+/* ── управление ── */
+const ptr = { down: false, x: 0, y: 0, moved: 0, pinch: 0, f0: 0, pts: new Map() };
+const ndc = (x, y) => { const r = host.getBoundingClientRect(); return [(x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1]; };
+function rayAt(x, y) {
+  const [nx, ny] = ndc(x, y); setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  return new T.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize();
+}
+function pick(x, y) {   // что под пальцем: круг или пол
+  if (!cur || trans) return { ring: null, floor: null };
+  const d = rayAt(x, y), C = center(NODES[cur]);
+  let floor = null;
+  if (d.y < -0.03) { const t = CAMH / -d.y; if (t <= depthDir(NODES[cur], d) * 1.08 && t < 25) floor = C.clone().addScaledVector(d, t); }
+  let ring = null, best = 0.6;
+  if (floor) for (const r of rings) {   // кругов не видно — нажали на пол рядом с точкой съёмки: туда
+    const dd = Math.hypot(r.position.x - floor.x, r.position.z - floor.z);
+    if (dd < best) { best = dd; ring = r; }
+  }
+  return { ring, floor };
+}
+function aim(x, y) {   // куда приведёт нажатие: прямо в круг — туда; на пол или стену — к точке, ближайшей к этому месту в ту сторону
+  const pk = pick(x, y); if (pk.ring || !cur || trans) return pk;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y);
+  const P = pk.floor || C.clone().addScaledVector(d, depthDir(n, d));
+  const ax = P.x - C.x, az = P.z - C.z, aL = Math.hypot(ax, az);
+  if (aL < 0.35) return pk;
+  const a1 = Math.atan2(ax, az); let best = null, bs = 1e9;
+  for (const r of rings) {
+    const m = NODES[r.userData.id], da = Math.abs(angd(a1, Math.atan2(r.position.x - C.x, r.position.z - C.z)));
+    if (da > 0.6) continue;
+    const sc = Math.hypot(m.pos[0] - P.x, m.pos[1] - P.z) + 2.2 * da * Math.max(1, aL * 0.5);
+    if (sc < bs) { bs = sc; best = r; }
+  }
+  return { ring: best, floor: pk.floor, auto: !!best };
+}
+function objTarget(x, y) {   // Папа 14.12, 14:35: на что нажали (дверь, диван, икона…) и с какой точки её видно ближе всего
+  if (!cur || trans) return null;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y), r0 = depthDir(n, d);
+  const onFloor = d.y < -0.03 && CAMH / -d.y <= r0 * 1.08;
+  let P0 = C.clone().addScaledVector(d, onFloor ? CAMH / -d.y : r0 * 0.97), exact = false;
+  if (!onFloor && PTS) {   // есть опорная точка вещи прямо на луче — берём её (точнее глубины)
+    let bt = 1e9;
+    for (let i = 0; i < PTS.length; i += 4) {
+      const qx = PTS[i] / 100 - C.x, qy = PTS[i + 1] / 100 - C.y, qz = PTS[i + 2] / 100 - C.z, t = qx * d.x + qy * d.y + qz * d.z;
+      if (t < 0.5 * r0 || t > r0 * 1.6 + 0.4) continue;
+      const L = Math.hypot(qx, qy, qz); if (t / L < 0.9992) continue;   // не дальше ~2,3° от луча
+      if (t < bt) { bt = t; P0 = new T.Vector3(PTS[i] / 100, PTS[i + 1] / 100, PTS[i + 2] / 100); exact = true; }
+    }
+  }
+  let best = null, bs = 1e9;
+  for (const m of TOUR.nodes) {
+    if (!((cache[m.id] && cache[m.id].depth) || (DEP[m.id] && DEP[m.id].D))) continue;
+    const M = center(m); let P = P0;
+    if (m.id !== cur && !onFloor && !exact) {
+      // где луч от нас упирается в вещь — по глубине той точки: первое место, где луч уходит «за» видимую из неё поверхность
+      // (своя глубина вдали занижена — так вещь находится точнее; если та точка вещь не видит, переход будет раньше — такую точку не берём)
+      let tc = null, prev = null;
+      for (let t = 0.5 * r0; t <= 2.2 * r0; t += 0.03 * r0) {
+        const Q = C.clone().addScaledVector(d, t), v = Q.clone().sub(M), L = v.length(); v.normalize();
+        const front = L <= depthDir(m, v) * 1.04 + 0.05;
+        if (prev === true && !front) { tc = t; break; }
+        prev = front;
+      }
+      if (tc === null || tc < 0.85 * r0) continue;
+      P = C.clone().addScaledVector(d, tc);
+    } else if (m.id !== cur) {
+      const v = P.clone().sub(M), L = v.length(); v.normalize();
+      if (L > depthDir(m, v) * (exact ? 1.3 : 1.15) + 0.2) continue;   // пол там из той точки заслонён
+    }
+    // ближе к вещи и примерно с той же стороны, откуда на неё смотрели (подходим к ней, а не смотрим вскользь сбоку)
+    const L3 = P.distanceTo(M), da = Math.abs(angd(Math.atan2(P.x - C.x, P.z - C.z), Math.atan2(P.x - M.x, P.z - M.z)));
+    const sc = (L3 < 0.9 ? L3 + 1.5 : L3) + 1.5 * da - (m.id === cur ? 0.35 : 0);
+    if (sc < bs) { bs = sc; best = { id: m.id, P, floor: onFloor, exact }; }
+  }
+  if (best && best.id === cur && !onFloor) {   // уже стоим перед вещью, а это дверь или проём — выходим в точку за ней
+    const l = passAt(best.P); if (l) return { id: l, P: null, floor: false, exact, thru: true };
+  }
+  return best;
+}
+const blockAt = (n, ux, uz) => Math.max(...[0, -0.15].map(dy => { const v = new T.Vector3(ux, dy, uz).normalize(); return depthDir(n, v) * v.dot(new T.Vector3(ux, 0, uz)); }));   // на сколько видно в сторону (ux, uz), по полу
+function passAt(P) {   // Папа 14.12: стоим у двери на балкон, нажимаем на неё — выходим на балкон
+  const n = NODES[cur], C = center(n);
+  if (P.y > 2.8) return null;   // выше двери — это уже стена или потолок
+  let best = null, bd = 1e9;
+  for (const l of n.links) {
+    const L = NODES[l], ux = L.pos[0] - C.x, uz = L.pos[1] - C.z, hl = Math.hypot(ux, uz); if (hl < 0.3) continue;
+    // путь в ту точку перегорожен (дверь, стена с проёмом): видно ближе, чем до неё
+    const dB = blockAt(n, ux / hl, uz / hl);
+    if (dB >= hl * 0.85) continue;
+    // нажали именно на эту преграду (или сквозь стекло — за неё) в сторону той точки
+    const px = P.x - C.x, pz = P.z - C.z, along = (px * ux + pz * uz) / hl, perp = Math.abs(px * uz - pz * ux) / hl;
+    if (along < dB - 0.8) continue;
+    if (along <= hl ? perp > 0.8 : Math.abs(angd(Math.atan2(px, pz), Math.atan2(ux, uz))) > 0.2) continue;
+    if (perp < bd) { bd = perp; best = l; }
+  }
+  return best;
+}
+function hoverAt(x, y) {
+  let { ring, floor } = aim(x, y), obj = null;
+  if (!floor) { ring = null; obj = objTarget(x, y); }   // стена или вещь — к ней подходим к лучшей точке перед ней
+  hover = ring; host.classList.toggle('ptr', !!ring || !!obj || !!floor);
+  $('tip').hidden = true;
+  if (floor && matchMedia('(hover:hover)').matches) {   // на компьютере под мышкой на полу — маленький указатель
+    cursor.visible = true; cursor.position.set(floor.x, 0.012, floor.z);
+    cursor.scale.setScalar(RING_R);
+    const P = cursor.userData.parts; P.edge.material.opacity = 0.55; P.shadow.material.opacity = 0.15;
+  } else cursor.visible = false;
+  need = true;
+}
+function clickAt(x, y) {
+  const { ring, floor, auto } = aim(x, y);
+  if (ring && floor) return go(ring.userData.id);   // пол в сторону точки — туда
+  const o = objTarget(x, y); if (!o) return;
+  if (o.floor) { if (o.id !== cur) go(o.id, null, null, true); return; }
+  if (o.thru) return go(o.id);   // дверь, у которой стоим: выходим за неё
+  go(o.id, null, o.P);   // вещь: подойти, посмотреть на неё, приблизить
+}
+host.addEventListener('pointerdown', e => {
+  host.setPointerCapture(e.pointerId); ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) { const [a, b] = [...ptr.pts.values()]; ptr.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); ptr.f0 = view.fov; }
+  ptr.down = true; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = 0; ptr.vx = 0; ptr.vy = 0;
+});
+host.addEventListener('pointermove', e => {
+  if (ptr.pts.has(e.pointerId)) ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) {
+    const [a, b] = [...ptr.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    view.fov = Math.min(100, Math.max(28, ptr.f0 * ptr.pinch / Math.max(d, 1))); ptr.moved = 99; need = true; return;
+  }
+  if (ptr.down && !trans) {
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved += Math.abs(dx) + Math.abs(dy);
+    if (ptr.moved > 6) host.classList.add('drag');
+    const k = view.fov / host.clientHeight * Math.PI / 180;
+    view.yaw -= dx * k; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + dy * k)); ptr.vx = -dx * k; ptr.vy = dy * k;
+    if (ptr.moved > 6) { cursor.visible = false; $('tip').hidden = true; hover = null; }
+    need = true; if (ptr.moved > 40) hint.classList.add('off');
+  } else if (e.pointerType === 'mouse') hoverAt(e.clientX, e.clientY);
+});
+const up = e => {
+  ptr.pts.delete(e.pointerId); if (!ptr.down) return;
+  if (ptr.pts.size === 0) { ptr.down = false; host.classList.remove('drag'); if (ptr.moved <= 6) clickAt(e.clientX, e.clientY); else glide(); }
+};
+host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { ptr.pts.delete(e.pointerId); ptr.down = false; host.classList.remove('drag'); });
+host.addEventListener('pointerleave', () => { if (!ptr.down) { cursor.visible = false; hover = null; $('tip').hidden = true; host.classList.remove('ptr'); need = true; } });
+function glide() {   // инерция после броска
+  let vx = ptr.vx, vy = ptr.vy;
+  const step = () => { if (ptr.down || trans || (Math.abs(vx) < 1e-4 && Math.abs(vy) < 1e-4)) return; view.yaw += vx; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + vy)); vx *= .9; vy *= .9; need = true; requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+host.addEventListener('wheel', e => { e.preventDefault(); view.fov = Math.min(100, Math.max(28, view.fov * Math.exp(e.deltaY * 0.0012))); need = true; }, { passive: false });
+$('bIn').onclick = () => { view.fov = Math.max(28, view.fov * 0.8); need = true; };
+$('bOut').onclick = () => { view.fov = Math.min(100, view.fov * 1.25); need = true; };
+$('bFull').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(() => {}); };
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') view.yaw -= 0.08; else if (e.key === 'ArrowRight') view.yaw += 0.08;
+  else if (e.key === 'ArrowUp') view.pitch = Math.min(1.45, view.pitch + 0.06); else if (e.key === 'ArrowDown') view.pitch = Math.max(-1.45, view.pitch - 0.06);
+  else if (e.key === 'Escape') { closeCard(); $('gal').hidden = true; } else return;
+  need = true;
+});
+addEventListener('resize', resize);
+
+/* все точки */
+const gal = $('gal');
+for (const n of TOUR.nodes) {
+  const b = document.createElement('button'); b.dataset.id = n.id; b.innerHTML = `<img src="../t/${n.id}.jpg" alt="" loading="lazy"><span></span>`;
+  b.querySelector('span').textContent = n.caption;
+  b.onclick = async () => { if (n.id === cur) { gal.hidden = true; return; } await go(n.id, b); gal.hidden = true; top.classList.remove('off'); };
+  gal.appendChild(b);
+}
+const top = document.querySelector('.top');
+$('bGal').onclick = () => { gal.hidden = !gal.hidden; top.classList.toggle('off', !gal.hidden && innerWidth < 700); };
+
+/* значки на предметах */
+const spotEls = Object.entries(DET).map(([id, d]) => {
+  const b = document.createElement('button'); b.className = 'spot off'; b.innerHTML = '<i></i>'; b.title = d.title; b.setAttribute('aria-label', d.title);
+  b.onclick = () => openCard(id); document.body.appendChild(b);
+  return { id, d, b };
+});
+function spots() {
+  const r = host.getBoundingClientRect();
+  for (const s of spotEls) {
+    if (s.d.node !== cur || trans) { s.b.classList.add('off'); continue; }
+    const n = NODES[cur], phi = (s.d.x / 7760 - 0.5) * 2 * Math.PI, lat = (0.5 - s.d.y / 3880) * Math.PI, psi = phi - n.h * Math.PI / 180;
+    const p = center(n).add(new T.Vector3(Math.cos(lat) * Math.sin(psi), Math.sin(lat), Math.cos(lat) * Math.cos(psi)).multiplyScalar(5)).project(cam);
+    if (p.z > 1 || Math.abs(p.x) > 1.1 || Math.abs(p.y) > 1.1) { s.b.classList.add('off'); continue; }
+    s.b.classList.remove('off'); s.b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; s.b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px';
+  }
+  doorsPos();
+}
+
+/* точки на дверях (Папа 14.12, 15:20): нажал — вышел за дверь, в точку по ту сторону */
+const DOOR_H = 1.2;   // высота точки на двери, м
+let doorEls = [];
+function buildDoors() {
+  const out = [], done = new Set();
+  for (const n of TOUR.nodes) for (const l of n.links) {
+    const key = [n.id, l].sort().join('|'); if (done.has(key)) continue; done.add(key);
+    const est = [];
+    for (const [a, b] of [[n.id, l], [l, n.id]]) {
+      const A = NODES[a], B = NODES[b]; if (!A.links.includes(b)) continue;
+      const ux = B.pos[0] - A.pos[0], uz = B.pos[1] - A.pos[1], hl = Math.hypot(ux, uz); if (hl < 0.3) continue;
+      const dB = blockAt(A, ux / hl, uz / hl);
+      if (dB < hl * 0.85) est.push(new T.Vector3(A.pos[0] + ux / hl * dB, DOOR_H, A.pos[1] + uz / hl * dB));   // путь перегорожен — там дверь
+    }
+    if (!est.length) continue;
+    out.push({ a: n.id, b: l, P: est.reduce((s, v) => s.add(v), new T.Vector3()).multiplyScalar(1 / est.length) });
+  }
+  return out;
+}
+const pathLen = (from, to) => { const p = route(from, to); if (!p) return 1e9; let L = 0, u = from; for (const v of p) { L += Math.hypot(NODES[u].pos[0] - NODES[v].pos[0], NODES[u].pos[1] - NODES[v].pos[1]); u = v; } return L; };
+const doorTarget = d => cur === d.a ? d.b : cur === d.b ? d.a : (pathLen(cur, d.a) > pathLen(cur, d.b) ? d.a : d.b);   // за дверь — дальняя из двух сторон
+function mkDoors() {
+  doorEls.forEach(e => e.b.remove());
+  doorEls = buildDoors().map(d => {
+    const b = document.createElement('button'); b.className = 'door off'; b.innerHTML = '<i></i>'; b.setAttribute('aria-label', 'Пройти в дверь');
+    b.onclick = async () => {
+      const t = doorTarget(d); if (!t || t === cur) return;
+      await go(t, b, null, true);
+      if (cur !== t) return;
+      // вышли за дверь, а дальше путь один (на балконе — вдоль него, к виду на обитель) — повернуться туда, а не в сетку с плющом
+      const n = NODES[t], nx = n.links.filter(l => l !== d.a && l !== d.b);
+      if (nx.length === 1) turnTo(Math.atan2(NODES[nx[0]].pos[0] - n.pos[0], NODES[nx[0]].pos[1] - n.pos[1]));
+    };
+    b.onmouseenter = () => {
+      const t = doorTarget(d), tip = $('tip'); if (!t || t === cur) return;
+      $('tipTx').textContent = NODES[t].name; $('tipImg').src = '../t/' + t + '.jpg';
+      const r = b.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + 'px'; tip.style.top = (r.top - 4) + 'px'; tip.hidden = false;
+    };
+    b.onmouseleave = () => { $('tip').hidden = true; };
+    document.body.appendChild(b); return { d, b, seen: {} };
+  });
+  need = true;
+}
+function doorSeen(e) {   // видна ли дверь отсюда, не за стеной ли
+  const d = e.d, k = cur + '>' + d.a + d.b; if (k in e.seen) return e.seen[k];
+  const n = NODES[cur], C = center(n), v = d.P.clone().sub(C), L = v.length(); v.normalize();
+  let ok;
+  if (cur === d.a || cur === d.b) ok = L <= depthDir(n, v) * 1.15 + 0.3;
+  else if (L > 12) ok = false;
+  else {
+    // проверяем по глубине точки у двери с нашей стороны: весь путь взгляда от нас до двери — в её свободном пространстве (одна комната)
+    const m = NODES[pathLen(cur, d.a) <= pathLen(cur, d.b) ? d.a : d.b], M = center(m); ok = true;
+    for (let i = 1; i < 12 && ok; i++) { const Q = C.clone().lerp(d.P, i / 12), w = Q.clone().sub(M), lw = w.length(); if (lw < 0.3) continue; w.normalize(); if (lw > depthDir(m, w) * 1.1 + 0.25) ok = false; }
+    ok = ok && L <= depthDir(n, v) * 2.2 + 0.3;
+    // смотрим на дверь почти вдоль прохода — иначе неточность глубины сдвинула бы точку с двери на стену
+    const A = NODES[d.a], B = NODES[d.b], lx = B.pos[0] - A.pos[0], lz = B.pos[1] - A.pos[1], ll = Math.hypot(lx, lz), hx = d.P.x - C.x, hz = d.P.z - C.z, hh = Math.hypot(hx, hz);
+    ok = ok && Math.abs(hx * lx + hz * lz) / (ll * hh) > Math.cos(0.26);   // не больше 15°
+  }
+  return (e.seen[k] = ok);
+}
+function doorsPos() {
+  const r = host.getBoundingClientRect();
+  for (const e of doorEls) {
+    if (!cur || trans || busy) { e.b.classList.add('off'); continue; }
+    const p = e.d.P.clone().project(cam);
+    if (!doorSeen(e) || p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { e.b.classList.add('off'); continue; }
+    e.b.classList.remove('off'); e.b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; e.b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px';
+  }
+}
+
+/* ── карточка и рассказ ── */
+const hint = $('hint');
+const card = $('card'), mini = $('mini'), au = new Audio(); au.preload = 'none';
+let curCard = null, playing = null;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+const btns = () => [$('cPlay'), $('mPlay')];
+const sync = () => {
+  const on = !!playing && !au.paused;
+  btns().forEach(b => b.classList.toggle('on', on));
+  const mine = curCard && playing === curCard;
+  $('cBar').firstElementChild.style.width = mine && au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
+  $('cTime').textContent = mine ? fmt(au.currentTime) + ' / ' + fmt(au.duration) : '';
+  mini.hidden = !playing || !card.hidden;
+  if (playing) $('mTitle').textContent = 'Рассказ: ' + DET[playing].title;
+};
+const loading = v => btns().forEach(b => b.classList.toggle('ld', v));
+['timeupdate', 'durationchange', 'pause', 'play', 'ended'].forEach(e => au.addEventListener(e, sync));
+au.addEventListener('waiting', () => loading(true));
+au.addEventListener('playing', () => loading(false));
+au.addEventListener('ended', () => { playing = null; au.currentTime = 0; sync(); });
+au.addEventListener('error', () => { loading(false); playing = null; sync(); });
+const toggle = id => {
+  if (playing === id) { au.paused ? au.play() : au.pause(); return; }
+  playing = id; loading(true); au.src = DET[id].audio; au.play().catch(() => { loading(false); playing = null; sync(); });
+  sync();
+};
+const openCard = id => {
+  const d = DET[id]; curCard = id;
+  $('cImg').src = d.img; $('cImg').alt = d.title; $('cNote').textContent = d.note || ''; $('cTitle').textContent = d.title; $('cText').textContent = d.text;
+  card.hidden = false; hint.classList.add('off'); sync();
+};
+function closeCard() { card.hidden = true; sync(); }
+$('cPlay').onclick = () => curCard && toggle(curCard);
+$('mPlay').onclick = () => playing && toggle(playing);
+$('mX').onclick = () => { au.pause(); playing = null; sync(); };
+$('cardX').onclick = closeCard;
+$('cBar').onclick = e => { if (playing === curCard && au.duration) { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; } };
+
+/* ── старт ── */
+resize();
+$('wait').hidden = false;
+const START = 'p01';
+await ensure(START);
+{ const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.1; }   // кругов нет — смотрим прямо
+show(START); $('wait').hidden = true;
+setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
+requestAnimationFrame(loop);
+window.__t3 = { go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+</script>
+</body>
+</html>
