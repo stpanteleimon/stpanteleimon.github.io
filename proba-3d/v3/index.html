@@ -112,7 +112,7 @@
   <img src="../logo.webp" alt="">
   <div><b>Проба 3D-тура</b><span>Наш офис · вариант 3</span></div>
 </a>
-<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Круг на полу — шаг туда. Значок на предмете — снимок и рассказ.</div>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь.<br>Нажмите на круг, на пол или на стену — пройдёте туда. Значок на предмете — снимок и рассказ.</div>
 <div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
 
 <nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
@@ -182,9 +182,10 @@ cam.rotation.order = 'YXZ';
 const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matches ? 82 : 74 };
 const center = n => new T.Vector3(n.pos[0], CAMH, n.pos[1]);
 const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const fixProj = () => { cam.projectionMatrix.elements[0] *= -1; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
 const setCam = (pos, yaw, pitch, fov) => {
-  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix();
-  cam.lookAt(pos.clone().add(dirOf(yaw, pitch)));
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); fixProj();
+  cam.lookAt(pos.clone().add(dirOf(yaw, pitch))); cam.updateMatrixWorld();
 };
 
 const VS = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
@@ -274,7 +275,7 @@ const mixMat = new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value
   fragmentShader: `varying vec2 vU; uniform sampler2D a; uniform sampler2D b; uniform float k; void main(){ gl_FragColor = vec4(mix(texture2D(a, vU).rgb, texture2D(b, vU).rgb, k), 1.0); }` });
 const sMix = new T.Scene(); sMix.add(new T.Mesh(new T.PlaneGeometry(2, 2), mixMat)); const oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 function resize() {
-  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fixProj();
   const W = Math.round(w * DPR), H = Math.round(h * DPR);
   if (rtA) { rtA.dispose(); rtB.dispose(); }
   const o = { depthBuffer: true, colorSpace: T.NoColorSpace }; rtA = new T.WebGLRenderTarget(W, H, o); rtB = new T.WebGLRenderTarget(W, H, o);
@@ -298,10 +299,16 @@ let rings = [];
 function placeRings(id, alpha) {
   rings.forEach(r => sUI.remove(r)); rings = [];
   const n = NODES[id], C = center(n);
-  for (const lid of n.links) {
-    const m = NODES[lid], p = new T.Vector3(m.pos[0], 0.012, m.pos[1]);
+  for (const m of TOUR.nodes) {
+    if (m.id === id) continue;
+    const lid = m.id, link = n.links.includes(lid), p = new T.Vector3(m.pos[0], 0.012, m.pos[1]);
     const d = p.clone().sub(C), dist = d.length(); d.normalize();
     let seen = dist <= depthDir(n, d) * 1.12;
+    if (!link) {   // Папа 14.12: круги и дальше по коридору — если пол там виден отсюда (и на высоте глаз ничто не заслоняет)
+      const hz = new T.Vector3(p.x - C.x, 0, p.z - C.z), L = hz.length(); hz.normalize();
+      if (!(dist < 14 && dist <= depthDir(n, d) / 0.75 && L <= depthDir(n, hz))) continue;
+      seen = true;
+    }
     if (!seen) {   // соседняя точка за дверью или углом — круг ставим на пол перед проходом, в её сторону (Папа 13.12: круги — на полу)
       const hx = (p.x - C.x), hz = (p.z - C.z), L = Math.hypot(hx, hz);
       for (let s = L - 0.1; s > 0.6; s -= 0.1) {
@@ -311,7 +318,7 @@ function placeRings(id, alpha) {
     }
     const r = mkRing(lid); r.position.copy(p);
     const s = 0.2 + 0.035 * Math.hypot(p.x - C.x, p.z - C.z); r.scale.setScalar(s);
-    r.userData.base = seen ? 1 : 0.4; r.userData.a = alpha; r.userData.dist = dist; sUI.add(r); rings.push(r);
+    r.userData.base = (seen ? 1 : 0.4) * (dist > 8 ? 0.8 : 1); r.userData.a = alpha; r.userData.dist = dist; r.userData.link = link; sUI.add(r); rings.push(r);
   }
 }
 function paintRings(t) {
@@ -329,16 +336,17 @@ function paintRings(t) {
 let cur = null, busy = false, need = true, trans = null, hover = null;
 function render(t) {
   if (trans) {
-    const q = Math.min(1, (t - trans.t0) / trans.T), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    const q = Math.min(1, (t - trans.t0) / trans.T), E = trans.ease || 'io';
+    const e = E === 'l' ? q : E === 'i' ? q * q : E === 'o' ? 1 - (1 - q) * (1 - q) : q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;   // дальний путь: разгон — ровно — торможение
     const pos = trans.walk ? trans.pA.clone().lerp(trans.pB, e) : null;
-    const ry = Math.min(1, q / 0.55), ey = 1 - Math.pow(1 - ry, 3);
+    const ry = Math.min(1, q / (trans.yf || 0.55)), ey = 1 - Math.pow(1 - ry, 3);
     view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey;
     const k = Math.min(1, Math.max(0, (q - trans.k0) / (trans.k1 - trans.k0))), ks = k * k * (3 - 2 * k);
     setCam(pos || trans.pA, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(sA, cam);
     setCam(pos || trans.pB, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
     renderer.setRenderTarget(null); mixMat.uniforms.a.value = rtA.texture; mixMat.uniforms.b.value = rtB.texture; mixMat.uniforms.k.value = ks;
     renderer.autoClear = true; renderer.render(sMix, oCam);
-    rings.forEach(r => r.userData.a = q < 0.2 ? 1 - q / 0.2 : 0);
+    rings.forEach(r => r.userData.a = trans.fr && q < 0.2 ? 1 - q / 0.2 : 0);
     renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
     if (q >= 1) { const f = trans.done; trans = null; f(); }
     spots(); return;
@@ -349,7 +357,7 @@ function render(t) {
   renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
   spots();
 }
-function loop(t) { requestAnimationFrame(loop); if (need || trans || rings.length || cursor.visible) { render(t); need = false; } }
+function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || rings.length || cursor.visible) { render(t); need = false; } }
 
 function show(id) {   // поставить точку в сцену A
   sA.clear(); sA.add(cache[id].mesh); cur = id;
@@ -363,24 +371,44 @@ function show(id) {   // поставить точку в сцену A
   clearTimeout(show.t); show.t = setTimeout(() => upgrade(id), 400);
 }
 const angd = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+function route(a, b) {   // кратчайший путь по соседним точкам (по полу, через двери)
+  const D = { [a]: 0 }, prev = {}, todo = new Set(Object.keys(NODES));
+  while (todo.size) {
+    let u = null; for (const k of todo) if (D[k] != null && (u === null || D[k] < D[u])) u = k;
+    if (u === null) break; todo.delete(u); if (u === b) break;
+    for (const v of NODES[u].links) { const d = D[u] + Math.hypot(NODES[u].pos[0] - NODES[v].pos[0], NODES[u].pos[1] - NODES[v].pos[1]); if (D[v] == null || d < D[v]) { D[v] = d; prev[v] = u; } }
+  }
+  if (D[b] == null) return null;
+  const p = []; for (let x = b; x !== a; x = prev[x]) p.unshift(x); return p;
+}
+const SPEED = 5;   // м/с на дальнем пути
+function hop(id, walk, first, last, multi) {   // один шаг: из текущей точки в id
+  const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B);
+  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), yaw1 = Math.atan2(v.x, v.z);
+  sB.clear(); sB.add(cache[id].mesh);
+  const T = !walk ? 900 : !multi ? Math.min(2600, Math.max(950, 700 + dist * 230)) : Math.max(220, dist / SPEED * 1000 * (first || last ? 2 : 1));
+  return new Promise(done => {
+    trans = { t0: performance.now(), walk, pA, pB, done, T, fr: first, ease: !multi ? 'io' : first ? 'i' : last ? 'o' : 'l', yf: multi ? 0.9 : 0.55,
+      y0: view.yaw, dy: walk ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: walk ? -0.07 : view.pitch,
+      k0: !walk ? 0 : multi ? 0.30 : 0.40, k1: !walk ? 1 : multi ? 0.70 : 0.70 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
+  });
+}
 async function go(id, btn) {
   if (busy || id === cur || trans) return;
   busy = true; const wait = $('wait'); let tmo;
+  // Папа 14.12: к дальней точке — не прыжком, а проходом через все точки по пути (картинка не тянется)
+  const walk = NODES[cur].links.includes(id) || (!btn && rings.some(r => r.userData.id === id));
+  const path = walk && !NODES[cur].links.includes(id) ? (route(cur, id) || [id]) : [id];
   const spin = () => { if (btn) btn.classList.add('busy'); else wait.hidden = false; };
-  if (!(cache[id] && cache[id].ready)) tmo = setTimeout(spin, 120);
-  try { await ensure(id); } catch (e) { busy = false; clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true; return; }
+  if (!path.every(p => cache[p] && cache[p].ready)) tmo = setTimeout(spin, 120);
+  try { await Promise.all(path.map(p => ensure(p))); } catch (e) { busy = false; clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true; return; }
   clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true;
   closeCard(); if (playing) { au.pause(); playing = null; sync(); }
   hint.classList.add('off'); $('tip').hidden = true; hover = null; cursor.visible = false;
-  const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B), walk = A.links.includes(id);
-  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), yaw1 = Math.atan2(v.x, v.z);
-  sB.clear(); sB.add(cache[id].mesh);
-  await new Promise(done => {
-    trans = { t0: performance.now(), walk, pA, pB, done,
-      T: walk ? Math.min(1900, Math.max(950, 700 + dist * 260)) : 900,
-      y0: view.yaw, dy: walk ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: walk ? -0.07 : view.pitch,
-      k0: walk ? 0.40 : 0, k1: walk ? 0.70 : 1 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
-  });
+  for (let i = 0; i < path.length; i++) {
+    await hop(path[i], walk, i === 0, i === path.length - 1, path.length > 1);
+    if (i < path.length - 1) { sB.clear(); sA.clear(); sA.add(cache[path[i]].mesh); cur = path[i]; if (!BIG) prune(new Set(path.slice(i))); }   // телефон: пройденное — из памяти
+  }
   sB.clear(); show(id); busy = false;
 }
 
@@ -398,19 +426,34 @@ function pick(x, y) {   // что под пальцем: круг или пол
   if (d.y < -0.03) { const t = CAMH / -d.y; if (t <= depthDir(NODES[cur], d) * 1.08 && t < 25) floor = C.clone().addScaledVector(d, t); }
   let ring = null, best = 1e9;
   for (const r of rings) {   // попадание в круг: по полу и по экрану
-    const p = r.position.clone().project(cam); if (p.z > 1) continue;
+    const p = r.position.clone().project(cam); if (p.z > 1 || Math.abs(p.x) > 1.02 || Math.abs(p.y) > 1.02) continue;   // круг сбоку за краем экрана не ловит нажатия
     const rr = host.getBoundingClientRect(), sx = (p.x + 1) / 2 * rr.width + rr.left, sy = (1 - p.y) / 2 * rr.height + rr.top;
-    const e = r.position.clone().add(new T.Vector3(r.scale.x, 0, 0)).project(cam), rad = Math.max(26, Math.hypot((e.x - p.x) / 2 * rr.width, (e.y - p.y) / 2 * rr.height) * 1.3);
+    const e = r.position.clone().add(new T.Vector3(r.scale.x, 0, 0)).project(cam), rad = Math.min(140, Math.max(26, Math.hypot((e.x - p.x) / 2 * rr.width, (e.y - p.y) / 2 * rr.height) * 1.3));
     const dd = Math.hypot(x - sx, y - sy);
     if (dd < rad && dd < best) { best = dd; ring = r; }
   }
   return { ring, floor };
 }
+function aim(x, y) {   // куда приведёт нажатие: прямо в круг — туда; на пол или стену — к точке, ближайшей к этому месту в ту сторону
+  const pk = pick(x, y); if (pk.ring || !cur || trans) return pk;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y);
+  const P = pk.floor || C.clone().addScaledVector(d, depthDir(n, d));
+  const ax = P.x - C.x, az = P.z - C.z, aL = Math.hypot(ax, az);
+  if (aL < 0.35) return pk;
+  const a1 = Math.atan2(ax, az); let best = null, bs = 1e9;
+  for (const r of rings) {
+    const m = NODES[r.userData.id], da = Math.abs(angd(a1, Math.atan2(r.position.x - C.x, r.position.z - C.z)));
+    if (da > 0.6) continue;
+    const sc = Math.hypot(m.pos[0] - P.x, m.pos[1] - P.z) + 2.2 * da * Math.max(1, aL * 0.5);
+    if (sc < bs) { bs = sc; best = r; }
+  }
+  return { ring: best, floor: pk.floor, auto: !!best };
+}
 function hoverAt(x, y) {
-  const { ring, floor } = pick(x, y);
+  const { ring, floor, auto } = aim(x, y);
   hover = ring; host.classList.toggle('ptr', !!ring);
   const tip = $('tip');
-  if (ring) {
+  if (ring && !auto) {
     const n = NODES[ring.userData.id]; $('tipTx').textContent = n.name; $('tipImg').src = '../t/' + n.id + '.jpg';
     const p = ring.position.clone().project(cam), r = host.getBoundingClientRect();
     tip.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; tip.style.top = ((1 - p.y) / 2 * r.height + r.top - 18) + 'px'; tip.hidden = false;
@@ -423,18 +466,8 @@ function hoverAt(x, y) {
   need = true;
 }
 function clickAt(x, y) {
-  const { ring, floor } = pick(x, y);
-  if (ring) return go(ring.userData.id);
-  if (floor) {   // нажали на пол — к ближайшей соседней точке в ту сторону
-    const C = center(NODES[cur]); let bestId = null, best = 1e9;
-    for (const lid of NODES[cur].links) {
-      const m = NODES[lid], dx = m.pos[0] - floor.x, dz = m.pos[1] - floor.z, dd = Math.hypot(dx, dz);
-      const a1 = Math.atan2(floor.x - C.x, floor.z - C.z), a2 = Math.atan2(m.pos[0] - C.x, m.pos[1] - C.z);
-      const score = dd + 2.2 * Math.abs(angd(a1, a2));
-      if (Math.abs(angd(a1, a2)) < 0.45 && score < best) { best = score; bestId = lid; }
-    }
-    if (bestId) go(bestId);
-  }
+  const { ring } = aim(x, y);
+  if (ring) go(ring.userData.id);
 }
 host.addEventListener('pointerdown', e => {
   host.setPointerCapture(e.pointerId); ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
@@ -553,7 +586,7 @@ await ensure(START);
 { const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.32; }   // чуть вниз — круг на полу виден сразу
 show(START); $('wait').hidden = true;
 requestAnimationFrame(loop);
-window.__t3 = { go, view, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings };
+window.__t3 = { go, view, aim, clickAt, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings };
 </script>
 </body>
 </html>
