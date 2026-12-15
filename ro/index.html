@@ -3281,7 +3281,7 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-st .vst-sp{border-color:#E1BE6E;border-right-color:transparent}
 
 /* фон: два слоя, плавная смена; закреплён на экране */
-.vst{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;background:transparent}
+.vst{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;background:transparent;clip-path:inset(0)}   /* размытый фон — только в разделе вестей, не под подвалом (Папа 15.12, 10:41) */
 .vst-bg{position:fixed;inset:0;z-index:-1;background:#16211D;pointer-events:none;overflow:hidden}
 .vst-bg i{position:absolute;inset:-80px;background:center/cover no-repeat;filter:blur(36px) saturate(1.15);transform:scale(1.1);opacity:0;transition:opacity 1s ease;will-change:opacity}
 .vst-bg i.on{opacity:1}
@@ -3312,6 +3312,7 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-v.on{background:#000}
 .vst-v iframe,.vst-v video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000}
 .vst-v video{object-fit:contain}
+.vst-v iframe.sm{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}   /* проигрыватель Google: кнопки вдвое меньше */
 a.vst-play{text-decoration:none}
 .vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(0,0,0,.18);color:#fff;font:600 .95rem/1.2 var(--f-ui,system-ui);cursor:pointer}
 .vst-play:hover,.vst-play:focus-visible{background:rgba(0,0,0,.32)}
@@ -3323,7 +3324,8 @@ a.vst-play{text-decoration:none}
 .vst-pi::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1C6650}
 .vst-t{font-size:1.06rem;line-height:1.6;color:#16211D;overflow-wrap:anywhere;min-height:0}
 /* церковнославянский — шрифт Ponomar (титла, выносные буквы); он мельче — чуть крупнее кегль */
-.vst-t.cs,.vst-t .cs{font-family:Ponomar,Literata,Georgia,serif;font-size:1.22em;line-height:1.5}
+/* «Ponomar Full» — полный файл шрифта (@font-face сайта): у Google Fonts он нарезан кусками, и буква-титло с покрытием («нбⷭ҇ный») попадали в разные куски — квадратики (Папа 15.12, 10:41) */
+.vst-t.cs,.vst-t .cs{font-family:"Ponomar Full",Ponomar,Literata,Georgia,serif;font-size:1.22em;line-height:1.5}
 .vst-t.cs .cs{font-size:1em}
 .vst-t a{color:#1C6650;text-decoration:underline;text-underline-offset:2px}
 .vst-t blockquote{margin:.6em 0;padding:.2em 0 .2em 1em;border-left:3px solid #C9B27A;color:#3a4a44}
@@ -3335,48 +3337,54 @@ a.vst-play{text-decoration:none}
 .vst-c.vst-ld .vst-sp{border-color:#fff;border-right-color:transparent}
 .vst-cnt{margin:0;text-align:center;color:rgba(244,239,228,.85);font:600 .9rem/1.3 var(--f-ui,system-ui);letter-spacing:.08em;min-height:1.3em}
 
-/* ---------- компьютер: карусель влево-вправо, весть — большая карточка: снимок слева, текст справа ---------- */
+/* ---------- компьютер (Папа 15.12, 10:41): весть — во весь экран; при листании шапка сайта уезжает вверх, лента занимает весь экран;
+   снимок — слева, текст — справа на тёмной полосе; стрелки и «2 из 9» — в самом низу. Листать: стрелки, ← →, колесо мыши, потянуть мышью ---------- */
 @media (min-width:900px){
-  .vst{padding-top:calc(var(--vst-hh,98px) + clamp(10px,2vh,24px))!important;padding-bottom:20px}
-  /* заголовок — компактно, чтобы весть целиком помещалась на экране */
-  .vst-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+  .vst{padding-top:calc(var(--vst-hh,98px) + clamp(10px,2vh,24px))!important;padding-bottom:0!important}
+  .vst-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end;padding-bottom:clamp(14px,2.5vh,28px)}
   .vst-intro .eyebrow{grid-column:1 / -1;margin:0}
   .vst-intro .ptl{grid-column:1;font-size:clamp(2rem,1.1rem + 2.2vw,3.3rem);margin:4px 0 4px}
-  .vst-intro .vst-lead{grid-column:1;margin:0 0 14px;font-size:1rem;max-width:none}
-  .vst-intro .vst-sub{grid-column:2;grid-row:2 / 4;align-self:center;margin:0 0 14px}
-  .vst-car{--cw:min(1180px,78vw);--ch:max(440px,calc(100vh - 300px));position:relative;margin:0 calc(50% - 50vw)}
-  .vst-feed{display:flex;align-items:flex-start;gap:clamp(14px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px calc((100vw - var(--cw)) / 2) 12px;outline:none}
+  .vst-intro .vst-lead{grid-column:1;margin:0;font-size:1rem;max-width:none}
+  .vst-intro .vst-sub{grid-column:2;grid-row:2 / 4;align-self:center;margin:0}
+  .vst-car{position:relative;margin:0 calc(50% - 50vw);height:100vh;height:100dvh;display:flex;flex-direction:column}
+  .vst-feed{flex:1 1 0;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
   .vst-feed::-webkit-scrollbar{display:none}
   .vst-feed.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
   .vst-feed.drag *{pointer-events:none}
-  .vst-feed:focus-visible .vst-c.cur{outline:3px solid #E1BE6E;outline-offset:4px}
-  .vst-c{flex:0 0 var(--cw);height:var(--ch);scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:clamp(18px,2.2vw,30px);background:#FBFAF6;border:1px solid rgba(22,33,29,.12);border-radius:16px;padding:clamp(14px,1.5vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:.45;transform:scale(.94);transition:opacity .35s ease,transform .35s ease;cursor:pointer}
-  .vst-c.cur{opacity:1;transform:none;cursor:auto}
+  .vst-c{--pw:clamp(340px,30vw,520px);flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) var(--pw);grid-template-rows:auto minmax(0,1fr) auto;color:#F4EFE4;
+    background:linear-gradient(90deg,transparent calc(100% - var(--pw)),rgba(8,14,12,.5) 0)}
   .vst-c > .vst-m{grid-column:1;grid-row:1 / -1;height:100%}
-  .vst-m > .vst-g,.vst-m > .vst-v{flex:1 1 0;aspect-ratio:auto!important;max-height:none}
-  .vst-c > .vst-d{grid-column:2;grid-row:1}
-  .vst-c > .vst-t{grid-column:2;grid-row:2;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
-  .vst-c > .vst-rm{grid-column:2;grid-row:3}
-  .vst-c > .vst-src{grid-column:2;grid-row:4}
-  .vst-c.nm{grid-template-columns:1fr}
+  .vst-m > .vst-g,.vst-m > .vst-v{flex:1 1 0;aspect-ratio:auto!important;max-height:none;border-radius:0}
+  .vst-g{background:rgba(0,0,0,.25)}
+  .vst-c > .vst-d{grid-column:2;grid-row:1;margin:0;padding:clamp(22px,4.5vh,52px) clamp(22px,2.4vw,40px) 14px;color:#E1BE6E}
+  .vst-c > .vst-t{grid-column:2;grid-row:2;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(22px,2.4vw,40px) 8px;scrollbar-width:thin;scrollbar-color:rgba(244,239,228,.35) transparent;color:#F4EFE4;font-size:1.1rem}
+  .vst-c > .vst-rm{display:none!important}
+  .vst-c > .vst-src{grid-column:2;grid-row:3;margin:0;padding:12px clamp(22px,2.4vw,40px) 18px}
+  .vst-c .vst-t a{color:#E9CF8E}
+  .vst-c .vst-t blockquote{color:rgba(244,239,228,.85)}
+  .vst-c .vst-src a{color:rgba(244,239,228,.72)}
+  .vst-c .vst-src a:hover{color:#E9CF8E}
+  /* без снимка — текст крупно посередине экрана */
+  .vst-c.nm{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;background:none}
   .vst-c.nm > *{grid-column:1}
-  .vst-c.nm > .vst-t{width:100%;max-width:44em;justify-self:center;align-self:center;max-height:100%;font-size:1.3rem;text-align:center}
-  .vst-c.nm > .vst-d,.vst-c.nm > .vst-src{justify-self:center}
-  .vst-c.vst-ld{flex:0 0 260px}
-  /* стрелки — под вестью, по бокам от счётчика (по краям экрана — свои стрелки сайта, листают разделы) */
-  .vst-nav{position:absolute;top:100%;z-index:2;width:44px;height:44px;margin-top:2px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,28,24,.55);color:#fff;font:400 30px/1 var(--f-ui,system-ui);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,opacity .2s}
+  .vst-c.nm > .vst-d,.vst-c.nm > .vst-src{justify-self:center;text-align:center}
+  .vst-c.nm > .vst-t{width:100%;max-width:46em;justify-self:center;align-self:center;max-height:100%;font-size:1.35rem;text-align:center;box-sizing:border-box}
+  .vst-c.vst-ld{flex:0 0 200px;background:none;border:0}
+  /* низ: ‹ 2 из 9 › */
+  .vst-bar{flex:none;height:60px;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(8,14,12,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .vst-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,28,24,.55);color:#fff;font:400 28px/1 var(--f-ui,system-ui);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,opacity .2s}
   .vst-nav:hover{background:rgba(28,102,80,.9)}
-  .vst-nav:disabled{opacity:0;pointer-events:none}
-  .vst-nav.prev{left:calc(50% - 128px)}
-  .vst-nav.next{right:calc(50% - 128px)}
-  .vst-cnt{line-height:48px;min-height:48px}
+  .vst-nav:disabled{opacity:.25;pointer-events:none}
+  .vst-cnt{min-width:7em;line-height:42px}
+  .vst-feed:focus-visible{box-shadow:inset 0 0 0 3px #E1BE6E}
+  html.vst-full .bar{transform:translateY(-110%)!important}
 }
 
 /* ---------- телефон: одна весть на весь экран, листаются вверх-вниз (страница «защёлкивается» на каждой) ---------- */
 @media (max-width:899px){
   .vst{padding-bottom:0!important}
   .vst-car{margin:0 calc(50% - 50vw)}
-  .vst-nav,.vst-cnt{display:none}
+  .vst-bar{display:none}
   .vst-feed{display:block}
   /* весть — ровно на весь экран; шапка сайта при листании вниз уходит, при листании вверх выезжает поверх снимка.
      Подпись, текст и ссылка — внизу, как в Shorts: под выехавшей шапкой их не прячет */
@@ -3404,7 +3412,8 @@ a.vst-play{text-decoration:none}
   .vst-c .vst-src a{color:rgba(244,239,228,.7)}
   .vst-c.vst-ld{height:38svh;padding:0;scroll-snap-align:none;background:transparent;border:0}
   html.vst-snap{scroll-snap-type:y mandatory}
-  html.vst-snap .vst-h0,html.vst-snap #end{scroll-snap-align:start}   /* верх страницы (шапка и заголовок) и подвал — тоже остановки */
+  html.vst-snap .vst-h0{scroll-snap-align:start}   /* верх страницы (шапка и заголовок) — тоже остановка */
+  html.vst-snap #end{scroll-snap-align:end}   /* подвал — до самого низа: иначе он стоял пустым — печать и «Контакты» появляются только внизу (Папа 15.12, 10:41) */
 }
 @media (max-width:560px){.vst-g.n5{grid-template-columns:1fr 1fr}}
 
@@ -3579,8 +3588,8 @@ html[data-pg="kromitsa"] .end .cont{margin-top:clamp(6px,1.4svh,20px)}
     <h1 class="ptl" tabindex="-1">Vești din Athos</h1>
     <p class="lead vst-lead">Știri de la Mănăstirea Rusă a Sfântului Pantelimon din Sfântul Munte Athos — de pe canalul nostru de Telegram.</p>
     <p class="vst-sub"><a class="btn" href="https://t.me/vestiafona" target="_blank" rel="noopener"><span>Urmăriți pe Telegram ↗</span></a></p></div>
-    <div class="vst-car" hidden><button type="button" class="vst-nav prev" disabled>‹</button><div class="vst-feed" tabindex="0" aria-roledescription="carousel" aria-label="Vești din Athos"></div><button type="button" class="vst-nav next" disabled>›</button></div>
-    <p class="vst-cnt" aria-live="polite"></p><p class="vst-st" role="status" hidden></p>
+    <div class="vst-car" hidden><div class="vst-feed" tabindex="0" aria-roledescription="carousel" aria-label="Vești din Athos"></div><div class="vst-bar"><button type="button" class="vst-nav prev" disabled>‹</button><p class="vst-cnt" aria-live="polite"></p><button type="button" class="vst-nav next" disabled>›</button></div></div>
+    <p class="vst-st" role="status" hidden></p>
   </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="Mănăstirea" hidden>
@@ -10961,18 +10970,17 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     })(x);
     return x.innerHTML;
   }
-  /* церковнославянский текст (титла, выносные буквы) — шрифтом Ponomar: в обычных шрифтах этих знаков нет, вместо них квадратики (Папа 14.12) */
-  var CSRE = /[\u0460-\u0489\u2DE0-\u2DFF\uA640-\uA69F]/, csP = null;
+  /* церковнославянский текст (титла, выносные буквы) — шрифтом Ponomar: в обычных шрифтах этих знаков нет, вместо них квадратики (Папа 14.12).
+     15.12, 10:41: снова квадратики в «нбⷭ҇ный» — Google отдаёт шрифт кусками, и буква-титло с покрытием попадали в разные куски.
+     Теперь — «Ponomar Full»: весь шрифт одним файлом (он уже объявлен на сайте, @font-face) */
+  var CSRE = /[\u0460-\u0489\u2DE0-\u2DFF\uA640-\uA69F\u1C80-\u1C88]/, csP = null;
   function csFont() {
     if (csP) return csP;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Ponomar&display=swap';
     csP = new Promise(function (res) {
       var done = false, fin = function () { if (!done) { done = true; res(); } };
-      setTimeout(fin, 3000);   /* шрифт не пришёл за 3 с — показываем как есть */
-      l.onload = function () { if (document.fonts && document.fonts.load) document.fonts.load('20px Ponomar', 'Бж҃е нбⷭ҇ный ѿ ѧ ꙋ').then(fin, fin); else fin(); };
-      l.onerror = fin;
+      setTimeout(fin, 3000);   /* шрифт не пришёл за 3 с — показываем как есть (придёт — дорисуется) */
+      if (document.fonts && document.fonts.load) document.fonts.load('20px "Ponomar Full"', 'Бж҃е нбⷭ҇ный ѿ ѧ ꙋ').then(fin, fin); else fin();
     });
-    document.head.appendChild(l);
     return csP;
   }
   /* строки с церковнославянскими знаками — в <span class="cs">; если почти весь текст такой — весь блок */
@@ -11002,9 +11010,13 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       /* обложка: кадр Google Диска (чётче), если его нет — маленькая обложка Telegram */
       var img = x.f ? '<img src="' + lh(x.f, 900) + '"' + (x.p ? ' data-alt="' + lh(x.p, 900) + '"' : '') : (x.p ? '<img src="' + lh(x.p, 900) + '"' : '');
       if (img) img += ' alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
-      var inner = '<span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(x.f ? L[8] : L[11] + ' ↗') + '</span>';
-      /* видео до 20 МБ лежит на нашем Диске — смотрим прямо на сайте; большее бот скачать не может — открываем пост в Telegram */
-      var btn = x.f
+      var own = x.g && /^[a-z0-9-]+\/v\/\d+(\.mp4|\/i\.m3u8)$/.test(x.g);
+      var inner = '<span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(own || x.f ? L[8] : L[11] + ' ↗') + '</span>';
+      /* Папа 15.12, 10:48: видео — на GitHub, рядом с сайтом (помощник кладёт его как есть) — играет наш проигрыватель;
+         старые — с Google Диска; пока помощник не успел (до 10 мин) — пост в Telegram */
+      var btn = own
+        ? '<button type="button" class="vst-play" data-g="' + esc(x.g) + '">' + inner + '</button>'
+        : x.f
         ? '<button type="button" class="vst-play" data-f="' + esc(x.f) + '">' + inner + '</button>'
         : '<a class="vst-play" href="https://t.me/' + CH + '/' + Number(x.m) + '" target="_blank" rel="noopener">' + inner + '</a>';
       return '<div class="vst-v" style="aspect-ratio:' + Math.max(0.56, Math.min(ar, 1.9)).toFixed(3) + '">' + img + btn + '</div>';
@@ -11071,13 +11083,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   var TALL = matchMedia('(max-width: 899px)'), bar = document.getElementById('bar'), hh = 64;
   function tall() { return TALL.matches; }
   function measure() {
-    var r = bar && bar.getBoundingClientRect(); hh = r && r.bottom > 0 && r.bottom < 200 ? Math.round(r.bottom) : 64;
+    /* высота шапки — только пока она видна (спрятанная — не мерить: иначе отступ сверху прыгает, и лента съезжает) */
+    var r = bar && bar.getBoundingClientRect(), hidden = !bar || bar.classList.contains('up') || document.documentElement.classList.contains('vst-full');
+    if (!hidden && r && r.bottom > 20 && r.bottom < 200) hh = Math.round(r.bottom);
     M.style.setProperty('--vst-hh', hh + 'px');
-    /* компьютер: высота вести — сколько остаётся на экране под заголовком (минус счётчик), чтобы она была видна целиком */
-    if (!tall() && car && !M.hidden) {
-      var top = car.getBoundingClientRect().top + scrollY;
-      car.style.setProperty('--ch', Math.round(Math.max(400, Math.min(840, innerHeight - top - 70))) + 'px');
-    }
   }
   function snap() { document.documentElement.classList.toggle('vst-snap', !M.hidden && tall() && cards.length > 0 && !document.documentElement.classList.contains('vst-rdo')); }
   function center() {
@@ -11132,12 +11141,49 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     else feed.scrollTo({ left: c.offsetLeft - (feed.clientWidth - c.offsetWidth) / 2, behavior: b });
   }
   function go(d) { var c = cards[Math.max(0, Math.min(cards.length - 1, center() + d))]; if (c) to(c, true); }
-  if (prevB) prevB.addEventListener('click', function () { go(-1); });
-  if (nextB) nextB.addEventListener('click', function () { go(1); });
+  /* компьютер (Папа 15.12, 10:41): заходишь — шапка и заголовок; начал листать — страница уезжает вверх (шапка сайта прячется сама,
+     app.js: при прокрутке вниз), лента — на весь экран. Колесо мыши вверх на первой вести — обратно к заголовку */
+  function carTop() { return car ? Math.round(car.getBoundingClientRect().top) : 0; }
+  /* лента стоит на весь экран — шапку сайта убираем (сама она прячется не всегда: при плавной прокрутке иной раз остаётся) */
+  function fullCls() {
+    var on = !tall() && !M.hidden && cards.length > 0 && Math.abs(carTop()) <= 3 && !rd;
+    document.documentElement.classList.toggle('vst-full', on);
+  }
+  addEventListener('scroll', function () { if (!tall()) fullCls(); }, { passive: true });
+  new MutationObserver(fullCls).observe(M, { attributes: true, attributeFilter: ['hidden'] });
+  function full() {
+    if (tall() || M.hidden || !car) return;
+    var t = carTop(); if (Math.abs(t) > 2) scrollTo({ top: t + scrollY, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  if (prevB) prevB.addEventListener('click', function () { full(); go(-1); });
+  if (nextB) nextB.addEventListener('click', function () { full(); go(1); });
+  var wlock = 0;
+  M.addEventListener('wheel', function (e) {
+    if (tall() || M.hidden || !cards.length || e.ctrlKey || rd) return;
+    var lbx = document.getElementById('lb'); if (lbx && lbx.classList.contains('on')) return;
+    var t = carTop(), now = performance.now(), dx = e.deltaX, dy = e.deltaY;
+    if (e.target.closest && e.target.closest('.vst-t') && Math.abs(t) <= 2) {   /* длинный текст справа — крутится сам, пока есть куда */
+      var tx = e.target.closest('.vst-t'); if ((dy > 0 && tx.scrollTop + tx.clientHeight < tx.scrollHeight - 2) || (dy < 0 && tx.scrollTop > 2)) return;
+    }
+    if (Math.abs(dx) > Math.abs(dy)) { if (t > 2 && t < innerHeight) full(); return; }   /* тачпад вбок — лента листается сама */
+    if (now < wlock) { e.preventDefault(); wlock = Math.max(wlock, now + 160); return; }   /* один жест — одна весть (тачпад шлёт много событий) */
+    if (t > 2 && t < innerHeight && dy > 0) { e.preventDefault(); full(); wlock = now + 700; return; }
+    if (t < -2 && t > -innerHeight && dy < 0) { e.preventDefault(); full(); wlock = now + 700; return; }   /* из подвала вверх — к вестям */
+    if (Math.abs(t) > 2 || !dy) return;
+    var i = center();
+    if (dy > 0) {
+      if (i < cards.length - 1) { e.preventDefault(); go(1); wlock = now + 450; }
+      else if (more || busy) { e.preventDefault(); wlock = now + 450; }   /* подгружаются ещё — подождать */
+      /* последняя весть — дальше вниз, к подвалу */
+    } else {
+      e.preventDefault(); wlock = now + 450;
+      if (i > 0) go(-1); else scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, { passive: false });
   feed.addEventListener('keydown', function (e) {
     if (e.target !== feed || tall()) return;
     /* стрелки листают вести, а не разделы сайта */
-    if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); full(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); full(); go(-1); }
   });
   /* мышью: потянуть ленту; после перетаскивания щелчок не открывает снимок */
   var drag = null, moved = false;
@@ -11148,7 +11194,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     var dx = e.clientX - drag.x;
-    if (!moved && Math.abs(dx) > 6) { moved = true; feed.classList.add('drag'); try { feed.setPointerCapture(drag.id); } catch (er) {} }
+    if (!moved && Math.abs(dx) > 6) { moved = true; feed.classList.add('drag'); try { feed.setPointerCapture(drag.id); } catch (er) {} full(); }
     if (moved) { drag.dx = dx; feed.scrollLeft = drag.l - dx; e.preventDefault(); }
   });
   function endDrag() {
@@ -11200,7 +11246,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   document.addEventListener('click', function (e) { if (rd && e.target.closest('.vst-rd-x')) readClose(); });
   addEventListener('keydown', function (e) { if (rd && e.key === 'Escape') { e.stopPropagation(); readClose(); } }, true);
   function relayout() {
-    measure(); snap(); fit();
+    measure(); snap(); fit(); fullCls();
     if (!M.hidden && cards[cur]) { to(cards[cur], false); sync(true); }
   }
   var rzT = 0;
@@ -11216,14 +11262,51 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     if (rm) { readOpen(rm.closest('.vst-c')); return; }
     var pl = t.closest('.vst-play');
     if (pl && !pl.classList.contains('busy')) {
-      var box = pl.parentNode, f = pl.getAttribute('data-f');
+      var box = pl.parentNode, f = pl.getAttribute('data-f'), g = pl.getAttribute('data-g');
       pl.classList.add('busy'); pl.insertAdjacentHTML('afterbegin', '<span class="vst-sp" aria-hidden="true"></span>');
-      if (!f) { setTimeout(function () { pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove(); }, 1500); return; }
+      if (!f && !g) { setTimeout(function () { pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove(); }, 1500); return; }
       e.preventDefault();
-      play(box, f, pl);
+      if (g) playOwn(box, g, pl); else play(box, f, pl);
     }
   });
-  /* видео с Google Диска: сначала обычный проигрыватель браузера, если Диск его не отдаёт — проигрыватель Google */
+  /* наше видео с GitHub (Папа 15.12, 10:42: кнопки — маленькие, внизу, прячутся сами): проигрыватель браузера.
+     Одним файлом (.mp4) — сразу; кусочками (.m3u8) — телефоны и Safari играют сами, остальным — hls.js (лежит рядом с видео) */
+  var hlsP = null;
+  function hlsLib(base) {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    return hlsP || (hlsP = new Promise(function (res, rej) {
+      var sc = document.createElement('script'); sc.src = '/' + base + '/hls.min.js'; sc.async = true;
+      sc.onload = function () { window.Hls ? res(window.Hls) : rej(new Error('hls')); }; sc.onerror = function () { hlsP = null; rej(new Error('hls')); };
+      document.head.appendChild(sc);
+    }));
+  }
+  function playOwn(box, g, pl) {
+    var url = '/' + g, base = g.split('/')[0];
+    var vd = document.createElement('video');
+    vd.controls = true; vd.playsInline = true; vd.preload = 'auto'; vd.setAttribute('playsinline', ''); vd.className = 'vst-vid';
+    var im = box.querySelector('img'); if (im && im.complete && im.naturalWidth) vd.poster = im.currentSrc || im.src;
+    var shown = false, show = function () { if (shown) return; shown = true; box.classList.add('on'); if (pl.parentNode) pl.remove(); var i2 = box.querySelector('img'); if (i2) i2.remove(); };
+    var fail = function () {   /* не вышло — открыть пост в Telegram, кнопку вернуть */
+      if (vd.parentNode) vd.remove(); pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove();
+      var a = box.closest('.vst-c'), id = a && a.id.replace('vesti-', '');
+      if (id) window.open('https://t.me/' + CH + '/' + id, '_blank', 'noopener');
+    };
+    vd.addEventListener('loadeddata', show); vd.addEventListener('playing', show);
+    box.insertBefore(vd, pl);
+    var go = function () { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (/\.m3u8$/.test(url) && !vd.canPlayType('application/vnd.apple.mpegurl')) {
+      hlsLib(base).then(function (Hls) {
+        if (!Hls.isSupported()) throw new Error('hls');
+        var h = new Hls({ maxBufferLength: 30 }); h.loadSource(url); h.attachMedia(vd);
+        h.on(Hls.Events.MANIFEST_PARSED, go);
+        h.on(Hls.Events.ERROR, function (ev, d) { if (d && d.fatal) { h.destroy(); fail(); } });
+      }).catch(fail);
+    } else {
+      vd.addEventListener('error', fail); vd.src = url; go();
+    }
+  }
+  /* старые видео с Google Диска: сначала обычный проигрыватель браузера, если Диск его не отдаёт — проигрыватель Google
+     (у него на телефоне огромные кнопки — рисуем его вдвое крупнее и уменьшаем: кнопки становятся вдвое меньше) */
   function play(box, f, pl) {
     var done = function () { box.classList.add('on'); if (pl.parentNode) pl.remove(); var im = box.querySelector('img'); if (im) im.remove(); };
     var vd = document.createElement('video');
@@ -11233,7 +11316,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       if (vd.dataset.fb) return; vd.dataset.fb = '1'; if (vd.parentNode) vd.remove();
       var fr = document.createElement('iframe');
       fr.src = 'https://drive.google.com/file/d/' + encodeURIComponent(f) + '/preview'; fr.title = L[8];
-      fr.allow = 'autoplay; fullscreen'; fr.setAttribute('allowfullscreen', '');
+      fr.allow = 'autoplay; fullscreen'; fr.setAttribute('allowfullscreen', ''); if (tall()) fr.className = 'sm';
       fr.addEventListener('load', done); box.insertBefore(fr, pl.parentNode === box ? pl : null);
       setTimeout(done, 8000);
     };
