@@ -3319,13 +3319,13 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vn.solo .vn-g.n1 .im img{width:auto;max-width:100%;max-height:80vh}
 /* по бокам такой вести — рисунки Папы (красные, рисуются при прокрутке); правый — зеркально. На телефоне места нет — без них */
 .vn.solo .vn-m.orn{max-width:none}
-.vn-orw{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px)}
+/* один рисунок сбоку, в шахматном порядке (Папа 15.12, 14:04): видео с рисунком — вместе посередине, видео чуть в стороне */
+.vn-orw{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,80px)}
 .vn-ormid{flex:0 1 auto;min-width:0}
 .vn-ormid .vn-g.n1 .im img{max-height:78vh}
-.vst canvas.obd.vn-or{flex:0 1 auto;width:clamp(120px,17vw,270px);height:auto;min-width:0}
-.vst canvas.obd.vn-or-r{transform:scaleX(-1)}
-/* телефон: по бокам места нет — один рисунок посередине над видео/снимком (правый, зеркальный, не нужен) */
-@media (max-width:899px){.vn-orw{flex-direction:column;gap:18px}.vst canvas.obd.vn-or{width:min(36vw,150px)}.vst canvas.obd.vn-or-r{display:none}.vn-ormid{width:100%!important}}
+.vst canvas.obd.vn-or{flex:0 1 auto;width:clamp(130px,18vw,290px);height:auto;min-width:0}
+/* телефон: сбоку места нет — рисунок посередине над видео/снимком */
+@media (max-width:899px){.vn-orw{flex-direction:column;gap:18px}.vst canvas.obd.vn-or{order:-1;width:min(36vw,150px)}.vn-ormid{width:100%!important}}
 
 /* снимки: первый — большой, остальные — по два в ряд */
 .vn-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px)}
@@ -10981,8 +10981,12 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
        красные, рисуются при прокрутке, как полосы; слева и справа — зеркально. Только у одного стоячего снимка/видео: рядом есть место */
     var one = k === 1 && !vd.length ? ph[0] : !k && vd.length === 1 ? vd[0] : null, ar = one && one.w && one.h ? one.w / one.h : 0, oo = '';
     if (solo && ar && ar <= 1.25 && ORNS.length) {
-      var on1 = ORNS[on++ % ORNS.length], sp = VORN[on1], cvs = function (s) { return '<canvas class="obd vn-or vn-or-' + s + '" data-b="' + on1 + '" data-c="r" style="aspect-ratio:' + sp.w + '/' + sp.h + '" aria-hidden="true"></canvas>'; };
-      media = '<div class="vn-orw">' + cvs('l') + '<div class="vn-ormid" style="width:min(100%,calc(78vh * ' + ar.toFixed(3) + '))">' + media + '</div>' + cvs('r') + '</div>';
+      /* Папа 15.12, 14:04: по рисунку с обеих сторон — «too busy». Один рисунок сбоку, в шахматном порядке: видео левее и рисунок справа,
+         у следующей такой вести — рисунок слева, видео правее */
+      var oi = on++, on1 = ORNS[oi % ORNS.length], sp = VORN[on1], side = oi % 2 ? 'l' : 'r';
+      var cv1 = '<canvas class="obd vn-or" data-b="' + on1 + '" data-c="r" style="aspect-ratio:' + sp.w + '/' + sp.h + '" aria-hidden="true"></canvas>';
+      var mid = '<div class="vn-ormid" style="width:min(100%,calc(78vh * ' + ar.toFixed(3) + '))">' + media + '</div>';
+      media = '<div class="vn-orw vor-' + side + '">' + (side === 'l' ? cv1 + mid : mid + cv1) + '</div>';
       oo = ' orn';
     }
     var alt = kind === 'hm' && (n++ % 2) ? ' alt' : '';
