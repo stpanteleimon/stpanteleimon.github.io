@@ -3317,6 +3317,15 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vn.solo .vn-m{order:2;width:100%;max-width:960px;margin-top:24px}
 .vn.solo .vn-g.n1 .im{display:flex;justify-content:center;background:none}
 .vn.solo .vn-g.n1 .im img{width:auto;max-width:100%;max-height:80vh}
+/* по бокам такой вести — рисунки Папы (красные, рисуются при прокрутке); правый — зеркально. На телефоне места нет — без них */
+.vn.solo .vn-m.orn{max-width:none}
+.vn-orw{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px)}
+.vn-ormid{flex:0 1 auto;min-width:0}
+.vn-ormid .vn-g.n1 .im img{max-height:78vh}
+.vst canvas.obd.vn-or{flex:0 1 auto;width:clamp(120px,17vw,270px);height:auto;min-width:0}
+.vst canvas.obd.vn-or-r{transform:scaleX(-1)}
+/* телефон: по бокам места нет — один рисунок посередине над видео/снимком (правый, зеркальный, не нужен) */
+@media (max-width:899px){.vn-orw{flex-direction:column;gap:18px}.vst canvas.obd.vn-or{width:min(36vw,150px)}.vst canvas.obd.vn-or-r{display:none}.vn-ormid{width:100%!important}}
 
 /* снимки: первый — большой, остальные — по два в ряд */
 .vn-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px)}
@@ -10968,19 +10977,31 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     var short = !cm.cs && plain(txt).length <= 220 ? ' short' : '';   /* короткая весть — крупным шрифтом, как слова на «Крумице» */
     /* только снимок или видео, без слов — посередине (дата сверху), а не сбоку с пустым местом */
     var solo = media && !head && !plain(txt), kind = solo ? 'solo' : media ? 'hm' : 'nm';
+    /* Папа 15.12, 13:35: у такой вести по бокам — его рисунки (хачкар с виноградом, крест с цветами, хризма с лозой, узел, храм),
+       красные, рисуются при прокрутке, как полосы; слева и справа — зеркально. Только у одного стоячего снимка/видео: рядом есть место */
+    var one = k === 1 && !vd.length ? ph[0] : !k && vd.length === 1 ? vd[0] : null, ar = one && one.w && one.h ? one.w / one.h : 0, oo = '';
+    if (solo && ar && ar <= 1.25 && ORNS.length) {
+      var on1 = ORNS[on++ % ORNS.length], sp = VORN[on1], cvs = function (s) { return '<canvas class="obd vn-or vn-or-' + s + '" data-b="' + on1 + '" data-c="r" style="aspect-ratio:' + sp.w + '/' + sp.h + '" aria-hidden="true"></canvas>'; };
+      media = '<div class="vn-orw">' + cvs('l') + '<div class="vn-ormid" style="width:min(100%,calc(78vh * ' + ar.toFixed(3) + '))">' + media + '</div>' + cvs('r') + '</div>';
+      oo = ' orn';
+    }
     var alt = kind === 'hm' && (n++ % 2) ? ' alt' : '';
     return '<article class="vn ' + kind + alt + '" id="vesti-' + Number(p.id) + '" data-lbs>'
       + '<div class="vn-t"><p class="eyebrow vn-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
       + (p.auto ? '<span class="vn-auto">' + esc(L[7]) + '</span>' : '') + '</p>'
       + head + (plain(txt) ? '<div class="vn-x' + (cm.cs ? ' cs' : '') + short + '">' + txt + '</div>' : '')
       + '</div>'   /* «Открыть в Telegram» у каждой вести убрано (Папа 15.12, 13:24) — канал: кнопка в заставке и в конце ленты */
-      + (media ? '<div class="vn-m">' + media + '</div>' : '')
+      + (media ? '<div class="vn-m' + oo + '">' + media + '</div>' : '')
       + '</article>';
   }
   /* Папа 15.12, 13:24: между вестями — наши раскрывающиеся полосы-вязи, как на других вкладках («Крумица»), и всё время разные:
      через одну — красная на светлом и золотая на зелёном. Растут при прокрутке тем же кодом сайта (window.ornAdd) */
   var BANDS = [['circles', 'r'], ['hearts', 'g'], ['byz1', 'r'], ['quatrefoil', 'g'], ['headpiece', 'r'], ['flowers', 'g'],
     ['byz2', 'r'], ['leaves', 'g'], ['vine', 'r'], ['circles', 'g'], ['quatrefoil', 'r'], ['byz1', 'g']], bn = 0;
+  /* рисунки Папы для боков (вставляет сборка из tools/vorn.json; файлы — /s/o-*.png); узнаёт их код вязи сайта через window.OBANDS */
+  var VORN = {"o-khach": {"file": "o-khach.6393172f1b.png", "w": 1100, "h": 1310, "rules": [], "mode": "tile"}, "o-cross": {"file": "o-cross.a3f10a8719.png", "w": 1100, "h": 1340, "rules": [], "mode": "tile"}, "o-chrism": {"file": "o-chrism.203f847ae7.png", "w": 1400, "h": 763, "rules": [], "mode": "tile"}, "o-quatre": {"file": "o-quatre.bb524e8eeb.png", "w": 1000, "h": 993, "rules": [], "mode": "tile"}, "o-church": {"file": "o-church.e0e54cdc30.png", "w": 1062, "h": 1473, "rules": [], "mode": "tile"}};
+  var ORNS = Object.keys(VORN).filter(function () { return !!window.OBANDS; }), on = 0;
+  if (window.OBANDS) ORNS.forEach(function (k) { if (!window.OBANDS[k]) window.OBANDS[k] = VORN[k]; });
   function band() {
     var b = BANDS[bn++ % BANDS.length];
     return '<div class="obv vn-ob' + (b[1] === 'g' ? ' obs-g' : '') + '" aria-hidden="true"><canvas class="obd ob-' + b[0] + '" data-b="' + b[0] + '" data-c="' + b[1] + '"></canvas></div>';
@@ -11009,7 +11030,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       .then(function (j) {
         var raw = (j && j.posts) || [];
         var ps = raw.filter(function (p) { return !document.getElementById('vesti-' + Number(p.id)); });
-        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; }
+        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; on = 0; }
         var had = !!feed.querySelector('.vn');
         var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) { return (had || i ? band() : '') + article(p); }).join('');
         while (tmp.firstChild) feed.appendChild(tmp.firstChild);
