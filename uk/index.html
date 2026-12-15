@@ -3283,8 +3283,11 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-more .bz .vst-sp{width:16px;height:16px;border-width:2px;margin-left:10px;vertical-align:-3px}
 
 /* весть */
-.vn{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,32px);align-items:start;padding:clamp(56px,10vh,120px) 0;border-top:1px solid var(--rule)}
-.vn:first-child{border-top:0;padding-top:0}
+.vn{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+/* между вестями — полоса-вязь во всю ширину экрана (красная на светлом / золотая на зелёном, через одну) */
+.vst .obv.vn-ob{margin:clamp(56px,9vh,112px) calc(50% - 50vw)}
+.vst .obv.vn-ob.obs-g{padding:clamp(14px,2.2vw,28px) 0}
+.vst-tg[hidden]{display:none}
 .vn-t{grid-column:1/span 5;position:sticky;top:96px;display:grid;gap:18px;min-width:0}
 .vn-m{grid-column:7/span 6;display:grid;gap:clamp(10px,1.4vw,18px);min-width:0}
 .vn.alt .vn-t{grid-column:8/span 5;grid-row:1}
@@ -3298,9 +3301,6 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vn-x.short b,.vn-x.short strong{font-weight:400;color:var(--accent)}
 .vn-x a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .vn-x blockquote{margin:.8em 0;padding:.1em 0 .1em 1em;border-left:2px solid var(--accent);font-style:italic}
-.vn-src{margin:4px 0 0;font:500 .82rem/1.3 var(--f-ui,system-ui);letter-spacing:.04em}
-.vn-src a{color:var(--fg-soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
-.vn-src a:hover{color:var(--accent);border-color:var(--accent)}
 /* без снимка — слово крупно посередине, как на «Крумице» («В начале Афонского полуострова…») */
 .vn.nm{display:block;text-align:center}
 .vn.nm .vn-t{position:static;justify-items:center;max-width:44em;margin:0 auto}
@@ -3315,7 +3315,6 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vn.solo .vn-t{display:contents}
 .vn.solo .vn-d{order:1}
 .vn.solo .vn-m{order:2;width:100%;max-width:960px;margin-top:24px}
-.vn.solo .vn-src{order:3;margin-top:20px}
 .vn.solo .vn-g.n1 .im{display:flex;justify-content:center;background:none}
 .vn.solo .vn-g.n1 .im img{width:auto;max-width:100%;max-height:80vh}
 
@@ -3352,7 +3351,8 @@ a.vst-play{text-decoration:none}
 
 /* телефон и узкий экран: текст, под ним снимки */
 @media (max-width:899px){
-  .vn{display:block;padding:clamp(48px,8vh,72px) 0}
+  .vn{display:block}
+  .vst .obv.vn-ob{margin-top:clamp(44px,7vh,64px);margin-bottom:clamp(44px,7vh,64px)}
   .vn-t{position:static;gap:14px}
   .vn-m{margin-top:24px}
   .vn-h{font-size:clamp(1.7rem,1.2rem + 3vw,2.4rem)}
@@ -3531,7 +3531,7 @@ html[data-pg="kromitsa"] .end .cont{margin-top:clamp(6px,1.4svh,20px)}
   <section class="obs obs-g" data-tone="stone" aria-hidden="true"><canvas class="obd ob-vine" data-b="vine" data-c="g"></canvas></section>
   <section class="pad vst" data-tone="stone" aria-label="Вісті Афона"><div class="wrap">
     <div class="vst-feed"></div><p class="vst-st" role="status" hidden></p>
-    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Показати ще</span><span class="bz"></span></button></p>
+    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Показати ще</span><span class="bz"></span></button><a class="btn vst-tg" href="https://t.me/vestiafona" target="_blank" rel="noopener" hidden><span class="hl">Підписатися в Telegram ↗</span></a></p>
   </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="Обитель" hidden>
@@ -5307,6 +5307,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       return imgs[n];
     }
     var items = list.map(function (cv) { return { cv: cv, st: 0, cur: -1, shown: -2, cw: 0 }; });
+    window.ornAdd = function (cv) { if (!items.some(function (it) { return it.cv === cv; })) items.push({ cv: cv, st: 0, cur: -1, shown: -2, cw: 0 }); };   /* «Вести»: полосы между вестями (15.12) */
     function tile(o, im, sp, W, H, al) {   /* al: 'l' / 'r' — плитка от левого / правого края (вязь по бокам от названия внизу страницы) */
       var s = H / sp.h, cl0 = sp.capL || 0, cr0 = sp.capR || 0, mw = sp.w - cl0 - cr0, tw = mw * s, x;
       o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
@@ -10883,7 +10884,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'Voir dans Telegram', 'Précédente', 'Suivante', 'sur', 'Fermer']
   };
   var L = LL[lang] || LL.ru;
-  var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), moreB = M.querySelector('.vst-more');
+  var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), moreB = M.querySelector('.vst-more'), tgB = M.querySelector('.vst-tg');
   var started = false, busy = false, last = 0, more = false, n = 0, want = '', tries = 0;
   window.FIDS = window.FIDS || {}; window.CAPS = window.CAPS || {};
   function tall() { return matchMedia('(max-width: 899px)').matches; }
@@ -10972,9 +10973,17 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       + '<div class="vn-t"><p class="eyebrow vn-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
       + (p.auto ? '<span class="vn-auto">' + esc(L[7]) + '</span>' : '') + '</p>'
       + head + (plain(txt) ? '<div class="vn-x' + (cm.cs ? ' cs' : '') + short + '">' + txt + '</div>' : '')
-      + '<p class="vn-src"><a href="https://t.me/' + CH + '/' + Number(p.id) + '" target="_blank" rel="noopener">' + esc(L[9]) + ' ↗</a></p></div>'
+      + '</div>'   /* «Открыть в Telegram» у каждой вести убрано (Папа 15.12, 13:24) — канал: кнопка в заставке и в конце ленты */
       + (media ? '<div class="vn-m">' + media + '</div>' : '')
       + '</article>';
+  }
+  /* Папа 15.12, 13:24: между вестями — наши раскрывающиеся полосы-вязи, как на других вкладках («Крумица»), и всё время разные:
+     через одну — красная на светлом и золотая на зелёном. Растут при прокрутке тем же кодом сайта (window.ornAdd) */
+  var BANDS = [['circles', 'r'], ['hearts', 'g'], ['byz1', 'r'], ['quatrefoil', 'g'], ['headpiece', 'r'], ['flowers', 'g'],
+    ['byz2', 'r'], ['leaves', 'g'], ['vine', 'r'], ['circles', 'g'], ['quatrefoil', 'r'], ['byz1', 'g']], bn = 0;
+  function band() {
+    var b = BANDS[bn++ % BANDS.length];
+    return '<div class="obv vn-ob' + (b[1] === 'g' ? ' obs-g' : '') + '" aria-hidden="true"><canvas class="obd ob-' + b[0] + '" data-b="' + b[0] + '" data-c="' + b[1] + '"></canvas></div>';
   }
   function setState(kind) {
     if (!state) return;
@@ -11000,13 +11009,16 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       .then(function (j) {
         var raw = (j && j.posts) || [];
         var ps = raw.filter(function (p) { return !document.getElementById('vesti-' + Number(p.id)); });
-        if (!before) { feed.innerHTML = ''; n = 0; }
-        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(article).join('');
+        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; }
+        var had = !!feed.querySelector('.vn');
+        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) { return (had || i ? band() : '') + article(p); }).join('');
         while (tmp.firstChild) feed.appendChild(tmp.firstChild);
+        if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
         if (raw.length) last = raw[raw.length - 1].id;
         more = !!(j && j.more);
         setState(feed.children.length ? '' : 'empty');
         if (moreB) moreB.hidden = !more;
+        if (tgB) tgB.hidden = more || !feed.querySelector('.vn');   /* лента кончилась — «Подписаться в Telegram» */
         /* ссылка на весть (#vesti/13) — сразу к ней; если она старше — подгрузить, пока не найдётся (не больше 5 раз) */
         if (!before) { var h = (location.hash || '').split('/')[1]; want = h && /^\d+$/.test(h) ? h : ''; tries = 0; }
         if (want) {
