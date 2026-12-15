@@ -3271,53 +3271,149 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .fxw .done .btn{color:#10301F;border-color:#146C43}
 
 </style>
-<style id="vst-css">/* «Вести Афона» (Папа 14.12) */
+<style id="vst-css">/* «Вести Афона» (Папа 14.12). 15.12: во весь экран; на компьютере — карусель влево-вправо (мышью можно тянуть),
+   на телефоне — как Shorts/TikTok: одна весть на весь экран, листаются вверх-вниз. Фон — размытый снимок текущей вести. */
 .vst-w{max-width:1320px}
-.vst-lead{max-width:44em}
-.vst-lead{margin:.4em 0 1.2em}
-.vst-sub{margin:0 0 clamp(28px,5vw,48px)}
-.vst-st{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8em;padding:48px 0;color:#3a4a44;font:500 1rem/1.4 var(--f-ui,system-ui);text-align:center}
+.vst-lead{max-width:44em;margin:.4em 0 1.2em}
+.vst-sub{margin:0 0 clamp(18px,3vw,30px)}
+.vst-st{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8em;padding:48px 0;color:rgba(244,239,228,.9);font:500 1rem/1.4 var(--f-ui,system-ui);text-align:center}
 .vst-sp{width:22px;height:22px;border:2.5px solid #1C6650;border-right-color:transparent;border-radius:50%;animation:bzSpin .75s linear infinite;flex:none}
-.vst-feed{display:flex;align-items:flex-start;gap:clamp(22px,2.6vw,34px)}
-.vst-col{flex:1 1 0;min-width:0;display:grid;align-content:start;gap:clamp(22px,4vw,36px)}
-.vst-feed:not(.mc){max-width:760px}
-.vst-c{background:#FBFAF6;border:1px solid rgba(22,33,29,.12);border-radius:14px;padding:clamp(16px,3vw,26px);box-shadow:0 6px 24px rgba(22,33,29,.06);scroll-margin-top:90px}
+.vst-st .vst-sp{border-color:#E1BE6E;border-right-color:transparent}
+
+/* фон: два слоя, плавная смена; закреплён на экране */
+.vst{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;background:transparent}
+.vst-bg{position:fixed;inset:0;z-index:-1;background:#16211D;pointer-events:none;overflow:hidden}
+.vst-bg i{position:absolute;inset:-80px;background:center/cover no-repeat;filter:blur(36px) saturate(1.15);transform:scale(1.1);opacity:0;transition:opacity 1s ease;will-change:opacity}
+.vst-bg i.on{opacity:1}
+.vst-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,17,.66) 0,rgba(12,20,17,.42) 38%,rgba(12,20,17,.56) 75%,rgba(12,20,17,.8))}
+/* на тёмном размытом фоне — светлые буквы (светлая тема сайта задаёт тёмные: перебиваем переменные) */
+.pad.vst[data-tone]{--fg:#F4EFE4;--fg-soft:rgba(244,239,228,.82);--rule:rgba(244,239,228,.25);--accent:#E9CF8E;color:var(--fg)}
+.vst .eyebrow,.vst .ptl,.vst .lead{text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.vst .vst-intro .eyebrow{color:#E9CF8E}
+.vst .vst-intro .ptl{color:#F4EFE4}
+.vst .vst-intro .lead{color:rgba(244,239,228,.84)}
+.vst .vst-sub .btn{color:#F4EFE4;border-color:rgba(244,239,228,.6);background:rgba(0,0,0,.12)}
+.vst .vst-sub .btn span{color:#F4EFE4}
+
+/* весть */
+.vst-c{box-sizing:border-box;min-width:0}
 .vst-d{display:flex;align-items:center;flex-wrap:wrap;gap:.5em .9em;margin:0 0 12px;font:600 .78rem/1.3 var(--f-ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#1C6650}
 .vst-auto{font-weight:500;letter-spacing:.02em;text-transform:none;color:#6b5a2e;background:#F3EBD6;border-radius:999px;padding:3px 10px}
-.vst-g{display:grid;gap:4px;border-radius:10px;overflow:hidden;margin:0 0 14px;grid-template-columns:1fr 1fr}
+.vst-m{display:flex;flex-direction:column;gap:4px;min-height:0}
+.vst-g{display:grid;gap:4px;border-radius:10px;overflow:hidden;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;min-height:0}
 .vst-g.n1{grid-template-columns:1fr}
 .vst-g.n3 .vst-ph:first-child{grid-column:1 / -1}
 .vst-g.n5{grid-template-columns:repeat(3,1fr)}
-.vst-ph{display:block;padding:0;border:0;background:#e9e5dc;cursor:zoom-in;aspect-ratio:1/1;overflow:hidden}
-.vst-g.n1 .vst-ph{aspect-ratio:auto;max-height:78vh}
-.vst-g.n3 .vst-ph:first-child{aspect-ratio:16/9}
+.vst-ph{display:block;padding:0;border:0;background:#0e1512;cursor:zoom-in;overflow:hidden;min-height:0}
 .vst-ph img{display:block;width:100%;height:100%;object-fit:cover}
-.vst-g.n1 .vst-ph img{height:auto;max-height:78vh;object-fit:contain;background:#e9e5dc}
-.vst-v{position:relative;margin:0 auto 14px;border-radius:10px;overflow:hidden;background:#16211D;max-height:80vh}
-.vst-v > img{display:block;width:100%;height:100%;object-fit:cover;opacity:.85}
-.vst-v.on{background:transparent}
+.vst-g.n1 .vst-ph img{object-fit:contain}
+.vst-v{position:relative;border-radius:10px;overflow:hidden;background:#0e1512;min-height:0}
+.vst-v > img{display:block;width:100%;height:100%;object-fit:contain;opacity:.9}
+.vst-v.on{background:#000}
 .vst-v iframe,.vst-v video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000}
 .vst-v video{object-fit:contain}
 a.vst-play{text-decoration:none}
+.vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(0,0,0,.18);color:#fff;font:600 .95rem/1.2 var(--f-ui,system-ui);cursor:pointer}
+.vst-play:hover,.vst-play:focus-visible{background:rgba(0,0,0,.32)}
 .vst-play .vst-sp{position:absolute;width:64px;height:64px;border-width:3px;border-color:#fff;border-right-color:transparent;top:50%;left:50%;margin:-32px 0 0 -32px;box-sizing:border-box}
 .vst-play.busy{cursor:progress}
 .vst-play.busy .vst-pi{opacity:.35}
-.vst-play .vst-pl{position:relative;top:auto}
-.vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:rgba(0,0,0,.18);color:#fff;font:600 .95rem/1.2 var(--f-ui,system-ui);cursor:pointer}
-.vst-play:hover,.vst-play:focus-visible{background:rgba(0,0,0,.32)}
+.vst-play .vst-pl{position:relative;top:auto;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .vst-pi{width:64px;height:64px;border-radius:50%;background:rgba(251,250,246,.94);position:relative}
 .vst-pi::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #1C6650}
-.vst-t{font-size:1.06rem;line-height:1.6;color:#16211D;overflow-wrap:anywhere}
+.vst-t{font-size:1.06rem;line-height:1.6;color:#16211D;overflow-wrap:anywhere;min-height:0}
+/* церковнославянский — шрифт Ponomar (титла, выносные буквы); он мельче — чуть крупнее кегль */
+.vst-t.cs,.vst-t .cs{font-family:Ponomar,Literata,Georgia,serif;font-size:1.22em;line-height:1.5}
+.vst-t.cs .cs{font-size:1em}
 .vst-t a{color:#1C6650;text-decoration:underline;text-underline-offset:2px}
 .vst-t blockquote{margin:.6em 0;padding:.2em 0 .2em 1em;border-left:3px solid #C9B27A;color:#3a4a44}
-.vst-t.cl{max-height:14.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.vst-t.cl.open{max-height:none;-webkit-mask-image:none;mask-image:none}
-.vst-rm{margin:8px 0 0;padding:6px 0;border:0;background:none;color:#1C6650;font:600 .95rem/1.3 var(--f-ui,system-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vst-rm{display:none;align-self:flex-start;margin:6px 0 0;padding:6px 0;border:0;background:none;color:#1C6650;font:600 .95rem/1.3 var(--f-ui,system-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .vst-src{margin:12px 0 0;font:500 .85rem/1.3 var(--f-ui,system-ui)}
 .vst-src a{color:#5b6b65;text-decoration:none}
 .vst-src a:hover{color:#1C6650;text-decoration:underline}
-.vst-more-w{text-align:center;margin:clamp(24px,4vw,40px) 0 0}
-@media (max-width:560px){.vst-g.n5{grid-template-columns:1fr 1fr}.vst-c{border-radius:12px}}
+.vst-c.vst-ld{display:flex;align-items:center;justify-content:center;background:rgba(251,250,246,.14);border:1px solid rgba(255,255,255,.2);box-shadow:none}
+.vst-c.vst-ld .vst-sp{border-color:#fff;border-right-color:transparent}
+.vst-cnt{margin:0;text-align:center;color:rgba(244,239,228,.85);font:600 .9rem/1.3 var(--f-ui,system-ui);letter-spacing:.08em;min-height:1.3em}
+
+/* ---------- компьютер: карусель влево-вправо, весть — большая карточка: снимок слева, текст справа ---------- */
+@media (min-width:900px){
+  .vst{padding-top:calc(var(--vst-hh,98px) + clamp(10px,2vh,24px))!important;padding-bottom:20px}
+  /* заголовок — компактно, чтобы весть целиком помещалась на экране */
+  .vst-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+  .vst-intro .eyebrow{grid-column:1 / -1;margin:0}
+  .vst-intro .ptl{grid-column:1;font-size:clamp(2rem,1.1rem + 2.2vw,3.3rem);margin:4px 0 4px}
+  .vst-intro .vst-lead{grid-column:1;margin:0 0 14px;font-size:1rem;max-width:none}
+  .vst-intro .vst-sub{grid-column:2;grid-row:2 / 4;align-self:center;margin:0 0 14px}
+  .vst-car{--cw:min(1180px,78vw);--ch:max(440px,calc(100vh - 300px));position:relative;margin:0 calc(50% - 50vw)}
+  .vst-feed{display:flex;align-items:flex-start;gap:clamp(14px,2vw,28px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px calc((100vw - var(--cw)) / 2) 12px;outline:none}
+  .vst-feed::-webkit-scrollbar{display:none}
+  .vst-feed.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+  .vst-feed.drag *{pointer-events:none}
+  .vst-feed:focus-visible .vst-c.cur{outline:3px solid #E1BE6E;outline-offset:4px}
+  .vst-c{flex:0 0 var(--cw);height:var(--ch);scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:clamp(18px,2.2vw,30px);background:#FBFAF6;border:1px solid rgba(22,33,29,.12);border-radius:16px;padding:clamp(14px,1.5vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:.45;transform:scale(.94);transition:opacity .35s ease,transform .35s ease;cursor:pointer}
+  .vst-c.cur{opacity:1;transform:none;cursor:auto}
+  .vst-c > .vst-m{grid-column:1;grid-row:1 / -1;height:100%}
+  .vst-m > .vst-g,.vst-m > .vst-v{flex:1 1 0;aspect-ratio:auto!important;max-height:none}
+  .vst-c > .vst-d{grid-column:2;grid-row:1}
+  .vst-c > .vst-t{grid-column:2;grid-row:2;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+  .vst-c > .vst-rm{grid-column:2;grid-row:3}
+  .vst-c > .vst-src{grid-column:2;grid-row:4}
+  .vst-c.nm{grid-template-columns:1fr}
+  .vst-c.nm > *{grid-column:1}
+  .vst-c.nm > .vst-t{width:100%;max-width:44em;justify-self:center;align-self:center;max-height:100%;font-size:1.3rem;text-align:center}
+  .vst-c.nm > .vst-d,.vst-c.nm > .vst-src{justify-self:center}
+  .vst-c.vst-ld{flex:0 0 260px}
+  /* стрелки — под вестью, по бокам от счётчика (по краям экрана — свои стрелки сайта, листают разделы) */
+  .vst-nav{position:absolute;top:100%;z-index:2;width:44px;height:44px;margin-top:2px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,28,24,.55);color:#fff;font:400 30px/1 var(--f-ui,system-ui);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,opacity .2s}
+  .vst-nav:hover{background:rgba(28,102,80,.9)}
+  .vst-nav:disabled{opacity:0;pointer-events:none}
+  .vst-nav.prev{left:calc(50% - 128px)}
+  .vst-nav.next{right:calc(50% - 128px)}
+  .vst-cnt{line-height:48px;min-height:48px}
+}
+
+/* ---------- телефон: одна весть на весь экран, листаются вверх-вниз (страница «защёлкивается» на каждой) ---------- */
+@media (max-width:899px){
+  .vst{padding-bottom:0!important}
+  .vst-car{margin:0 calc(50% - 50vw)}
+  .vst-nav,.vst-cnt{display:none}
+  .vst-feed{display:block}
+  /* весть — ровно на весь экран; шапка сайта при листании вниз уходит, при листании вверх выезжает поверх снимка.
+     Подпись, текст и ссылка — внизу, как в Shorts: под выехавшей шапкой их не прячет */
+  .vst-c{height:100vh;height:100svh;display:flex;flex-direction:column;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 14px);color:#F4EFE4;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+  .vst-c > .vst-m{order:0}
+  .vst-c > .vst-d{order:1}
+  .vst-c > .vst-t{order:2}
+  .vst-c > .vst-rm{order:3}
+  .vst-c > .vst-src{order:4}
+  .vst-c.nm{padding-top:76px}
+  .vst-c + .vst-c{border-top:1px solid rgba(255,255,255,.1)}
+  .vst-c > .vst-m{flex:1 1 0;margin:0 -16px 12px}
+  .vst-c.hm > .vst-d{margin-top:0}
+  .vst-m > .vst-g,.vst-m > .vst-v{flex:1 1 0;aspect-ratio:auto!important;max-height:none;border-radius:0}
+  .vst-c.hm > .vst-t{flex:0 1 auto;max-height:30%}
+  .vst-c.nm > .vst-t{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;font-size:1.12rem}
+  .vst-c > .vst-t{overflow:hidden;color:#F4EFE4}
+  .vst-c.ov > .vst-t{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+  .vst-c.nm.ov > .vst-t{justify-content:flex-start}
+  .vst-c.ov > .vst-rm{display:inline-block}
+  .vst-c .vst-d{color:#E1BE6E;margin-bottom:10px}
+  .vst-c .vst-t a,.vst-c .vst-rm{color:#E9CF8E}
+  .vst-c .vst-t blockquote{color:rgba(244,239,228,.85)}
+  .vst-c .vst-src{margin-top:8px}
+  .vst-c .vst-src a{color:rgba(244,239,228,.7)}
+  .vst-c.vst-ld{height:38svh;padding:0;scroll-snap-align:none;background:transparent;border:0}
+  html.vst-snap{scroll-snap-type:y mandatory}
+  html.vst-snap .vst-h0,html.vst-snap #end{scroll-snap-align:start}   /* верх страницы (шапка и заголовок) и подвал — тоже остановки */
+}
+@media (max-width:560px){.vst-g.n5{grid-template-columns:1fr 1fr}}
+
+/* весь текст вести поверх (телефон, «Читать дальше») */
+.vst-rd{position:fixed;inset:0;z-index:3000;background:#FBFAF6;color:#16211D;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 64px) 20px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.vst-rd .vst-t{font-size:1.1rem}
+.vst-rd-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#1C6650;color:#fff;font:400 26px/1 var(--f-ui,system-ui);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+html.vst-rdo,html.vst-rdo body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.vst-bg i,.vst-c{transition:none}}
 </style><style>.kg-w{display:inline-block;position:relative;line-height:0;vertical-align:top}
 .kg-lg{position:absolute;left:12%;top:0;width:76%;height:57%;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
@@ -3478,13 +3574,13 @@ html[data-pg="kromitsa"] .end .cont{margin-top:clamp(6px,1.4svh,20px)}
 </main>
 <main class="pg" data-pg="vesti" data-title="Nachrichten vom Athos" data-api="https://script.google.com/macros/s/AKfycbwndp7VHHqVOCEn8ykkuDAhe1PmcvDJuIQ9IupyAxJ4yT1HkIzTQyDt6-Q7pBghPMk/exec" hidden>
   <section class="hero vst-h0" aria-hidden="true" style="height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden"></section>
-  <section class="pad vst" data-tone="parch" aria-label="Nachrichten vom Athos" style="padding-top:clamp(120px,18vh,200px)"><div class="wrap vst-w">
-    <p class="eyebrow">Aus dem Leben des Klosters</p>
+  <section class="pad vst" data-tone="night" aria-label="Nachrichten vom Athos" style="padding-top:clamp(120px,18vh,200px)"><div class="vst-bg" aria-hidden="true"><i></i><i></i></div><div class="wrap vst-w">
+    <div class="vst-intro"><p class="eyebrow">Aus dem Leben des Klosters</p>
     <h1 class="ptl" tabindex="-1">Nachrichten vom Athos</h1>
     <p class="lead vst-lead">Nachrichten aus dem Russischen Kloster des heiligen Panteleimon auf dem Berg Athos — aus unserem Telegram-Kanal.</p>
-    <p class="vst-sub"><a class="btn" href="https://t.me/vestiafona" target="_blank" rel="noopener"><span>Auf Telegram folgen ↗</span></a></p>
-    <div class="vst-feed" aria-live="polite"></div><p class="vst-st" role="status" hidden></p>
-    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Mehr anzeigen</span><span class="bz"></span></button></p>
+    <p class="vst-sub"><a class="btn" href="https://t.me/vestiafona" target="_blank" rel="noopener"><span>Auf Telegram folgen ↗</span></a></p></div>
+    <div class="vst-car" hidden><button type="button" class="vst-nav prev" disabled>‹</button><div class="vst-feed" tabindex="0" aria-roledescription="carousel" aria-label="Nachrichten vom Athos"></div><button type="button" class="vst-nav next" disabled>›</button></div>
+    <p class="vst-cnt" aria-live="polite"></p><p class="vst-st" role="status" hidden></p>
   </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="Kloster" hidden>
@@ -10816,6 +10912,8 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
 
 </script>
 <script id="vst-js">/* «Вести Афона» (Папа 14.12.2026): лента новостей из Telegram-канала @vestiafona.
+   Папа 15.12, 09:06: вести — каруселью, самый новый первым; фон страницы — размытый снимок текущей вести, меняется при листании.
+   09:13: во весь экран; на компьютере — влево-вправо (мышью можно тянуть), на телефоне — как Shorts/TikTok: одна весть на экран, вверх-вниз.
    Посты забирает наш сервер «Вести Афона» (Google), он же переводит их на 7 языков — на сайте с пометкой «Автоматический перевод».
    Снимки — с Google Диска (открываются в общем просмотре сайта), видео — с нашего Google Диска прямо на сайте (до 20 МБ), большее — ссылка на пост в Telegram. */
 (function () {
@@ -10823,18 +10921,21 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   var API = M.getAttribute('data-api') || '', CH = 'vestiafona';
   var lang = (document.documentElement.lang || 'ru').slice(0, 2);
   var LL = {
-    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок', 'Смотреть в Telegram'],
-    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία', 'Δείτε στο Telegram'],
-    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo', 'Watch in Telegram'],
-    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок', 'Дивитися в Telegram'],
-    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија', 'Гледајте у Telegram-у'],
-    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie', 'Vizionează în Telegram'],
-    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto', 'In Telegram ansehen'],
-    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'Voir dans Telegram']
+    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок', 'Смотреть в Telegram', 'Предыдущая весть', 'Следующая весть', 'из', 'Закрыть'],
+    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία', 'Δείτε στο Telegram', 'Προηγούμενο', 'Επόμενο', 'από', 'Κλείσιμο'],
+    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo', 'Watch in Telegram', 'Previous', 'Next', 'of', 'Close'],
+    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок', 'Дивитися в Telegram', 'Попередня вість', 'Наступна вість', 'з', 'Закрити'],
+    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија', 'Гледајте у Telegram-у', 'Претходна', 'Следећа', 'од', 'Затвори'],
+    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie', 'Vizionează în Telegram', 'Anterioara', 'Următoarea', 'din', 'Închide'],
+    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto', 'In Telegram ansehen', 'Vorherige', 'Nächste', 'von', 'Schließen'],
+    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'Voir dans Telegram', 'Précédente', 'Suivante', 'sur', 'Fermer']
   };
   var L = LL[lang] || LL.ru;
-  var feed = M.querySelector('.vst-feed'), moreB = M.querySelector('.vst-more'), state = M.querySelector('.vst-st');
-  var started = false, busy = false, last = 0;
+  var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), sec = M.querySelector('.vst');
+  var prevB = M.querySelector('.vst-nav.prev'), nextB = M.querySelector('.vst-nav.next'), cnt = M.querySelector('.vst-cnt');
+  var bgs = M.querySelectorAll('.vst-bg i'), FALLBACK = '/s/p-sunset-800.de467e66c6.webp';
+  var started = false, busy = false, last = 0, more = false;
+  if (prevB) prevB.setAttribute('aria-label', L[12]); if (nextB) nextB.setAttribute('aria-label', L[13]);
   window.FIDS = window.FIDS || {}; window.CAPS = window.CAPS || {};
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -10860,6 +10961,30 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     })(x);
     return x.innerHTML;
   }
+  /* церковнославянский текст (титла, выносные буквы) — шрифтом Ponomar: в обычных шрифтах этих знаков нет, вместо них квадратики (Папа 14.12) */
+  var CSRE = /[\u0460-\u0489\u2DE0-\u2DFF\uA640-\uA69F]/, csP = null;
+  function csFont() {
+    if (csP) return csP;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Ponomar&display=swap';
+    csP = new Promise(function (res) {
+      var done = false, fin = function () { if (!done) { done = true; res(); } };
+      setTimeout(fin, 3000);   /* шрифт не пришёл за 3 с — показываем как есть */
+      l.onload = function () { if (document.fonts && document.fonts.load) document.fonts.load('20px Ponomar', 'Бж҃е нбⷭ҇ный ѿ ѧ ꙋ').then(fin, fin); else fin(); };
+      l.onerror = fin;
+    });
+    document.head.appendChild(l);
+    return csP;
+  }
+  /* строки с церковнославянскими знаками — в <span class="cs">; если почти весь текст такой — весь блок */
+  function csMark(html) {
+    if (!CSRE.test(html)) return { h: html, cs: false };
+    var x = document.createElement('div'); x.innerHTML = html;
+    var tw = document.createTreeWalker(x, NodeFilter.SHOW_TEXT), list = [], n, all = 0, csn = 0;
+    while ((n = tw.nextNode())) { var t = n.nodeValue.replace(/\s+/g, ''); all += t.length; if (CSRE.test(n.nodeValue)) { list.push(n); csn += t.length; } }
+    if (csn >= all * 0.6) return { h: html, cs: true };
+    list.forEach(function (t) { var s = document.createElement('span'); s.className = 'cs'; t.parentNode.insertBefore(s, t); s.appendChild(t); });
+    return { h: x.innerHTML, cs: false };
+  }
   function card(p) {
     var cap = plain(p.html).slice(0, 140), ph = p.photos || [], vd = p.videos || [], n = ph.length;
     var g = '';
@@ -10884,13 +11009,15 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
         : '<a class="vst-play" href="https://t.me/' + CH + '/' + Number(x.m) + '" target="_blank" rel="noopener">' + inner + '</a>';
       return '<div class="vst-v" style="aspect-ratio:' + Math.max(0.56, Math.min(ar, 1.9)).toFixed(3) + '">' + img + btn + '</div>';
     }).join('');
-    var txt = clean(p.html), long = plain(p.html).length > 700;
-    return '<article class="vst-c" id="vesti-' + Number(p.id) + '" data-lbs>'
+    var cm = csMark(clean(p.html)), txt = cm.h, media = g + v;
+    /* фон страницы для этой вести — её первый снимок или обложка видео (маленький, всё равно размыт); без снимка — вечер над морем */
+    var v0 = vd[0], bg = n ? lh(ph[0].d, 240) : v0 && (v0.f || v0.p) ? lh(v0.f || v0.p, 240) : FALLBACK;
+    var bg2 = v0 && v0.f && v0.p ? lh(v0.p, 240) : '';
+    return '<article class="vst-c ' + (media ? 'hm' : 'nm') + '" id="vesti-' + Number(p.id) + '" data-lbs data-bg="' + esc(bg) + '"' + (bg2 ? ' data-bg2="' + esc(bg2) + '"' : '') + '>'
       + '<p class="vst-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
       + (p.auto ? '<span class="vst-auto">' + esc(L[7]) + '</span>' : '') + '</p>'
-      + g + v
-      + (txt ? '<div class="vst-t' + (long ? ' cl' : '') + '">' + txt + '</div>' : '')
-      + (long ? '<button type="button" class="vst-rm" aria-expanded="false">' + esc(L[5]) + '</button>' : '')
+      + (media ? '<div class="vst-m">' + media + '</div>' : '')
+      + (txt ? '<div class="vst-t' + (cm.cs ? ' cs' : '') + '">' + txt + '</div><button type="button" class="vst-rm">' + esc(L[5]) + '</button>' : '')
       + '<p class="vst-src"><a href="https://t.me/' + CH + '/' + Number(p.id) + '" target="_blank" rel="noopener">' + esc(L[9]) + ' ↗</a></p>'
       + '</article>';
   }
@@ -10907,46 +11034,186 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     if (busy || !API) { if (!API) setState('err'); return; }
     busy = true; btnBusy(btn, true);
     if (!before && !cards.length) setState('load');
+    if (before) feed.insertAdjacentHTML('beforeend', '<div class="vst-c vst-ld" aria-hidden="true"><span class="vst-sp"></span></div>');
     fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + '&n=10' + (before ? '&before=' + before : ''), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
         var ps = (j && j.posts) || [];
+        /* сначала шрифт для церковнославянского — чтобы карточки не прыгали, когда он придёт */
+        return (ps.some(function (p) { return CSRE.test(p.html || ''); }) ? csFont() : Promise.resolve()).then(function () { return j; });
+      })
+      .then(function (j) {
+        var ps = ((j && j.posts) || []).filter(function (p) { return before ? !document.getElementById('vesti-' + Number(p.id)) : true; });
         var tmp = document.createElement('div'); tmp.innerHTML = ps.map(card).join('');
         var add = Array.prototype.slice.call(tmp.children);
-        if (!before) cards = [];
-        cards = cards.concat(add); place(add, !before);
-        if (ps.length) last = ps[ps.length - 1].id;
-        moreB.hidden = !(j && j.more);
+        if (!before) { cards = []; feed.innerHTML = ''; cur = -1; }
+        add.forEach(function (el) { feed.appendChild(el); });
+        cards = cards.concat(add);
+        var raw = (j && j.posts) || []; if (raw.length) last = raw[raw.length - 1].id;
+        more = !!(j && j.more);
         setState(cards.length ? '' : 'empty');
-        var h = (location.hash || '').split('/')[1];
-        if (h && /^\d+$/.test(h) && !before) { var t = document.getElementById('vesti-' + h); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 300); }
+        car.hidden = !cards.length;
+        measure(); snap(); fit();
+        if (!before) {
+          /* ссылка на весть (#vesti/13) — сразу к ней */
+          var h = (location.hash || '').split('/')[1], t = h && /^\d+$/.test(h) && document.getElementById('vesti-' + h);
+          if (t) to(t, false);
+        }
+        sync(true);
       })
       .catch(function () { if (!cards.length) setState('err'); })
-      .then(function () { busy = false; btnBusy(btn, false); });
+      .then(function () { busy = false; btnBusy(btn, false); var ld = feed.querySelector('.vst-ld'); if (ld) ld.remove(); sync(); });
   }
-  /* Папа 14.12, 23:33: на компьютере шире — вести в две колонки (на очень широком экране — в три), каждая следующая — в ту колонку, что короче */
-  var cards = [], cols = null, ncol = 0;
-  function wantCols() { var w = feed.parentNode.clientWidth; return w >= 1500 ? 3 : w >= 900 ? 2 : 1; }   // ширина страницы, не ленты
-  function build() {
-    ncol = wantCols(); feed.innerHTML = ''; cols = []; feed.classList.toggle('mc', ncol > 1);
-    for (var i = 0; i < ncol; i++) { var c = document.createElement('div'); c.className = 'vst-col'; feed.appendChild(c); cols.push(c); }
+  /* Папа 15.12. Компьютер (шире 900): карусель влево-вправо — прокрутка ленты с «защёлкой», стрелки, клавиши ← →, мышью потянуть.
+     Телефон: как Shorts/TikTok — вести одна под другой, каждая на весь экран; страница «защёлкивается» на каждой (вверх-вниз).
+     Текущая весть: на компьютере — ближе к середине ленты, на телефоне — та, что под шапкой. */
+  var cards = [], cur = -1, car = M.querySelector('.vst-car'), bgOn = 0, bgUrl = '', rafS = 0;
+  var TALL = matchMedia('(max-width: 899px)'), bar = document.getElementById('bar'), hh = 64;
+  function tall() { return TALL.matches; }
+  function measure() {
+    var r = bar && bar.getBoundingClientRect(); hh = r && r.bottom > 0 && r.bottom < 200 ? Math.round(r.bottom) : 64;
+    M.style.setProperty('--vst-hh', hh + 'px');
+    /* компьютер: высота вести — сколько остаётся на экране под заголовком (минус счётчик), чтобы она была видна целиком */
+    if (!tall() && car && !M.hidden) {
+      var top = car.getBoundingClientRect().top + scrollY;
+      car.style.setProperty('--ch', Math.round(Math.max(400, Math.min(840, innerHeight - top - 70))) + 'px');
+    }
   }
-  function put(el) { var b = cols[0]; for (var i = 1; i < cols.length; i++) if (cols[i].offsetHeight < b.offsetHeight - 2) b = cols[i]; b.appendChild(el); }
-  function place(list, reset) {
-    if (reset || !cols || wantCols() !== ncol) { build(); list = cards; }
-    list.forEach(put);
+  function snap() { document.documentElement.classList.toggle('vst-snap', !M.hidden && tall() && cards.length > 0 && !document.documentElement.classList.contains('vst-rdo')); }
+  function center() {
+    var best = 0, bd = 1e9, i, c, d;
+    if (tall()) {
+      for (i = 0; i < cards.length; i++) { d = Math.abs(cards[i].getBoundingClientRect().top); if (d < bd) { bd = d; best = i; } }
+      return best;
+    }
+    var mid = feed.scrollLeft + feed.clientWidth / 2;
+    for (i = 0; i < cards.length; i++) { c = cards[i]; d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }
+    return best;
+  }
+  function setBg(url, alt) {
+    if (!bgs.length || !url || url === bgUrl) return; bgUrl = url;
+    var im = new Image(); im.referrerPolicy = 'no-referrer';
+    im.onload = function () {
+      if (bgUrl !== url) return;
+      var nx = bgs[1 - bgOn]; nx.style.backgroundImage = 'url("' + url + '")';
+      nx.classList.add('on'); bgs[bgOn].classList.remove('on'); bgOn = 1 - bgOn;
+    };
+    im.onerror = function () { if (bgUrl !== url) return; if (alt) { bgUrl = ''; setBg(alt); } else if (url !== FALLBACK) { bgUrl = ''; setBg(FALLBACK); } };
+    im.src = url;
+  }
+  /* телефон: текст, что не помещается под снимком, — с затуханием и «Читать дальше» */
+  function fit() {
+    cards.forEach(function (c) {
+      var t = c.querySelector('.vst-t'); if (!t) return;
+      c.classList.toggle('ov', tall() && t.scrollHeight > t.clientHeight + 4);
+    });
+  }
+  function sync(force) {
+    if (!cards.length) { if (cnt) cnt.textContent = ''; return; }
+    var i = center();
+    if (prevB) prevB.disabled = feed.scrollLeft < 4;
+    if (nextB) nextB.disabled = i >= cards.length - 1 && !more;
+    if (i === cur && !force) return;
+    if (cur >= 0 && cards[cur] && cur !== i) {
+      cards[cur].classList.remove('cur');
+      var vv = cards[cur].querySelector('video'); if (vv && !vv.paused) vv.pause();   /* пролистали — видео замолкает */
+    }
+    cur = i; cards[i].classList.add('cur');
+    if (cnt) cnt.textContent = (i + 1) + ' ' + L[14] + ' ' + cards.length + (more ? '+' : '');
+    setBg(cards[i].getAttribute('data-bg'), cards[i].getAttribute('data-bg2'));
+    if (more && !busy && i >= cards.length - 3) load(last);   /* к концу — подгружаем более старые */
+  }
+  function onScroll() { if (!rafS) rafS = requestAnimationFrame(function () { rafS = 0; sync(); }); }
+  feed.addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('scroll', function () { if (tall() && !M.hidden) onScroll(); }, { passive: true });
+  function to(c, smooth) {
+    var b = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+    if (tall()) scrollTo({ top: c.getBoundingClientRect().top + scrollY, behavior: b });
+    else feed.scrollTo({ left: c.offsetLeft - (feed.clientWidth - c.offsetWidth) / 2, behavior: b });
+  }
+  function go(d) { var c = cards[Math.max(0, Math.min(cards.length - 1, center() + d))]; if (c) to(c, true); }
+  if (prevB) prevB.addEventListener('click', function () { go(-1); });
+  if (nextB) nextB.addEventListener('click', function () { go(1); });
+  feed.addEventListener('keydown', function (e) {
+    if (e.target !== feed || tall()) return;
+    /* стрелки листают вести, а не разделы сайта */
+    if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); go(-1); }
+  });
+  /* мышью: потянуть ленту; после перетаскивания щелчок не открывает снимок */
+  var drag = null, moved = false;
+  feed.addEventListener('pointerdown', function (e) {
+    if (tall() || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,video,iframe,button.vst-play,.vst-rm')) return;
+    drag = { x: e.clientX, l: feed.scrollLeft, id: e.pointerId, i: center(), dx: 0 }; moved = false;
+  });
+  addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) > 6) { moved = true; feed.classList.add('drag'); try { feed.setPointerCapture(drag.id); } catch (er) {} }
+    if (moved) { drag.dx = dx; feed.scrollLeft = drag.l - dx; e.preventDefault(); }
+  });
+  function endDrag() {
+    if (!drag) return; var was = moved, d = drag; drag = null; feed.classList.remove('drag');
+    /* потянули хотя бы на 80 точек — следующая (или предыдущая) весть, как у картинок */
+    if (was) { var k = d.dx < -80 ? d.i + 1 : d.dx > 80 ? d.i - 1 : d.i, c = cards[Math.max(0, Math.min(cards.length - 1, k))]; if (c) to(c, true); }
+  }
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  feed.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  /* компьютер: щелчок по соседней (полупрозрачной) вести — листаем к ней */
+  feed.addEventListener('click', function (e) {
+    if (tall()) return;
+    var c = e.target.closest('.vst-c'); if (!c || c.classList.contains('cur') || c.classList.contains('vst-ld')) return;
+    e.preventDefault(); e.stopPropagation(); go(cards.indexOf(c) - center());
+  }, true);
+  /* телефон: пальцем вверх-вниз — всегда ровно на одну весть, даже если провели медленно и недалеко (как в Shorts) */
+  var tch = null, tchT = 0;
+  document.addEventListener('touchstart', function (e) {
+    tch = null;
+    if (!tall() || M.hidden || rd || e.touches.length !== 1 || !cards.length) return;
+    var lbx = document.getElementById('lb'); if (lbx && lbx.classList.contains('on')) return;
+    var i = center(), c = cards[i], top = c && c.getBoundingClientRect().top;
+    if (top > 4 && i === 0) i = -1;   /* ещё заголовок: вверх — к первой вести */
+    else if (!c || Math.abs(top) > 4) return;   /* только когда весть стоит ровно */
+    tch = { x: e.touches[0].clientX, y: e.touches[0].clientY, i: i };
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!tch) return; var t = e.changedTouches[0], dx = t.clientX - tch.x, dy = t.clientY - tch.y, i = tch.i; tch = null;
+    if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    var k = dy < 0 ? i + 1 : i - 1;
+    if (k < 0 || k >= cards.length) return;   /* выше первой — к заголовку, ниже последней — дальше по странице: как браузер решит */
+    /* защёлку браузера на миг снимаем, иначе она тянет назад, если провели медленно */
+    var H = document.documentElement; H.classList.remove('vst-snap'); to(cards[k], true);
+    clearTimeout(tchT); tchT = setTimeout(snap, 650);
+  }, { passive: true });
+  /* телефон: «Читать дальше» — весь текст поверх, на весь экран */
+  var rd = null;
+  function readOpen(c) {
+    var t = c.querySelector('.vst-t'), d = c.querySelector('.vst-d'), s = c.querySelector('.vst-src'); if (!t) return;
+    rd = document.createElement('div'); rd.className = 'vst-rd'; rd.setAttribute('role', 'dialog'); rd.setAttribute('aria-modal', 'true');
+    rd.innerHTML = '<button type="button" class="vst-rd-x" aria-label="' + esc(L[15]) + '">✕</button>' + (d ? d.outerHTML : '') + t.outerHTML + (s ? s.outerHTML : '');
+    document.documentElement.classList.add('vst-rdo'); snap(); document.body.appendChild(rd);
+    rd.querySelector('.vst-rd-x').focus({ preventScroll: true });
+  }
+  function readClose() {
+    if (!rd) return; rd.remove(); rd = null; document.documentElement.classList.remove('vst-rdo'); snap();
+    if (cards[cur]) { var b = cards[cur].querySelector('.vst-rm'); if (b) b.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) { if (rd && e.target.closest('.vst-rd-x')) readClose(); });
+  addEventListener('keydown', function (e) { if (rd && e.key === 'Escape') { e.stopPropagation(); readClose(); } }, true);
+  function relayout() {
+    measure(); snap(); fit();
+    if (!M.hidden && cards[cur]) { to(cards[cur], false); sync(true); }
   }
   var rzT = 0;
-  addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(function () { if (cols && !M.hidden && cards.length && wantCols() !== ncol) place([], true); }, 150); });
-  function maybe() { if (!started && !M.hidden) { started = true; load(0); } }
+  addEventListener('resize', function () { clearTimeout(rzT); rzT = setTimeout(relayout, 150); });
+  if (TALL.addEventListener) TALL.addEventListener('change', relayout);
+  function maybe() { measure(); snap(); if (!started && !M.hidden) { started = true; load(0); } }
   new MutationObserver(maybe).observe(M, { attributes: true, attributeFilter: ['hidden'] });
   setTimeout(maybe, 300);
   M.addEventListener('click', function (e) {
     var t = e.target;
     var r = t.closest('.vst-retry'); if (r) { load(0, r); return; }
-    if (t.closest('.vst-more')) { load(last, moreB); return; }
     var rm = t.closest('.vst-rm');
-    if (rm) { var tx = rm.previousElementSibling, open = tx.classList.toggle('open'); rm.textContent = open ? L[6] : L[5]; rm.setAttribute('aria-expanded', String(open)); return; }
+    if (rm) { readOpen(rm.closest('.vst-c')); return; }
     var pl = t.closest('.vst-play');
     if (pl && !pl.classList.contains('busy')) {
       var box = pl.parentNode, f = pl.getAttribute('data-f');
@@ -10973,7 +11240,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     vd.addEventListener('loadeddata', done);
     vd.addEventListener('error', fallback);
     setTimeout(function () { if (vd.readyState < 2) fallback(); }, 12000);
-    vd.src = 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(f) + '&export=download';
+    vd.src = 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(f) + '&export=download&confirm=t';   /* confirm=t — большие файлы без страницы «не проверено на вирусы» */
     vd.className = 'vst-vid'; box.insertBefore(vd, pl);
     var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {});   /* ещё в нажатии — браузер разрешает звук */
   }
