@@ -11033,8 +11033,9 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       var btn = own ? '<button type="button" class="vst-play" data-g="' + esc(x.g) + '">' + inner + '</button>'
         : x.f ? '<button type="button" class="vst-play" data-f="' + esc(x.f) + '">' + inner + '</button>'
         : '<a class="vst-play" href="https://t.me/' + CH + '/' + Number(x.m) + '" target="_blank" rel="noopener">' + inner + '</a>';
-      /* высокое (с телефона) видео — не выше экрана */
-      return '<figure class="fig vn-vf"><div class="vst-v" style="aspect-ratio:' + ar.toFixed(3) + ';width:min(100%,calc(78vh * ' + ar.toFixed(3) + '))">' + img + btn + '</div></figure>';
+      /* Папа 15.12, 14:39: видео было «дюже маленькое» (не выше экрана) — теперь крупное, как снимки: во всю свою колонку,
+         высокое (с телефона) может быть выше экрана и заходить под шапку; предел — 120% высоты экрана (на низких экранах) */
+      return '<figure class="fig vn-vf"><div class="vst-v" style="aspect-ratio:' + ar.toFixed(3) + ';width:min(100%,calc(120vh * ' + ar.toFixed(3) + '))">' + img + btn + '</div></figure>';
     }).join('');
     var cm = csMark(clean(p.html)), txt = cm.h, head = '';
     /* первая строка жирным и отдельно («<b>Престольный праздник</b><br>…») — заголовок вести */
@@ -11056,7 +11057,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       var oi = on++, on1 = ORNS[oi % ORNS.length], sp = VORN[on1], side = oi % 2 ? 'l' : 'r';
       var ok = Math.sqrt((sp.w / sp.h) / 0.84).toFixed(2);   /* широкий рисунок (хризма) — шире, чтобы на вид был того же размера, что и крест */
       var cv1 = '<canvas class="obd vn-or" data-b="' + on1 + '" data-c="r" style="aspect-ratio:' + sp.w + '/' + sp.h + ';--ok:' + ok + '" aria-hidden="true"></canvas>';
-      var mid = '<div class="vn-ormid">' + dp + '<div class="vn-ormm" style="width:min(100%,calc(74vh * ' + ar.toFixed(3) + '))">' + media + '</div></div>';
+      var mid = '<div class="vn-ormid">' + dp + '<div class="vn-ormm" style="width:min(100%,calc(' + (vd.length ? 120 : 74) + 'vh * ' + ar.toFixed(3) + '))">' + media + '</div></div>';
       media = '<div class="vn-orw vor-' + side + '">' + (side === 'l' ? cv1 + mid : mid + cv1) + '</div>';
       oo = ' orn';
     }
