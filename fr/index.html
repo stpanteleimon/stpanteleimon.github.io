@@ -3452,6 +3452,11 @@ a.vst-play{text-decoration:none}
   .vd-swb{padding:10px 12px;font-size:.8rem}
   .vd-tkx{padding:16px 14px}
 }
+
+/* Папа 16.12, 21:15: каждый день ленты — крупная дата зелёной прописью по центру, под ней день недели */
+.vd-dh{text-align:center;margin:0 auto clamp(18px,3vh,34px);padding:clamp(6px,1.4vh,14px) 16px 0}
+.vd-dh .vd-date{margin:0}
+.vd-dh + .vn .vn-d:empty{display:none}
 </style><style>.kg-w{display:inline-block;position:relative;line-height:0;vertical-align:top}
 .kg-lg{position:absolute;left:12%;top:0;width:76%;height:57%;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
@@ -11033,7 +11038,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   };
   var L = LL[lang] || LL.ru;
   var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), moreB = M.querySelector('.vst-more'), tgB = M.querySelector('.vst-tg');
-  var started = false, busy = false, last = 0, more = false, n = 0, want = '', tries = 0;
+  var started = false, busy = false, last = 0, more = false, n = 0, want = '', tries = 0, lastDay = '';
   window.FIDS = window.FIDS || {}; window.CAPS = window.CAPS || {};
   function tall() { return matchMedia('(max-width: 899px)').matches; }
 
@@ -11113,8 +11118,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     return { k: k, t: t, h: h };
   }
   function secArticle(p, S, cap) {
-    var dp = '<p class="eyebrow vn-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
-      + (p.auto ? '<span class="vn-auto">' + esc(L[7]) + '</span>' : '') + '</p>';
+    var dp = p.auto ? '<p class="eyebrow vn-d"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '';   /* дата — в заголовке дня (dayHead) */
     return '<article class="vn sec" id="vesti-' + Number(p.id) + '" data-lbs>' + dp + S.map(function (x) {
       var hd = secHead(x.h), f = x.f, fig = '';
       if (f) {
@@ -11242,11 +11246,23 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       return '<span class="vd-v"><sup>' + mark + '</sup>' + esc(x[2]) + '</span>';
     }).join(' ');
   }
+  /* Папа 16.12, 21:15: «делал большими буквами день, месяц» — каждый день ленты открывается крупной датой зелёной прописью
+     (как «монастырь» в подвале), под ней — день недели; у вестей внутри дня своей даты нет */
+  function dayKey(p) {
+    if (p.day) return String(p.day).slice(0, 10);
+    var d = new Date(p.date * 1000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function dayHead(iso) {
+    var dd = new Date(iso + 'T12:00:00'), y = dd.getFullYear();
+    return '<header class="vd-dh" data-dh="' + esc(iso) + '"><p class="vd-date"><span>' + dd.getDate() + ' ' + esc(DT.mon[dd.getMonth()]) + '</span></p>'
+      + '<p class="vd-wd">' + esc(DT.wd[dd.getDay()]) + (y !== new Date().getFullYear() ? ' · ' + y : '') + '</p></header>';
+  }
   function dayArticle(p, D, newsHtml, cap) {
     var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
     var sub = [D.old ? D.old + ' ' + DT.old : '', D.week, D.fast].filter(Boolean).map(esc).join(' · ');
     var h = '<article class="vn vday" id="vesti-' + Number(p.id) + '" data-day="' + esc(D.iso) + '" data-lbs>';
-    h += '<header class="vd-top"><p class="vd-date"><span>' + dn + ' ' + esc(DT.mon[mo]) + '</span></p><p class="vd-wd">' + esc(DT.wd[wd]) + (sub ? ' · ' + sub : '') + '</p>'
+    /* крупная дата и день недели — в заголовке дня над первой вестью этого дня (dayHead); здесь — старый стиль, седмица, пост */
+    if (sub || p.auto || D.tr) h += '<header class="vd-top">' + (sub ? '<p class="vd-wd">' + sub + '</p>' : '')
       + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
     // 1) святые дня, тропари и кондаки — икона дня рядом
     var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></figure></div>' : '';
@@ -11352,8 +11368,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     /* Папа 15.12, 13:35: у такой вести по бокам — его рисунки (хачкар с виноградом, крест с цветами, хризма с лозой, узел, храм),
        красные, рисуются при прокрутке, как полосы; слева и справа — зеркально. Только у одного стоячего снимка/видео: рядом есть место */
     var one = k === 1 && !vd.length ? ph[0] : !k && vd.length === 1 ? vd[0] : null, ar = one && one.w && one.h ? one.w / one.h : 0, oo = '';
-    var dp = '<p class="eyebrow vn-d"><time datetime="' + new Date(p.date * 1000).toISOString().slice(0, 10) + '">' + esc(date(p.date)) + '</time>'
-      + (p.auto ? '<span class="vn-auto">' + esc(L[7]) + '</span>' : '') + '</p>';
+    var dp = p.auto ? '<p class="eyebrow vn-d"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '';   /* дата — в заголовке дня (dayHead) */
     if (solo && ar && ar <= 1.25 && ORNS.length) {
       /* Папа 15.12, 14:04: по рисунку с обеих сторон — «too busy». Один рисунок сбоку, в шахматном порядке: видео левее и рисунок справа,
          у следующей такой вести — рисунок слева, видео правее */
@@ -11414,9 +11429,12 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       .then(function (j) {
         var raw = (j && j.posts) || [];
         var ps = raw.filter(function (p) { return !document.getElementById('vesti-' + Number(p.id)); });
-        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; on = 0; }
+        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; on = 0; lastDay = ''; }
         var had = !!feed.querySelector('.vn');
-        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) { return (had || i ? band() : '') + article(p); }).join('');
+        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) {
+          var k = dayKey(p), hd = k !== lastDay ? dayHead(k) : ''; lastDay = k;
+          return (had || i ? band() : '') + hd + article(p);
+        }).join('');
         while (tmp.firstChild) feed.appendChild(tmp.firstChild);
         ytTitles(feed);
         if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
@@ -11428,7 +11446,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
         /* ссылка на весть (#vesti/13) — сразу к ней; если она старше — подгрузить, пока не найдётся (не больше 5 раз) */
         if (!before) { var h = (location.hash || '').split('/')[1]; want = h && /^(\d+|d\d{4}-\d\d-\d\d)$/.test(h) ? h : ''; tries = 0; }
         if (want) {
-          var t = want.charAt(0) === 'd' ? feed.querySelector('[data-day="' + want.slice(1) + '"]') : document.getElementById('vesti-' + want);
+          var t = want.charAt(0) === 'd' ? (feed.querySelector('[data-dh="' + want.slice(1) + '"]') || feed.querySelector('[data-day="' + want.slice(1) + '"]')) : document.getElementById('vesti-' + want);
           if (t) { want = ''; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
           else if (more && tries++ < 5) setTimeout(function () { load(last); }, 0); else want = '';
         }
