@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Проба 3D-тура — Свято-Пантелеимонов монастырь</title>
+<link rel="icon" href="/favicon-32.png">
+<style>
+  :root{--g:#1C6650;--gd:#0f1a15;--au:#E2C47A}
+  html,body{margin:0;height:100%;background:var(--gd);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none}
+  #view{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #view.drag{cursor:grabbing}
+  #view.ptr{cursor:pointer}
+  #view canvas{display:block;width:100%;height:100%}
+  .top{position:fixed;z-index:120;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;
+       background:rgba(255,255,255,.92);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 4px 18px rgba(0,0,0,.25);text-decoration:none;color:var(--g);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .top img{width:40px;height:40px;border-radius:50%;flex:none}
+  .top b{font:600 15px/1.2 Georgia,"Times New Roman",serif;display:block}
+  .top span{font-size:12px;color:#5d6b64;display:block}
+  .top.off{opacity:0;pointer-events:none}
+  .hint{position:fixed;z-index:110;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,26,21,.78);color:#fff;
+        padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center;max-width:min(92vw,520px);transition:opacity .6s;pointer-events:none}
+  .hint.off{opacity:0}
+  .h-pc{display:none} @media (hover:hover) and (pointer:fine){.h-pc{display:inline}.h-ph{display:none}}
+  @media (max-width:700px){.hint{bottom:auto;top:calc(76px + env(safe-area-inset-top));font-size:13px}}
+
+  /* нижняя строка: название точки и кнопки */
+  .bar{position:fixed;z-index:115;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+       background:linear-gradient(to top,rgba(15,26,21,.82),rgba(15,26,21,.55));color:#fff}
+  .bar .nm{flex:1;min-width:0;font:600 15px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+  .bb{flex:none;height:40px;min-width:40px;border-radius:20px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer;
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;position:relative;-webkit-tap-highlight-color:transparent}
+  .bb:hover{background:rgba(28,102,80,.75);border-color:var(--au)}
+  .bb svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:520px){.bb .tx{display:none}.bb{padding:0}.bar .zm{display:none}}
+
+  /* колесико на кнопке, пока идёт действие */
+  .busy{color:transparent!important}
+  .busy>*{visibility:hidden}
+  .busy::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite;visibility:visible}
+  @keyframes stp-sp{to{transform:rotate(360deg)}}
+  .wait{position:fixed;z-index:130;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;
+        animation:stp-sp .8s linear infinite;pointer-events:none;transition:opacity .2s}
+  .wait[hidden]{display:block;opacity:0}
+
+  /* подпись у круга на полу */
+  .tip{position:fixed;z-index:116;pointer-events:none;transform:translate(-50%,calc(-100% - 14px));background:rgba(15,26,21,.92);color:var(--au);border-radius:12px;padding:8px 10px;
+       font:600 14px Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .15s;white-space:nowrap}
+  .tip img{display:block;width:150px;height:75px;object-fit:cover;border-radius:7px;margin:0 auto 6px}
+  .tip[hidden]{display:block;opacity:0}
+
+  /* все точки */
+  .gal{position:fixed;z-index:118;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));display:flex;gap:10px;overflow-x:auto;padding:12px;background:rgba(15,26,21,.9);
+       transition:transform .3s,opacity .3s;scrollbar-width:thin}
+  .gal[hidden]{display:flex;transform:translateY(20px);opacity:0;pointer-events:none}
+  .gal button{flex:none;width:160px;border:2px solid transparent;border-radius:10px;background:none;padding:0;cursor:pointer;color:#fff;text-align:left;position:relative;overflow:hidden}
+  .gal button img{display:block;width:100%;height:80px;object-fit:cover}
+  .gal button span{display:block;font-size:12px;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.35)}
+  .gal button.cur{border-color:var(--au)}
+  .gal button:hover{border-color:#fff}
+  .gal button.busy::after{width:26px;height:26px;margin:-15px 0 0 -15px}
+
+  /* значок на предмете (икона, престол…) */
+  .spot,.door{position:fixed;z-index:112;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.95);background:rgba(15,26,21,.35);
+        backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s,background .25s,opacity .25s}
+  .spot i,.door i{width:9px;height:9px;border-radius:50%;background:var(--au);box-shadow:0 0 0 3px rgba(226,196,122,.25)}
+  .door i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .spot::before,.door::before{content:"";position:absolute;inset:-9px;border-radius:50%}   /* пальцем попасть легче, чем видно */
+  .spot::after,.door::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.7);animation:stp-pu2 2.8s ease-out infinite}
+  .spot:hover,.door:hover{transform:scale(1.15);background:rgba(28,102,80,.7)}
+  .spot.off,.door.off{opacity:0;pointer-events:none}
+  .door.busy i{visibility:hidden}
+  .door.busy::after{inset:auto;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -10px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  @keyframes stp-pu2{0%{transform:scale(1);opacity:.8}70%{transform:scale(1.6);opacity:0}100%{opacity:0}}
+
+  /* карточка: снимок, рассказ, «Слушать» */
+  .card{position:fixed;z-index:200;right:16px;top:16px;bottom:16px;width:min(400px,calc(100vw - 32px));background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.4);
+        display:flex;flex-direction:column;overflow:hidden;transform:translateX(0);transition:transform .35s ease,opacity .35s}
+  .card[hidden]{display:flex;transform:translateX(110%);opacity:0;pointer-events:none}
+  .card .ph{flex:none;background:#111;height:46%;min-height:200px;position:relative;overflow:hidden}
+  .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .card .bd{padding:16px 20px 20px;overflow:auto;flex:1}
+  .card .nt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a07d2c;margin-bottom:4px}
+  .card h2{margin:0 0 8px;font:600 21px/1.25 Georgia,"Times New Roman",serif;color:var(--g)}
+  .card p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#33403a}
+  .card .x{position:absolute;z-index:2;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+  .pl{display:flex;align-items:center;gap:14px;background:#f3f1ea;border-radius:14px;padding:12px 14px}
+  .pb{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--au);background:var(--g);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
+  .pb svg{width:22px;height:22px;fill:#fff}
+  .pb .i-pa,.pb.on .i-pl{display:none}.pb.on .i-pa{display:block}
+  .pb.ld svg{visibility:hidden}
+  .pb.ld::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  .pi{flex:1;min-width:0}
+  .pi .pt{font-weight:600;color:var(--g);font-size:15px;margin-bottom:6px}
+  .pbar{height:6px;border-radius:3px;background:#dcd6c5;cursor:pointer;position:relative}
+  .pbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#b8902f}
+  .tm{font-size:12px;color:#6b7670;margin-top:5px;font-variant-numeric:tabular-nums}
+  @media (max-width:700px){
+    .card{left:0;right:0;bottom:0;top:auto;width:auto;max-height:78vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    .card[hidden]{transform:translateY(110%)}
+    .card .ph{height:34vh;min-height:0}
+  }
+  .mini{position:fixed;z-index:190;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+        background:rgba(15,26,21,.9);color:#fff;border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 24px);transition:opacity .3s}
+  .mini[hidden]{display:flex;opacity:0;pointer-events:none}
+  .mini .pb{width:40px;height:40px}.mini .pb svg{width:16px;height:16px}
+  .mini span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+  .mini .mx{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+  .err{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;text-align:center;padding:24px}
+  /* кукольный домик (Папа 16.12): весь офис сверху, номера точек — нажать и войти */
+  .bb.dhb{border-color:rgba(226,196,122,.7)}
+  .bb.dhb.on{background:rgba(28,102,80,.85);border-color:var(--au)}
+  .dhm{position:fixed;z-index:113;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:rgba(28,102,80,.92);color:#fff;
+       font:700 14px/30px system-ui,sans-serif;text-align:center;cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.45);display:none;transition:transform .2s,background .2s}
+  .dhm::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+  .dhm:hover,.dhm.cur{background:#b8902f;transform:scale(1.12)}
+  .dhm.busy{color:transparent}
+  .dhm.busy::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
+  .dh .dhm{display:block}
+  .dh .dhm.hid{display:none}
+  .dh .spot,.dh .door,.dh .tip{display:none!important}
+  .dhl{position:fixed;z-index:114;pointer-events:none;transform:translate(-50%,calc(-100% - 22px));background:rgba(15,26,21,.92);color:var(--au);border-radius:10px;padding:6px 10px;
+       font:600 13px Georgia,"Times New Roman",serif;white-space:nowrap;display:none}
+  .dh .dhl.on{display:block}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div class="wait" id="wait"></div>
+<a class="top" href="https://stpanteleimon.gr/" title="На сайт обители">
+  <img src="../logo.webp" alt="">
+  <div><b>Проба 3D-тура</b><span>Наш офис · вариант 8: ровные стены</span></div>
+</a>
+<div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь. Кнопка «Домик» внизу — весь офис сверху.<br>Нажимайте на любую вещь или на пол — подойдёте туда, как в жизни.<span class="h-pc"> Круг на полу — нажмите, и перейдёте туда; на вещах и стенах вместо круга точка — нажмите, и подойдёте ближе.</span><span class="h-ph"> Кружок на полу — нажмите, и перейдёте туда, даже в дальний конец комнаты.</span> Точка на двери — выйти дальше; точка у вещи — снимок и рассказ.</div>
+<div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
+
+<nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
+<div class="bar">
+  <div class="nm" id="nm"></div>
+  <button class="bb dhb" id="bDh" aria-label="Кукольный домик — весь офис сверху"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span class="tx">Домик</span></button>
+  <button class="bb" id="bGal" aria-label="Все точки"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="tx">Все точки</span></button>
+  <button class="bb zm" id="bOut" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="bb zm" id="bIn" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button class="bb" id="bFull" aria-label="Во весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<aside class="card" id="card" hidden aria-live="polite">
+  <button class="x" id="cardX" aria-label="Закрыть">✕</button>
+  <div class="ph"><img id="cImg" alt=""></div>
+  <div class="bd">
+    <div class="nt" id="cNote"></div>
+    <h2 id="cTitle"></h2>
+    <p id="cText"></p>
+    <div class="pl">
+      <button class="pb" id="cPlay" aria-label="Слушать рассказ">
+        <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <div class="pi"><div class="pt">Слушать рассказ</div><div class="pbar" id="cBar"><i></i></div><div class="tm" id="cTime">0:00</div></div>
+    </div>
+  </div>
+</aside>
+<div class="mini" id="mini" hidden>
+  <button class="pb" id="mPlay" aria-label="Пауза">
+    <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+  </button>
+  <span id="mTitle"></span>
+  <button class="mx" id="mX" aria-label="Остановить рассказ">✕</button>
+</div>
+
+<script type="module">
+/* Вариант 3 (Папа 13.12, 21:20): объёмные переходы между точками — у каждого снимка своя глубина (модель Depth Anything V2),
+   снимок натянут на эту форму, и при переходе камера по-настоящему идёт вперёд (как в туре Mitsis Rodos Village на Matterport).
+   Круги — на полу, в том месте, где стояла камера соседней точки. */
+import * as T from './lib/three.min.js';
+const $ = id => document.getElementById(id);
+const TOUR = await fetch('tour.json').then(r => r.json());   // v7 (16.12): места и повороты точек — PanoVGGT по всем 16 снимкам сразу
+const NODES = Object.fromEntries(TOUR.nodes.map(n => [n.id, n]));
+const CAMH = TOUR.camH, [Z0, ZR] = TOUR.zEnc;
+const DW = 512, DH = 256, GW = 192, GH = 96;   // карта глубины и сетка формы
+
+/* Значки на предметах. Пока один — пример; в храме: иконы, престол, подсвечники (снимки с фотоаппарата, подписи и рассказы — от Папы) */
+const DET = TOUR.det || {};   // значки на вещах (снимок, рассказ) — из tour.json (proekt.json → det)
+
+/* ── рисование ── */
+const host = $('view');
+let renderer;
+try { renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { host.innerHTML = '<div class="err">Браузер не поддерживает WebGL — 3D-тур не открыть.</div>'; throw e; }
+renderer.outputColorSpace = T.LinearSRGBColorSpace;   // снимки рисуются как есть, без пересчёта цвета
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(DPR);
+host.appendChild(renderer.domElement);
+const BIG = !/lite/.test(location.search) && renderer.capabilities.maxTextureSize >= 8192 && Math.min(screen.width, screen.height) >= 700;   // крупные снимки — только на компьютере
+const cam = new T.PerspectiveCamera(75, 1, 0.03, 300);
+cam.rotation.order = 'YXZ';
+const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matches ? 82 : 74 };
+const FOV0 = view.fov;
+const center = n => new T.Vector3(n.pos[0], n.y ?? CAMH, n.pos[1]);   // n.y — высота камеры (этажи)
+const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+const fixProj = () => { cam.projectionMatrix.elements[0] *= -1; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
+const setCam = (pos, yaw, pitch, fov) => {
+  cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); fixProj();
+  cam.lookAt(pos.clone().add(dirOf(yaw, pitch))); cam.updateMatrixWorld();
+};
+
+const VS = `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const FS = `precision highp float; varying vec3 vW; uniform sampler2D map; uniform vec3 uC; uniform float uH; uniform float uA;
+  void main(){ vec3 d = normalize(vW - uC); float phi = atan(d.x, d.z) + uH;
+    vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+    gl_FragColor = vec4(texture2D(map, uv).rgb, uA); }`;
+
+/* ── загрузка точки: снимок + глубина → форма ── */
+const cache = {};   // id → { tex, level: 'm'|'p', mesh, depth(Uint8Array), ready }
+const loadBitmap = async url => {
+  const b = await fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.blob(); });
+  return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+};
+const mkTex = bmp => {
+  const t = new T.Texture(bmp); t.flipY = false; t.colorSpace = T.NoColorSpace; t.generateMipmaps = false;
+  t.minFilter = T.LinearFilter; t.magFilter = T.LinearFilter; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; t.needsUpdate = true;
+  return t;
+};
+const depthAt = (D, u, v) => {   // u,v ∈ [0,1) — сглаженно
+  const x = u * DW - .5, y = Math.min(Math.max(v * DH - .5, 0), DH - 1.001);
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, X0 = (x0 % DW + DW) % DW, X1 = (X0 + 1) % DW, Y1 = Math.min(y0 + 1, DH - 1);
+  const q = (D[y0 * DW + X0] * (1 - fx) + D[y0 * DW + X1] * fx) * (1 - fy) + (D[Y1 * DW + X0] * (1 - fx) + D[Y1 * DW + X1] * fx) * fy;
+  return Z0 * Math.exp(q / 255 * Math.log(ZR));
+};
+let PTS = null;   // опорные точки вещей (pts.bin: x, y, z в см + какие снимки их видят) — по совпадениям между снимками
+fetch('pts.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) PTS = new Int16Array(b); }).catch(() => {});
+const DEP = {}, DEPP = {};   // глубина всех точек (z/*.png, ~25 КБ каждая) — откуда какая вещь видна
+const loadDep = id => DEPP[id] || (DEPP[id] = loadBitmap((TOUR.zdDir || 'zd/') + id + '.png').then(dbmp => {
+  const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
+  const cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(dbmp, 0, 0, DW, DH); dbmp.close();
+  const px = cx.getImageData(0, 0, DW, DH).data, D = new Uint8Array(DW * DH);
+  for (let i = 0; i < D.length; i++) D[i] = px[i * 4];
+  return (DEP[id] = { D, cv });
+}).catch(e => { delete DEPP[id]; throw e; }));
+const depthDir = (n, d) => {   // расстояние от точки n по мировому направлению d
+  const D = (cache[n.id] && cache[n.id].depth) || (DEP[n.id] && DEP[n.id].D); if (!D) return 50;
+  const phi = Math.atan2(d.x, d.z) + n.h * Math.PI / 180;
+  const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, d.y))) / Math.PI;
+  return depthAt(D, u, v);
+};
+function buildMesh(n, D, tex) {
+  const C = center(n), hr = n.h * Math.PI / 180, pos = new Float32Array((GW + 1) * (GH + 1) * 3), idx = [];
+  for (let j = 0, k = 0; j <= GH; j++) {
+    const v = j / GH, lat = Math.PI / 2 - v * Math.PI;
+    for (let i = 0; i <= GW; i++, k += 3) {
+      const u = i / GW, psi = (u - 0.5) * 2 * Math.PI - hr, r = depthAt(D, u, Math.min(Math.max(v, 0.002), 0.998));
+      pos[k] = C.x + Math.cos(lat) * Math.sin(psi) * r; pos[k + 1] = C.y + Math.sin(lat) * r; pos[k + 2] = C.z + Math.cos(lat) * Math.cos(psi) * r;
+    }
+  }
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const a = j * (GW + 1) + i, b = a + GW + 1;
+    idx.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, transparent: false, depthWrite: true,
+    uniforms: { map: { value: tex }, uC: { value: C }, uH: { value: hr }, uA: { value: 1 } } });
+  const mesh = new T.Mesh(g, m); mesh.frustumCulled = false;
+  return mesh;
+}
+async function ensure(id) {
+  if (cache[id] && cache[id].ready) return cache[id];
+  if (cache[id] && cache[id].p) return cache[id].p;
+  const n = NODES[id], c = cache[id] = cache[id] || {};
+  c.p = (async () => {
+    const [bmp, dp] = await Promise.all([loadBitmap((TOUR.mDir || 'm/') + id + '.jpg'), loadDep(id)]);
+    const D = dp.D, cv = dp.cv;
+    c.depth = D; c.tex = mkTex(bmp); c.level = 'm'; c.mesh = buildMesh(n, D, c.tex);
+    c.dtex = mkTex(cv);   // та же глубина — текстурой, для кругов
+    renderer.initTexture(c.tex);
+    c.ready = true; delete c.p; return c;
+  })();
+  return c.p;
+}
+async function upgrade(id) {   // на компьютере после остановки — полный снимок 7760×3880
+  const c = cache[id]; if (!BIG || !c || c.level !== 'm' || c.up) return;
+  c.up = true;
+  try {
+    const bmp = await loadBitmap('../p/' + id + '.jpg'); if (cur !== id) { bmp.close(); c.up = false; return; }
+    const t = mkTex(bmp); renderer.initTexture(t);
+    const old = c.tex; c.tex = t; c.level = 'p'; c.mesh.material.uniforms.map.value = t; old.dispose(); need = true;
+  } catch (e) { c.up = false; }
+}
+function prune(keep) {   // лишнее из памяти — прочь (телефоны)
+  for (const id in cache) if (!keep.has(id) && cache[id].ready) {
+    const c = cache[id]; c.tex.dispose(); c.dtex && c.dtex.dispose(); c.mesh.geometry.dispose(); c.mesh.material.dispose(); delete cache[id];
+  }
+}
+
+/* ── сцены ── */
+const sA = new T.Scene(), sB = new T.Scene(), sUI = new T.Scene();
+let rtA, rtB;
+const mixMat = new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value: null }, k: { value: 0 } }, depthTest: false, depthWrite: false,
+  vertexShader: `varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `varying vec2 vU; uniform sampler2D a; uniform sampler2D b; uniform float k; void main(){ gl_FragColor = vec4(mix(texture2D(a, vU).rgb, texture2D(b, vU).rgb, k), 1.0); }` });
+const sMix = new T.Scene(); sMix.add(new T.Mesh(new T.PlaneGeometry(2, 2), mixMat)); const oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fixProj();
+  const W = Math.round(w * DPR), H = Math.round(h * DPR);
+  if (rtA) { rtA.dispose(); rtB.dispose(); }
+  const o = { depthBuffer: true, colorSpace: T.NoColorSpace }; rtA = new T.WebGLRenderTarget(W, H, o); rtB = new T.WebGLRenderTarget(W, H, o);
+  need = true;
+}
+
+/* круги на полу: светлое кольцо с лёгкой заливкой и мягкой «волной», под мышью — золотые */
+const RU = { uD: { value: null }, uC: { value: new T.Vector3() }, uH: { value: 0 }, uZ: { value: [Z0, Math.log(ZR)] } };   // глубина текущей точки
+const ringMat = (k) => {   // Папа 14.12, 13:31: круг не заезжает на предметы — где перед кругом предмет ближе, чем пол, круг не рисуем
+  const u = { uD: RU.uD, uC: RU.uC, uH: RU.uH, uZ: RU.uZ, uK: k, uCol: { value: new T.Color(0xffffff) }, uO: { value: 1 } };
+  const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `precision highp float; varying vec3 vW; uniform sampler2D uD; uniform vec3 uC; uniform float uH; uniform vec2 uZ; uniform float uK; uniform vec3 uCol; uniform float uO;
+      void main(){ vec3 r = vW - uC; float L = length(r); vec3 d = r / L; float phi = atan(d.x, d.z) + uH;
+        vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+        float z = uZ.x * exp(texture2D(uD, uv).r * uZ.y) / uK;
+        if (L > z * 1.06 + 0.12) discard;
+        gl_FragColor = vec4(uCol, uO); }` });
+  m.color = u.uCol.value; Object.defineProperty(m, 'opacity', { get: () => u.uO.value, set: v => { u.uO.value = v; } });
+  return m;
+};
+function mkRing(id) {
+  const g = new T.Group(); g.userData.id = id; const k = g.userData.k = { value: 1 };   // k — насколько глубина у этого круга занижена (дальний пол)
+  const fill = new T.Mesh(new T.CircleGeometry(1, 48), ringMat(k)); fill.material.opacity = 0.16;
+  const edge = new T.Mesh(new T.RingGeometry(0.86, 1, 64), ringMat(k)); edge.material.opacity = 0.95;
+  const shadow = new T.Mesh(new T.RingGeometry(1, 1.12, 64), ringMat(k)); shadow.material.color.set(0x000000); shadow.material.opacity = 0.22;
+  const pulse = new T.Mesh(new T.RingGeometry(0.93, 1, 64), ringMat(k)); pulse.material.opacity = 0;
+  for (const m of [shadow, fill, edge, pulse]) { m.rotation.x = -Math.PI / 2; g.add(m); }
+  g.userData.parts = { fill, edge, shadow, pulse };
+  return g;
+}
+const cursor = mkRing('cursor'); cursor.userData.parts.fill.material.opacity = 0.08; cursor.userData.parts.pulse.visible = false; cursor.visible = false; sUI.add(cursor);
+const dot = mkRing('dot'); { const P = dot.userData.parts; P.fill.material.opacity = 0.92; P.edge.material.opacity = 0.0; P.shadow.material.opacity = 0.4; P.pulse.visible = false; } dot.visible = false; sUI.add(dot);   // Папа 14.12, 22:45: не на полу — точечка на вещах: на всё можно нажать
+const UPV = new T.Vector3(0, 1, 0);
+let rings = [];
+const RING_R = 0.24;
+const PC = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const NAV = (() => { const q = new URLSearchParams(location.search).get('nav'); const v = (q != null ? q : (PC ? '' : 'k')).toLowerCase(); return { k: v.includes('k'), n: v.includes('n') }; })();   // Папа 14.12, 22:45: на компьютере — без ниточек и стоящих кругов   // Папа 14.12, 19:12: кружки нужны, но не толпой; ниточка по полу
+const RING_V = 0.16;   // видимый кружок — меньше прежнего (0,24 м)   // радиус круга на полу, м — один для всех
+function placeRings(id, alpha) {
+  rings.forEach(r => sUI.remove(r)); rings = [];
+  const n = NODES[id], C = center(n);
+  for (const m of TOUR.nodes) {
+    if (m.id === id) continue;
+    const lid = m.id, link = n.links.includes(lid), p = new T.Vector3(m.pos[0], 0.012, m.pos[1]);
+    const d = p.clone().sub(C), dist = d.length(); d.normalize();
+    let seen = dist <= depthDir(n, d) * 1.12; const vis0 = seen;
+    const fl = NAV.k && cur === id && dist < 10 && [1, 2].includes(surfAt(d).why);   // Папа 15.12, 10:08: кружки и на дальних местах (в общей комнате — у кухни); без «подтверждения соседом» — оно бывает и сквозь стену
+    if (fl) seen = true; else if (!link) {   // Папа 14.12: круги и дальше по коридору — если пол там виден отсюда (и на высоте глаз ничто не заслоняет)
+      const hz = new T.Vector3(p.x - C.x, 0, p.z - C.z), L = hz.length(); hz.normalize();
+      if (!(dist < 14 && dist <= depthDir(n, d) / 0.75 && L <= depthDir(n, hz))) continue;
+      seen = true;
+    }
+    if (!seen) {   // соседняя точка за дверью или углом — круг ставим на пол перед проходом, в её сторону (Папа 13.12: круги — на полу)
+      const hx = (p.x - C.x), hz = (p.z - C.z), L = Math.hypot(hx, hz);
+      for (let s = L - 0.1; s > 0.6; s -= 0.1) {
+        const q = new T.Vector3(C.x + hx / L * s, 0.012, C.z + hz / L * s), dq = q.clone().sub(C), lq = dq.length(); dq.normalize();
+        if (lq <= depthDir(n, dq) * 0.97) { p.copy(q); seen = true; break; }
+      }
+    }
+    const r = mkRing(lid); r.position.copy(p);
+    const pd = p.clone().sub(C), pL = pd.length(); pd.normalize();
+    const kk = Math.min(1, Math.max(0.6, depthDir(n, pd) / pL)); r.userData.k.value = kk;   // дальний пол модель глубины чуть «приближает» — допуск свой у каждого круга
+    const free = q => { const dq = q.clone().sub(C), L = dq.length(); dq.normalize(); return L <= depthDir(n, dq) / kk * 1.06 + 0.12; };
+    const fits = s => { let ok = 0; for (let j = 0; j < 16; j++) { const a = j / 16 * 2 * Math.PI; if (free(new T.Vector3(p.x + Math.sin(a) * s * 1.12, 0.012, p.z + Math.cos(a) * s * 1.12))) ok++; } return ok / 16; };
+    const s = RING_R;   // Папа 14.12, 14:26: все круги одного размера на полу — дальние меньше только по перспективе, ровно
+    if (fits(s) < 0.95) {   // круг упирается в косяк или стену — на ближайшее свободное место пола рядом (до 0,7 м)
+      let moved = false; const p0 = p.clone();
+      for (let rr = 0.1; rr <= 0.71 && !moved; rr += 0.1) for (let j = 0; j < 16; j++) {
+        const a = j / 16 * 2 * Math.PI; p.set(p0.x + Math.sin(a) * rr, 0.012, p0.z + Math.cos(a) * rr);
+        if (free(p) && fits(s) >= 0.95) { moved = true; break; }
+      }
+      if (!moved) p.copy(p0);
+    }
+    r.position.copy(p); r.scale.setScalar(s); r.userData.s0 = s;   // если места нет — часть круга за косяком просто не видна, как у настоящего круга на полу
+    r.userData.base = (seen ? 1 : 0.4) * (1 - 0.25 * Math.min(1, Math.max(0, (dist - 5) / 8)));   // дальние чуть бледнее — плавно
+    r.userData.a = alpha; r.userData.dist = dist; r.userData.link = link; rings.push(r);
+    r.userData.show = (link && (vis0 || fl)) || !link;   // соседние, видные прямо отсюда (за дверью — точка на двери), и дальние, если их пол виден отсюда
+  }
+  if (!NAV.k) return;
+  // Папа 15.12, 10:08: «если два вместе стоят рядом — не надо два ставить сразу» — оставляем ближний (соседний — раньше дальнего)
+  const cand = rings.filter(r => r.userData.show).sort((a, b) => (b.userData.link - a.userData.link) || (a.userData.dist - b.userData.dist)), kept = [];
+  for (const r of cand) {
+    const dr = r.position.clone().sub(C).normalize();
+    const near = kept.some(q => Math.hypot(q.position.x - r.position.x, q.position.z - r.position.z) < 1.4 ||   // рядом на полу
+      q.position.clone().sub(C).normalize().angleTo(dr) < 0.14);                                                 // или на экране почти в одном месте
+    if (near) continue;
+    kept.push(r); r.userData.s0 = RING_V; sUI.add(r);
+  }
+}
+function paintRings(t) {
+  for (const r of rings) {
+    const P = r.userData.parts, a = r.userData.base * r.userData.a, hot = r === hover;
+    P.edge.material.opacity = 0.8 * a; P.fill.material.opacity = (hot ? 0.38 : 0.1) * a; P.shadow.material.opacity = 0.18 * a;
+    P.edge.material.color.set(hot ? 0xE2C47A : 0xffffff); P.fill.material.color.set(hot ? 0x1C6650 : 0xffffff);
+    const k = ((t / 2800) + r.userData.dist * 0.13) % 1;  // мягкая волна
+    P.pulse.scale.setScalar(1 + 0.45 * k); P.pulse.material.opacity = hot ? 0 : 0.45 * (1 - k) * a;
+    r.scale.setScalar(r.userData.s0 * (hot ? 1.18 : 1));
+  }
+}
+
+/* Папа 14.12, 19:12: «ниточка» — тонкая бледно-белая линия по полу между точками; по пути к следующей точке маршрута медленно бегут светлые штрихи */
+const TH = { uT: { value: 0 }, uO: { value: 0 }, tA: 0 }, TW = 0.03;   // ширина нитки, м
+const thMat = len => new T.ShaderMaterial({ uniforms: { uD: RU.uD, uC: RU.uC, uH: RU.uH, uZ: RU.uZ, uLen: { value: len }, uDir: { value: 0 }, uInc: { value: 0 }, uT: TH.uT, uO: TH.uO },
+  transparent: true, depthTest: false, depthWrite: false, side: T.DoubleSide,
+  vertexShader: `varying vec3 vW; varying vec2 vUv; void main(){ vUv = uv; vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `precision highp float; varying vec3 vW; varying vec2 vUv; uniform sampler2D uD; uniform vec3 uC; uniform float uH; uniform vec2 uZ; uniform float uLen; uniform float uDir; uniform float uInc; uniform float uT; uniform float uO;
+    void main(){ vec3 r = vW - uC; float L = length(r); vec3 d = r / L; float phi = atan(d.x, d.z) + uH;
+      vec2 uv = vec2(fract(phi / 6.28318530718 + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / 3.14159265359);
+      float z = uZ.x * exp(texture2D(uD, uv).r * uZ.y), hd = length(vW.xz - uC.xz);
+      // за стеной или вещью нитку не видно; своя нитка (от точки, где стоим, к соседней) — с запасом: она на виду, её заслоняет разве что косяк
+      if (L > z * (uInc > 0.5 ? mix(1.15, 1.8, smoothstep(2.5, 4.5, hd)) : mix(1.06, 1.3, smoothstep(2.0, 4.0, hd))) + 0.12) discard;
+      float w = 1.0 - smoothstep(0.35, 1.0, abs(vUv.x * 2.0 - 1.0));
+      float a = (uDir != 0.0 ? 0.26 : 0.12) * w;   // путь вперёд — заметнее, остальные — едва
+      if (uDir != 0.0) { float s = uDir > 0.0 ? vUv.y * uLen : (1.0 - vUv.y) * uLen;
+        float ph = fract((s - uT * 0.45) / 1.2);                       // штрих раз в 1,2 м, идёт 0,45 м/с
+        a += 0.62 * w * smoothstep(0.0, 0.32, ph) * (1.0 - smoothstep(0.32, 0.4, ph)); }
+      a *= smoothstep(0.45, 1.1, hd) * (1.0 - smoothstep(uInc > 0.5 ? 5.5 : 3.2, uInc > 0.5 ? 7.0 : 4.6, hd));   // у ног тише; чужие нитки — на 3–4 м, своя — до соседней точки
+      gl_FragColor = vec4(1.0, 1.0, 1.0, a * uO); }` });
+const thGroup = new T.Group(), EDGES = {};
+for (const a of TOUR.nodes) for (const bId of a.links) {
+  const b = NODES[bId]; if (!b || EDGES[bId + '|' + a.id]) continue;
+  const ax = a.pos[0], az = a.pos[1], bx = b.pos[0], bz = b.pos[1], len = Math.hypot(bx - ax, bz - az); if (len < 0.05) continue;
+  const nx = -(bz - az) / len * TW / 2, nz = (bx - ax) / len * TW / 2, y = 0.006, g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array([ax - nx, y, az - nz, ax + nx, y, az + nz, bx - nx, y, bz - nz, bx + nx, y, bz + nz]), 3));
+  g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), 2)); g.setIndex([0, 1, 2, 2, 1, 3]);
+  const m = new T.Mesh(g, thMat(len)); m.frustumCulled = false; m.userData = { a: a.id, b: bId }; thGroup.add(m); EDGES[a.id + '|' + bId] = m;
+}
+if (NAV.n) sUI.add(thGroup);
+const ORDER = TOUR.nodes.map(n => n.id);
+function setFlow(id) {   // штрихи бегут по пути к следующей точке маршрута (и ещё на одну дальше)
+  thGroup.children.forEach(m => { m.material.uniforms.uDir.value = 0; m.material.uniforms.uInc.value = (m.userData.a === id || m.userData.b === id) ? 1 : 0; });
+  const i = ORDER.indexOf(id), path = [id], P = n => NODES[n].pos, len = p => p.slice(1).reduce((s, n, j) => s + Math.hypot(P(n)[0] - P(p[j])[0], P(n)[1] - P(p[j])[1]), 0);
+  for (const nx of ORDER.slice(i + 1, i + 3)) { if (path.length > 1 && len(path) >= 3) break; const r = route(path[path.length - 1], nx); if (!r || (path.length > 1 && r[0] === path[path.length - 2])) break; path.push(...r); }   // второй отрезок — только если не назад
+  const used = new Set();
+  for (let j = 0; j + 1 < path.length; j++) {
+    const u = path[j], v = path[j + 1], e = EDGES[u + '|' + v] || EDGES[v + '|' + u]; if (!e || used.has(e)) continue; used.add(e);
+    e.material.uniforms.uDir.value = e.userData.a === u ? 1 : -1;
+  }
+}
+
+/* ── состояние и отрисовка ── */
+let cur = null, busy = false, need = true, trans = null, hover = null;
+function render(t) {
+  if (HS.on || HS.anim) { dhRender(t); return; }
+  if (trans) {
+    const q = Math.min(1, (t - trans.t0) / trans.T), E = trans.ease || 'io';
+    const e = E === 'l' ? q : E === 'i' ? q * q : E === 'o' ? 1 - (1 - q) * (1 - q) : q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;   // дальний путь: разгон — ровно — торможение
+    const pos = trans.walk ? trans.pA.clone().lerp(trans.pB, e) : null;
+    const ry = Math.min(1, q / (trans.yf || 0.55)), ey = 1 - Math.pow(1 - ry, 3);
+    view.yaw = trans.y0 + trans.dy * ey; view.pitch = trans.p0 + (trans.p1 - trans.p0) * ey; if (trans.f1 != null) view.fov = trans.f0 + (trans.f1 - trans.f0) * ey;
+    const k = Math.min(1, Math.max(0, (q - trans.k0) / (trans.k1 - trans.k0))), ks = k * k * (3 - 2 * k);
+    setCam(pos || trans.pA, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(sA, cam);
+    setCam(pos || trans.pB, view.yaw, view.pitch, view.fov); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
+    renderer.setRenderTarget(null); mixMat.uniforms.a.value = rtA.texture; mixMat.uniforms.b.value = rtB.texture; mixMat.uniforms.k.value = ks;
+    renderer.autoClear = true; renderer.render(sMix, oCam);
+    rings.forEach(r => r.userData.a = trans.fr && q < 0.2 ? 1 - q / 0.2 : 0); TH.uO.value = trans.fr && q < 0.2 ? 1 - q / 0.2 : 0; TH.uT.value = t / 1000;
+    renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+    if (q >= 1) { const f = trans.done; trans = null; f(); }
+    spots(); return;
+  }
+  if (!cur) return;
+  TH.uT.value = t / 1000; TH.uO.value = Math.min(1, Math.max(0, (t - TH.tA) / 500));
+  setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(sA, cam);
+  zUpdate(); if (ZT.scene.visible && ZT.scene.children.length) { renderer.autoClear = false; renderer.render(ZT.scene, cam); renderer.autoClear = true; }   // резкие плитки поверх
+  if (bumpT) { const q = (t - bumpT) / 420; cursor.scale.setScalar(curS * (q < 1 ? 1 + 0.3 * Math.sin(Math.PI * q) : 1)); if (q >= 1) bumpT = 0; }
+  renderer.autoClear = false; paintRings(t); renderer.render(sUI, cam); renderer.autoClear = true;
+  spots();
+}
+let bumpT = 0, curS = 1; function bump() { if (cursor.visible) { bumpT = performance.now(); need = true; } }   // ближе точки нет — круг «вздрагивает»: нажатие принято, мы уже здесь
+let lastR = 0; const ANIM = NAV.k || NAV.n;   // штрихи и волна кружков движутся — рисуем ~30 раз в секунду
+function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || HS.anim || cursor.visible || dot.visible || (ANIM && !document.hidden && t - lastR > 32)) { render(t); need = false; lastR = t; } }
+
+function show(id) {   // поставить точку в сцену A
+  sA.clear(); sA.add(cache[id].mesh); cur = id;
+  $('nm').textContent = NODES[id].caption;
+  RU.uD.value = cache[id].dtex; RU.uC.value.copy(center(NODES[id])); RU.uH.value = NODES[id].h * Math.PI / 180;
+  placeRings(id, 1); setFlow(id); TH.tA = performance.now();
+  [...$('gal').children].forEach(b => b.classList.toggle('cur', b.dataset.id === id));
+  need = true;
+  const keep = new Set([id, ...NODES[id].links]);
+  NODES[id].links.forEach(l => ensure(l).catch(() => {}));
+  prune(new Set([...keep, ...(BIG ? [] : [])]));
+  clearTimeout(show.t); show.t = setTimeout(() => upgrade(id), 400);
+}
+const angd = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
+function route(a, b) {   // кратчайший путь по соседним точкам (по полу, через двери)
+  const D = { [a]: 0 }, prev = {}, todo = new Set(Object.keys(NODES));
+  while (todo.size) {
+    let u = null; for (const k of todo) if (D[k] != null && (u === null || D[k] < D[u])) u = k;
+    if (u === null) break; todo.delete(u); if (u === b) break;
+    for (const v of NODES[u].links) { const d = D[u] + Math.hypot(NODES[u].pos[0] - NODES[v].pos[0], NODES[u].pos[1] - NODES[v].pos[1]); if (D[v] == null || d < D[v]) { D[v] = d; prev[v] = u; } }
+  }
+  if (D[b] == null) return null;
+  const p = []; for (let x = b; x !== a; x = prev[x]) p.unshift(x); return p;
+}
+const SPEED = 5;   // м/с на дальнем пути
+const facing = (from, P) => {   // взгляд из точки на вещь P: поворот, наклон и приближение (как будто подошли на ~1,6 м)
+  const w = P.clone().sub(from), D = w.length(), z = Math.min(2, Math.max(1, D / 1.6));
+  return { yaw: Math.atan2(w.x, w.z), pitch: Math.max(-1.1, Math.min(1.1, Math.asin(w.y / D))), fov: 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) / z) * 180 / Math.PI };
+};
+function hop(id, walk, first, last, multi, P) {   // один шаг: из текущей точки в id; P — вещь, на которую в конце смотреть
+  const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B);
+  const v = pB.clone().sub(pA), dist = Math.hypot(v.x, v.z), F = P && last ? facing(pB, P) : null, yaw1 = F ? F.yaw : Math.atan2(v.x, v.z);
+  sB.clear(); sB.add(cache[id].mesh);
+  const T = !walk ? 900 : !multi ? Math.min(2600, Math.max(950, 700 + dist * 230)) : Math.max(220, dist / SPEED * 1000 * (first || last ? 2 : 1));
+  return new Promise(done => {
+    trans = { t0: performance.now(), walk, pA, pB, done, T, fr: first, ease: !multi ? 'io' : first ? 'i' : last ? 'o' : 'l', yf: multi ? 0.9 : 0.55,
+      y0: view.yaw, dy: walk || F ? angd(view.yaw, yaw1) : 0, p0: view.pitch, p1: F ? F.pitch : walk ? -0.07 : view.pitch, f0: view.fov, f1: F ? F.fov : walk ? FOV0 : null,
+      k0: !walk ? 0 : multi ? 0.30 : 0.40, k1: !walk ? 1 : multi ? 0.70 : 0.70 };   // смена снимков — коротко, в середине шага (меньше «двоения»)
+  });
+}
+function lookAt(P) {   // остаться на месте: повернуться к вещи и приблизить
+  const F = facing(center(NODES[cur]), P), y0 = view.yaw, dy = angd(y0, F.yaw), p0 = view.pitch, f0 = view.fov, t0 = performance.now(), T = 650;
+  const step = () => { if (trans || busy) return; const q = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - q, 3);
+    view.yaw = y0 + dy * e; view.pitch = p0 + (F.pitch - p0) * e; view.fov = f0 + (F.fov - f0) * e; need = true; if (q < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function turnTo(yaw) {   // повернуться на месте, без приближения
+  const y0 = view.yaw, dy = angd(y0, yaw), p0 = view.pitch, t0 = performance.now(), T = 800;
+  const step = () => { if (trans || busy) return; const q = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - q, 3);
+    view.yaw = y0 + dy * e; view.pitch = p0 + (-0.05 - p0) * e; need = true; if (q < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+async function go(id, btn, P, force) {   // P — вещь, к которой подходим (Папа 14.12, 14:35): идём пешком и в конце смотрим на неё
+  if (HS.on) return dhFlyIn(id, btn);
+  if (busy || trans) return;
+  if (id === cur) { if (P) lookAt(P); return; }
+  busy = true; const wait = $('wait'); let tmo;
+  // Папа 14.12: к дальней точке — не прыжком, а проходом через все точки по пути (картинка не тянется)
+  const walk = !!P || !!force || NODES[cur].links.includes(id) || (!btn && rings.some(r => r.userData.id === id));
+  const path = walk && !NODES[cur].links.includes(id) ? (route(cur, id) || [id]) : [id];
+  const spin = () => { if (btn) btn.classList.add('busy'); else wait.hidden = false; };
+  if (!path.every(p => cache[p] && cache[p].ready)) tmo = setTimeout(spin, 120);
+  try { await Promise.all(path.map(p => ensure(p))); } catch (e) { busy = false; clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true; return; }
+  clearTimeout(tmo); if (btn) btn.classList.remove('busy'); wait.hidden = true;
+  closeCard(); if (playing) { au.pause(); playing = null; sync(); }
+  hint.classList.add('off'); $('tip').hidden = true; hover = null; cursor.visible = false; dot.visible = false;
+  for (let i = 0; i < path.length; i++) {
+    await hop(path[i], walk, i === 0, i === path.length - 1, path.length > 1, P);
+    if (i < path.length - 1) { sB.clear(); sA.clear(); sA.add(cache[path[i]].mesh); cur = path[i]; if (!BIG) prune(new Set(path.slice(i))); }   // телефон: пройденное — из памяти
+  }
+  sB.clear(); show(id); busy = false;
+}
+
+/* ── управление ── */
+const ptr = { down: false, x: 0, y: 0, moved: 0, pinch: 0, f0: 0, pts: new Map() };
+const ndc = (x, y) => { const r = host.getBoundingClientRect(); return [(x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1]; };
+function rayAt(x, y) {
+  const [nx, ny] = ndc(x, y); setCam(center(NODES[cur]), view.yaw, view.pitch, view.fov);
+  return new T.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position).normalize();
+}
+function surfAt(d) {   // Папа 14.12, 22:46: круг под мышкой — везде, где пол
+  const n = NODES[cur], C = center(n), r0 = depthDir(n, d), P0 = C.clone().addScaledVector(d, r0);
+  let e1 = new T.Vector3().crossVectors(d, UPV); if (e1.lengthSq() < 1e-6) e1.set(1, 0, 0); e1.normalize(); const e2 = new T.Vector3().crossVectors(e1, d).normalize();
+  const at = (a, b) => { const v = d.clone().addScaledVector(e1, a).addScaledVector(e2, b).normalize(); return C.clone().addScaledVector(v, depthDir(n, v)); };
+  const h = 0.03, N = new T.Vector3().crossVectors(at(h, 0).sub(at(-h, 0)), at(0, h).sub(at(0, -h))).normalize();
+  if (N.dot(d) > 0) N.negate();
+  let floor = null, Pt = null, k = 1, why = 0;
+  if (d.y < -0.03) {
+    const t = Math.min(CAMH / -d.y, 25), ratio = r0 / t;   // ratio < 1 — модель глубины вдали «приближает» пол
+    const need = t < 2.5 ? 0.88 : t < 3.5 ? 0.8 : 0.68;   // стол или диван вблизи — не пол; дальний пол (глубина там занижена) — пол
+    const P1 = C.clone().addScaledVector(d, t);
+    let ok = ratio >= 0.926 ? 1 : (N.y > 0.85 && ratio >= need && ratio <= 1.25) ? 2 : 0;
+    if (!ok && t >= 3.5 && ratio >= 0.6 && ratio < 1) {   // дальний пол коридора: глубина отсюда там «встаёт стеной» — пол подтверждает соседняя точка съёмки
+      const free = (M, m, Q) => { const w = Q.clone().sub(M), Lw = w.length(); w.normalize(); return Lw < depthDir(m, w) * 0.93 - 0.05; };   // для той точки здесь пусто (не поверхность)
+      for (const m of TOUR.nodes) {
+        if (m.id === cur || Math.hypot(m.pos[0] - P1.x, m.pos[1] - P1.z) > 3.5) continue;
+        const M = center(m), v = P1.clone().sub(M), L = v.length(); v.normalize(); const dm = depthDir(m, v);
+        if (!(dm >= L * 0.92 && dm <= L * 1.12)) continue;                // та точка видит пол ровно здесь
+        let clear = true;                                                 // и весь путь луча от «стены» до пола для неё — пустое место (не соседняя комната за стеной)
+        for (const f of [0, 0.25, 0.5, 0.75, 0.9]) { if (!free(M, m, P0.clone().lerp(P1, f))) { clear = false; break; } }
+        if (clear) { ok = 3; break; }
+      }
+    }
+    if (ok) { Pt = P1; floor = Pt; k = Math.min(1, ratio); why = ok; }
+  }
+  return { P0, N, floor, Pt, r0, k, why };
+}
+function pick(x, y) {   // что под пальцем: круг или пол
+  if (!cur || trans) return { ring: null, floor: null };
+  const d = rayAt(x, y), C = center(NODES[cur]);
+  const floor = surfAt(d).floor;
+  let ring = null, best = 0.6;
+  if (floor) for (const r of rings) {   // кругов не видно — нажали на пол рядом с точкой съёмки: туда
+    const dd = Math.hypot(r.position.x - floor.x, r.position.z - floor.z);
+    if (dd < best) { best = dd; ring = r; }
+  }
+  return { ring, floor };
+}
+function aim(x, y) {   // куда приведёт нажатие: прямо в круг — туда; на пол или стену — к точке, ближайшей к этому месту в ту сторону
+  const pk = pick(x, y); if (pk.ring || !cur || trans) return pk;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y);
+  const P = pk.floor || C.clone().addScaledVector(d, depthDir(n, d));
+  const ax = P.x - C.x, az = P.z - C.z, aL = Math.hypot(ax, az);
+  if (aL < 0.35) return pk;
+  const a1 = Math.atan2(ax, az); let best = null, bs = 1e9;
+  for (const r of rings) {
+    const m = NODES[r.userData.id], da = Math.abs(angd(a1, Math.atan2(r.position.x - C.x, r.position.z - C.z)));
+    if (da > 0.6) continue;
+    const sc = Math.hypot(m.pos[0] - P.x, m.pos[1] - P.z) + 2.2 * da * Math.max(1, aL * 0.5);
+    if (sc < bs) { bs = sc; best = r; }
+  }
+  return { ring: best, floor: pk.floor, auto: !!best };
+}
+function objTarget(x, y) {   // Папа 14.12, 14:35: на что нажали (дверь, диван, икона…) и с какой точки её видно ближе всего
+  if (!cur || trans) return null;
+  const n = NODES[cur], C = center(n), d = rayAt(x, y), r0 = depthDir(n, d);
+  const sf = surfAt(d), onFloor = !!sf.floor;
+  let P0 = onFloor ? sf.Pt.clone() : C.clone().addScaledVector(d, r0 * 0.97), exact = false;
+  if (!onFloor && PTS) {   // есть опорная точка вещи прямо на луче — берём её (точнее глубины)
+    let bt = 1e9;
+    for (let i = 0; i < PTS.length; i += 4) {
+      const qx = PTS[i] / 100 - C.x, qy = PTS[i + 1] / 100 - C.y, qz = PTS[i + 2] / 100 - C.z, t = qx * d.x + qy * d.y + qz * d.z;
+      if (t < 0.5 * r0 || t > r0 * 1.6 + 0.4) continue;
+      const L = Math.hypot(qx, qy, qz); if (t / L < 0.9992) continue;   // не дальше ~2,3° от луча
+      if (t < bt) { bt = t; P0 = new T.Vector3(PTS[i] / 100, PTS[i + 1] / 100, PTS[i + 2] / 100); exact = true; }
+    }
+  }
+  let best = null, bs = 1e9;
+  for (const m of TOUR.nodes) {
+    if (!((cache[m.id] && cache[m.id].depth) || (DEP[m.id] && DEP[m.id].D))) continue;
+    const M = center(m); let P = P0;
+    if (m.id !== cur && !onFloor && !exact) {
+      // где луч от нас упирается в вещь — по глубине той точки: первое место, где луч уходит «за» видимую из неё поверхность
+      // (своя глубина вдали занижена — так вещь находится точнее; если та точка вещь не видит, переход будет раньше — такую точку не берём)
+      let tc = null, prev = null;
+      for (let t = 0.5 * r0; t <= 2.2 * r0; t += 0.03 * r0) {
+        const Q = C.clone().addScaledVector(d, t), v = Q.clone().sub(M), L = v.length(); v.normalize();
+        const front = L <= depthDir(m, v) * 1.04 + 0.05;
+        if (prev === true && !front) { tc = t; break; }
+        prev = front;
+      }
+      if (tc === null || tc < 0.85 * r0) continue;
+      P = C.clone().addScaledVector(d, tc);
+    } else if (m.id !== cur) {
+      const v = P.clone().sub(M), L = v.length(); v.normalize();
+      if (L > depthDir(m, v) * (exact ? 1.3 : 1.15) + 0.2) continue;   // пол там из той точки заслонён
+    }
+    // ближе к вещи и примерно с той же стороны, откуда на неё смотрели (подходим к ней, а не смотрим вскользь сбоку)
+    const L3 = P.distanceTo(M), da = Math.abs(angd(Math.atan2(P.x - C.x, P.z - C.z), Math.atan2(P.x - M.x, P.z - M.z)));
+    const sc = (L3 < 0.9 ? L3 + 1.5 : L3) + 1.5 * da - (m.id === cur ? 0.35 : 0);
+    if (sc < bs) { bs = sc; best = { id: m.id, P, floor: onFloor, exact }; }
+  }
+  if (best && best.id === cur && !onFloor) {   // уже стоим перед вещью, а это дверь или проём — выходим в точку за ней
+    const l = passAt(best.P); if (l) return { id: l, P: null, floor: false, exact, thru: true };
+  }
+  return best;
+}
+const blockAt = (n, ux, uz) => Math.max(...[0, -0.15].map(dy => { const v = new T.Vector3(ux, dy, uz).normalize(); return depthDir(n, v) * v.dot(new T.Vector3(ux, 0, uz)); }));   // на сколько видно в сторону (ux, uz), по полу
+function passAt(P) {   // Папа 14.12: стоим у двери на балкон, нажимаем на неё — выходим на балкон
+  const n = NODES[cur], C = center(n);
+  if (P.y > 2.8) return null;   // выше двери — это уже стена или потолок
+  let best = null, bd = 1e9;
+  for (const l of n.links) {
+    const L = NODES[l], ux = L.pos[0] - C.x, uz = L.pos[1] - C.z, hl = Math.hypot(ux, uz); if (hl < 0.3) continue;
+    // путь в ту точку перегорожен (дверь, стена с проёмом): видно ближе, чем до неё
+    const dB = blockAt(n, ux / hl, uz / hl);
+    if (dB >= hl * 0.85) continue;
+    // нажали именно на эту преграду (или сквозь стекло — за неё) в сторону той точки
+    const px = P.x - C.x, pz = P.z - C.z, along = (px * ux + pz * uz) / hl, perp = Math.abs(px * uz - pz * ux) / hl;
+    if (along < dB - 0.8) continue;
+    if (along <= hl ? perp > 0.8 : Math.abs(angd(Math.atan2(px, pz), Math.atan2(ux, uz))) > 0.2) continue;
+    if (perp < bd) { bd = perp; best = l; }
+  }
+  return best;
+}
+function hoverAt(x, y) {
+  let { ring, floor } = aim(x, y), obj = null;
+  if (!floor) { ring = null; obj = objTarget(x, y); }   // стена или вещь — к ней подходим к лучшей точке перед ней
+  hover = ring; host.classList.toggle('ptr', !!ring || !!obj || !!floor);
+  $('tip').hidden = true;
+  const sf = (cur && !trans) ? surfAt(rayAt(x, y)) : null, mouse = matchMedia('(hover:hover)').matches;
+  if (sf && sf.floor && mouse) {   // на компьютере под мышкой на полу — круг, где бы ни был пол
+    cursor.visible = true; dot.visible = false;
+    // круг рисуем там, где видна поверхность пола на снимке, плашмя и в масштабе «настоящего» места — на экране он ровно там, где пол под мышкой
+    cursor.position.copy(sf.P0).addScaledVector(UPV, 0.012 * sf.k); cursor.quaternion.set(0, 0, 0, 1);
+    curS = RING_R * sf.k; cursor.scale.setScalar(curS); cursor.userData.k.value = Math.max(0.45, sf.k);
+    const P = cursor.userData.parts; P.edge.material.opacity = 0.75; P.shadow.material.opacity = 0.2; P.fill.material.opacity = 0.1;
+  } else if (sf && mouse && obj) {   // не на полу — точечка на вещи или стене
+    cursor.visible = false; dot.visible = true;
+    dot.position.copy(sf.P0).addScaledVector(sf.N, 0.01); dot.quaternion.setFromUnitVectors(UPV, sf.N);
+    dot.scale.setScalar(Math.max(0.015, 0.015 * sf.r0));
+  } else { cursor.visible = false; dot.visible = false; }
+  need = true;
+}
+function clickAt(x, y) {
+  const { ring, floor, auto } = aim(x, y);
+  if (ring && floor) return go(ring.userData.id);   // Папа 14.12, 22:46: в любое место пола — туда
+  if (floor) {   // в той стороне точки нет — к точке съёмки, ближайшей к месту нажатия (если она ближе, чем где стоим)
+    const C = center(NODES[cur]); let best = null, bd = Math.hypot(floor.x - C.x, floor.z - C.z) - 0.3;
+    for (const r of rings) { const m = NODES[r.userData.id], dm = Math.hypot(floor.x - m.pos[0], floor.z - m.pos[1]); if (dm < bd) { bd = dm; best = r; } }
+    if (best) return go(best.userData.id);
+  }
+  const o = objTarget(x, y); if (!o) { bump(); return; }
+  if (o.floor) { if (o.id !== cur) go(o.id, null, null, true); else bump(); return; }
+  if (o.thru) return go(o.id);   // дверь, у которой стоим: выходим за неё
+  go(o.id, null, o.P);   // вещь: подойти, посмотреть на неё, приблизить
+}
+host.addEventListener('pointerdown', e => {
+  if (HS.anim) return; if (HS.on) return dhDown(e);
+  host.setPointerCapture(e.pointerId); ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) { const [a, b] = [...ptr.pts.values()]; ptr.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); ptr.f0 = view.fov; }
+  ptr.down = true; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = 0; ptr.vx = 0; ptr.vy = 0;
+});
+host.addEventListener('pointermove', e => {
+  if (HS.anim) return; if (HS.on) return dhMove(e);
+  if (ptr.pts.has(e.pointerId)) ptr.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.pts.size === 2) {
+    const [a, b] = [...ptr.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    view.fov = Math.min(100, Math.max(28, ptr.f0 * ptr.pinch / Math.max(d, 1))); ptr.moved = 99; need = true; return;
+  }
+  if (ptr.down && !trans) {
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved += Math.abs(dx) + Math.abs(dy);
+    if (ptr.moved > 6) host.classList.add('drag');
+    const k = view.fov / host.clientHeight * Math.PI / 180;
+    view.yaw -= dx * k; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + dy * k)); ptr.vx = -dx * k; ptr.vy = dy * k;
+    if (ptr.moved > 6) { cursor.visible = false; dot.visible = false; $('tip').hidden = true; hover = null; }
+    need = true; if (ptr.moved > 40) hint.classList.add('off');
+  } else if (e.pointerType === 'mouse') hoverAt(e.clientX, e.clientY);
+});
+const up = e => {
+  if (HS.on) return dhUp(e); if (HS.anim) return;
+  ptr.pts.delete(e.pointerId); if (!ptr.down) return;
+  if (ptr.pts.size === 0) { ptr.down = false; host.classList.remove('drag'); if (ptr.moved <= 6) clickAt(e.clientX, e.clientY); else glide(); }
+};
+host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { ptr.pts.delete(e.pointerId); ptr.down = false; host.classList.remove('drag'); });
+host.addEventListener('pointerleave', () => { if (!ptr.down) { cursor.visible = false; dot.visible = false; hover = null; $('tip').hidden = true; host.classList.remove('ptr'); need = true; } });
+function glide() {   // инерция после броска
+  let vx = ptr.vx, vy = ptr.vy;
+  const step = () => { if (ptr.down || trans || (Math.abs(vx) < 1e-4 && Math.abs(vy) < 1e-4)) return; view.yaw += vx; view.pitch = Math.max(-1.45, Math.min(1.45, view.pitch + vy)); vx *= .9; vy *= .9; need = true; requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+host.addEventListener('wheel', e => { e.preventDefault(); if (HS.anim) return; if (HS.on) return dhWheel(e); view.fov = Math.min(100, Math.max(28, view.fov * Math.exp(e.deltaY * 0.0012))); need = true; }, { passive: false });
+$('bIn').onclick = () => { if (HS.on) { HS.R = Math.max(4, HS.R * 0.8); need = true; return; } view.fov = Math.max(28, view.fov * 0.8); need = true; };
+$('bOut').onclick = () => { if (HS.on) { HS.R = Math.min(HS.R0 * 2.2, HS.R * 1.25); need = true; return; } view.fov = Math.min(100, view.fov * 1.25); need = true; };
+$('bFull').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(() => {}); };
+addEventListener('keydown', e => {
+  if (HS.on) { if (e.key === 'ArrowLeft') HS.az -= 0.1; else if (e.key === 'ArrowRight') HS.az += 0.1; else if (e.key === 'ArrowUp') HS.el = Math.min(1.5, HS.el + 0.06); else if (e.key === 'ArrowDown') HS.el = Math.max(0.3, HS.el - 0.06); else return; need = true; return; }
+  if (e.key === 'ArrowLeft') view.yaw -= 0.08; else if (e.key === 'ArrowRight') view.yaw += 0.08;
+  else if (e.key === 'ArrowUp') view.pitch = Math.min(1.45, view.pitch + 0.06); else if (e.key === 'ArrowDown') view.pitch = Math.max(-1.45, view.pitch - 0.06);
+  else if (e.key === 'Escape') { closeCard(); $('gal').hidden = true; } else return;
+  need = true;
+});
+addEventListener('resize', resize);
+
+/* все точки */
+const gal = $('gal');
+for (const n of TOUR.nodes) {
+  const b = document.createElement('button'); b.dataset.id = n.id; b.innerHTML = `<img src="../t/${n.id}.jpg" alt="" loading="lazy"><span></span>`;
+  b.querySelector('span').textContent = n.caption;
+  b.onclick = async () => { if (n.id === cur) { gal.hidden = true; return; } await go(n.id, b); gal.hidden = true; top.classList.remove('off'); };
+  gal.appendChild(b);
+}
+const top = document.querySelector('.top');
+$('bGal').onclick = () => { gal.hidden = !gal.hidden; top.classList.toggle('off', !gal.hidden && innerWidth < 700); };
+
+/* значки на предметах */
+const spotEls = Object.entries(DET).map(([id, d]) => {
+  const b = document.createElement('button'); b.className = 'spot off'; b.innerHTML = '<i></i>'; b.title = d.title; b.setAttribute('aria-label', d.title);
+  b.onclick = () => openCard(id); document.body.appendChild(b);
+  return { id, d, b };
+});
+function spots() {
+  const r = host.getBoundingClientRect();
+  for (const s of spotEls) {
+    if (s.d.node !== cur || trans) { s.b.classList.add('off'); continue; }
+    const n = NODES[cur], phi = (s.d.x / 7760 - 0.5) * 2 * Math.PI, lat = (0.5 - s.d.y / 3880) * Math.PI, psi = phi - n.h * Math.PI / 180;
+    const p = center(n).add(new T.Vector3(Math.cos(lat) * Math.sin(psi), Math.sin(lat), Math.cos(lat) * Math.cos(psi)).multiplyScalar(5)).project(cam);
+    if (p.z > 1 || Math.abs(p.x) > 1.1 || Math.abs(p.y) > 1.1) { s.b.classList.add('off'); continue; }
+    s.b.classList.remove('off'); s.b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; s.b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px';
+  }
+  doorsPos();
+}
+
+/* точки на дверях (Папа 14.12, 15:20): нажал — вышел за дверь, в точку по ту сторону */
+const DOOR_H = 1.2;   // высота точки на двери, м
+let doorEls = [];
+function buildDoors() {
+  const out = [], done = new Set();
+  for (const n of TOUR.nodes) for (const l of n.links) {
+    const key = [n.id, l].sort().join('|'); if (done.has(key)) continue; done.add(key);
+    const est = [];
+    for (const [a, b] of [[n.id, l], [l, n.id]]) {
+      const A = NODES[a], B = NODES[b]; if (!A.links.includes(b)) continue;
+      const ux = B.pos[0] - A.pos[0], uz = B.pos[1] - A.pos[1], hl = Math.hypot(ux, uz); if (hl < 0.3) continue;
+      const dB = blockAt(A, ux / hl, uz / hl);
+      if (dB < hl * 0.85) est.push(new T.Vector3(A.pos[0] + ux / hl * dB, DOOR_H, A.pos[1] + uz / hl * dB));   // путь перегорожен — там дверь
+    }
+    if (!est.length) continue;
+    out.push({ a: n.id, b: l, P: est.reduce((s, v) => s.add(v), new T.Vector3()).multiplyScalar(1 / est.length) });
+  }
+  return out;
+}
+const pathLen = (from, to) => { const p = route(from, to); if (!p) return 1e9; let L = 0, u = from; for (const v of p) { L += Math.hypot(NODES[u].pos[0] - NODES[v].pos[0], NODES[u].pos[1] - NODES[v].pos[1]); u = v; } return L; };
+const doorTarget = d => cur === d.a ? d.b : cur === d.b ? d.a : (pathLen(cur, d.a) > pathLen(cur, d.b) ? d.a : d.b);   // за дверь — дальняя из двух сторон
+function mkDoors() {
+  doorEls.forEach(e => e.b.remove());
+  doorEls = buildDoors().map(d => {
+    const b = document.createElement('button'); b.className = 'door off'; b.innerHTML = '<i></i>'; b.setAttribute('aria-label', 'Пройти в дверь');
+    b.onclick = async () => {
+      const t = doorTarget(d); if (!t || t === cur) return;
+      await go(t, b, null, true);
+      if (cur !== t) return;
+      // вышли за дверь, а дальше путь один (на балконе — вдоль него, к виду на обитель) — повернуться туда, а не в сетку с плющом
+      const n = NODES[t], nx = n.links.filter(l => l !== d.a && l !== d.b);
+      if (nx.length === 1) turnTo(Math.atan2(NODES[nx[0]].pos[0] - n.pos[0], NODES[nx[0]].pos[1] - n.pos[1]));
+    };
+    b.onmouseenter = () => {
+      const t = doorTarget(d), tip = $('tip'); if (!t || t === cur) return;
+      $('tipTx').textContent = NODES[t].name; $('tipImg').src = '../t/' + t + '.jpg';
+      const r = b.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + 'px'; tip.style.top = (r.top - 4) + 'px'; tip.hidden = false;
+    };
+    b.onmouseleave = () => { $('tip').hidden = true; };
+    document.body.appendChild(b); return { d, b, seen: {} };
+  });
+  need = true;
+}
+function doorSeen(e) {   // видна ли дверь отсюда, не за стеной ли
+  const d = e.d, k = cur + '>' + d.a + d.b; if (k in e.seen) return e.seen[k];
+  const n = NODES[cur], C = center(n), v = d.P.clone().sub(C), L = v.length(); v.normalize();
+  let ok;
+  if (cur === d.a || cur === d.b) ok = L <= depthDir(n, v) * 1.15 + 0.3;
+  else if (L > 12) ok = false;
+  else {
+    // проверяем по глубине точки у двери с нашей стороны: весь путь взгляда от нас до двери — в её свободном пространстве (одна комната)
+    const m = NODES[pathLen(cur, d.a) <= pathLen(cur, d.b) ? d.a : d.b], M = center(m); ok = true;
+    for (let i = 1; i < 12 && ok; i++) { const Q = C.clone().lerp(d.P, i / 12), w = Q.clone().sub(M), lw = w.length(); if (lw < 0.3) continue; w.normalize(); if (lw > depthDir(m, w) * 1.1 + 0.25) ok = false; }
+    ok = ok && L <= depthDir(n, v) * 2.2 + 0.3;
+    // смотрим на дверь почти вдоль прохода — иначе неточность глубины сдвинула бы точку с двери на стену
+    const A = NODES[d.a], B = NODES[d.b], lx = B.pos[0] - A.pos[0], lz = B.pos[1] - A.pos[1], ll = Math.hypot(lx, lz), hx = d.P.x - C.x, hz = d.P.z - C.z, hh = Math.hypot(hx, hz);
+    ok = ok && Math.abs(hx * lx + hz * lz) / (ll * hh) > Math.cos(0.26);   // не больше 15°
+  }
+  return (e.seen[k] = ok);
+}
+function doorsPos() {
+  const r = host.getBoundingClientRect();
+  for (const e of doorEls) {
+    if (!cur || trans || busy) { e.b.classList.add('off'); continue; }
+    const p = e.d.P.clone().project(cam);
+    if (!doorSeen(e) || p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { e.b.classList.add('off'); continue; }
+    e.b.classList.remove('off'); e.b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; e.b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px';
+  }
+}
+
+/* ── карточка и рассказ ── */
+const hint = $('hint');
+const card = $('card'), mini = $('mini'), au = new Audio(); au.preload = 'none';
+let curCard = null, playing = null;
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+const btns = () => [$('cPlay'), $('mPlay')];
+const sync = () => {
+  const on = !!playing && !au.paused;
+  btns().forEach(b => b.classList.toggle('on', on));
+  const mine = curCard && playing === curCard;
+  $('cBar').firstElementChild.style.width = mine && au.duration ? (au.currentTime / au.duration * 100) + '%' : '0';
+  $('cTime').textContent = mine ? fmt(au.currentTime) + ' / ' + fmt(au.duration) : '';
+  mini.hidden = !playing || !card.hidden;
+  if (playing) $('mTitle').textContent = 'Рассказ: ' + DET[playing].title;
+};
+const loading = v => btns().forEach(b => b.classList.toggle('ld', v));
+['timeupdate', 'durationchange', 'pause', 'play', 'ended'].forEach(e => au.addEventListener(e, sync));
+au.addEventListener('waiting', () => loading(true));
+au.addEventListener('playing', () => loading(false));
+au.addEventListener('ended', () => { playing = null; au.currentTime = 0; sync(); });
+au.addEventListener('error', () => { loading(false); playing = null; sync(); });
+const toggle = id => {
+  if (playing === id) { au.paused ? au.play() : au.pause(); return; }
+  playing = id; loading(true); au.src = DET[id].audio; au.play().catch(() => { loading(false); playing = null; sync(); });
+  sync();
+};
+const openCard = id => {
+  const d = DET[id]; curCard = id;
+  $('cImg').src = d.img; $('cImg').alt = d.title; $('cNote').textContent = d.note || ''; $('cTitle').textContent = d.title; $('cText').textContent = d.text;
+  card.hidden = false; hint.classList.add('off'); sync();
+};
+function closeCard() { card.hidden = true; sync(); }
+$('cPlay').onclick = () => curCard && toggle(curCard);
+$('mPlay').onclick = () => playing && toggle(playing);
+$('mX').onclick = () => { au.pause(); playing = null; sync(); };
+$('cardX').onclick = closeCard;
+$('cBar').onclick = e => { if (playing === curCard && au.duration) { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; } };
+
+/* ── Резкость при приближении (Папа 16.12: «Pannellum multires из оригиналов 15 520 px») ──
+   Из полного снимка камеры — куб: 6 граней по 4096 px, каждая — 2×2 плитки 2048 px (z/pXX/f00.jpg…).
+   Стоим в точке и приближаем — подгружаются только видимые плитки и ложатся поверх снимка: тот же вид, но вдвое резче. */
+const ZT = { scene: new T.Scene(), node: null, tiles: {}, max: BIG ? 18 : 8, R: 20, t: 0 };
+const ZF = { f: [[0, 0, 1], [1, 0, 0], [0, 1, 0]], r: [[1, 0, 0], [0, 0, -1], [0, 1, 0]], b: [[0, 0, -1], [-1, 0, 0], [0, 1, 0]],
+             l: [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], u: [[0, 1, 0], [1, 0, 0], [0, 0, -1]], d: [[0, -1, 0], [1, 0, 0], [0, 0, 1]] };
+const ZKEYS = []; for (const k in ZF) for (let ty = 0; ty < 2; ty++) for (let tx = 0; tx < 2; tx++) ZKEYS.push(k + tx + ty);
+const zDir = (n, key, a, b) => {   // направление в мире: грань key, точка (a, b) ∈ [-1, 1] на грани
+  const [c, r, u] = ZF[key[0]], hr = n.h * Math.PI / 180, X = c[0] + a * r[0] + b * u[0], Y = c[1] + a * r[1] + b * u[1], Z = c[2] + a * r[2] + b * u[2];
+  return new T.Vector3(X * Math.cos(hr) - Z * Math.sin(hr), Y, Z * Math.cos(hr) + X * Math.sin(hr));
+};
+const zRange = key => { const tx = +key[1], ty = +key[2]; return [-1 + tx, tx, 1 - ty, -ty]; };   // a0, a1, b0 (верх), b1 (низ)
+function zQuad(n, key, tex) {
+  const C = center(n), [a0, a1, b0, b1] = zRange(key), P = [[a0, b0], [a1, b0], [a0, b1], [a1, b1]].map(([a, b]) => zDir(n, key, a, b).multiplyScalar(ZT.R).add(C));
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(P.flatMap(p => [p.x, p.y, p.z])), 3));
+  g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), 2));
+  g.setIndex([0, 2, 1, 1, 2, 3]);
+  const m = new T.Mesh(g, new T.MeshBasicMaterial({ map: tex, side: T.DoubleSide, depthTest: false, depthWrite: false }));
+  m.frustumCulled = false; m.renderOrder = 1; return m;
+}
+function zSeen(n, key) {   // видна ли плитка сейчас (сетка 5×5 точек на плитке)
+  const [a0, a1, b0, b1] = zRange(key), C = center(n);
+  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) {
+    const p = zDir(n, key, a0 + (a1 - a0) * i / 4, b0 + (b1 - b0) * j / 4).multiplyScalar(5).add(C).project(cam);
+    if (p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05) return true;
+  }
+  return false;
+}
+function zClear() { for (const k in ZT.tiles) { const t = ZT.tiles[k]; if (t.mesh) { ZT.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.mesh.material.dispose(); t.tex.dispose(); } t.dead = true; } ZT.tiles = {}; ZT.node = null; }
+function zNeed() {   // нужна ли резкость: на экране пиксель мельче, чем у снимка
+  const c = cur && cache[cur]; if (!c) return false;
+  const base = c.level === 'p' ? 360 / 7760 : 360 / 4096, px = view.fov / (host.clientHeight * DPR);
+  return px < base * 0.85;
+}
+function zUpdate() {
+  if (!cur || trans || HS.on || HS.anim) return;
+  if (ZT.node !== cur) { zClear(); ZT.node = cur; }
+  const on = zNeed(); ZT.scene.visible = on;
+  if (!on) return;
+  const n = NODES[cur], now = performance.now();
+  const want = ZKEYS.filter(k => zSeen(n, k));
+  for (const k of want) {
+    const t = ZT.tiles[k];
+    if (t) { t.used = now; continue; }
+    const rec = ZT.tiles[k] = { used: now, mesh: null, tex: null };
+    fetch((TOUR.zDir || 'z/') + n.id + '/' + k + '.jpg').then(r => { if (!r.ok) throw new Error(k); return r.blob(); })
+      .then(b => createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))
+      .then(bmp => {
+        if (rec.dead || ZT.node !== n.id) { bmp.close(); return; }
+        const tex = mkTex(bmp); tex.wrapS = T.ClampToEdgeWrapping; renderer.initTexture(tex);
+        rec.tex = tex; rec.mesh = zQuad(n, k, tex); ZT.scene.add(rec.mesh); need = true;
+      }).catch(() => { rec.failed = true; });
+  }
+  // лишние плитки — из памяти (сначала давно не нужные)
+  const ks = Object.keys(ZT.tiles).filter(k => ZT.tiles[k].mesh);
+  if (ks.length > ZT.max) ks.sort((a, b) => ZT.tiles[a].used - ZT.tiles[b].used).slice(0, ks.length - ZT.max).forEach(k => {
+    if (want.includes(k)) return; const t = ZT.tiles[k]; ZT.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.mesh.material.dispose(); t.tex.dispose(); t.dead = true; delete ZT.tiles[k];
+  });
+}
+
+/* ── Кукольный домик (Папа 16.12, 16:42: «нужно попробовать сделать самим») ──
+   Все 16 снимков — каждый на своей глубине, на своём месте в офисе. Каждый кусок стены и пола берётся с той точки,
+   которая ближе всего и видит его (остальные куски отброшены, чтобы снимки не накладывались). Потолок снят, «даль» за окнами —
+   тоже. Сверху видно весь офис; нажал на номер или на место в домике — камера спускается и входит в эту точку. */
+const HS_BG = new T.Color().setRGB(40 / 255, 52 / 255, 46 / 255, T.LinearSRGBColorSpace);
+const HS = { on: false, anim: null, built: null, scene: new T.Scene(), meshes: [], az: 0, el: 0.95, R: 15, R0: 15, tgt: new T.Vector3(), fov: 50, hover: null };
+const DH_RMAX = 8.5, DH_OWN = 0.3;
+const ZLUT = new Float32Array(256); for (let i = 0; i < 256; i++) ZLUT[i] = Z0 * Math.exp(i / 255 * Math.log(ZR));
+const depNear = (n, dx, dy, dz) => {   // расстояние от точки n по мировому направлению (быстро, без сглаживания)
+  const D = DEP[n.id].D, phi = Math.atan2(dx, dz) + n.h * Math.PI / 180;
+  const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, dy))) / Math.PI;
+  return ZLUT[D[Math.min(DH - 1, Math.max(0, Math.floor(v * DH))) * DW + Math.min(DW - 1, Math.floor(u * DW))]];
+};
+function houseVerts(n) {
+  const D = DEP[n.id].D, C = center(n), hr = n.h * Math.PI / 180, W = GW, H = GH, NV = (W + 1) * (H + 1);
+  const P = new Float32Array(NV * 3), R = new Float32Array(NV);
+  for (let j = 0, k = 0; j <= H; j++) {
+    const v = j / H, lat = Math.PI / 2 - v * Math.PI;
+    for (let i = 0; i <= W; i++, k++) {
+      const u = i / W, psi = (u - 0.5) * 2 * Math.PI - hr, r = depthAt(D, u, Math.min(Math.max(v, 0.002), 0.998));
+      R[k] = r; P[k * 3] = C.x + Math.cos(lat) * Math.sin(psi) * r; P[k * 3 + 1] = C.y + Math.sin(lat) * r; P[k * 3 + 2] = C.z + Math.cos(lat) * Math.cos(psi) * r;
+    }
+  }
+  return { P, R };
+}
+const FP = { c: 0.2, set: null, x0: 0, z0: 0, nx: 0, nz: 0 };   // «след пола», клетки 20 см
+function footprint(V) {
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  TOUR.nodes.forEach(n => { x0 = Math.min(x0, n.pos[0]); x1 = Math.max(x1, n.pos[0]); z0 = Math.min(z0, n.pos[1]); z1 = Math.max(z1, n.pos[1]); });
+  FP.x0 = x0 - 9; FP.z0 = z0 - 9; FP.nx = Math.ceil((x1 - x0 + 18) / FP.c); FP.nz = Math.ceil((z1 - z0 + 18) / FP.c);
+  const g = new Uint8Array(FP.nx * FP.nz);
+  TOUR.nodes.forEach(n => { const { P, R } = V[n.id];
+    for (let k = 0; k < R.length; k++) { const y = P[k * 3 + 1]; if (y > -0.3 && y < 0.18 && R[k] < 7) {   // пол: у ног, не дальше 7 м
+      const i = Math.floor((P[k * 3] - FP.x0) / FP.c), j = Math.floor((P[k * 3 + 2] - FP.z0) / FP.c); if (i >= 0 && j >= 0 && i < FP.nx && j < FP.nz) g[j * FP.nx + i] = 1; } } });
+  // закрыть мелкие дыры и взять полосу под стенами (0,6 м)
+  const out = new Uint8Array(g.length), RAD = 3;
+  for (let j = 0; j < FP.nz; j++) for (let i = 0; i < FP.nx; i++) {
+    let on = 0; for (let b = -RAD; b <= RAD && !on; b++) for (let a = -RAD; a <= RAD; a++) { const ii = i + a, jj = j + b; if (ii >= 0 && jj >= 0 && ii < FP.nx && jj < FP.nz && a * a + b * b <= RAD * RAD && g[jj * FP.nx + ii]) { on = 1; break; } }
+    out[j * FP.nx + i] = on;
+  }
+  FP.set = out;
+}
+const inFP = (x, z) => { const i = Math.floor((x - FP.x0) / FP.c), j = Math.floor((z - FP.z0) / FP.c); return i >= 0 && j >= 0 && i < FP.nx && j < FP.nz && FP.set[j * FP.nx + i] === 1; };
+function houseGeom(n, V) {
+  const C = center(n), W = GW, H = GH, { P, R } = V[n.id];
+  // потолок: высота по взгляду прямо вверх (середина верхних рядов)
+  const ups = []; for (let k = 0; k < (W + 1) * 4; k++) ups.push(P[k * 3 + 1]); ups.sort((a, b) => a - b);
+  const ceil = Math.max(2.3, ups[ups.length >> 1]) - 0.25;
+  const others = TOUR.nodes.filter(m => m.id !== n.id).map(m => ({ m, c: center(m) }));
+  const mine = (x, y, z) => {   // этот кусок — наш? (нет другой точки, которая ближе и видит его)
+    const dn = Math.hypot(x - C.x, y - C.y, z - C.z);
+    for (const o of others) {
+      const dx = x - o.c.x, dy = y - o.c.y, dz = z - o.c.z, dk = Math.hypot(dx, dy, dz);
+      if (dk < dn - DH_OWN && depNear(o.m, dx / dk, dy / dk, dz / dk) > dk * 0.9 - 0.1) return false;
+    }
+    return true;
+  };
+  const idx = [];
+  const tri = (a, b, c) => {
+    const ra = R[a], rb = R[b], rc = R[c], rm = (ra + rb + rc) / 3;
+    if (rm > DH_RMAX) return;   // за окном — даль
+    if (Math.max(ra, rb, rc) > Math.min(ra, rb, rc) * 1.3 + 0.05) return;   // соседние точки снимка на разной глубине — разрыв, не поверхность
+    const e = (p, q) => Math.hypot(P[p * 3] - P[q * 3], P[p * 3 + 1] - P[q * 3 + 1], P[p * 3 + 2] - P[q * 3 + 2]);
+    if (Math.max(e(a, b), e(b, c), e(a, c)) > 0.25 * rm + 0.15) return;   // разрыв глубины
+    const x = (P[a * 3] + P[b * 3] + P[c * 3]) / 3, y = (P[a * 3 + 1] + P[b * 3 + 1] + P[c * 3 + 1]) / 3, z = (P[a * 3 + 2] + P[b * 3 + 2] + P[c * 3 + 2]) / 3;
+    if (y > ceil || y < -0.3) return;   // потолок снят
+    if (!inFP(x, z)) return;   // за окном, за стеной дома — не берём
+    // «простыня» на разрыве глубины идёт вдоль взгляда — такие треугольники не стены
+    const ux = P[b * 3] - P[a * 3], uy = P[b * 3 + 1] - P[a * 3 + 1], uz = P[b * 3 + 2] - P[a * 3 + 2], vx = P[c * 3] - P[a * 3], vy = P[c * 3 + 1] - P[a * 3 + 1], vz = P[c * 3 + 2] - P[a * 3 + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz) || 1, dx = x - C.x, dy = y - C.y, dz = z - C.z, dl = Math.hypot(dx, dy, dz) || 1;
+    if (Math.abs((nx * dx + ny * dy + nz * dz) / (nl * dl)) < 0.1) return;
+    if (!mine(x, y, z)) return;
+    idx.push(a, b, c);
+  };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const a = j * (W + 1) + i, b = a + W + 1;
+    tri(a, b, a + 1); tri(a + 1, b, b + 1);
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setIndex(idx); g.computeBoundingSphere();
+  return g;
+}
+/* Домик v2 (Папа 16.12, 17:52: «looks horrible… 100 раз улучшить»): одна общая форма офиса — PanoVGGT дал согласованную глубину
+   всех 16 снимков, из неё собрана единая поверхность (TSDF, 4 см) — ровные стены и пол, без «расплава» и двойных стен; потолок срезан
+   на 2,5 м. Каждый кусочек поверхности раскрашен снимком той точки, откуда он виден лучше всего (dh/house.bin: вершины, грани по снимкам). */
+const HS_WALL = new T.Color(0xded3c2);
+const VS_N = `varying vec3 vN; varying float vY; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const FS_N = `precision highp float; varying vec3 vN; varying float vY; uniform vec3 uCol; void main(){ vec3 n = normalize(vN); float l = 0.9 + 0.06 * smoothstep(0.35, 0.75, abs(n.z)) + 0.04 * n.y;   // ровный цвет стены: шум формы не видно пятнами
+  vec3 c = mix(uCol * l, vec3(0.20, 0.25, 0.23), smoothstep(0.6, 0.85, n.y) * step(${((TOUR.srez || 2.2) - 0.15).toFixed(2)}, vY));   // срез стены сверху (на высоте среза из tour.json) — тёмный, как у Matterport
+  gl_FragColor = vec4(c, 1.0); }`;
+async function buildHouse() {
+  if (HS.built) return HS.built;
+  HS.built = (async () => {
+    const small = !BIG ? { resizeWidth: 1024, resizeHeight: 512, resizeQuality: 'high' } : {};
+    const [buf, ...bmps] = await Promise.all([fetch('dh/house.bin').then(r => { if (!r.ok) throw new Error('house'); return r.arrayBuffer(); })]
+      .concat(TOUR.nodes.map(n => fetch('dh/' + n.id + '.jpg').then(r => { if (!r.ok) throw new Error(n.id); return r.blob(); })
+      .then(b => createImageBitmap(b, Object.assign({ colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, small))))));
+    const dv = new DataView(buf), hl = dv.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl)));
+    let o = 8 + hl; const q = new Uint16Array(buf, o, H.nv * 3); o += H.nv * 6; o += (4 - o % 4) % 4;
+    const idx = new Uint32Array(buf, o, H.nf * 3), pos = new Float32Array(H.nv * 3);
+    for (let i = 0; i < H.nv * 3; i++) { const a = i % 3; pos[i] = H.mn[a] + q[i] / 65535 * (H.mx[a] - H.mn[a]); }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(new T.BufferAttribute(idx, 1));
+    geo.computeVertexNormals();
+    const texOf = {}; TOUR.nodes.forEach((n, i) => { const t = mkTex(bmps[i]); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; texOf[n.id] = t; });
+    for (const [id, st, cnt] of H.groups) {
+      const g = geo.clone(); g.setIndex(new T.BufferAttribute(idx.subarray(st * 3, (st + cnt) * 3), 1));
+      const n = NODES[id];
+      const mat = n ? new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide,
+          uniforms: { map: { value: texOf[id] }, uC: { value: center(n) }, uH: { value: n.h * Math.PI / 180 }, uA: { value: 1 } } })
+        : new T.ShaderMaterial({ vertexShader: VS_N, fragmentShader: FS_N, side: T.DoubleSide, uniforms: { uCol: { value: HS_WALL } } });   // эту часть не видно ни с одной точки — ровный цвет стены, с лёгкой светотенью
+      const m = new T.Mesh(g, mat); m.frustumCulled = false; m.userData.id = id || ''; HS.scene.add(m); HS.meshes.push(m);
+    }
+    // размер домика — по точкам пола (без редких обрывков по краям: 2-й и 98-й процентили)
+    const XS = [], ZS = []; for (let i = 0; i < H.nv; i += 5) if (pos[i * 3 + 1] < 0.3) { XS.push(pos[i * 3]); ZS.push(pos[i * 3 + 2]); }
+    const pc = (A, f) => { A.sort((a, b) => a - b); return A[Math.floor(f * (A.length - 1))]; };
+    const x0 = pc(XS, 0.02), x1 = pc(XS, 0.98), z0 = pc(ZS, 0.02), z1 = pc(ZS, 0.98);
+    HS.tgt.set((x0 + x1) / 2, 0.6, (z0 + z1) / 2); HS.box = [x0, x1, z0, z1];
+    dhFit();
+    // кружки точек на полу (под номерами)
+    const ringG = new T.RingGeometry(0.17, 0.24, 40), discG = new T.CircleGeometry(0.17, 40);
+    for (const n of TOUR.nodes) {
+      const g = new T.Group(); g.position.set(n.pos[0], 0.03, n.pos[1]); g.rotation.x = -Math.PI / 2;
+      g.add(new T.Mesh(discG, new T.MeshBasicMaterial({ color: 0x1C6650, transparent: true, opacity: 0.55, depthWrite: false, side: T.DoubleSide })));
+      g.add(new T.Mesh(ringG, new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, depthWrite: false, side: T.DoubleSide })));
+      HS.scene.add(g);
+    }
+    return true;
+  })().catch(e => { HS.built = null; throw e; });
+  return HS.built;
+}
+/* номера точек в домике */
+const dhMarks = TOUR.nodes.map(n => {
+  const b = document.createElement('button'); b.className = 'dhm'; b.textContent = n.caption.split('.')[0]; b.setAttribute('aria-label', n.caption); b.dataset.id = n.id;
+  b.onclick = e => { e.stopPropagation(); dhFlyIn(n.id, b); };
+  b.onmouseenter = () => { HS.hover = n.id; dhLabel(); }; b.onmouseleave = () => { HS.hover = null; dhLabel(); };
+  document.body.appendChild(b); return b;
+});
+const dhLab = document.createElement('div'); dhLab.className = 'dhl'; document.body.appendChild(dhLab);
+function dhLabel() {
+  const m = HS.hover && dhMarks.find(b => b.dataset.id === HS.hover);
+  if (!m || m.classList.contains('hid')) { dhLab.classList.remove('on'); return; }
+  dhLab.textContent = NODES[HS.hover].caption; dhLab.style.left = m.style.left; dhLab.style.top = m.style.top; dhLab.classList.add('on');
+}
+const fitCam = new T.PerspectiveCamera(50, 1, 0.1, 500);
+function dhFit() {   // весь домик в кадре — и на узком телефоне: подбираем расстояние так, чтобы углы домика вошли в кадр
+  fitCam.fov = HS.fov; fitCam.aspect = host.clientWidth / Math.max(1, host.clientHeight); fitCam.updateProjectionMatrix();
+  const B = HS.box, pts = []; for (const x of [B[0], B[1]]) for (const z of [B[2], B[3]]) for (const y of [0, 2.6]) pts.push(new T.Vector3(x, y, z));
+  const fits = R => { HS.R = R; const P = dhPose(); fitCam.position.copy(P.pos); fitCam.lookAt(HS.tgt); fitCam.updateMatrixWorld();
+    return pts.every(p => { const v = p.clone().project(fitCam); return Math.abs(v.x) < 0.92 && v.y < 0.86 && v.y > -0.8; }); };   // снизу — строка с кнопками
+  let lo = 4, hi = 80; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
+  HS.R0 = HS.R = hi;
+}
+const dhPose = () => {   // камера над домиком: откуда и куда смотрит
+  const p = HS.tgt.clone().add(new T.Vector3(Math.cos(HS.el) * Math.sin(HS.az), Math.sin(HS.el), Math.cos(HS.el) * Math.cos(HS.az)).multiplyScalar(HS.R));
+  return { pos: p, yaw: HS.az + Math.PI, pitch: -HS.el, fov: HS.fov };
+};
+const RC = new T.Raycaster();
+function dhPlaceMarks() {
+  const r = host.getBoundingClientRect(), eye = cam.position;
+  for (const b of dhMarks) {
+    const n = NODES[b.dataset.id], P = new T.Vector3(n.pos[0], 0.05, n.pos[1]), p = P.clone().project(cam);
+    let hid = p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05;
+    if (!hid) {   // за стеной (снизу не видно) — прячем
+      const d = P.clone().sub(eye), L = d.length(); RC.set(eye, d.normalize()); RC.far = L - 0.35;
+      hid = RC.intersectObjects(HS.meshes, false).length > 0;
+    }
+    b.classList.toggle('hid', hid); b.classList.toggle('cur', b.dataset.id === cur);
+    if (!hid) { b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px'; }
+  }
+  dhLabel();
+}
+const ease = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+function dhRender(t) {
+  renderer.setClearColor(HS_BG, 1);
+  const A = HS.anim;
+  if (A) {
+    const q = Math.min(1, (t - A.t0) / A.T), e = ease(q);
+    const pos = A.p0.clone().lerp(A.p1, e);
+    view.yaw = A.y0 + angd(A.y0, A.y1) * e; view.pitch = A.pi0 + (A.pi1 - A.pi0) * e; view.fov = A.f0 + (A.f1 - A.f0) * e;
+    setCam(pos, view.yaw, view.pitch, view.fov);
+    // у самой точки — снимок, выше — домик: короткое смешивание
+    const kIn = A.out ? Math.min(1, Math.max(0, (q - 0.62) / 0.3)) : 1 - Math.min(1, q / 0.3);   // вблизи точки — её снимок (домик там с дырами)
+    if (kIn > 0 && A.pano) {
+      renderer.setRenderTarget(rtA); renderer.clear(); renderer.render(HS.scene, cam);
+      sB.clear(); sB.add(A.pano); renderer.setRenderTarget(rtB); renderer.clear(); renderer.render(sB, cam);
+      renderer.setRenderTarget(null); mixMat.uniforms.a.value = rtA.texture; mixMat.uniforms.b.value = rtB.texture; mixMat.uniforms.k.value = kIn * kIn * (3 - 2 * kIn);
+      renderer.render(sMix, oCam);
+    } else { renderer.setRenderTarget(null); renderer.render(HS.scene, cam); }
+    if (q >= 1) { const f = A.done; HS.anim = null; f(); }
+    return;
+  }
+  const P = dhPose(); view.yaw = P.yaw; view.pitch = P.pitch;
+  setCam(P.pos, P.yaw, P.pitch, P.fov); renderer.setRenderTarget(null); renderer.render(HS.scene, cam);
+  dhPlaceMarks();
+}
+const dhBtn = $('bDh');
+function dhUi(on) {
+  document.body.classList.toggle('dh', on); dhBtn.classList.toggle('on', on);
+  dhBtn.querySelector('.tx').textContent = on ? 'Внутрь' : 'Домик';
+  dhBtn.setAttribute('aria-label', on ? 'Войти внутрь, в точку ' + (NODES[cur] ? NODES[cur].caption : '') : 'Кукольный домик — весь офис сверху');
+  $('nm').textContent = on ? (innerWidth < 520 ? 'Нажмите на номер — войдёте' : 'Кукольный домик — нажмите на номер, чтобы войти') : (NODES[cur] ? NODES[cur].caption : '');
+  if (on) { hint.classList.add('off'); cursor.visible = false; dot.visible = false; hover = null; $('tip').hidden = true; } else dhLab.classList.remove('on');
+}
+async function dhEnter() {   // из точки — вверх, в домик
+  if (HS.on || HS.anim || busy || trans) return;
+  busy = true; dhBtn.classList.add('busy');
+  try { await buildHouse(); } catch (e) { busy = false; dhBtn.classList.remove('busy'); return; }
+  dhBtn.classList.remove('busy'); closeCard(); $('gal').hidden = true;
+  HS.az = view.yaw + Math.PI; HS.el = 0.95; dhFit();
+  const P = dhPose(), n = NODES[cur];
+  dhUi(true);
+  HS.anim = { t0: performance.now(), T: 1700, p0: center(n), p1: P.pos, y0: view.yaw, y1: P.yaw, pi0: view.pitch, pi1: P.pitch, f0: view.fov, f1: P.fov, pano: cache[cur].mesh, out: false,
+    done: () => { HS.on = true; busy = false; renderer.setClearColor(HS_BG, 1); need = true; } };
+}
+async function dhFlyIn(id, btn) {   // из домика — вниз, в точку id
+  if (!HS.on || HS.anim) return;
+  const tmo = setTimeout(() => btn && btn.classList.add('busy'), 120);
+  try { await ensure(id); } catch (e) { clearTimeout(tmo); btn && btn.classList.remove('busy'); return; }
+  clearTimeout(tmo); btn && btn.classList.remove('busy');
+  const P = dhPose(), n = NODES[id];
+  // смотреть туда же, куда смотрели сверху (по горизонтали)
+  HS.on = false; busy = true; dhLab.classList.remove('on'); document.body.classList.remove('dh');
+  HS.anim = { t0: performance.now(), T: 1700, p0: P.pos, p1: center(n), y0: P.yaw, y1: P.yaw, pi0: P.pitch, pi1: -0.05, f0: P.fov, f1: FOV0, pano: cache[id].mesh, out: true,
+    done: () => { sB.clear(); show(id); busy = false; dhUi(false); renderer.setClearColor(0x000000, 1); need = true; } };
+}
+function dhClick(x, y) {   // нажали на домик (не на номер): входим в ближайшую точку, которая видит это место
+  const [nx, ny] = ndc(x, y); RC.setFromCamera(new T.Vector2(nx, ny), cam); RC.far = 200;
+  const h = RC.intersectObjects(HS.meshes, false)[0]; if (!h) return;
+  let best = null, bd = 1e9;
+  for (const n of TOUR.nodes) {
+    const c = center(n), d = h.point.clone().sub(c), L = d.length();
+    if (depNear(n, d.x / L, d.y / L, d.z / L) < L * 0.85 - 0.15) continue;   // отсюда не видно
+    const dd = Math.hypot(n.pos[0] - h.point.x, n.pos[1] - h.point.z); if (dd < bd) { bd = dd; best = n.id; }
+  }
+  if (best) dhFlyIn(best, dhMarks.find(b => b.dataset.id === best));
+}
+dhBtn.onclick = () => HS.on ? dhFlyIn(cur, dhBtn) : dhEnter();
+// управление в домике: тянуть — облететь, колесо/щипок — ближе-дальше
+const dp = { down: false, x: 0, y: 0, moved: 0, pts: new Map(), pinch: 0, R0: 0 };
+function dhDown(e) { host.setPointerCapture(e.pointerId); dp.pts.set(e.pointerId, [e.clientX, e.clientY]); if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()]; dp.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); dp.R0 = HS.R; } dp.down = true; dp.x = e.clientX; dp.y = e.clientY; dp.moved = 0; }
+function dhMove(e) {
+  if (dp.pts.has(e.pointerId)) dp.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); HS.R = Math.min(HS.R0 * 2.2, Math.max(4, dp.R0 * dp.pinch / Math.max(d, 1))); dp.moved = 99; need = true; return; }
+  if (!dp.down) return;
+  const dx = e.clientX - dp.x, dy = e.clientY - dp.y; dp.x = e.clientX; dp.y = e.clientY; dp.moved += Math.abs(dx) + Math.abs(dy);
+  if (dp.moved > 6) host.classList.add('drag');
+  HS.az += dx * 0.006; HS.el = Math.max(0.3, Math.min(1.5, HS.el + dy * 0.005)); need = true;
+}
+function dhUp(e) { dp.pts.delete(e.pointerId); if (!dp.down) return; if (dp.pts.size === 0) { dp.down = false; host.classList.remove('drag'); if (dp.moved <= 6) dhClick(e.clientX, e.clientY); } }
+function dhWheel(e) { HS.R = Math.min(HS.R0 * 2.2, Math.max(4, HS.R * Math.exp(e.deltaY * 0.0012))); need = true; }
+
+/* ── старт ── */
+resize();
+$('wait').hidden = false;
+const START = TOUR.start || TOUR.nodes[0].id;
+await ensure(START);
+{ const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.1; }   // кругов нет — смотрим прямо
+show(START); $('wait').hidden = true;
+setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
+requestAnimationFrame(loop);
+if (/[?&]dh\b/.test(location.search)) setTimeout(dhEnter, 300);
+window.__t3 = { ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+</script>
+</body>
+</html>
