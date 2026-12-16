@@ -123,6 +123,39 @@
   .dhl{position:fixed;z-index:114;pointer-events:none;transform:translate(-50%,calc(-100% - 22px));background:rgba(15,26,21,.92);color:var(--au);border-radius:10px;padding:6px 10px;
        font:600 13px Georgia,"Times New Roman",serif;white-space:nowrap;display:none}
   .dh .dhl.on{display:block}
+  /* экскурсия «Пуск» (Папа 16.12, 22:38): нажал — тур сам ведёт от вещи к вещи, приближает и рассказывает */
+  .bb[hidden],.ex .eb[hidden]{display:none}
+  .bb.exb{border-color:rgba(226,196,122,.8);background:rgba(28,102,80,.55)}
+  .bb.exb svg{fill:#fff;stroke:none}
+  .bb.exb.on{background:#b8902f;border-color:#fff}
+  .bb.exb.glow{animation:stp-glow 1.4s ease-in-out 5}
+  @keyframes stp-glow{50%{box-shadow:0 0 0 7px rgba(226,196,122,.4);background:rgba(184,144,47,.9)}}
+  @media (max-width:520px){.bb.exb{padding:0 12px}.bb.exb .tx{display:inline}}
+  .ex{position:fixed;z-index:117;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(640px,calc(100vw - 20px));box-sizing:border-box;
+      background:rgba(15,26,21,.93);color:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px 14px 10px;transition:opacity .3s,transform .3s}
+  .ex[hidden]{display:block;opacity:0;transform:translate(-50%,16px);pointer-events:none}
+  .ex .eh{display:flex;align-items:baseline;gap:10px;padding-right:34px}
+  .ex .en{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cfb46a}
+  .ex h3{margin:0;min-width:0;font:600 18px/1.25 Georgia,"Times New Roman",serif;color:var(--au);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex .et{margin:6px 0 6px;font-size:15px;line-height:1.5;color:#eef2ef;max-height:9em;overflow:auto;-webkit-user-select:text;user-select:text;overscroll-behavior:contain}
+  .ex .es{margin:0 0 8px;font-size:12px;line-height:1.4;color:#9fb0a7}
+  .ex .es a{color:#cfe0d6}
+  .ex .es:empty{display:none}
+  .ex .ec{display:flex;align-items:center;gap:8px}
+  .ex .eb{flex:none;height:38px;min-width:38px;border-radius:19px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;padding:0 10px;
+          display:inline-flex;align-items:center;justify-content:center;position:relative;font-size:13px;-webkit-tap-highlight-color:transparent}
+  .ex .eb svg{width:18px;height:18px;fill:#fff}
+  .ex .eb:hover{background:rgba(28,102,80,.75);border-color:var(--au)}
+  .ex .eb:disabled{opacity:.35;pointer-events:none}
+  .ex .pb{width:46px;height:46px}.ex .pb svg{width:18px;height:18px}
+  .ex .ebar{flex:1;min-width:30px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+  .ex .ebar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#c9a24a;border-radius:3px}
+  .ex .tm{flex:none;margin:0;color:#c3cec8;min-width:34px;text-align:right}
+  .ex .x{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer}
+  .ex .x:hover{background:rgba(255,255,255,.28)}
+  body.exon .hint,body.exon .mini{display:none}
+  @media (max-width:700px){.ex{bottom:calc(60px + env(safe-area-inset-bottom));padding:10px 12px 8px}.ex h3{font-size:16px}.ex .et{font-size:14px;max-height:7.5em}.ex .tm{display:none}}
+  @media (max-height:500px){.ex .et{max-height:4.5em}.ex{bottom:calc(58px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -138,6 +171,7 @@
 <nav class="gal" id="gal" hidden aria-label="Все точки"></nav>
 <div class="bar">
   <div class="nm" id="nm"></div>
+  <button class="bb exb" id="bEx" hidden aria-label="Экскурсия — тур сам проведёт и расскажет"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="tx">Экскурсия</span></button>
   <button class="bb dhb" id="bDh" aria-label="Кукольный домик — весь офис сверху"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span class="tx">Домик</span></button>
   <button class="bb" id="bGal" aria-label="Все точки"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="tx">Все точки</span></button>
   <button class="bb zm" id="bOut" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -159,6 +193,23 @@
       </button>
       <div class="pi"><div class="pt">Слушать рассказ</div><div class="pbar" id="cBar"><i></i></div><div class="tm" id="cTime">0:00</div></div>
     </div>
+  </div>
+</aside>
+<aside class="ex" id="ex" hidden aria-live="polite" aria-label="Экскурсия">
+  <button class="x" id="exX" aria-label="Закончить экскурсию">✕</button>
+  <div class="eh"><span class="en" id="exN"></span><h3 id="exT"></h3></div>
+  <div class="et" id="exTx"></div>
+  <div class="es" id="exSrc"></div>
+  <div class="ec">
+    <button class="eb" id="exPrev" aria-label="Предыдущая остановка"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="pb" id="exPlay" aria-label="Пауза">
+      <svg class="i-pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="i-pa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button class="eb" id="exNext" aria-label="Следующая остановка"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+    <div class="ebar" id="exBar"><i></i></div>
+    <span class="tm" id="exTm"></span>
+    <button class="eb" id="exMore" hidden>Подробнее</button>
   </div>
 </aside>
 <div class="mini" id="mini" hidden>
@@ -474,7 +525,7 @@ function render(t) {
 }
 let bumpT = 0, curS = 1; function bump() { if (cursor.visible) { bumpT = performance.now(); need = true; } }   // ближе точки нет — круг «вздрагивает»: нажатие принято, мы уже здесь
 let lastR = 0; const ANIM = NAV.k || NAV.n;   // штрихи и волна кружков движутся — рисуем ~30 раз в секунду
-function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || HS.anim || cursor.visible || dot.visible || (ANIM && !document.hidden && t - lastR > 32)) { render(t); need = false; lastR = t; } }
+function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || HS.anim || cursor.visible || dot.visible || (ANIM && !HS.on && !document.hidden && t - lastR > 32)) { render(t); need = false; lastR = t; } }
 
 function show(id) {   // поставить точку в сцену A
   sA.clear(); sA.add(cache[id].mesh); cur = id;
@@ -501,8 +552,11 @@ function route(a, b) {   // кратчайший путь по соседним 
 }
 const SPEED = 5;   // м/с на дальнем пути
 const facing = (from, P) => {   // взгляд из точки на вещь P: поворот, наклон и приближение (как будто подошли на ~1,6 м)
-  const w = P.clone().sub(from), D = w.length(), z = Math.min(2, Math.max(1, D / 1.6));
-  return { yaw: Math.atan2(w.x, w.z), pitch: Math.max(-1.1, Math.min(1.1, Math.asin(w.y / D))), fov: 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) / z) * 180 / Math.PI };
+  const w = P.clone().sub(from), D = w.length(), z = Math.min(2, Math.max(1, D / 1.6)), fov = 2 * Math.atan(Math.tan(FOV0 * Math.PI / 360) / z) * 180 / Math.PI;
+  // идёт экскурсия — внизу её окошко: вещь ставим в середину видимой части экрана (над окошком), а не под него
+  let lift = 0;
+  if (typeof EX !== 'undefined' && EX.on) { const H = innerHeight, top = Math.min(H, exEl.getBoundingClientRect().top || H), dy = (H - top) / 2; lift = Math.atan(dy / ((H / 2) / Math.tan(fov * Math.PI / 360))); }
+  return { yaw: Math.atan2(w.x, w.z), pitch: Math.max(-1.1, Math.min(1.1, Math.asin(w.y / D) - lift)), fov };
 };
 function hop(id, walk, first, last, multi, P) {   // один шаг: из текущей точки в id; P — вещь, на которую в конце смотреть
   const A = NODES[cur], B = NODES[id], pA = center(A), pB = center(B);
@@ -528,6 +582,7 @@ function turnTo(yaw) {   // повернуться на месте, без пр�
   requestAnimationFrame(step);
 }
 async function go(id, btn, P, force) {   // P — вещь, к которой подходим (Папа 14.12, 14:35): идём пешком и в конце смотрим на неё
+  if (EX.on && !EX.driving) exPause();   // пошли сами — экскурсия на паузе
   if (HS.on) return dhFlyIn(id, btn);
   if (busy || trans) return;
   if (id === cur) { if (P) lookAt(P); return; }
@@ -623,6 +678,7 @@ function objTarget(x, y) {   // Папа 14.12, 14:35: на что нажали 
     }
   }
   let best = null, bs = 1e9;
+  const Nh = (!onFloor && sf.N && Math.abs(sf.N.y) < 0.6) ? (() => { const x = sf.N.x, z = sf.N.z, l = Math.hypot(x, z); return { x: x / l, z: z / l }; })() : null;   // стена: куда она смотрит
   for (const m of TOUR.nodes) {
     if (!((cache[m.id] && cache[m.id].depth) || (DEP[m.id] && DEP[m.id].D))) continue;
     const M = center(m); let P = P0;
@@ -642,9 +698,16 @@ function objTarget(x, y) {   // Папа 14.12, 14:35: на что нажали 
       const v = P.clone().sub(M), L = v.length(); v.normalize();
       if (L > depthDir(m, v) * (exact ? 1.3 : 1.15) + 0.2) continue;   // пол там из той точки заслонён
     }
-    // ближе к вещи и примерно с той же стороны, откуда на неё смотрели (подходим к ней, а не смотрим вскользь сбоку)
-    const L3 = P.distanceTo(M), da = Math.abs(angd(Math.atan2(P.x - C.x, P.z - C.z), Math.atan2(P.x - M.x, P.z - M.z)));
-    const sc = (L3 < 0.9 ? L3 + 1.5 : L3) + 1.5 * da - (m.id === cur ? 0.35 : 0);
+    let sc;
+    if (Nh) {   // Папа 16.12, 22:24: вещь на стене (портрет у точки 4, а стоим на 5) — точка прямо перед ней, лицом к ней, ~1,4 м
+      const hx = M.x - P.x, hz = M.z - P.z, L = Math.hypot(hx, hz);
+      if (hx * Nh.x + hz * Nh.z < 0.05 * L) continue;   // та точка — по другую сторону стены
+      const fr = Math.acos(Math.max(-1, Math.min(1, (hx * Nh.x + hz * Nh.z) / Math.max(L, 1e-6))));
+      sc = Math.abs(L - 1.4) * 0.7 + 1.6 * fr + (L < 0.5 ? 2 : 0) - (m.id === cur ? 0.25 : 0);
+    } else {   // пол, стол, потолок — как раньше: ближе к вещи и примерно с той же стороны, откуда на неё смотрели
+      const L3 = P.distanceTo(M), da = Math.abs(angd(Math.atan2(P.x - C.x, P.z - C.z), Math.atan2(P.x - M.x, P.z - M.z)));
+      sc = (L3 < 0.9 ? L3 + 1.5 : L3) + 1.5 * da - (m.id === cur ? 0.35 : 0);
+    }
     if (sc < bs) { bs = sc; best = { id: m.id, P, floor: onFloor, exact }; }
   }
   if (best && best.id === cur && !onFloor) {   // уже стоим перед вещью, а это дверь или проём — выходим в точку за ней
@@ -729,7 +792,7 @@ const up = e => {
   ptr.pts.delete(e.pointerId); if (!ptr.down) return;
   if (ptr.pts.size === 0) { ptr.down = false; host.classList.remove('drag'); if (ptr.moved <= 6) clickAt(e.clientX, e.clientY); else glide(); }
 };
-host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { ptr.pts.delete(e.pointerId); ptr.down = false; host.classList.remove('drag'); });
+host.addEventListener('pointerup', up); host.addEventListener('pointercancel', e => { ptr.pts.delete(e.pointerId); ptr.down = false; if (typeof dp !== 'undefined') { dp.pts.delete(e.pointerId); if (!dp.pts.size) dp.down = false; } host.classList.remove('drag'); });
 host.addEventListener('pointerleave', () => { if (!ptr.down) { cursor.visible = false; dot.visible = false; hover = null; $('tip').hidden = true; host.classList.remove('ptr'); need = true; } });
 function glide() {   // инерция после броска
   let vx = ptr.vx, vy = ptr.vy;
@@ -741,6 +804,7 @@ $('bIn').onclick = () => { if (HS.on) { HS.R = Math.max(4, HS.R * 0.8); need = t
 $('bOut').onclick = () => { if (HS.on) { HS.R = Math.min(HS.R0 * 2.2, HS.R * 1.25); need = true; return; } view.fov = Math.min(100, view.fov * 1.25); need = true; };
 $('bFull').onclick = () => { const d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(() => {}); };
 addEventListener('keydown', e => {
+  if (EX.on && e.key === ' ' && !/^(INPUT|TEXTAREA|BUTTON|A)$/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); $('exPlay').click(); return; }
   if (HS.on) { if (e.key === 'ArrowLeft') HS.az -= 0.1; else if (e.key === 'ArrowRight') HS.az += 0.1; else if (e.key === 'ArrowUp') HS.el = Math.min(1.5, HS.el + 0.06); else if (e.key === 'ArrowDown') HS.el = Math.max(0.3, HS.el - 0.06); else return; need = true; return; }
   if (e.key === 'ArrowLeft') view.yaw -= 0.08; else if (e.key === 'ArrowRight') view.yaw += 0.08;
   else if (e.key === 'ArrowUp') view.pitch = Math.min(1.45, view.pitch + 0.06); else if (e.key === 'ArrowDown') view.pitch = Math.max(-1.45, view.pitch - 0.06);
@@ -870,6 +934,7 @@ au.addEventListener('playing', () => loading(false));
 au.addEventListener('ended', () => { playing = null; au.currentTime = 0; sync(); });
 au.addEventListener('error', () => { loading(false); playing = null; sync(); });
 const toggle = id => {
+  if (EX.on) exPause();   // свой рассказ у значка — экскурсия ждёт
   if (playing === id) { au.paused ? au.play() : au.pause(); return; }
   playing = id; loading(true); au.src = DET[id].audio; au.play().catch(() => { loading(false); playing = null; sync(); });
   sync();
@@ -956,6 +1021,7 @@ const HS = { on: false, anim: null, built: null, scene: new T.Scene(), meshes: [
 const DH_RMAX = 8.5, DH_OWN = 0.3;
 const ZLUT = new Float32Array(256); for (let i = 0; i < 256; i++) ZLUT[i] = Z0 * Math.exp(i / 255 * Math.log(ZR));
 const depNear = (n, dx, dy, dz) => {   // расстояние от точки n по мировому направлению (быстро, без сглаживания)
+  if (!DEP[n.id]) return 1e9;   // глубина этой точки ещё не пришла (облёт домика в самом начале) — считаем, что видно
   const D = DEP[n.id].D, phi = Math.atan2(dx, dz) + n.h * Math.PI / 180;
   const u = ((phi / (2 * Math.PI) + 0.5) % 1 + 1) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, dy))) / Math.PI;
   return ZLUT[D[Math.min(DH - 1, Math.max(0, Math.floor(v * DH))) * DW + Math.min(DW - 1, Math.floor(u * DW))]];
@@ -1151,6 +1217,7 @@ function dhUi(on) {
 }
 async function dhEnter() {   // из точки — вверх, в домик
   if (HS.on || HS.anim || busy || trans) return;
+  if (EX.on) exPause();
   busy = true; dhBtn.classList.add('busy');
   try { await buildHouse(); } catch (e) { busy = false; dhBtn.classList.remove('busy'); return; }
   dhBtn.classList.remove('busy'); closeCard(); $('gal').hidden = true;
@@ -1162,6 +1229,7 @@ async function dhEnter() {   // из точки — вверх, в домик
 }
 async function dhFlyIn(id, btn) {   // из домика — вниз, в точку id
   if (!HS.on || HS.anim) return;
+  if (EX.on && !EX.driving) exPause();
   const tmo = setTimeout(() => btn && btn.classList.add('busy'), 120);
   try { await ensure(id); } catch (e) { clearTimeout(tmo); btn && btn.classList.remove('busy'); return; }
   clearTimeout(tmo); btn && btn.classList.remove('busy');
@@ -1185,29 +1253,206 @@ function dhClick(x, y) {   // нажали на домик (не на номер
 dhBtn.onclick = () => HS.on ? dhFlyIn(cur, dhBtn) : dhEnter();
 // управление в домике: тянуть — облететь, колесо/щипок — ближе-дальше
 const dp = { down: false, x: 0, y: 0, moved: 0, pts: new Map(), pinch: 0, R0: 0 };
-function dhDown(e) { host.setPointerCapture(e.pointerId); dp.pts.set(e.pointerId, [e.clientX, e.clientY]); if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()]; dp.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); dp.R0 = HS.R; } dp.down = true; dp.x = e.clientX; dp.y = e.clientY; dp.moved = 0; }
+/* Папа 16.12, 22:21: «очень тяжело двигается… lagging» — пока домик крутят, рисуем без увеличения плотности пикселей (как Matterport),
+   отпустили — через 150 мс снова в полную чёткость */
+let dprLow = false, dprT = 0;
+function dprSet(low) {
+  if (DPR <= 1 || low === dprLow) return; dprLow = low;
+  renderer.setPixelRatio(low ? 1 : DPR); renderer.setSize(host.clientWidth, host.clientHeight, false); need = true;
+}
+function dprBusy() { dprSet(true); clearTimeout(dprT); dprT = setTimeout(() => dprSet(false), 250); }   // 250 мс без движения — снова чётко
+function dhDown(e) { INTRO.on = false; dprBusy(); host.setPointerCapture(e.pointerId); dp.pts.set(e.pointerId, [e.clientX, e.clientY]); if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()]; dp.pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); dp.R0 = HS.R; } dp.down = true; dp.x = e.clientX; dp.y = e.clientY; dp.moved = 0; }
 function dhMove(e) {
   if (dp.pts.has(e.pointerId)) dp.pts.set(e.pointerId, [e.clientX, e.clientY]);
-  if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); HS.R = Math.min(HS.R0 * 2.2, Math.max(4, dp.R0 * dp.pinch / Math.max(d, 1))); dp.moved = 99; need = true; return; }
+  if (dp.pts.size === 2) { const [a, b] = [...dp.pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); HS.R = Math.min(HS.R0 * 2.2, Math.max(4, dp.R0 * dp.pinch / Math.max(d, 1))); dp.moved = 99; need = true; dprBusy(); return; }
   if (!dp.down) return;
   const dx = e.clientX - dp.x, dy = e.clientY - dp.y; dp.x = e.clientX; dp.y = e.clientY; dp.moved += Math.abs(dx) + Math.abs(dy);
   if (dp.moved > 6) host.classList.add('drag');
-  HS.az += dx * 0.006; HS.el = Math.max(0.3, Math.min(1.5, HS.el + dy * 0.005)); need = true;
+  HS.az += dx * 0.006; HS.el = Math.max(0.3, Math.min(1.5, HS.el + dy * 0.005)); need = true; dprBusy();
 }
-function dhUp(e) { dp.pts.delete(e.pointerId); if (!dp.down) return; if (dp.pts.size === 0) { dp.down = false; host.classList.remove('drag'); if (dp.moved <= 6) dhClick(e.clientX, e.clientY); } }
-function dhWheel(e) { HS.R = Math.min(HS.R0 * 2.2, Math.max(4, HS.R * Math.exp(e.deltaY * 0.0012))); need = true; }
+function dhUp(e) { dp.pts.delete(e.pointerId); if (!dp.down) return; if (dp.pts.size === 0) { dp.down = false; host.classList.remove('drag'); dprBusy(); if (dp.moved <= 6) dhClick(e.clientX, e.clientY); } }
+function dhWheel(e) { INTRO.on = false; dprBusy(); HS.R = Math.min(HS.R0 * 2.2, Math.max(4, HS.R * Math.exp(e.deltaY * 0.0012))); need = true; }
 
+
+/* ── Экскурсия «Пуск» (Папа 16.12, 22:38–22:48) ──
+   Нажал «Экскурсия» — тур сам идёт от вещи к вещи (пешком, через двери), поворачивается к ней, приближает и рассказывает:
+   голос (если есть запись) или текст внизу (по времени чтения). Остановки — в tour.json → ekskursiya.stops:
+   { node, x, y (место вещи на снимке этой точки, 7760×3880), title, text, audio?, src?: [{t, u}], det?, fov? }.
+   Оглядываться можно и во время рассказа — он не прервётся; ушли сами в другое место или открыли домик — экскурсия на паузе. */
+const INTRO = { on: false };   // облёт домика в начале (ниже, в «старте»)
+const EXK = TOUR.ekskursiya && TOUR.ekskursiya.stops && TOUR.ekskursiya.stops.length ? TOUR.ekskursiya : null;
+const EX = { on: false, i: 0, paused: false, driving: false, phase: '', au: new Audio(), t: 0, dur: 0, last: 0, tmr: 0, tick: 0, seq: 0, P: null };
+EX.au.preload = 'auto';
+const exEl = $('ex'), exBtn = $('bEx');
+const SILENT = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const waitIdle = () => new Promise(r => { const w = () => (busy || trans || HS.anim) ? setTimeout(w, 80) : r(); w(); });
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function exPoint(s) {   // вещь в мире: направление с точки по месту на снимке + глубина
+  const n = NODES[s.node], phi = (s.x / 7760 - 0.5) * 2 * Math.PI, lat = (0.5 - s.y / 3880) * Math.PI, psi = phi - n.h * Math.PI / 180;
+  const d = new T.Vector3(Math.cos(lat) * Math.sin(psi), Math.sin(lat), Math.cos(lat) * Math.cos(psi));
+  return center(n).addScaledVector(d, depthDir(n, d) * 0.97);
+}
+function exUi() {
+  const s = EXK.stops[EX.i], N = EXK.stops.length, talking = EX.phase === 'talk' && !EX.paused;
+  $('exN').textContent = EX.phase === 'end' ? 'Экскурсия окончена' : 'Экскурсия · ' + (EX.i + 1) + ' из ' + N;
+  $('exT').textContent = s.title || '';
+  $('exPrev').disabled = EX.i === 0; $('exNext').disabled = EX.i >= N - 1;
+  const pb = $('exPlay'); pb.classList.toggle('on', talking); pb.classList.toggle('ld', EX.phase === 'walk' || EX.phase === 'load');
+  pb.setAttribute('aria-label', EX.phase === 'end' ? 'Сначала' : talking ? 'Пауза' : 'Продолжить');
+  $('exMore').hidden = !(s.det && DET[s.det]);
+  exBtn.classList.toggle('on', EX.on); document.body.classList.toggle('exon', EX.on); exEl.hidden = !EX.on;
+}
+function exFill() {
+  const s = EXK.stops[EX.i];
+  $('exTx').textContent = s.text || '';
+  $('exTx').scrollTop = 0;
+  $('exSrc').innerHTML = s.src && s.src.length ? 'Источники: ' + s.src.map(x => x.u ? '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t || x.u) + '</a>' : esc(x.t)).join('; ') : '';
+  exBar(0);
+}
+function exBar(q) { $('exBar').firstElementChild.style.width = (Math.max(0, Math.min(1, q)) * 100) + '%'; }
+function exTime() {
+  const a = EX.au, au = EX.mode === 'au', t = au ? a.currentTime : EX.t / 1000, d = au ? a.duration : EX.dur / 1000;
+  $('exTm').textContent = isFinite(d) && d > 0 ? fmt(t) + ' / ' + fmt(d) : '';
+  if (isFinite(d) && d > 0) exBar(t / d);
+}
+function exHalt() {   // остановить голос и часы (без перехода)
+  clearTimeout(EX.tmr); clearInterval(EX.tick); EX.au.pause();
+}
+async function exGo(i, btn) {   // к остановке i: подойти, повернуться, приблизить, рассказать
+  const seq = ++EX.seq; exHalt();
+  EX.i = Math.max(0, Math.min(EXK.stops.length - 1, i)); EX.paused = false; EX.phase = 'walk'; EX.on = true;
+  closeCard(); if (playing) { au.pause(); playing = null; sync(); }
+  INTRO.on = false; hint.classList.add('off'); $('gal').hidden = true;
+  exFill(); exUi(); $('exTm').textContent = '';
+  const s = EXK.stops[EX.i];
+  if (btn) btn.classList.add('busy');
+  try {
+    await waitIdle(); if (seq !== EX.seq) return;
+    await Promise.all([ensure(s.node), loadDep(s.node).catch(() => {})]); if (seq !== EX.seq) return;
+    if (HS.on) { EX.driving = true; await dhFlyIn(s.node); EX.driving = false; await waitIdle(); if (seq !== EX.seq) return; }
+    EX.P = exPoint(s);
+    EX.driving = true; const was = cur; await go(s.node, null, EX.P); EX.driving = false;
+    await waitIdle(); if (seq !== EX.seq) return;
+    if (was === s.node || cur === s.node) await sleep(700);   // поворот на месте (lookAt) — 0,65 с
+    if (s.fov) { const f0 = view.fov, t0 = performance.now(); await new Promise(r => { const st = () => { const q = Math.min(1, (performance.now() - t0) / 600); view.fov = f0 + (s.fov - f0) * ease(q); need = true; q < 1 ? requestAnimationFrame(st) : r(); }; requestAnimationFrame(st); }); }
+  } catch (e) { /* не загрузилось — всё равно рассказываем */ }
+  finally { EX.driving = false; if (btn) btn.classList.remove('busy'); }
+  if (seq !== EX.seq || !EX.on) return;
+  EX.phase = 'ready';
+  if (EX.paused) return exUi();
+  exTalk(seq);
+}
+function exTalk(seq) {
+  const s = EXK.stops[EX.i];
+  EX.phase = 'load'; exUi();
+  if (s.audio) {
+    EX.mode = 'au'; const a = EX.au; a.src = s.audio; a.currentTime = 0;
+    a.play().then(() => { if (seq !== EX.seq) return; EX.phase = 'talk'; exUi(); EX.tick = setInterval(exTime, 250); })
+      .catch(() => { if (seq !== EX.seq) return; EX.phase = 'talk'; EX.paused = true; exUi(); });   // браузер не дал играть сам — ждём ▶
+  } else {   // записи нет — текст по времени чтения (~2,3 слова в секунду, 7–45 с)
+    EX.mode = 'tm'; const w = (s.text || '').split(/\s+/).filter(Boolean).length;
+    EX.dur = Math.max(7, Math.min(45, w / 2.3)) * 1000; EX.t = 0; EX.last = performance.now(); EX.phase = 'talk'; exUi();
+    EX.tick = setInterval(() => {
+      if (EX.paused || EX.phase !== 'talk') { EX.last = performance.now(); return; }
+      const now = performance.now(); EX.t += now - EX.last; EX.last = now; exTime();
+      if (EX.t >= EX.dur) exDone(seq);
+    }, 100);
+  }
+}
+function exDone(seq) {   // рассказ кончился — через полторы секунды к следующей (или конец)
+  if (seq !== EX.seq) return;
+  clearInterval(EX.tick); exBar(1);
+  if (EX.i >= EXK.stops.length - 1) { EX.phase = 'end'; exUi(); return; }
+  EX.phase = 'gap'; exUi();
+  EX.tmr = setTimeout(() => { if (seq === EX.seq && !EX.paused) exGo(EX.i + 1); }, 1500);
+}
+EX.au.addEventListener('ended', () => exDone(EX.seq));
+EX.au.addEventListener('waiting', () => { if (EX.phase === 'talk') $('exPlay').classList.add('ld'); });
+EX.au.addEventListener('playing', () => $('exPlay').classList.remove('ld'));
+EX.au.addEventListener('error', () => { if (EX.mode === 'au' && EX.phase !== 'end' && EX.au.src !== SILENT) exDone(EX.seq); });
+function exPause() {
+  if (!EX.on || EX.paused) return;
+  EX.paused = true; clearTimeout(EX.tmr); if (EX.mode === 'au') EX.au.pause(); exUi();
+}
+function exResume(btn) {
+  if (!EX.on) return;
+  if (EX.phase === 'end') return exGo(0, btn);
+  EX.paused = false;
+  const s = EXK.stops[EX.i];
+  if (EX.phase === 'walk' || EX.phase === 'load') return exUi();   // ещё идём — просто без паузы
+  if (cur !== s.node || HS.on) return exGo(EX.i, btn);   // ушли сами — вернуться к этой вещи и рассказать заново
+  if (EX.P) lookAt(EX.P);   // снова лицом к вещи
+  if (EX.phase === 'gap') return exGo(EX.i + 1, btn);
+  if (EX.phase === 'ready') return exTalk(EX.seq);
+  if (EX.mode === 'au') {
+    $('exPlay').classList.add('ld');
+    EX.au.play().then(() => { $('exPlay').classList.remove('ld'); clearInterval(EX.tick); EX.tick = setInterval(exTime, 250); exUi(); })
+      .catch(() => { $('exPlay').classList.remove('ld'); EX.paused = true; exUi(); });
+  } else EX.last = performance.now();
+  exUi();
+}
+function exStart(i, btn) {
+  if (!EXK) return;
+  EX.au.src = SILENT; EX.au.play().catch(() => {});   // открыть звук, пока палец на кнопке (иначе телефон не даст играть сам)
+  exGo(i || 0, btn);
+}
+function exClose() {
+  EX.seq++; exHalt(); EX.on = false; EX.paused = false; EX.phase = ''; exUi();
+}
+if (EXK) {
+  exBtn.hidden = false;
+  exBtn.onclick = () => EX.on ? exClose() : exStart(0, exBtn);
+  $('exPlay').onclick = () => EX.phase === 'end' || EX.paused || EX.phase === 'ready' || EX.phase === 'gap' ? exResume($('exPlay')) : exPause();
+  $('exNext').onclick = () => exGo(EX.i + 1, $('exNext'));
+  $('exPrev').onclick = () => exGo(EX.i - 1, $('exPrev'));
+  $('exX').onclick = exClose;
+  $('exMore').onclick = () => { const s = EXK.stops[EX.i]; if (s.det && DET[s.det]) { exPause(); openCard(s.det); } };
+  const h = $('hint'); h.insertAdjacentHTML('afterbegin', 'Кнопка «Экскурсия» внизу — тур сам проведёт и расскажет.<br>');
+}
 /* ── старт ── */
 resize();
 $('wait').hidden = false;
 const START = TOUR.start || TOUR.nodes[0].id;
 await ensure(START);
 { const n = NODES[START], m = NODES[n.links[0]]; view.yaw = Math.atan2(m.pos[0] - n.pos[0], m.pos[1] - n.pos[1]); view.pitch = -0.1; }   // кругов нет — смотрим прямо
-show(START); $('wait').hidden = true;
+show(START);
+/* Папа 16.12, 22:35: тур открывается кукольным домиком — вид сверху, домик плавно поворачивается, показывая себя со всех сторон,
+   и сам «влетает» в точку 1: человек сразу видит, что домик есть, и знает, где он. Тронули экран, колесо или номер — облёт
+   останавливается, дальше человек сам (в домике или внутри). ?dh — сразу в домике, без облёта; ?bez-intro — без домика в начале. */
+function intro() {
+  const y1 = view.yaw, a1 = y1 - Math.PI, span = 1.6 * Math.PI, a0 = a1 - span;
+  closeCard(); $('gal').hidden = true; HS.el = 0.95;
+  let Rm = 0; for (let k = 0; k <= 8; k++) { HS.az = a0 + span * k / 8; dhFit(); Rm = Math.max(Rm, HS.R); }   // весь домик в кадре при любом повороте
+  HS.R0 = HS.R = Rm; HS.az = a0;
+  dhUi(true); HS.on = true; renderer.setClearColor(HS_BG, 1); need = true; INTRO.on = true;
+  const t0 = performance.now(), T = 8000;
+  return new Promise(res => {
+    const step = () => {
+      if (!INTRO.on || HS.anim || !HS.on) { INTRO.on = false; return res(false); }
+      const q = Math.min(1, (performance.now() - t0) / T);
+      HS.az = a0 + span * ease(q); HS.el = 0.95 - 0.12 * Math.sin(Math.PI * q); need = true;
+      if (q < 1) requestAnimationFrame(step); else { INTRO.on = false; res(true); }
+    };
+    requestAnimationFrame(step);
+  });
+}
+const OST = EXK && +((location.search.match(/[?&]ost=(\d+)/) || [])[1] || 0);   // ?ost=3 — сразу к остановке 3 экскурсии (для QR-кода у вещи)
+if (OST) { $('wait').hidden = true; exGo(Math.min(OST, EXK.stops.length) - 1).then(() => { if (EX.phase === 'ready' || EX.paused) { EX.paused = true; exUi(); } }); }
+else if (!/[?&](dh|bez-intro)\b/.test(location.search)) {
+  let ok = false; try { await buildHouse(); ok = true; } catch (e) { /* домик не загрузился — просто начинаем с точки 1 */ }
+  $('wait').hidden = true;
+  if (ok && !busy && !trans) intro().then(async done => {
+    if (!(done && HS.on && !HS.anim)) return;
+    await dhFlyIn(START);
+    const w = () => { if (busy || HS.anim) return setTimeout(w, 150); if (EX.on) return; hint.classList.remove('off'); if (EXK) exBtn.classList.add('glow'); };   // внутри — снова подсказка (в ней и про «Домик», «Экскурсию»)
+    w();
+  });
+} else { $('wait').hidden = true; if (EXK) exBtn.classList.add('glow'); }
 setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
 requestAnimationFrame(loop);
 if (/[?&]dh\b/.test(location.search)) setTimeout(dhEnter, 300);
-window.__t3 = { ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+window.__t3 = { EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
 </script>
 </body>
 </html>
