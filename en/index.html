@@ -3404,6 +3404,54 @@ a.vst-play{text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){.vn-f .im img{transition:none}}
 .vn-vf{display:flex;justify-content:center}
+
+/* ролик YouTube в вести (Папа 16.12): обложка с нашей кнопкой, по нажатию — проигрыватель YouTube прямо здесь; под ним одна строка — название и канал */
+.vn-yt{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+.vn-ytc{display:flex;align-items:center;justify-content:center;gap:8px;height:1.6em;margin:10px 0 0;width:100%;min-width:0;font:500 .86rem/1.6 var(--f-ui,system-ui);color:#4d5a53}
+.vn-ytc a{color:inherit;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vn-ytc a:hover{color:#1C6650;text-decoration:underline}
+.vn-ytb{flex:none;width:22px;height:15px;border-radius:4px;background:#d62828;position:relative}
+.vn-ytb::after{content:"";position:absolute;left:8px;top:4px;border-style:solid;border-width:3.5px 0 3.5px 6px;border-color:transparent transparent transparent #fff}
+
+/* «Вести» по-новому — день из нашего календаря (Папа 15.12, 22:41) */
+.vn.vday{display:block}
+.vd-top{text-align:center;margin:0 0 clamp(22px,3.4vh,40px)}
+.vd-date{margin:0;font-family:var(--f-display);font-style:italic;font-weight:400;color:var(--accent,#1C6650);font-size:clamp(2.6rem,1.7rem + 3.6vw,4.6rem);line-height:1.02;letter-spacing:-.01em}   /* прописью, как «монастырь» в подвале */
+.vd-wd{margin:10px 0 0;font:500 .86rem/1.45 var(--f-ui,system-ui);letter-spacing:.06em;color:var(--fg-soft)}
+.vd-auto{margin:8px 0 0}
+.vd-head p{margin:0 0 6px;font-family:var(--f-display);font-size:clamp(1.15rem,1rem + .5vw,1.45rem);line-height:1.3;color:var(--fg);text-align:left}
+.vd-head p:last-child{margin-bottom:6px}
+.vd-saints{margin:0;font-family:var(--f-display);font-size:clamp(1.08rem,1rem + .3vw,1.25rem);line-height:1.6;color:var(--fg)}
+.vday s{text-decoration:none;color:#B0174F}
+.vday u{text-decoration:none;font-family:"Ponomar Full",var(--f-display);font-size:1.12em;line-height:1}
+.vd-trh{margin:14px 0 0;font:600 .78rem/1.4 var(--f-ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#B0174F}
+.vd-trh span{display:block;margin-top:2px;font:italic 400 1.02rem/1.35 var(--f-display);letter-spacing:0;text-transform:none;color:var(--fg-soft)}
+.vd-tr{margin:4px 0 0;font-family:var(--f-text);font-size:clamp(1.04rem,1rem + .2vw,1.16rem);line-height:1.7;color:var(--fg)}
+.vd-ic .im img,.vd-fi .im img{border-radius:4px;box-shadow:0 10px 34px rgba(30,40,35,.16)}
+.vd-ev{max-width:860px;margin:0 auto}
+.vd-sw{display:inline-flex;flex-wrap:wrap;gap:0;margin:14px 0 6px;border:1px solid var(--rule,#d6d0c3);border-radius:999px;padding:3px;background:rgba(255,255,255,.55)}
+.vd-swb{font:600 .84rem/1 var(--f-ui,system-ui);border:0;background:none;color:var(--fg-soft);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.vd-swb[aria-pressed="true"]{background:var(--accent,#1C6650);color:#fff}
+.vd-g{margin-top:22px}
+.vd-gh{margin:0 0 8px;font-family:var(--f-display);font-weight:400;font-size:clamp(1.35rem,1.1rem + 1vw,1.9rem);line-height:1.2}
+.vd-gh a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--rule,#d6d0c3)}
+.vd-gh span{display:block;margin-top:4px;font:500 .84rem/1.4 var(--f-ui,system-ui);letter-spacing:.04em;color:var(--fg-soft)}
+.vd-gt{margin:0;font-family:var(--f-text);font-size:clamp(1.06rem,1rem + .25vw,1.22rem);line-height:1.8;color:var(--fg);overflow-wrap:anywhere}
+.vd-gt.cs{font-family:"Ponomar Full",Ponomar,var(--f-text),Georgia,serif;font-size:clamp(1.3rem,1.15rem + .45vw,1.55rem);line-height:1.6}
+.vd-gt sup{font:600 .62rem/1 var(--f-ui,system-ui);color:#B0174F;margin-right:3px;vertical-align:.55em}
+.vd-ev[data-gl="cs"] .vd-gt.ru,.vd-ev[data-gl="ru"] .vd-gt.cs{display:none}
+.vd-tk{margin-top:26px}
+.vd-tkx{margin-top:18px;padding:20px 22px;background:rgba(255,255,255,.6);border-left:3px solid var(--accent,#1C6650);border-radius:4px}
+.vd-tkx p{margin:0 0 12px;font-family:var(--f-text);font-size:clamp(1.02rem,1rem + .15vw,1.12rem);line-height:1.75;color:var(--fg-soft)}
+.vd-tkx .vs-k{margin-bottom:14px}
+.vd-src{margin:10px 0 0;font:500 .86rem/1.4 var(--f-ui,system-ui)}
+.vd-src a{color:var(--accent,#1C6650)}
+.vd-feo .vn-x p{margin:0 0 12px}
+@media (max-width:899px){
+  .vd-ev{max-width:none}
+  .vd-swb{padding:10px 12px;font-size:.8rem}
+  .vd-tkx{padding:16px 14px}
+}
 </style><style>.kg-w{display:inline-block;position:relative;line-height:0;vertical-align:top}
 .kg-lg{position:absolute;left:12%;top:0;width:76%;height:57%;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:pointer;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;z-index:2}
@@ -11137,9 +11185,193 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       return '<section class="vs' + (f ? '' : ' nof') + '"><div class="vs-t">' + hd.k + hd.t + (plain(hd.h) ? '<div class="vn-x">' + hd.h + '</div>' : '') + '</div>' + fig + '</section>';
     }).join('') + '</article>';
   }
+  /* Папа 16.12, 18:12: ссылка на YouTube в канале приходила на сайт голой ссылкой — теперь, как на «Азбуке», встроенный проигрыватель:
+     обложка ролика с нашей кнопкой, по нажатию ролик играет прямо здесь (youtube-nocookie), под ним — название ролика и канал */
+  var YTRE = /(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com\/(?:watch\?(?:[^"'<>\s]*?&(?:amp;)?)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/g;
+  function ytIds(html) {
+    var out = [], m; YTRE.lastIndex = 0;
+    while ((m = YTRE.exec(html || '')) && out.length < 3) {
+      var id = m[1], sh = /shorts\//.test(m[0]);
+      if (!out.some(function (x) { return x.id === id; })) out.push({ id: id, sh: sh });
+    }
+    return out;
+  }
+  /* убрать из текста саму ссылку (ссылка, у которой подпись — адрес ролика, и голый адрес); ссылки со словами остаются */
+  function ytStrip(html) {
+    return html.replace(/<a [^>]*href="[^"]*(?:youtube\.com|youtu\.be)[^"]*"[^>]*>\s*(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)[^<]*<\/a>/gi, '')
+      .replace(/(^|[\s>])(?:https?:\/\/)?(?:www\.|m\.|music\.)?(?:youtube\.com|youtu\.be)\/[^\s<]+/gi, '$1')
+      .replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>').replace(BRS, '');
+  }
+  function ytFig(y) {
+    var ar = y.sh ? 9 / 16 : 16 / 9, im = 'https://i.ytimg.com/vi/' + y.id + '/';
+    return '<figure class="fig vn-vf vn-yt"><div class="vst-v" style="aspect-ratio:' + ar.toFixed(3) + ';width:min(100%,calc(' + (y.sh ? 86 : 120) + 'vh * ' + ar.toFixed(3) + '))">'
+      + '<img src="' + im + 'hqdefault.jpg" data-hq="' + im + (y.sh ? 'oardefault' : 'maxresdefault') + '.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+      + '<button type="button" class="vst-play" data-yt="' + y.id + '"><span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(L[8]) + '</span></button></div>'
+      + '<figcaption class="vn-ytc"><span class="vn-ytb" aria-hidden="true"></span><a href="https://www.youtube.com/watch?v=' + y.id + '" target="_blank" rel="noopener" data-ytt="' + y.id + '">YouTube</a></figcaption></figure>';
+  }
+  /* название и канал ролика (YouTube отдаёт их любому сайту) — одной строкой, место под неё оставлено заранее: страница не прыгает */
+  var YTT = {};
+  function ytTitles(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('a[data-ytt]'), function (a) {
+      var id = a.getAttribute('data-ytt'); a.removeAttribute('data-ytt');
+      var set = function (j) { if (j && j.title) { a.textContent = j.title + (j.author_name ? ' — ' + j.author_name : ''); a.title = a.textContent; } };
+      (YTT[id] || (YTT[id] = fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }))).then(set);
+    });
+    /* обложка покрупнее, если у ролика она есть (у некоторых — только маленькая) */
+    Array.prototype.forEach.call(root.querySelectorAll('img[data-hq]'), function (im) {
+      var u = im.getAttribute('data-hq'); im.removeAttribute('data-hq');
+      var t = new Image(); t.referrerPolicy = 'no-referrer';
+      t.onload = function () { if (t.naturalWidth > 200) im.src = u; }; t.src = u;
+    });
+  }
+  function playYt(box, id, pl) {
+    var fr = document.createElement('iframe'), done = false;
+    var show = function () { if (done) return; done = true; box.classList.add('on'); if (pl.parentNode) pl.remove(); var im = box.querySelector('img'); if (im) im.remove(); };
+    fr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.setAttribute('allowfullscreen', ''); fr.title = 'YouTube';
+    fr.referrerPolicy = 'strict-origin-when-cross-origin';
+    fr.className = 'vst-yf'; fr.addEventListener('load', function () { setTimeout(show, 250); });
+    setTimeout(show, 8000);
+    box.appendChild(fr);
+    M.querySelectorAll('video').forEach(function (v) { if (!v.paused) v.pause(); });
+    ytPause(fr);
+  }
+  /* одно видео играет — другие замолкают: и наши, и ролики YouTube */
+  function ytPause(keep) {
+    Array.prototype.forEach.call(M.querySelectorAll('iframe.vst-yf'), function (f) {
+      if (f !== keep && f.contentWindow) try { f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*'); } catch (e) { /* нет */ }
+    });
+  }
+
+  /* ---------- «Вести» по-новому (Папа 15.12, 22:41): день из нашего Афонского календаря ----------
+     Крупная дата зелёной прописью; святые дня и тропари с кондаками к жирным именам; полоса; Евангелие дня целиком —
+     церковнославянский / русский (синодальный) — и толкование блж. Феофилакта; полоса; мысль свт. Феофана с его снимком; полоса; новости */
+  var DL = {
+    ru: { mon: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], wd: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+      old: 'по ст. ст.', saints: 'Память святых', gos: 'Евангелие дня', cs: 'Церковнославянский', rus: 'Русский (синодальный)', tolk: 'Толкование блаженного Феофилакта Болгарского', open: 'Читать толкование', close: 'Свернуть толкование',
+      feo: 'Святитель Феофан Затворник — мысль на этот день', more: 'Читать полностью', az: 'На «Азбуке веры»', tr: 'Тропарь', ko: 'Кондак', gl: 'глас' },
+    el: { mon: ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'], wd: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'],
+      old: 'με το παλαιό ημερολόγιο', saints: 'Μνήμη αγίων', gos: 'Το Ευαγγέλιο της ημέρας', cs: 'Εκκλησιαστικά σλαβονικά', rus: 'Ρωσικά (Συνοδική μετάφραση)', tolk: 'Ερμηνεία του μακαρίου Θεοφυλάκτου Βουλγαρίας', open: 'Ερμηνεία', close: 'Κλείσιμο',
+      feo: 'Άγιος Θεοφάνης ο Έγκλειστος — σκέψη της ημέρας', more: 'Ολόκληρο', az: 'Στο «Azbuka very»', tr: 'Απολυτίκιο', ko: 'Κοντάκιο', gl: 'ήχος' },
+    en: { mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      old: 'Old Style', saints: 'Saints of the day', gos: 'Gospel of the day', cs: 'Church Slavonic', rus: 'Russian (Synodal)', tolk: 'Commentary of Blessed Theophylact of Bulgaria', open: 'Read the commentary', close: 'Hide the commentary',
+      feo: 'Saint Theophan the Recluse — thought for the day', more: 'Read in full', az: 'On «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'tone' },
+    uk: { mon: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'], wd: ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'],
+      old: 'за ст. ст.', saints: 'Память святих', gos: 'Євангеліє дня', cs: 'Церковнословʼянська', rus: 'Російська (синодальний переклад)', tolk: 'Тлумачення блаженного Феофілакта Болгарського', open: 'Читати тлумачення', close: 'Згорнути тлумачення',
+      feo: 'Святитель Феофан Затворник — думка на цей день', more: 'Читати повністю', az: 'На «Азбуці віри»', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
+    sr: { mon: ['јануара', 'фебруара', 'марта', 'априла', 'маја', 'јуна', 'јула', 'августа', 'септембра', 'октобра', 'новембра', 'децембра'], wd: ['недеља', 'понедељак', 'уторак', 'среда', 'четвртак', 'петак', 'субота'],
+      old: 'по старом календару', saints: 'Спомен светих', gos: 'Јеванђеље дана', cs: 'Црквенословенски', rus: 'Руски (синодални превод)', tolk: 'Тумачење блаженог Теофилакта Охридског', open: 'Прочитај тумачење', close: 'Скупи тумачење',
+      feo: 'Свети Теофан Затворник — мисао за данас', more: 'Прочитај све', az: 'На „Азбуки вере“', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
+    ro: { mon: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'], wd: ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'],
+      old: 'pe stil vechi', saints: 'Pomenirea sfinților', gos: 'Evanghelia zilei', cs: 'Slavonă bisericească', rus: 'Rusă (traducerea sinodală)', tolk: 'Tâlcuirea Fericitului Teofilact al Bulgariei', open: 'Citiți tâlcuirea', close: 'Ascundeți tâlcuirea',
+      feo: 'Sfântul Teofan Zăvorâtul — gândul zilei', more: 'Citiți tot', az: 'Pe «Azbuka very»', tr: 'Troparul', ko: 'Condacul', gl: 'glasul' },
+    de: { mon: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], wd: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      old: 'nach altem Kalender', saints: 'Gedächtnis der Heiligen', gos: 'Evangelium des Tages', cs: 'Kirchenslawisch', rus: 'Russisch (Synodalübersetzung)', tolk: 'Auslegung des seligen Theophylakt von Bulgarien', open: 'Auslegung lesen', close: 'Auslegung schließen',
+      feo: 'Der heilige Theophan der Klausner — Gedanke zum Tag', more: 'Ganz lesen', az: 'Auf «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'Ton' },
+    fr: { mon: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], wd: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+      old: 'selon l’ancien calendrier', saints: 'Mémoire des saints', gos: 'Évangile du jour', cs: 'Slavon d’Église', rus: 'Russe (traduction synodale)', tolk: 'Commentaire du bienheureux Théophylacte de Bulgarie', open: 'Lire le commentaire', close: 'Masquer le commentaire',
+      feo: 'Saint Théophane le Reclus — pensée du jour', more: 'Lire en entier', az: 'Sur «Azbuka very»', tr: 'Tropaire', ko: 'Kondakion', gl: 'ton' }
+  };
+  var DT = DL[lang] || DL.ru, DAYS = {};
+  /* разрешённые теги нашего календаря: жирный, курсив, киноварь (<s>), славянские цифры (<u>) */
+  function calHtml(h) {
+    var x = document.createElement('div'); x.innerHTML = h || '';
+    (function walk(n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType !== 1) return;
+        var t = c.tagName.toLowerCase();
+        if (['b', 'strong', 'i', 'em', 's', 'u', 'br'].indexOf(t) < 0) { walk(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
+        walk(c);
+      });
+    })(x);
+    return x.innerHTML;
+  }
+  var CSV = 'vst-gl'; function gsGet() { try { return localStorage.getItem(CSV) || 'cs'; } catch (e) { return 'cs'; } }
+  function gsSet(v) { try { localStorage.setItem(CSV, v); } catch (e) { /* без памяти */ } }
+  function wLabel(w) {   // «Тропарь, глас 8» → на языке страницы
+    var m = /^(Тропарь|Кондак)(?:,\s*глас\s*(\d+))?/.exec(w || ''); if (!m) return w;
+    return (m[1] === 'Тропарь' ? DT.tr : DT.ko) + (m[2] ? ', ' + DT.gl + ' ' + m[2] : '');
+  }
+  function verses(list, cs) {
+    var lastC = 0;
+    return list.map(function (x) {
+      var mark = (x[0] !== lastC && lastC) ? x[0] + ':' + x[1] : String(x[1]); lastC = x[0];
+      return '<span class="vd-v"><sup>' + mark + '</sup>' + esc(x[2]) + '</span>';
+    }).join(' ');
+  }
+  function dayArticle(p, D, newsHtml, cap) {
+    var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
+    var sub = [D.old ? D.old + ' ' + DT.old : '', D.week, D.fast].filter(Boolean).map(esc).join(' · ');
+    var h = '<article class="vn vday" id="vesti-' + Number(p.id) + '" data-day="' + esc(D.iso) + '" data-lbs>';
+    h += '<header class="vd-top"><p class="vd-date"><span>' + dn + ' ' + esc(DT.mon[mo]) + '</span></p><p class="vd-wd">' + esc(DT.wd[wd]) + (sub ? ' · ' + sub : '') + '</p>'
+      + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
+    // 1) святые дня, тропари и кондаки — икона дня рядом
+    var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></figure></div>' : '';
+    var tr = (D.trop || []).map(function (b) {
+      return b.items.map(function (x) { return '<h4 class="vd-trh">' + esc(wLabel(x.w)) + ' <span>' + esc(b.to) + '</span></h4><p class="vd-tr">' + esc(x.t).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    }).join('');
+    h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
+      + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
+      + (D.saints ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + tr + '</div>' + icon + '</section>';
+    // 2) Евангелие дня
+    if (D.gos && D.gos.length) {
+      var mode = gsGet();
+      h += band() + '<section class="vd-ev" data-gl="' + mode + '"><p class="vs-k">' + esc(DT.gos) + '</p>'
+        + '<div class="vd-sw" role="group"><button type="button" class="vd-swb" data-gl="cs" aria-pressed="' + (mode === 'cs') + '">' + esc(DT.cs) + '</button>'
+        + '<button type="button" class="vd-swb" data-gl="ru" aria-pressed="' + (mode === 'ru') + '">' + esc(DT.rus) + '</button></div>'
+        + D.gos.map(function (g) {
+          return '<div class="vd-g"><h3 class="vd-gh"><a href="' + esc(g.url) + '" target="_blank" rel="noopener">' + esc(g.ref) + '</a>' + (g.label ? ' <span>' + calHtml(g.label) + '</span>' : '') + '</h3>'
+            + '<p class="vd-gt cs">' + verses(g.cs, true) + '</p><p class="vd-gt ru">' + verses(g.ru, false) + '</p></div>';
+        }).join('');
+      if (D.tolk && D.tolk.p && D.tolk.p.length) {
+        h += '<div class="vd-tk"><button type="button" class="btn vd-tkb" aria-expanded="false"><span>' + esc(DT.open) + '</span></button>'
+          + '<div class="vd-tkx" hidden><p class="vs-k">' + esc(DT.tolk) + (D.tolk.ref ? ' · ' + esc(D.tolk.ref) : '') + '</p>'
+          + D.tolk.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('')
+          + '<p class="vd-src"><a href="' + esc(D.tolk.url) + '" target="_blank" rel="noopener">' + esc(D.tolk.more ? DT.more : DT.az) + ' ↗</a></p></div></div>';
+      }
+      h += '</section>';
+    }
+    // 3) свт. Феофан — всегда с одним снимком
+    if (D.feo && D.feo.p && D.feo.p.length) {
+      h += band() + '<section class="vs vd-feo"><div class="vs-t"><p class="vs-k">' + esc(DT.feo) + '</p>' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
+        + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
+        + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
+        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002"></div></figure></div>' : '') + '</section>';
+    }
+    // 4) новости православного мира — как прежде, частями со своими снимками
+    if (newsHtml) {
+      var S = secs(p, newsHtml) || [{ f: null, h: newsHtml.replace(SECRE, '').replace(BRS, '') }];   // без снимков — одной частью
+      if (S && S.length && plain(S.map(function (x) { return x.h; }).join(''))) h += band() + S.map(function (x) {
+        var hd = secHead(x.h), f = x.f, fig = '';
+        if (f) {
+          var pid = 'vn_' + f.d; window.FIDS[pid] = f.d; window.CAPS[pid] = plain(hd.t || hd.h).slice(0, 140) || cap;
+          fig = '<div class="vs-m"><figure class="fig vn-f"><button type="button" class="zoom" data-pid="' + esc(pid) + '" aria-label="' + esc(L[10]) + '"><div class="im"><img src="' + lh(f.d, 1000) + '" srcset="' + lh(f.d, 1000) + ' 1x, ' + lh(f.d, 2000) + ' 2x" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'
+            + (f.w && f.h ? ' width="' + f.w + '" height="' + f.h + '"' : '') + '></div></button></figure></div>';
+        }
+        return '<section class="vs' + (f ? '' : ' nof') + '"><div class="vs-t">' + hd.k + hd.t + (plain(hd.h) ? '<div class="vn-x">' + hd.h + '</div>' : '') + '</div>' + fig + '</section>';
+      }).join('');
+    }
+    return h + '</article>';
+  }
+  /* полные дни к постам — заранее, до того как вести встанут на страницу (страница не прыгает, когда день приходит) */
+  function loadDays(ps) {
+    var need = ps.filter(function (p) { return p.day && !DAYS[p.id]; });
+    if (!need.length) return Promise.resolve();
+    return Promise.all(need.map(function (p) {
+      return fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'a=day&id=' + Number(p.id) + '&lang=' + lang, { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.ok && j.day) DAYS[p.id] = j.day; }).catch(function () { /* без дня — как обычная весть */ });
+    }));
+  }
   /* весть: дата, текст, ссылка на Telegram — с одной стороны; снимки или видео — с другой (через одну — наоборот) */
   function article(p) {
     var cap = plain(p.html).slice(0, 140), ph = p.photos || [], vd = p.videos || [], k = ph.length;
+    if (p.day && DAYS[p.id]) {   // день из нашего календаря: свой вид; новости из поста — после него
+      var hh = clean(p.html), wi = hh.indexOf('\uD83C\uDF0D');
+      if (wi >= 0) { var pre = /<a href="[^"]*"[^>]*>(?:\u200D|&zwj;)<\/a>\s*$/.exec(hh.slice(0, wi)); if (pre) wi -= pre[0].length; }   // скрытая ссылка на снимок первой новости — вместе с ней
+      return dayArticle(p, DAYS[p.id], wi >= 0 ? hh.slice(wi) : '', cap);
+    }
     var media = '';
     if (k) {
       media += '<div class="vn-g n' + Math.min(k, 5) + '">' + ph.map(function (f, i) {
@@ -11164,8 +11396,11 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
          высокое (с телефона) может быть выше экрана и заходить под шапку; предел — 120% высоты экрана (на низких экранах) */
       return '<figure class="fig vn-vf"><div class="vst-v" style="aspect-ratio:' + ar.toFixed(3) + ';width:min(100%,calc(120vh * ' + ar.toFixed(3) + '))">' + img + btn + '</div></figure>';
     }).join('');
+    var yt = ytIds(p.html);
+    if (yt.length) media += yt.map(ytFig).join('');
     var cm = csMark(clean(p.html)), txt = cm.h, head = '';
-    var S = !cm.cs && !vd.length && secs(p, txt);
+    if (yt.length) txt = ytStrip(txt);
+    var S = !cm.cs && !vd.length && !yt.length && secs(p, txt);
     if (S) return secArticle(p, S, cap);
     /* первая строка жирным и отдельно («<b>Престольный праздник</b><br>…») — заголовок вести */
     var hm = /^\s*<b>([^<]{2,120})<\/b>\s*<br>\s*/i.exec(txt);
@@ -11233,7 +11468,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       .then(function (j) {
         var ps = (j && j.posts) || [];
         /* сначала шрифт для церковнославянского — чтобы вести не прыгали, когда он придёт */
-        return (ps.some(function (p) { return CSRE.test(p.html || ''); }) ? csFont() : Promise.resolve()).then(function () { return j; });
+        return Promise.all([ps.some(function (p) { return CSRE.test(p.html || '') || p.day; }) ? csFont() : Promise.resolve(), loadDays(ps)]).then(function () { return j; });
       })
       .then(function (j) {
         var raw = (j && j.posts) || [];
@@ -11242,6 +11477,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
         var had = !!feed.querySelector('.vn');
         var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) { return (had || i ? band() : '') + article(p); }).join('');
         while (tmp.firstChild) feed.appendChild(tmp.firstChild);
+        ytTitles(feed);
         if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
         if (raw.length) last = raw[raw.length - 1].id;
         more = !!(j && j.more);
@@ -11249,9 +11485,9 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
         if (moreB) moreB.hidden = !more;
         if (tgB) tgB.hidden = more || !feed.querySelector('.vn');   /* лента кончилась — «Подписаться в Telegram» */
         /* ссылка на весть (#vesti/13) — сразу к ней; если она старше — подгрузить, пока не найдётся (не больше 5 раз) */
-        if (!before) { var h = (location.hash || '').split('/')[1]; want = h && /^\d+$/.test(h) ? h : ''; tries = 0; }
+        if (!before) { var h = (location.hash || '').split('/')[1]; want = h && /^(\d+|d\d{4}-\d\d-\d\d)$/.test(h) ? h : ''; tries = 0; }
         if (want) {
-          var t = document.getElementById('vesti-' + want);
+          var t = want.charAt(0) === 'd' ? feed.querySelector('[data-day="' + want.slice(1) + '"]') : document.getElementById('vesti-' + want);
           if (t) { want = ''; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
           else if (more && tries++ < 5) setTimeout(function () { load(last); }, 0); else want = '';
         }
@@ -11272,17 +11508,31 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   M.addEventListener('click', function (e) {
     var t = e.target;
     var r = t.closest('.vst-retry'); if (r) { load(0, r); return; }
+    var sw = t.closest('.vd-swb');
+    if (sw) {   // церковнославянский / русский — для всех Евангелий сразу, выбор запоминается
+      var gl = sw.getAttribute('data-gl'); gsSet(gl);
+      M.querySelectorAll('.vd-ev').forEach(function (ev) { ev.setAttribute('data-gl', gl); ev.querySelectorAll('.vd-swb').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-gl') === gl)); }); });
+      return;
+    }
+    var tk = t.closest('.vd-tkb');
+    if (tk) {
+      var box = tk.parentNode.querySelector('.vd-tkx'), op = box.hidden;
+      box.hidden = !op; tk.setAttribute('aria-expanded', String(op)); tk.querySelector('span').textContent = op ? DT.close : DT.open;
+      if (!op) { var top = tk.getBoundingClientRect().top; if (top < 0) tk.scrollIntoView({ block: 'center' }); }
+      return;
+    }
     var pl = t.closest('.vst-play');
     if (pl && !pl.classList.contains('busy')) {
-      var box = pl.parentNode, f = pl.getAttribute('data-f'), g = pl.getAttribute('data-g');
+      var box = pl.parentNode, f = pl.getAttribute('data-f'), g = pl.getAttribute('data-g'), y = pl.getAttribute('data-yt');
       pl.classList.add('busy'); pl.insertAdjacentHTML('afterbegin', '<span class="vst-sp" aria-hidden="true"></span>');
+      if (y) { e.preventDefault(); playYt(box, y, pl); return; }
       if (!f && !g) { setTimeout(function () { pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove(); }, 1500); return; }
       e.preventDefault();
       if (g) playOwn(box, g, pl); else play(box, f, pl);
     }
   });
   /* одно видео играет — другие замолкают */
-  M.addEventListener('play', function (e) { M.querySelectorAll('video').forEach(function (v) { if (v !== e.target && !v.paused) v.pause(); }); }, true);
+  M.addEventListener('play', function (e) { M.querySelectorAll('video').forEach(function (v) { if (v !== e.target && !v.paused) v.pause(); }); ytPause(null); }, true);
   /* наше видео с GitHub (Папа 15.12, 10:42: кнопки — маленькие, внизу, прячутся сами): проигрыватель браузера.
      Одним файлом (.mp4) — сразу; кусочками (.m3u8) — телефоны и Safari играют сами, остальным — hls.js (лежит рядом с видео) */
   var hlsP = null;
