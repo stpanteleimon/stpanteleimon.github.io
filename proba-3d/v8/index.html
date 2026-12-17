@@ -117,7 +117,7 @@
   .dhm:hover,.dhm.cur{background:#b8902f;transform:scale(1.12)}
   .dhm.busy{color:transparent}
   .dhm.busy::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:stp-sp .8s linear infinite}
-  .dh .dhm{display:block}
+  .dh.dhm-on .dhm{display:block}   /* номера — только когда домик уже на месте (во время перелёта прячем) */
   .dh .dhm.hid{display:none}
   .dh .spot,.dh .door,.dh .tip{display:none!important}
   .dhl{position:fixed;z-index:114;pointer-events:none;transform:translate(-50%,calc(-100% - 22px));background:rgba(15,26,21,.92);color:var(--au);border-radius:10px;padding:6px 10px;
@@ -210,7 +210,7 @@
 <div class="wait" id="wait"></div>
 <a class="top" href="https://stpanteleimon.gr/" title="На сайт обители">
   <img src="../logo.webp" alt="">
-  <div><b>Проба 3D-тура</b><span>Наш офис · вариант 8: ровные стены</span></div>
+  <div><b>Проба 3D-тура</b><span>Наш офис · домик по чертежу</span></div>
 </a>
 <div class="hint" id="hint">Тяните пальцем или мышью — осмотритесь. Кнопка «Домик» внизу — весь офис сверху.<br>Нажимайте на любую вещь или на пол — подойдёте туда, как в жизни.<span class="h-pc"> Круг на полу — нажмите, и перейдёте туда; на вещах и стенах вместо круга точка — нажмите, и подойдёте ближе.</span><span class="h-ph"> Кружок на полу — нажмите, и перейдёте туда, даже в дальний конец комнаты.</span> Точка на двери — выйти дальше; точка у вещи — снимок и рассказ.</div>
 <div class="tip" id="tip" hidden><img id="tipImg" alt=""><span id="tipTx"></span></div>
@@ -281,7 +281,7 @@
    Круги — на полу, в том месте, где стояла камера соседней точки. */
 import * as T from './lib/three.min.js';
 const $ = id => document.getElementById(id);
-const VER = '2cee4945c8';   // Папа 17.12: телефон держал старый tour.json до 10 мин — у меняющихся файлов метка версии (по содержимому)
+const VER = '4a962a93a7';   // Папа 17.12: телефон держал старый tour.json до 10 мин — у меняющихся файлов метка версии (по содержимому)
 const TOUR = await fetch('tour.json?v=' + VER).then(r => r.json());   // v7 (16.12): места и повороты точек — PanoVGGT по всем 16 снимкам сразу
 const NODES = Object.fromEntries(TOUR.nodes.map(n => [n.id, n]));
 const CAMH = TOUR.camH, [Z0, ZR] = TOUR.zEnc;
@@ -584,7 +584,9 @@ function render(t) {
 }
 let bumpT = 0, curS = 1; function bump() { if (cursor.visible) { bumpT = performance.now(); need = true; } }   // ближе точки нет — круг «вздрагивает»: нажатие принято, мы уже здесь
 let lastR = 0; const ANIM = NAV.k || NAV.n;   // штрихи и волна кружков движутся — рисуем ~30 раз в секунду
-function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || HS.anim || cursor.visible || dot.visible || (ANIM && !HS.on && !document.hidden && t - lastR > 32)) { render(t); need = false; lastR = t; } }
+function loop() { requestAnimationFrame(loop); const t = performance.now(); if (need || trans || HS.anim || cursor.visible || dot.visible || (ANIM && !HS.on && !document.hidden && t - lastR > 32)) { need = false; render(t); lastR = t; } }
+/* Папа 17.12, 05:38: нажал «Домик» — номера не на своих комнатах, пока не тронешь. Причина: в последнем кадре перелёта done() просил ещё кадр (need = true),
+   а цикл тут же сбрасывал need = false — кадр с расстановкой номеров по новому виду так и не рисовался. Теперь need сбрасывается ДО отрисовки. */
 
 function show(id) {   // поставить точку в сцену A
   sA.clear(); sA.add(cache[id].mesh); cur = id;
@@ -1164,6 +1166,8 @@ function houseGeom(n, V) {
    всех 16 снимков, из неё собрана единая поверхность (TSDF, 4 см) — ровные стены и пол, без «расплава» и двойных стен; потолок срезан
    на 2,5 м. Каждый кусочек поверхности раскрашен снимком той точки, откуда он виден лучше всего (dh/house.bin: вершины, грани по снимкам). */
 const HS_WALL = new T.Color(0xded3c2);
+const VS_UV = `varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;   // чертёж: готовая картинка (атлас)
+const FS_UV = `precision highp float; varying vec2 vU; uniform sampler2D map; void main(){ gl_FragColor = vec4(texture2D(map, vU).rgb, 1.0); }`;
 const VS_N = `varying vec3 vN; varying float vY; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position,1.0); vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const FS_N = `precision highp float; varying vec3 vN; varying float vY; uniform vec3 uCol; void main(){ vec3 n = normalize(vN); float l = 0.9 + 0.06 * smoothstep(0.35, 0.75, abs(n.z)) + 0.04 * n.y;   // ровный цвет стены: шум формы не видно пятнами
   vec3 c = mix(uCol * l, vec3(0.20, 0.25, 0.23), smoothstep(0.6, 0.85, n.y) * step(${((TOUR.srez || 2.2) - 0.15).toFixed(2)}, vY));   // срез стены сверху (на высоте среза из tour.json) — тёмный, как у Matterport
@@ -1172,27 +1176,57 @@ async function buildHouse() {
   if (HS.built) return HS.built;
   HS.built = (async () => {
     const small = !BIG ? { resizeWidth: 1024, resizeHeight: 512, resizeQuality: 'high' } : {};
-    const [buf, ...bmps] = await Promise.all([fetch('dh/house.bin?v=' + VER).then(r => { if (!r.ok) throw new Error('house'); return r.arrayBuffer(); })]
-      .concat(TOUR.nodes.map(n => fetch('dh/' + n.id + '.jpg?v=' + VER).then(r => { if (!r.ok) throw new Error(n.id); return r.blob(); })
-      .then(b => createImageBitmap(b, Object.assign({ colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, small))))));
+    const buf = await fetch('dh/house.bin?v=' + VER).then(r => { if (!r.ok) throw new Error('house'); return r.arrayBuffer(); });
     const dv = new DataView(buf), hl = dv.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl)));
-    let o = 8 + hl; const q = new Uint16Array(buf, o, H.nv * 3); o += H.nv * 6; o += (4 - o % 4) % 4;
-    const idx = new Uint32Array(buf, o, H.nf * 3), pos = new Float32Array(H.nv * 3);
-    for (let i = 0; i < H.nv * 3; i++) { const a = i % 3; pos[i] = H.mn[a] + q[i] / 65535 * (H.mx[a] - H.mn[a]); }
-    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setIndex(new T.BufferAttribute(idx, 1));
-    geo.computeVertexNormals();
-    const texOf = {}; TOUR.nodes.forEach((n, i) => { const t = mkTex(bmps[i]); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; texOf[n.id] = t; });
-    for (const [id, st, cnt] of H.groups) {
-      const g = new T.BufferGeometry(); g.setAttribute('position', geo.attributes.position); g.setAttribute('normal', geo.attributes.normal);   // общие вершины на все куски (раньше — копия на каждый снимок)
-      g.setIndex(new T.BufferAttribute(idx.subarray(st * 3, (st + cnt) * 3), 1)); g.boundingSphere = geo.boundingSphere || (geo.computeBoundingSphere(), geo.boundingSphere);
-      const n = NODES[id];
-      const mat = n ? new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide,
-          uniforms: { map: { value: texOf[id] }, uC: { value: center(n) }, uH: { value: n.h * Math.PI / 180 }, uA: { value: 1 } } })
-        : new T.ShaderMaterial({ vertexShader: VS_N, fragmentShader: FS_N, side: T.DoubleSide, uniforms: { uCol: { value: HS_WALL } } });   // эту часть не видно ни с одной точки — ровный цвет стены, с лёгкой светотенью
-      const m = new T.Mesh(g, mat); m.frustumCulled = false; m.userData.id = id || ''; HS.scene.add(m); HS.meshes.push(m);
+    const magic = new TextDecoder().decode(new Uint8Array(buf, 0, 4));
+    // снимки точек для раскраски нужны только старому домику (DH01) или мебели «из объёма»; домик по чертежу — весь в своих картинках (атлас): 16 снимков не грузим
+    const needPan = magic !== 'DH02' || !!H.f;
+    const bmps = needPan ? await Promise.all(TOUR.nodes.map(n => fetch('dh/' + n.id + '.jpg?v=' + VER).then(r => { if (!r.ok) throw new Error(n.id); return r.blob(); })
+      .then(b => createImageBitmap(b, Object.assign({ colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, small))))) : [];
+    let o = 8 + hl; const al4 = () => { o += (4 - o % 4) % 4; };
+    const deq = (q, n, mn, mx) => { const p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) { const a = i % 3; p[i] = mn[a] + q[i] / 65535 * (mx[a] - mn[a]); } return p; };
+    const texOf = {}; if (needPan) TOUR.nodes.forEach((n, i) => { const t = mkTex(bmps[i]); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; texOf[n.id] = t; });
+    const allP = [], allI = [];   // для карты высот (номера за стеной)
+    const addGroups = (pos, idx, groups, mkMat, extra) => {
+      const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); if (extra) extra(geo); geo.setIndex(new T.BufferAttribute(idx, 1));
+      geo.computeVertexNormals(); geo.computeBoundingSphere();
+      for (const [id, st, cnt] of groups) {
+        const g = new T.BufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]);   // общие вершины на все куски
+        g.setIndex(new T.BufferAttribute(idx.subarray(st * 3, (st + cnt) * 3), 1)); g.boundingSphere = geo.boundingSphere;
+        const m = new T.Mesh(g, mkMat(id)); m.frustumCulled = false; m.userData.id = typeof id === 'string' ? id : ''; HS.scene.add(m); HS.meshes.push(m);
+      }
+      allP.push(pos); allI.push(idx);
+    };
+    const projMat = id => { const n = NODES[id];
+      return n ? new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide, uniforms: { map: { value: texOf[id] }, uC: { value: center(n) }, uH: { value: n.h * Math.PI / 180 }, uA: { value: 1 } } })
+        : new T.ShaderMaterial({ vertexShader: VS_N, fragmentShader: FS_N, side: T.DoubleSide, uniforms: { uCol: { value: HS_WALL } } }); };   // не видно ни с одной точки — ровный цвет стены, срез тёмный
+    if (magic === 'DH02') {
+      /* Домик «по чертежу» (Папа 17.12, 05:42): пол и стены — ровные плоскости по плану, с готовыми картинками (атлас: пол сверху, каждая стена изнутри);
+         наружные стороны стен — ровный цвет, срез — тёмный; мебель — как раньше (снимком, откуда видна лучше всего). */
+      const B = H.b, qb = new Uint16Array(buf, o, B.nv * 3); o += B.nv * 6; al4();
+      const uvq = new Uint16Array(buf, o, B.nv * 2); o += B.nv * 4; al4();
+      const ib = new Uint32Array(buf, o, B.nf * 3); o += B.nf * 12;
+      const posB = deq(qb, B.nv, B.mn, B.mx), uv = new Float32Array(B.nv * 2); for (let i = 0; i < B.nv * 2; i++) uv[i] = uvq[i] / 65535;
+      const pages = await Promise.all(H.atlas.map(f => fetch('dh/' + f + '?v=' + VER).then(r => { if (!r.ok) throw new Error(f); return r.blob(); })
+        .then(b => createImageBitmap(b, Object.assign({ colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'none' }, BIG ? {} : { resizeWidth: 1024, resizeHeight: 1024, resizeQuality: 'high' })))));
+      const atl = pages.map(bm => { const t = mkTex(bm); t.wrapS = T.ClampToEdgeWrapping; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; });
+      addGroups(posB, ib, B.groups, pg => pg >= 0 ? new T.ShaderMaterial({ vertexShader: VS_UV, fragmentShader: FS_UV, side: T.DoubleSide, uniforms: { map: { value: atl[pg] } } }) : projMat(''), geo => geo.setAttribute('uv', new T.BufferAttribute(uv, 2)));
+      if (H.f) {
+        al4(); const F = H.f, qf = new Uint16Array(buf, o, F.nv * 3); o += F.nv * 6; al4();
+        const fi = new Uint32Array(buf, o, F.nf * 3);
+        addGroups(deq(qf, F.nv, F.mn, F.mx), fi, F.groups, projMat);
+      }
+    } else {
+      const q = new Uint16Array(buf, o, H.nv * 3); o += H.nv * 6; al4();
+      const idx = new Uint32Array(buf, o, H.nf * 3);
+      addGroups(deq(q, H.nv, H.mn, H.mx), idx, H.groups, projMat);
     }
+    // общие вершины/грани для карты высот
+    let nv = 0; for (const p of allP) nv += p.length; const pos = new Float32Array(nv); let ni = 0; for (const i of allI) ni += i.length; const idx = new Uint32Array(ni);
+    { let po = 0, io = 0; for (let k = 0; k < allP.length; k++) { pos.set(allP[k], po); const b = po / 3, I = allI[k]; for (let j = 0; j < I.length; j++) idx[io + j] = I[j] + b; po += allP[k].length; io += I.length; } }
+    H.nv = nv / 3;
     // размер домика — по точкам пола (без редких обрывков по краям: 2-й и 98-й процентили)
-    const XS = [], ZS = []; for (let i = 0; i < H.nv; i += 5) if (pos[i * 3 + 1] < 0.3) { XS.push(pos[i * 3]); ZS.push(pos[i * 3 + 2]); }
+    const XS = [], ZS = []; for (let i = 0; i < H.nv; i += (H.nv > 20000 ? 5 : 1)) if (pos[i * 3 + 1] < 0.3) { XS.push(pos[i * 3]); ZS.push(pos[i * 3 + 2]); }
     const pc = (A, f) => { A.sort((a, b) => a - b); return A[Math.floor(f * (A.length - 1))]; };
     const x0 = pc(XS, 0.02), x1 = pc(XS, 0.98), z0 = pc(ZS, 0.02), z1 = pc(ZS, 0.98);
     HS.tgt.set((x0 + x1) / 2, 0.6, (z0 + z1) / 2); HS.box = [x0, x1, z0, z1];
@@ -1304,7 +1338,7 @@ function dhRender(t) {
 }
 const dhBtn = $('bDh');
 function dhUi(on) {
-  document.body.classList.toggle('dh', on); dhBtn.classList.toggle('on', on);
+  document.body.classList.toggle('dh', on); dhBtn.classList.toggle('on', on); if (!on) document.body.classList.remove('dhm-on');
   dhBtn.querySelector('.tx').textContent = on ? 'Внутрь' : 'Домик';
   dhBtn.setAttribute('aria-label', on ? 'Войти внутрь, в точку ' + (NODES[cur] ? NODES[cur].caption : '') : 'Кукольный домик — весь офис сверху');
   $('nm').textContent = on ? (innerWidth < 520 ? 'Нажмите на номер — войдёте' : 'Кукольный домик — нажмите на номер, чтобы войти') : (NODES[cur] ? NODES[cur].caption : '');
@@ -1320,7 +1354,7 @@ async function dhEnter() {   // из точки — вверх, в домик
   const P = dhPose(), n = NODES[cur];
   dhUi(true);
   HS.anim = { t0: performance.now(), T: 1700, p0: center(n), p1: P.pos, y0: view.yaw, y1: P.yaw, pi0: view.pitch, pi1: P.pitch, f0: view.fov, f1: P.fov, pano: cache[cur].mesh, out: false,
-    done: () => { HS.on = true; busy = false; renderer.setClearColor(HS_BG, 1); need = true; } };
+    done: () => { HS.on = true; busy = false; renderer.setClearColor(HS_BG, 1); dhPlaceMarks(); document.body.classList.add('dhm-on'); need = true; } };
 }
 async function dhFlyIn(id, btn) {   // из домика — вниз, в точку id
   if (!HS.on || HS.anim) return;
@@ -1332,7 +1366,7 @@ async function dhFlyIn(id, btn) {   // из домика — вниз, в точ
   clearTimeout(tmo); btn && btn.classList.remove('busy');
   const P = dhPose(), n = NODES[id];
   // смотреть туда же, куда смотрели сверху (по горизонтали)
-  HS.on = false; busy = true; dhLab.classList.remove('on'); document.body.classList.remove('dh');
+  HS.on = false; busy = true; dhLab.classList.remove('on'); document.body.classList.remove('dh', 'dhm-on');
   let y1 = P.yaw, pi1 = -0.05;
   if (face) { const w = face.clone().sub(center(n)); y1 = Math.atan2(w.x, w.z); pi1 = Math.asin(w.y / w.length()); }   // обучалка: прилетели — лицом к экспонату
   HS.anim = { t0: performance.now(), T: 1700, p0: P.pos, p1: center(n), y0: P.yaw, y1, pi0: P.pitch, pi1, f0: P.fov, f1: FOV0, pano: cache[id].mesh, out: true,
@@ -1624,7 +1658,7 @@ function intro() {
   closeCard(); $('gal').hidden = true; HS.el = 0.95;
   let Rm = 0; for (let k = 0; k <= 8; k++) { HS.az = a0 + span * k / 8; dhFit(); Rm = Math.max(Rm, HS.R); }   // весь домик в кадре при любом повороте
   HS.R0 = HS.R = Rm; HS.az = a0;
-  dhUi(true); HS.on = true; renderer.setClearColor(HS_BG, 1); need = true; INTRO.on = true;
+  dhUi(true); HS.on = true; renderer.setClearColor(HS_BG, 1); need = true; INTRO.on = true; document.body.classList.add('dhm-on');
   const t0 = performance.now(), T = 8000;
   return new Promise(res => {
     const step = () => {
@@ -1653,7 +1687,7 @@ else if (!/[?&](dh|bez-intro)\b/.test(location.search)) {
 setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
 requestAnimationFrame(loop);
 if (/[?&]dh\b/.test(location.search)) setTimeout(dhEnter, 300);
-window.__t3 = { dhPlaceMarks, occHid, RC, dp, TUT, TC, SH, tutStart, tutEnd, tutStep, tutArea, EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+window.__t3 = { poke: () => { need = true; }, dhPlaceMarks, occHid, RC, dp, TUT, TC, SH, tutStart, tutEnd, tutStep, tutArea, EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
 </script>
 </body>
 </html>
