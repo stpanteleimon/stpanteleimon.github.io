@@ -125,6 +125,53 @@
   .dh .dhl.on{display:block}
   /* экскурсия «Пуск» (Папа 16.12, 22:38): нажал — тур сам ведёт от вещи к вещи, приближает и рассказывает */
   .bb[hidden],.ex .eb[hidden]{display:none}
+  /* обучалка (Папа 17.12, 00:36): при первом открытии — слева шаги, справа домик; нужное место мигает */
+  .tut{position:fixed;z-index:130;left:max(16px,env(safe-area-inset-left));top:88px;width:330px;max-height:calc(100vh - 170px);overflow:auto;box-sizing:border-box;
+       background:rgba(15,26,21,.94);color:#fff;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.45);padding:16px 16px 12px;transition:opacity .35s,transform .35s}
+  .tut[hidden]{display:block;opacity:0;transform:translateX(-24px);pointer-events:none}
+  .tut .th{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .tut .th b{font:600 18px/1.25 Georgia,"Times New Roman",serif;color:var(--au)}
+  .tut .th span{font-size:12px;color:#cfb46a;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .tut ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .tut li{position:relative;padding:8px 8px 8px 46px;margin:0 0 6px;border-radius:12px;color:#9fb0a7;transition:background .3s,color .3s}
+  .tut li::before{content:attr(data-n);position:absolute;left:8px;top:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+       font:600 14px/1 system-ui,sans-serif;border:2px solid rgba(255,255,255,.3);color:#cfd8d3}
+  .tut li b{display:block;font-size:15px;line-height:1.3;color:inherit}
+  .tut li p{display:none;margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#eef2ef}
+  .tut li.cur{background:rgba(28,102,80,.55);color:#fff;box-shadow:inset 3px 0 0 var(--au)}
+  .tut li.cur::before{background:#b8902f;border-color:#fff;color:#fff}
+  .tut li.cur p{display:block}
+  .tut li.done::before{content:"✓";background:#1c6650;border-color:#7fc4a4;color:#fff}
+  .tut li.done{color:#7fc4a4}
+  .tut .tw{margin-top:8px;height:32px;border-radius:16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:13px;padding:0 12px;cursor:pointer}
+  .tut .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+  .tut .tb{height:36px;border-radius:18px;border:0;background:transparent;color:#b9c6bf;font-size:13px;text-decoration:underline;cursor:pointer;padding:0 6px}
+  .tut .tb.go{background:#b8902f;color:#fff;text-decoration:none;padding:0 18px;font-size:14px;font-weight:600}
+  .tut .tb[hidden]{display:none}
+  body.tuton .hint{display:none}
+  .dhm.tutp{background:#b8902f;z-index:116;animation:tut-p 1.15s ease-out infinite}
+  .dhm.tutoff{opacity:.38}
+  .pb.tutp,.bb.tutp{animation:tut-p 1.15s ease-out infinite}
+  @keyframes tut-p{0%{box-shadow:0 0 0 0 rgba(226,196,122,.95)}100%{box-shadow:0 0 0 18px rgba(226,196,122,0)}}
+  .tutRing{position:fixed;z-index:112;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
+  .tutRing[hidden]{display:none}
+  .tutRing::before,.tutRing::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #e2c47a;box-shadow:0 0 12px rgba(0,0,0,.5)}
+  .tutRing::after{animation:tut-r 1.3s ease-out infinite}
+  @keyframes tut-r{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.7);opacity:0}}
+  .shake{animation:tut-sh .45s ease-in-out!important}
+  @keyframes tut-sh{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
+  .hb{position:fixed;z-index:121;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.5);background:rgba(15,26,21,.78);color:#fff;font:600 20px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .hb:hover{background:#1c6650;border-color:var(--au)}
+  .hb[hidden],body.tuton .hb{display:none}
+  @media (max-width:700px){
+    .tut{left:8px;right:8px;top:max(8px,env(safe-area-inset-top));width:auto;max-height:46vh;padding:12px 14px 8px}
+    .tut[hidden]{transform:translateY(-20px)}
+    .tut .th{margin-bottom:6px}.tut .th b{font-size:16px}
+    .tut li{display:none;margin:0;padding:6px 6px 6px 42px}.tut li.cur{display:block}
+    .tut li p{font-size:14px}
+    body.tuton .top{display:none}
+  }
   .bb.exb{border-color:rgba(226,196,122,.8);background:rgba(28,102,80,.55)}
   .bb.exb svg{fill:#fff;stroke:none}
   .bb.exb.on{background:#b8902f;border-color:#fff}
@@ -195,6 +242,13 @@
     </div>
   </div>
 </aside>
+<aside class="tut" id="tut" hidden aria-live="polite" aria-label="Как пользоваться туром">
+  <div class="th"><b>Как пользоваться туром</b><span id="tutN"></span></div>
+  <ol id="tutL"></ol>
+  <div class="tf"><button class="tb" id="tutSkip">Пропустить обучение</button><button class="tb go" id="tutDone" hidden>Готово</button></div>
+</aside>
+<div class="tutRing" id="tutRing" hidden></div>
+<button class="hb" id="bHelp" hidden aria-label="Как пользоваться туром — обучение" title="Как пользоваться туром">?</button>
 <aside class="ex" id="ex" hidden aria-live="polite" aria-label="Экскурсия">
   <button class="x" id="exX" aria-label="Закончить экскурсию">✕</button>
   <div class="eh"><span class="en" id="exN"></span><h3 id="exT"></h3></div>
@@ -227,7 +281,8 @@
    Круги — на полу, в том месте, где стояла камера соседней точки. */
 import * as T from './lib/three.min.js';
 const $ = id => document.getElementById(id);
-const TOUR = await fetch('tour.json').then(r => r.json());   // v7 (16.12): места и повороты точек — PanoVGGT по всем 16 снимкам сразу
+const VER = '2cee4945c8';   // Папа 17.12: телефон держал старый tour.json до 10 мин — у меняющихся файлов метка версии (по содержимому)
+const TOUR = await fetch('tour.json?v=' + VER).then(r => r.json());   // v7 (16.12): места и повороты точек — PanoVGGT по всем 16 снимкам сразу
 const NODES = Object.fromEntries(TOUR.nodes.map(n => [n.id, n]));
 const CAMH = TOUR.camH, [Z0, ZR] = TOUR.zEnc;
 const DW = 512, DH = 256, GW = 192, GH = 96;   // карта глубины и сетка формы
@@ -251,7 +306,9 @@ const view = { yaw: 0, pitch: -0.05, fov: matchMedia('(max-width:700px)').matche
 const FOV0 = view.fov;
 const center = n => new T.Vector3(n.pos[0], n.y ?? CAMH, n.pos[1]);   // n.y — высота камеры (этажи)
 const dirOf = (yaw, pitch) => new T.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-const fixProj = () => { cam.projectionMatrix.elements[0] *= -1; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
+const SH = { x: 0, y: 0 };   // сдвиг середины картинки (обучалка: слева панель — домик и вещь правее, в свободной части экрана)
+const TUT = { on: false, step: 0, P: null, drv: false };
+const fixProj = () => { const e = cam.projectionMatrix.elements; e[0] *= -1; e[8] -= SH.x; e[9] -= SH.y; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };   // Папа 14.12, 12:52: всё было зеркально — правое слева
 const setCam = (pos, yaw, pitch, fov) => {
   cam.position.copy(pos); cam.fov = fov; cam.updateProjectionMatrix(); fixProj();
   cam.lookAt(pos.clone().add(dirOf(yaw, pitch))); cam.updateMatrixWorld();
@@ -281,7 +338,7 @@ const depthAt = (D, u, v) => {   // u,v ∈ [0,1) — сглаженно
   return Z0 * Math.exp(q / 255 * Math.log(ZR));
 };
 let PTS = null;   // опорные точки вещей (pts.bin: x, y, z в см + какие снимки их видят) — по совпадениям между снимками
-fetch('pts.bin').then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) PTS = new Int16Array(b); }).catch(() => {});
+fetch('pts.bin?v=' + VER).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) PTS = new Int16Array(b); }).catch(() => {});
 const DEP = {}, DEPP = {};   // глубина всех точек (z/*.png, ~25 КБ каждая) — откуда какая вещь видна
 const loadDep = id => DEPP[id] || (DEPP[id] = loadBitmap((TOUR.zdDir || 'zd/') + id + '.png').then(dbmp => {
   const cv = document.createElement('canvas'); cv.width = DW; cv.height = DH;
@@ -352,7 +409,9 @@ const mixMat = new T.ShaderMaterial({ uniforms: { a: { value: null }, b: { value
   fragmentShader: `varying vec2 vU; uniform sampler2D a; uniform sampler2D b; uniform float k; void main(){ gl_FragColor = vec4(mix(texture2D(a, vU).rgb, texture2D(b, vU).rgb, k), 1.0); }` });
 const sMix = new T.Scene(); sMix.add(new T.Mesh(new T.PlaneGeometry(2, 2), mixMat)); const oCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 function resize() {
-  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fixProj();
+  const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h;
+  if (TUT.on) { const A = tutArea(); SH.x = A.cx; SH.y = A.cy; }
+  cam.updateProjectionMatrix(); fixProj();
   const W = Math.round(w * DPR), H = Math.round(h * DPR);
   if (rtA) { rtA.dispose(); rtB.dispose(); }
   const o = { depthBuffer: true, colorSpace: T.NoColorSpace }; rtA = new T.WebGLRenderTarget(W, H, o); rtB = new T.WebGLRenderTarget(W, H, o);
@@ -582,6 +641,7 @@ function turnTo(yaw) {   // повернуться на месте, без пр�
   requestAnimationFrame(step);
 }
 async function go(id, btn, P, force) {   // P — вещь, к которой подходим (Папа 14.12, 14:35): идём пешком и в конце смотрим на неё
+  if (TUT.on && TUT.step === 2 && !TUT.drv && !EX.driving) return tutNudge(tutRing);   // обучалка: сейчас — к экспонату
   if (EX.on && !EX.driving) exPause();   // пошли сами — экскурсия на паузе
   if (HS.on) return dhFlyIn(id, btn);
   if (busy || trans) return;
@@ -753,6 +813,11 @@ function hoverAt(x, y) {
   need = true;
 }
 function clickAt(x, y) {
+  if (TUT.on && TUT.step === 2 && TUT.P) {   // обучалка: нажали на экспонат (или рядом с кольцом) — подводим к нему
+    const v = TUT.P.clone().project(cam), r = host.getBoundingClientRect(), sx = r.left + (v.x + 1) / 2 * r.width, sy = r.top + (1 - v.y) / 2 * r.height;
+    if (v.z < 1 && Math.hypot(x - sx, y - sy) < Math.max(80, r.width * 0.09)) return tutToVesch();
+    return tutNudge(tutRing);
+  }
   const { ring, floor, auto } = aim(x, y);
   if (ring && floor) return go(ring.userData.id);   // Папа 14.12, 22:46: в любое место пола — туда
   if (floor) {   // в той стороне точки нет — к точке съёмки, ближайшей к месту нажатия (если она ближе, чем где стоим)
@@ -934,6 +999,7 @@ au.addEventListener('playing', () => loading(false));
 au.addEventListener('ended', () => { playing = null; au.currentTime = 0; sync(); });
 au.addEventListener('error', () => { loading(false); playing = null; sync(); });
 const toggle = id => {
+  if (TUT.on && TUT.step === 3) setTimeout(() => TUT.on && TUT.step === 3 && tutStep(4), 400);   // обучалка: рассказ пошёл — шаг 4
   if (EX.on) exPause();   // свой рассказ у значка — экскурсия ждёт
   if (playing === id) { au.paused ? au.play() : au.pause(); return; }
   playing = id; loading(true); au.src = DET[id].audio; au.play().catch(() => { loading(false); playing = null; sync(); });
@@ -944,7 +1010,7 @@ const openCard = id => {
   $('cImg').src = d.img; $('cImg').alt = d.title; $('cNote').textContent = d.note || ''; $('cTitle').textContent = d.title; $('cText').textContent = d.text;
   card.hidden = false; hint.classList.add('off'); sync();
 };
-function closeCard() { card.hidden = true; sync(); }
+function closeCard() { const was = !card.hidden; card.hidden = true; sync(); if (was && TUT.on && TUT.step === 3) tutStep(4); }
 $('cPlay').onclick = () => curCard && toggle(curCard);
 $('mPlay').onclick = () => playing && toggle(playing);
 $('mX').onclick = () => { au.pause(); playing = null; sync(); };
@@ -1106,8 +1172,8 @@ async function buildHouse() {
   if (HS.built) return HS.built;
   HS.built = (async () => {
     const small = !BIG ? { resizeWidth: 1024, resizeHeight: 512, resizeQuality: 'high' } : {};
-    const [buf, ...bmps] = await Promise.all([fetch('dh/house.bin').then(r => { if (!r.ok) throw new Error('house'); return r.arrayBuffer(); })]
-      .concat(TOUR.nodes.map(n => fetch('dh/' + n.id + '.jpg').then(r => { if (!r.ok) throw new Error(n.id); return r.blob(); })
+    const [buf, ...bmps] = await Promise.all([fetch('dh/house.bin?v=' + VER).then(r => { if (!r.ok) throw new Error('house'); return r.arrayBuffer(); })]
+      .concat(TOUR.nodes.map(n => fetch('dh/' + n.id + '.jpg?v=' + VER).then(r => { if (!r.ok) throw new Error(n.id); return r.blob(); })
       .then(b => createImageBitmap(b, Object.assign({ colorSpaceConversion: 'none', premultiplyAlpha: 'none' }, small))))));
     const dv = new DataView(buf), hl = dv.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hl)));
     let o = 8 + hl; const q = new Uint16Array(buf, o, H.nv * 3); o += H.nv * 6; o += (4 - o % 4) % 4;
@@ -1117,7 +1183,8 @@ async function buildHouse() {
     geo.computeVertexNormals();
     const texOf = {}; TOUR.nodes.forEach((n, i) => { const t = mkTex(bmps[i]); t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; texOf[n.id] = t; });
     for (const [id, st, cnt] of H.groups) {
-      const g = geo.clone(); g.setIndex(new T.BufferAttribute(idx.subarray(st * 3, (st + cnt) * 3), 1));
+      const g = new T.BufferGeometry(); g.setAttribute('position', geo.attributes.position); g.setAttribute('normal', geo.attributes.normal);   // общие вершины на все куски (раньше — копия на каждый снимок)
+      g.setIndex(new T.BufferAttribute(idx.subarray(st * 3, (st + cnt) * 3), 1)); g.boundingSphere = geo.boundingSphere || (geo.computeBoundingSphere(), geo.boundingSphere);
       const n = NODES[id];
       const mat = n ? new T.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, side: T.DoubleSide,
           uniforms: { map: { value: texOf[id] }, uC: { value: center(n) }, uH: { value: n.h * Math.PI / 180 }, uA: { value: 1 } } })
@@ -1129,6 +1196,7 @@ async function buildHouse() {
     const pc = (A, f) => { A.sort((a, b) => a - b); return A[Math.floor(f * (A.length - 1))]; };
     const x0 = pc(XS, 0.02), x1 = pc(XS, 0.98), z0 = pc(ZS, 0.02), z1 = pc(ZS, 0.98);
     HS.tgt.set((x0 + x1) / 2, 0.6, (z0 + z1) / 2); HS.box = [x0, x1, z0, z1];
+    occBuild(pos, idx);
     dhFit();
     // кружки точек на полу (под номерами)
     const ringG = new T.RingGeometry(0.17, 0.24, 40), discG = new T.CircleGeometry(0.17, 40);
@@ -1159,8 +1227,9 @@ const fitCam = new T.PerspectiveCamera(50, 1, 0.1, 500);
 function dhFit() {   // весь домик в кадре — и на узком телефоне: подбираем расстояние так, чтобы углы домика вошли в кадр
   fitCam.fov = HS.fov; fitCam.aspect = host.clientWidth / Math.max(1, host.clientHeight); fitCam.updateProjectionMatrix();
   const B = HS.box, pts = []; for (const x of [B[0], B[1]]) for (const z of [B[2], B[3]]) for (const y of [0, 2.6]) pts.push(new T.Vector3(x, y, z));
+  const A = TUT.on ? tutArea() : null;   // обучалка: домик — в свободной части экрана
   const fits = R => { HS.R = R; const P = dhPose(); fitCam.position.copy(P.pos); fitCam.lookAt(HS.tgt); fitCam.updateMatrixWorld();
-    return pts.every(p => { const v = p.clone().project(fitCam); return Math.abs(v.x) < 0.92 && v.y < 0.86 && v.y > -0.8; }); };   // снизу — строка с кнопками
+    return pts.every(p => { const v = p.clone().project(fitCam); return A ? Math.abs(v.x) < 0.92 * A.hx && Math.abs(v.y) < 0.88 * A.hy : Math.abs(v.x) < 0.92 && v.y < 0.86 && v.y > -0.8; }); };   // снизу — строка с кнопками
   let lo = 4, hi = 80; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; if (fits(m)) hi = m; else lo = m; }
   HS.R0 = HS.R = hi;
 }
@@ -1169,14 +1238,40 @@ const dhPose = () => {   // камера над домиком: откуда и 
   return { pos: p, yaw: HS.az + Math.PI, pitch: -HS.el, fov: HS.fov };
 };
 const RC = new T.Raycaster();
+/* «Номер за стеной?» — раньше луч сквозь все грани домика для каждого номера в каждом кадре (на компьютере — десятки мс на кадр: отсюда лаги).
+   Теперь один раз при загрузке — карта высот сверху (клетка 8 см: самое высокое, что в ней стоит), и луч от номера к камере идёт по этой карте. */
+function occBuild(pos, idx) {
+  let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+  for (let i = 0; i < pos.length; i += 3) { const x = pos[i], z = pos[i + 2]; if (x < a) a = x; if (x > b) b = x; if (z < c) c = z; if (z > d) d = z; }
+  const cs = 0.08, nx = Math.ceil((b - a) / cs) + 2, nz = Math.ceil((d - c) / cs) + 2, Hm = new Float32Array(nx * nz);
+  const put = (x, y, z) => { const i = Math.floor((x - a) / cs), k = Math.floor((z - c) / cs), j = k * nx + i; if (y > Hm[j]) Hm[j] = y; };
+  for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) {   // по рёбрам каждого треугольника, шаг ~4 см
+    const p = idx[f + e] * 3, q = idx[f + (e + 1) % 3] * 3, L = Math.hypot(pos[q] - pos[p], pos[q + 2] - pos[p + 2]), n = Math.max(1, Math.ceil(L / 0.04));
+    for (let k = 0; k <= n; k++) { const t = k / n; put(pos[p] + (pos[q] - pos[p]) * t, pos[p + 1] + (pos[q + 1] - pos[p + 1]) * t, pos[p + 2] + (pos[q + 2] - pos[p + 2]) * t); }
+  }
+  HS.occ = { a, c, cs, nx, nz, Hm, top: 2.7 };
+  let mx = 0; for (let j = 0; j < Hm.length; j++) if (Hm[j] > mx) mx = Hm[j]; HS.occ.top = mx;
+}
+function occHid(P, eye) {   // true — по пути от номера к камере что-то выше луча (стена, шкаф)
+  const O = HS.occ; if (!O) return false;
+  const dx = eye.x - P.x, dy = eye.y - P.y, dz = eye.z - P.z, Lh = Math.hypot(dx, dz); if (Lh < 1e-3) return false;
+  const st = O.cs * 0.5 / Lh;   // шаг — полклетки
+  for (let t = 0.35 / Lh; t <= 1; t += st) {   // первые 35 см у самого номера не смотрим
+    const y = P.y + dy * t; if (y > O.top) return false;
+    const i = Math.floor((P.x + dx * t - O.a) / O.cs), k = Math.floor((P.z + dz * t - O.c) / O.cs);
+    if (i < 0 || k < 0 || i >= O.nx || k >= O.nz) continue;
+    if (O.Hm[k * O.nx + i] > y + 0.12) return true;
+  }
+  return false;
+}
 function dhPlaceMarks() {
   const r = host.getBoundingClientRect(), eye = cam.position;
   for (const b of dhMarks) {
     const n = NODES[b.dataset.id], P = new T.Vector3(n.pos[0], 0.05, n.pos[1]), p = P.clone().project(cam);
     let hid = p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05;
-    if (!hid) {   // за стеной (снизу не видно) — прячем
-      const d = P.clone().sub(eye), L = d.length(); RC.set(eye, d.normalize()); RC.far = L - 0.35;
-      hid = RC.intersectObjects(HS.meshes, false).length > 0;
+    const must = TUT.on && TUT.step === 1 && TC && b.dataset.id === TC.node;   // обучалка: мигающее число видно всегда
+    if (!hid && !must) {   // за стеной (снизу не видно) — прячем
+      hid = occHid(P, eye);
     }
     b.classList.toggle('hid', hid); b.classList.toggle('cur', b.dataset.id === cur);
     if (!hid) { b.style.left = ((p.x + 1) / 2 * r.width + r.left) + 'px'; b.style.top = ((1 - p.y) / 2 * r.height + r.top) + 'px'; }
@@ -1229,6 +1324,8 @@ async function dhEnter() {   // из точки — вверх, в домик
 }
 async function dhFlyIn(id, btn) {   // из домика — вниз, в точку id
   if (!HS.on || HS.anim) return;
+  let face = null;
+  if (TUT.on && TUT.step === 1 && !EX.driving) { if (id !== TC.node) return tutNudge(dhMarks.find(b => b.dataset.id === TC.node)); INTRO.on = false; face = TUT.P; }
   if (EX.on && !EX.driving) exPause();
   const tmo = setTimeout(() => btn && btn.classList.add('busy'), 120);
   try { await ensure(id); } catch (e) { clearTimeout(tmo); btn && btn.classList.remove('busy'); return; }
@@ -1236,10 +1333,13 @@ async function dhFlyIn(id, btn) {   // из домика — вниз, в точ
   const P = dhPose(), n = NODES[id];
   // смотреть туда же, куда смотрели сверху (по горизонтали)
   HS.on = false; busy = true; dhLab.classList.remove('on'); document.body.classList.remove('dh');
-  HS.anim = { t0: performance.now(), T: 1700, p0: P.pos, p1: center(n), y0: P.yaw, y1: P.yaw, pi0: P.pitch, pi1: -0.05, f0: P.fov, f1: FOV0, pano: cache[id].mesh, out: true,
-    done: () => { sB.clear(); show(id); busy = false; dhUi(false); renderer.setClearColor(0x000000, 1); need = true; } };
+  let y1 = P.yaw, pi1 = -0.05;
+  if (face) { const w = face.clone().sub(center(n)); y1 = Math.atan2(w.x, w.z); pi1 = Math.asin(w.y / w.length()); }   // обучалка: прилетели — лицом к экспонату
+  HS.anim = { t0: performance.now(), T: 1700, p0: P.pos, p1: center(n), y0: P.yaw, y1, pi0: P.pitch, pi1, f0: P.fov, f1: FOV0, pano: cache[id].mesh, out: true,
+    done: () => { sB.clear(); show(id); busy = false; dhUi(false); renderer.setClearColor(0x000000, 1); need = true; if (face && TUT.on) tutStep(2); } };
 }
 function dhClick(x, y) {   // нажали на домик (не на номер): входим в ближайшую точку, которая видит это место
+  if (TUT.on && TUT.step === 1) return tutNudge(dhMarks.find(b => b.dataset.id === TC.node));
   const [nx, ny] = ndc(x, y); RC.setFromCamera(new T.Vector2(nx, ny), cam); RC.far = 200;
   const h = RC.intersectObjects(HS.meshes, false)[0]; if (!h) return;
   let best = null, bd = 1e9;
@@ -1250,7 +1350,7 @@ function dhClick(x, y) {   // нажали на домик (не на номер
   }
   if (best) dhFlyIn(best, dhMarks.find(b => b.dataset.id === best));
 }
-dhBtn.onclick = () => HS.on ? dhFlyIn(cur, dhBtn) : dhEnter();
+dhBtn.onclick = () => { if (TUT.on) { if (TUT.step < 4) return tutNudge(tutTarget()); tutEnd(true); } HS.on ? dhFlyIn(cur, dhBtn) : dhEnter(); };
 // управление в домике: тянуть — облететь, колесо/щипок — ближе-дальше
 const dp = { down: false, x: 0, y: 0, moved: 0, pts: new Map(), pinch: 0, R0: 0 };
 /* Папа 16.12, 22:21: «очень тяжело двигается… lagging» — пока домик крутят, рисуем без увеличения плотности пикселей (как Matterport),
@@ -1394,6 +1494,7 @@ function exResume(btn) {
 }
 function exStart(i, btn) {
   if (!EXK) return;
+  if (TUT.on) tutEnd(true);
   EX.au.src = SILENT; EX.au.play().catch(() => {});   // открыть звук, пока палец на кнопке (иначе телефон не даст играть сам)
   exGo(i || 0, btn);
 }
@@ -1409,6 +1510,104 @@ if (EXK) {
   $('exX').onclick = exClose;
   $('exMore').onclick = () => { const s = EXK.stops[EX.i]; if (s.det && DET[s.det]) { exPause(); openCard(s.det); } };
   const h = $('hint'); h.insertAdjacentHTML('afterbegin', 'Кнопка «Экскурсия» внизу — тур сам проведёт и расскажет.<br>');
+}
+
+/* ── Обучалка (Папа 17.12, 00:36) ──
+   При первом открытии тура: слева — шаги «как пользоваться», справа — домик. Нужное место мигает, следующий шаг загорается сам:
+   1) нажать на число в домике — перелёт в ту комнату (лицом к экспонату); 2) нажать на экспонат — тур подводит к нему и приближает;
+   3) ▶ — рассказ; 4) «Экскурсия» / «Домик». «Пропустить обучение» — сразу внутрь. Потом обучение — кнопка «?» вверху справа.
+   Настройка — tour.json → obuchalka: { node (число для шага 1), vesch: { node, x, y } (экспонат на снимке), k (точка перед ним), det (карточка с рассказом), chto }. */
+const TC = TOUR.obuchalka && TOUR.obuchalka.node && TOUR.obuchalka.vesch && NODES[TOUR.obuchalka.node] ? TOUR.obuchalka : null;
+const tutEl = $('tut'), tutRing = $('tutRing'), helpBtn = $('bHelp');
+const TUT_KEY = 'stp-obuchenie:' + location.pathname;
+const tutNum = id => NODES[id].caption.split('.')[0];
+const TUT_STEPS = [
+  { t: 'Перемещайтесь по домику', d: () => 'Нажмите на число в комнате, куда хотите перейти. Попробуйте: нажмите на мигающее «' + tutNum(TC.node) + '».' },
+  { t: 'Подойдите к экспонату', d: () => 'Нажмите на экспонат — на ' + (TC.chto || 'экспонат') + ' в золотом кольце. Тур подведёт вас к нему и приблизит. Осмотреться можно, потянув пальцем или мышью.', w: 'Где он?' },
+  { t: 'Послушайте рассказ', d: () => 'Нажмите ▶ — зазвучит рассказ об этом экспонате.' },
+  { t: 'Экскурсия и домик', d: () => (EXK ? 'Нажмите «Экскурсия» — тур сам проведёт по всем экспонатам и расскажет о каждом. ' : '') + 'Кнопка «Домик» снова покажет всё сверху. А вернуться к обучению можно кнопкой «?» вверху справа.' },
+];
+function tutArea() {   // свободная часть экрана (без панели обучалки, карточки и нижней строки) — в долях, как у камеры (-1…1)
+  const r0 = host.getBoundingClientRect(), W = r0.width || innerWidth, H = r0.height || innerHeight, wide = W > 700;
+  let x0 = 0, x1 = W, y0 = 0, y1 = H - 64;
+  if (TUT.on) { const r = tutEl.getBoundingClientRect(); if (wide) x0 = r.right + 12; else y0 = r.bottom + 8; }
+  if (!card.hidden) { const r = card.getBoundingClientRect(); if (wide) x1 = Math.min(x1, r.left - 12); else y1 = Math.min(y1, r.top - 8); }
+  if (y1 - y0 < H * 0.2) y1 = y0 + H * 0.2;
+  return { cx: (x0 + x1) / W - 1, cy: 1 - (y0 + y1) / H, hx: (x1 - x0) / W, hy: (y1 - y0) / H };
+}
+function shTo() {   // плавно сдвинуть середину картинки в свободную часть экрана (или обратно)
+  const A = TUT.on ? tutArea() : { cx: 0, cy: 0 }, x0 = SH.x, y0 = SH.y, t0 = performance.now();
+  const st = () => { const q = Math.min(1, (performance.now() - t0) / 450), e = ease(q); SH.x = x0 + (A.cx - x0) * e; SH.y = y0 + (A.cy - y0) * e; need = true; if (q < 1) requestAnimationFrame(st); };
+  requestAnimationFrame(st);
+}
+function tutRender() {
+  const k = TUT.step;
+  $('tutN').textContent = 'Шаг ' + Math.min(k, 4) + ' из 4';
+  $('tutL').innerHTML = TUT_STEPS.map((S, i) => '<li data-n="' + (i + 1) + '" class="' + (i + 1 < k ? 'done' : i + 1 === k ? 'cur' : '') + '"><b>' + S.t + '</b><p>' + esc(S.d()) +
+    (S.w && i + 1 === k ? '<br><button class="tw" id="tutW">' + S.w + '</button>' : '') + '</p></li>').join('');
+  const w = $('tutW'); if (w) w.onclick = () => { if (TUT.P && !busy && !trans && !HS.on) lookAt(TUT.P); };
+  $('tutDone').hidden = k !== 4; $('tutSkip').hidden = k === 4;
+  // что мигает
+  for (const b of dhMarks) { b.classList.toggle('tutp', k === 1 && b.dataset.id === TC.node); b.classList.toggle('tutoff', k === 1 && b.dataset.id !== TC.node); }
+  $('cPlay').classList.toggle('tutp', k === 3);
+  exBtn.classList.toggle('tutp', k === 4 && !!EXK); dhBtn.classList.toggle('tutp', k === 4);
+  if (k === 4) exBtn.classList.remove('glow');
+  tutRing.hidden = k !== 2;
+  if (k === 2) requestAnimationFrame(tutRingTick);
+}
+function tutTarget() { return TUT.step === 1 ? dhMarks.find(b => b.dataset.id === TC.node) : TUT.step === 2 ? tutRing : TUT.step === 3 ? $('cPlay') : exBtn; }
+function tutNudge(el) {   // не туда нажали — мигнуть нужным местом и строкой шага
+  const li = tutEl.querySelector('li.cur');
+  for (const x of [el, li]) if (x) { x.classList.remove('shake'); void x.offsetWidth; x.classList.add('shake'); setTimeout(() => x.classList.remove('shake'), 500); }
+}
+function tutRingTick() {   // кольцо на экспонате — каждый кадр на его месте на экране
+  if (!(TUT.on && TUT.step === 2)) { tutRing.hidden = true; return; }
+  requestAnimationFrame(tutRingTick);
+  if (HS.on || HS.anim || trans || !TUT.P) { tutRing.hidden = true; return; }
+  const v = TUT.P.clone().project(cam), r = host.getBoundingClientRect(), vis = v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98;
+  tutRing.hidden = !vis;
+  if (vis) { tutRing.style.left = (r.left + (v.x + 1) / 2 * r.width) + 'px'; tutRing.style.top = (r.top + (1 - v.y) / 2 * r.height) + 'px'; }
+}
+function tutStep(k) {
+  TUT.step = k; tutRender();
+  if (k === 3 || k === 4) setTimeout(shTo, 380);   // открылась карточка (она въезжает ~0,3 с) — экспонат между панелью и карточкой
+}
+async function tutToVesch() {   // шаг 2: подвести к экспонату, приблизить, открыть рассказ
+  if (busy || trans) return;
+  tutRing.hidden = true; TUT.step = 2.5;
+  TUT.drv = true; try { await go(TC.k || TC.vesch.node, null, TUT.P); } finally { TUT.drv = false; }
+  await waitIdle(); if (!TUT.on) return;
+  if (TC.det && DET[TC.det]) { openCard(TC.det); tutStep(3); } else tutStep(4);
+}
+async function tutStart(withIntro) {   // withIntro — первый раз: облёт домика; повтор (кнопка «?») — просто вверх, в домик
+  if (!TC) return;
+  if (EX.on) exClose();
+  closeCard(); $('gal').hidden = true; hint.classList.add('off');
+  try { await Promise.all([ensure(TC.vesch.node), loadDep(TC.vesch.node)]); TUT.P = exPoint(TC.vesch); } catch (e) { TUT.P = null; }
+  if (!TUT.P) return false;
+  TUT.on = true; TUT.step = 1; document.body.classList.add('tuton'); tutEl.hidden = false; tutRender(); shTo();
+  if (withIntro) intro();   // домик крутится, «5» мигает; нажали раньше — облёт сам остановится
+  else if (!HS.on) { await waitIdle(); await dhEnter(); }
+  else { dhFit(); need = true; }
+  return true;
+}
+function tutEnd(seen) {
+  if (!TUT.on) return;
+  TUT.on = false; TUT.step = 0; tutRender(); tutRing.hidden = true; tutEl.hidden = true; document.body.classList.remove('tuton');
+  for (const b of dhMarks) b.classList.remove('tutp', 'tutoff');
+  shTo();
+  if (seen) try { localStorage.setItem(TUT_KEY, '1'); } catch (e) {}
+  if (HS.on && !HS.anim) { dhFit(); need = true; }
+}
+const tutSeen = () => { try { return localStorage.getItem(TUT_KEY) === '1'; } catch (e) { return false; } };
+if (TC) {
+  helpBtn.hidden = false;
+  helpBtn.onclick = () => tutStart(false);
+  $('tutSkip').onclick = async () => {   // пропустить: из домика — сразу внутрь, в начальную точку
+    const inHouse = HS.on; INTRO.on = false; tutEnd(true);
+    if (inHouse) { await waitIdle(); dhFlyIn(START); }
+  };
+  $('tutDone').onclick = () => tutEnd(true);
 }
 /* ── старт ── */
 resize();
@@ -1442,7 +1641,9 @@ if (OST) { $('wait').hidden = true; exGo(Math.min(OST, EXK.stops.length) - 1).th
 else if (!/[?&](dh|bez-intro)\b/.test(location.search)) {
   let ok = false; try { await buildHouse(); ok = true; } catch (e) { /* домик не загрузился — просто начинаем с точки 1 */ }
   $('wait').hidden = true;
-  if (ok && !busy && !trans) intro().then(async done => {
+  const tutFirst = TC && (/[?&]obuchenie\b/.test(location.search) || !tutSeen());
+  if (ok && !busy && !trans && tutFirst) { const st = await tutStart(true); if (!st) intro().then(d => d && HS.on && !HS.anim && dhFlyIn(START)); }
+  else if (ok && !busy && !trans) intro().then(async done => {
     if (!(done && HS.on && !HS.anim)) return;
     await dhFlyIn(START);
     const w = () => { if (busy || HS.anim) return setTimeout(w, 150); if (EX.on) return; hint.classList.remove('off'); if (EXK) exBtn.classList.add('glow'); };   // внутри — снова подсказка (в ней и про «Домик», «Экскурсию»)
@@ -1452,7 +1653,7 @@ else if (!/[?&](dh|bez-intro)\b/.test(location.search)) {
 setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
 requestAnimationFrame(loop);
 if (/[?&]dh\b/.test(location.search)) setTimeout(dhEnter, 300);
-window.__t3 = { EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+window.__t3 = { dhPlaceMarks, occHid, RC, dp, TUT, TC, SH, tutStart, tutEnd, tutStep, tutArea, EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
 </script>
 </body>
 </html>
