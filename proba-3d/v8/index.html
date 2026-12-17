@@ -798,7 +798,8 @@ function passAt(P) {   // Папа 14.12: стоим у двери на балк
 function hoverAt(x, y) {
   let { ring, floor } = aim(x, y), obj = null;
   if (!floor) { ring = null; obj = objTarget(x, y); }   // стена или вещь — к ней подходим к лучшей точке перед ней
-  hover = ring; host.classList.toggle('ptr', !!ring || !!obj || !!floor);
+  const dest = floor ? floorDest(x, y, { ring, floor }) : null;   // Папа 17.12: идти некуда (комната с одной точкой) — круг бледный
+  hover = ring; host.classList.toggle('ptr', !!ring || !!obj || !!dest);
   $('tip').hidden = true;
   const sf = (cur && !trans) ? surfAt(rayAt(x, y)) : null, mouse = matchMedia('(hover:hover)').matches;
   if (sf && sf.floor && mouse) {   // на компьютере под мышкой на полу — круг, где бы ни был пол
@@ -806,7 +807,7 @@ function hoverAt(x, y) {
     // круг рисуем там, где видна поверхность пола на снимке, плашмя и в масштабе «настоящего» места — на экране он ровно там, где пол под мышкой
     cursor.position.copy(sf.P0).addScaledVector(UPV, 0.012 * sf.k); cursor.quaternion.set(0, 0, 0, 1);
     curS = RING_R * sf.k; cursor.scale.setScalar(curS); cursor.userData.k.value = Math.max(0.45, sf.k);
-    const P = cursor.userData.parts; P.edge.material.opacity = 0.75; P.shadow.material.opacity = 0.2; P.fill.material.opacity = 0.1;
+    const P = cursor.userData.parts; P.edge.material.opacity = dest ? 0.75 : 0.22; P.shadow.material.opacity = dest ? 0.2 : 0.05; P.fill.material.opacity = dest ? 0.1 : 0.02;
   } else if (sf && mouse && obj) {   // не на полу — точечка на вещи или стене
     cursor.visible = false; dot.visible = true;
     dot.position.copy(sf.P0).addScaledVector(sf.N, 0.01); dot.quaternion.setFromUnitVectors(UPV, sf.N);
@@ -814,19 +815,54 @@ function hoverAt(x, y) {
   } else { cursor.visible = false; dot.visible = false; }
   need = true;
 }
+/* Папа 17.12: стена между местом на полу A и точкой (bx, bz) — по стенам «домика по чертежу» (луч на высоте 1,2 м).
+   null — домика нет (тогда решаем по глубине снимков) */
+function wallBetween(A, bx, bz) {
+  if (!HS.meshes || !HS.meshes.length) return null;
+  const o = new T.Vector3(A.x, 1.2, A.z), d = new T.Vector3(bx - A.x, 0, bz - A.z), L = d.length(); if (L < 0.05) return false;
+  d.normalize(); RC.set(o, d); RC.near = 0; RC.far = L;
+  const h = RC.intersectObjects(HS.meshes, false)[0]; RC.far = 200;
+  return !!h && h.distance < L - 0.15;
+}
+/* Папа 17.12: куда приведёт нажатие на пол — { id, look } или null (тогда круг под мышкой бледный: идти некуда) */
+function floorDest(x, y, a) {
+  const { ring, floor } = a;
+  if (ring && floor) return { id: ring.userData.id };   // Папа 14.12, 22:46: в любое место пола — туда
+  if (floor) {   // Папа 17.12, 10:09 (снимки «не срабатывает»): нажали на пол — к точке съёмки, ближайшей к этому месту,
+    // из ВСЕХ точек, которые это место видят (раньше — только из кругов: точку за дверью кухни не находило)
+    const C = center(NODES[cur]), dc = Math.hypot(floor.x - C.x, floor.z - C.z);
+    const sees = m => { const D = (cache[m.id] && cache[m.id].depth) || (DEP[m.id] && DEP[m.id].D); if (!D) return false;
+      const v = floor.clone().sub(center(m)), L = v.length(); v.normalize(); return L <= depthDir(m, v) * 1.15 + 0.2; };
+    // до той точки от места нажатия нет стены (по чертежу домика, на высоте 1,2 м — мебель и притолоки не мешают)
+    const open = m => { const w = wallBetween(floor, m.pos[0], m.pos[1]); return w === null ? false : !w; };
+    const inR = new Set(rings.map(r => r.userData.id)), ok = m => inR.has(m.id) || sees(m) || open(m);
+    let best = null, bd = dc - 0.3;
+    for (const m of TOUR.nodes) { if (m.id === cur || !ok(m)) continue; const dm = Math.hypot(floor.x - m.pos[0], floor.z - m.pos[1]); if (dm < bd) { bd = dm; best = m.id; } }
+    if (best) return { id: best };
+    if (dc >= 1) {   // нажали в метре и дальше, а ближе всех к этому месту — мы сами: к следующей точке в ту сторону
+      const a1 = Math.atan2(floor.x - C.x, floor.z - C.z); let bs = 1e9;
+      for (const m of TOUR.nodes) {
+        if (m.id === cur || !ok(m)) continue;
+        const dx = m.pos[0] - C.x, dz = m.pos[1] - C.z, L = Math.hypot(dx, dz), da = Math.abs(angd(a1, Math.atan2(dx, dz)));
+        if (da > 0.9 || L > 9) continue;
+        const sc = Math.hypot(floor.x - m.pos[0], floor.z - m.pos[1]) + 1.5 * da;
+        if (sc < bs) { bs = sc; best = m.id; }
+      }
+      if (best) return { id: best };
+    }
+    const o = objTarget(x, y);   // как раньше: точка, откуда это место пола видно лучше всего
+    if (o && o.floor && o.id !== cur) return { id: o.id, look: true };
+  }
+  return null;
+}
 function clickAt(x, y) {
   if (TUT.on && TUT.step === 2 && TUT.P) {   // обучалка: нажали на экспонат (или рядом с кольцом) — подводим к нему
     const v = TUT.P.clone().project(cam), r = host.getBoundingClientRect(), sx = r.left + (v.x + 1) / 2 * r.width, sy = r.top + (1 - v.y) / 2 * r.height;
     if (v.z < 1 && Math.hypot(x - sx, y - sy) < Math.max(80, r.width * 0.09)) return tutToVesch();
     return tutNudge(tutRing);
   }
-  const { ring, floor, auto } = aim(x, y);
-  if (ring && floor) return go(ring.userData.id);   // Папа 14.12, 22:46: в любое место пола — туда
-  if (floor) {   // в той стороне точки нет — к точке съёмки, ближайшей к месту нажатия (если она ближе, чем где стоим)
-    const C = center(NODES[cur]); let best = null, bd = Math.hypot(floor.x - C.x, floor.z - C.z) - 0.3;
-    for (const r of rings) { const m = NODES[r.userData.id], dm = Math.hypot(floor.x - m.pos[0], floor.z - m.pos[1]); if (dm < bd) { bd = dm; best = r; } }
-    if (best) return go(best.userData.id);
-  }
+  const a = aim(x, y);
+  if (a.floor) { const f = floorDest(x, y, a); if (f) return f.look ? go(f.id, null, null, true) : go(f.id); bump(); return; }
   const o = objTarget(x, y); if (!o) { bump(); return; }
   if (o.floor) { if (o.id !== cur) go(o.id, null, null, true); else bump(); return; }
   if (o.thru) return go(o.id);   // дверь, у которой стоим: выходим за неё
@@ -1687,7 +1723,7 @@ else if (!/[?&](dh|bez-intro)\b/.test(location.search)) {
 setTimeout(() => Promise.all(TOUR.nodes.map(n => loadDep(n.id))).then(mkDoors).catch(() => {}), 1200);   // глубины всех точек — потом точки на дверях
 requestAnimationFrame(loop);
 if (/[?&]dh\b/.test(location.search)) setTimeout(dhEnter, 300);
-window.__t3 = { poke: () => { need = true; }, dhPlaceMarks, occHid, RC, dp, TUT, TC, SH, tutStart, tutEnd, tutStep, tutArea, EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
+window.__t3 = { wallBetween, floorDest, poke: () => { need = true; }, dhPlaceMarks, occHid, RC, dp, TUT, TC, SH, tutStart, tutEnd, tutStep, tutArea, EX, EXK, exGo, exPause, exResume, exClose, exPoint, ZT, zNeed, HS, dhEnter, dhFlyIn, buildHouse,  surfAt, rayAt, cursorObj: cursor, dotObj: dot, PC, go, view, aim, clickAt, objTarget, depthDir, center, doors: () => doorEls, doorSeen, setCur: id => { cur = id; }, redraw: () => { need = true; }, DEP, get cur() { return cur; }, get busy() { return busy || !!trans; }, NODES, cache, cam, ensure, pick, rings: () => rings, NAV, setFlow, TH, thGroup };
 </script>
 </body>
 </html>
