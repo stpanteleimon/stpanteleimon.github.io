@@ -4634,7 +4634,7 @@ window.BIB = (function () {
     ['Phlm', 'Флм Филим', 'Philem Phlm', 'Filimon Flm', 'Φιλήμ Φιλημ', 'Флм', 'Флм', 'Phlm', 'Phm'],
     ['Hebr', 'Евр', 'Heb Hebr', 'Evrei Evr', 'Εβρ', 'Євр', 'Јев', 'Hebr', 'He'],
     ['Apok', 'Апок Откр', 'Rev', 'Apocalipsa Apoc', 'Αποκ', 'Об Одкр', 'Отк', 'Offb', 'Ap'],
-    /* Ветхий Завет — для паремий (в нынешнем календаре с 8 ноября их нет, но новый календарь может их содержать) */
+    /* Ветхий Завет — для паремий */
     ['Gen', 'Быт', 'Gen', 'Facerea Fac', 'Γεν', 'Бут', 'Пост', 'Gen', 'Gn'],
     ['Ex', 'Исх', 'Ex Exod', 'Iesirea Ies', 'Έξ Εξ', 'Вих', 'Изл', 'Ex', 'Ex'],
     ['Lev', 'Лев', 'Lev', 'Leviticul Lev', 'Λευ', 'Лев', 'Лев', 'Lev', 'Lv'],
@@ -4751,7 +4751,7 @@ window.BIB = (function () {
         i = j + 1; continue;
       }
       if (lang === 'ru') {
-        const nc = chapterAt(is(j, ',') ? j + 1 : j);   // «X, 38-42 XI, 27-28», «I, 1-2, 10-12, II, 6-10»
+        const nc = chapterAt(is(j, ',') || is(j, ';') ? j + 1 : j);   // «X, 38-42 XI, 27-28», «I, 1-2, 10-12, II, 6-10», «X, 38-42; XI, 27-28»
         if (nc) { ch = nc.c; i = nc.k; continue; }
       } else if (is(j, ';') && T[j + 1] && !T[j + 1].lt) {
         const nc = chapterAt(j + 1);
@@ -4772,7 +4772,7 @@ window.BIB = (function () {
 
   /* ---- поиск в HTML абзаца ---- */
   const BOOK_RE = {
-    ru: /(^|[\s:;(>])((?:[1-4]\s?)?[\p{L}][\p{L}\u0301]*)\.?,?\s*(?:послѣди́?\s*)?(?:(\d+)\s*(?:\((?:<u>[^<]*<\/u>|[^()<])*\)\s*)?(?:зач\.?\s*)?(?:\((?:<u>[^<]*<\/u>|[^()<])*\)\s*)?,?\s*)?(?=[IVXLӀІХ]+(?:,|\s+\d))/gu,
+    ru: /(^|[\s:;(>])((?:[1-4]\s?)?[\p{L}][\p{L}\u0301]*)\.?,?\s*(?:послѣди́?\s*)?(?:(\d+(?:\s*-\s*\d+)?)\s*(?:\((?:<u>[^<]*<\/u>|[^()<])*\)\s*)?(?:зач\.?\s*)?(?:\((?:<u>[^<]*<\/u>|[^()<])*\)\s*)?,?\s*)?(?=[IVXLӀІХ]+(?:,|\s+\d))/gu,
     other: /(^|[\s:;(>«“])((?:[1-4]\.?\s?|[ΑΒΓ][\u0374\u0384\u02B9\u2019']\s?)?[\p{L}][\p{L}\u0301]*\.?)\s*(?=\d+\s*[,:]\s*\d)/gu
   };
   function linkify(html, lang) {
@@ -4801,7 +4801,7 @@ window.BIB = (function () {
     linkify(html, lang).replace(/href="[^"]*\?([^"&]*)&amp;[^"]*"/g, (m, q) => { found.push(q); return m; });
     return found;
   }
-  return { linkify, refs, FROM: '2026-11-08', TO: '2027-01-13' };
+  return { linkify, refs, FROM: '2026-11-08', TO: '2028-01-13' };   /* 2027 — Папа 17.12 */
 })();
 
 </script>
@@ -4960,7 +4960,74 @@ window.SAINTS = (function () {
     '2027-01-10': '1:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;2:0=svv-iosif-obruchnik-david-car-iakov-brat-gospoden-po-ploti;2:1=svv-muchenikov-20000-v-nikomidii-v-cerkvi-sozhzhennyh-i-prochih-tamo-zhe-vne-cerkvi-postradavshih;2:2=~nikanor;2:3=~mirotochivyj-simopetrskij-afonskij',
     '2027-01-11': '1:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;2:0=~sobor-mucheniki-14-000-mladencev-ot-iroda-v-vifleeme-izbiennye;2:1=~markell-apamejskij-igumen;2:2=~faddej-studit;2:3=svv-mark-pecherskij-grobokopatel-feofil-pecherskij-ioann-pecherskij;2:4=~feofil-omuchskij',
     '2027-01-12': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~anisija-solunskaja-fessalonikijskaja;1:1=~gedeon-karakallskij-afonskij;1:2=~makarij-moskovskij;1:3=~zotik-siropitatel;1:4=~timon-bostrijskij;1:5=~fileter-nikomidijskij;1:6=~feodora-kesarijskaja;1:7=~feodora-konstantinopolskaja',
-    '2027-01-13': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~melanija-rimljanynja'
+    '2027-01-13': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~melanija-rimljanynja',
+    '2027-11-08': '2:0=prazdnik-vmch-dimitrija-solunskogo-fessalonikijskogo-ok-306;2:1=prazdnik-vospominanie-velikogo-i-strashnogo-trjasenija-zemletrjasenija-byvshego-v-cargrade-740;2:2=~lupp-solunskij-fessalonikijskij;2:3=~afanasij-midikijskij;2:4=~ioasaf-afonskij;2:5=~feofil-pecherskij-novgorodskij',
+    '2027-11-09': '0:0=~nestor-solunskij-fessalonikijskij;0:1=svv-kapitolina-kappadokijskaja-erotiida-kappadokijskaja;0:2=~mark-fivaidskij;0:3=~nestor-letopisec',
+    '2027-11-10': '0:0=~iov-pochaevskij;0:1=~dimitrij-rostovskij;0:2=~paraskeva-pjatnica;0:3=~afanasij-i-konstantinopolskij;0:4=svv-terentij-neonilla-sarvil-fot-fotij-feodul-ieraks-sirijskie;0:5=~stefan-savvait-tvorec-kanonov;0:6=~arsenij-i-serbskij;0:7=svv-afrikan-terentij-petrijskij-maksim-karfagenskie;0:8=~kiriak-ierusalimskij;0:9=~ioann-hozevit;0:10=~manuil-kritskij-mladshij;0:11=~nestor-pecherskij-neknizhnyj;0:12=~feofil-kievskij',
+    '2027-11-11': '0:0=~anastasija-rimljanynja;0:1=svv-avraamij-zatvornik-marija-hidanskaja;0:2=~avramij-rostovskij;0:3=svv-klavdij-kilikijskij-asterij-kilikijskij-neon-kilikijskij-feonilla-kilikijskaja;0:4=~anna-evfimian-vifinskaja;0:6=~timofej-esfigmenskij',
+    '2027-11-12': '0:0=svv-zinovij-egejskij-kilikijskij-zinovija-egejskaja-kilikijskaja;0:1=~tertij-terentij;0:2=~markian-sirakuzskij;0:3=~evtropija-aleksandrijskaja;0:4=~anastasija-rimljanynja;0:5=svv-stefan-miljutin-dragutin-v-inochestve-feoktist-serbskij-elena-serbskaja',
+    '2027-11-13': '0:0=svv-stahij-vizantijskij-amplij-diospolskij-urvan-makedonskij-narkiss-afinskij-apellij-apelles-aristovul;0:1=~epimakh-novyj-aleksandrijskij;0:2=~mavra-konstantinopolskaja;0:3=~nikolaj-hiosskij;0:4=svv-spiridon-pecherskij-nikodim-pecherskij',
+    '2027-11-14': '5:0=svv-kosma-azijskij-damian-azijskij-feodotija-azijskaja;5:1=~iakov-kosturskij-dohiarskij-afonskij;5:2=~ioann-bet-selevkijskij-persidskij;5:3=svv-kiriena-tarsijskaja-iulianija-rossonskaja;5:4=~erminingeld-gotfskij;5:5=svv-kesarij-damasskij-dasij-damasskij',
+    '2027-11-15': '2:0=svv-akindin-pigasij-affonij-elpidifor-anempodist-persidskie;2:1=~markian-kirskij-kirinejskij',
+    '2027-11-16': '0:0=svv-akepsim-naessonskij-anisskij-iosif-persidskij-presviter-aifal-persidskij;0:1=~georgij-pobedonosec;0:2=svv-attik-agapij-evdoksij-katerij-karterij-istukarij-sevastijskie;0:3=~akepsim-antiohijskij;0:4=~snandulija-jazdundokta-persidskaja',
+    '2027-11-17': '0:0=~ioannikij-velikij;0:1=svv-nikandr-mirskij-ermej;0:2=~merkurij-pecherskij',
+    '2027-11-18': '0:0=svv-galaktion-emesskij-finikijskij-epistimija-emesskaja-finikijskaja;0:1=~iona-novgorodskij;0:2=~patrov-neapolitanskij-i-puteolskij;0:3=~grigorij-aleksandrijskij',
+    '2027-11-19': '0:0=~pavel-i-konstantinopolskij;0:1=~varlaam-hutynskij;0:2=svv-klavdija-evfrasija-evfrosinija-afanasija-ankirskie-korinfskie;0:3=~luka-tavromenijskij;0:4=~varlaam-keretskij;0:5=~luka-pecherskij',
+    '2027-11-20': '0:0=svv-ieron-isihij-nikandr-afanasij-mamant-varahij-i-inye;0:1=~lazar-galisijskij;0:2=~feodot-ankirskij-korchemnik;0:3=svv-melasipp-ankirskij-kasinija-ankirskaja-antonin-ankirskij;0:4=svv-avkt-tavrion-fessalonikija-amfipolskie-makedonskie',
+    '2027-11-21': '3:0=~sobor-arhistratiga-mihaila-i-prochih-nebesnyh-sil-besplotnyh',
+    '2027-11-22': '2:0=ikona-skoroposlushnica;2:1=svv-onisifor-muchenik-porfirij;2:2=~matrona-konstantinopolskaja;2:3=~feoktista-parosskaja;2:4=~aleksandr-solunskij-fessalonikijskij;2:5=~antonij-apamejskij;2:6=~ioann-kolov;2:7=svv-evstolija-konstantinopolskaja-sosipatra-sopatra-konstantinopolskaja;2:8=~evfimij-dohiarskij;2:9=~nektarij-eginskij;2:10=~onisifor-pecherskij',
+    '2027-11-23': '0:0=~erast-paneadskij;0:1=~orest-tianskij-kappadokijskij;0:2=~milij-persidskij;0:3=~feostirikt-stirikt-olimpijskij-v-simvoleh;0:4=~konstantin-gruzinskij;0:5=~georgij-pobedonosec',
+    '2027-11-24': '0:0=~mina-kotuanskij-frigijskij;0:1=svv-viktor-damasskij-stefanida-damasskaja;0:2=~feodor-studit;0:3=~maksim-moskovskij;0:4=~vikentij-avgustopolskij-saragosskij;0:5=~martirij-zeleneckij;0:6=~stefan-urosh-iii',
+    '2027-11-25': '0:0=~ioann-milostivyj;0:1=~nil-postnik;0:2=~ahija-silomljanin;0:3=~nil-mirotochivyj;0:4=~savva-nigdelin',
+    '2027-11-26': '0:0=~ioann-zlatoust;0:1=svv-antonin-kesarijskij-palestinskij-nikifor-kesarijskij-palestinskij-german-kesarijskij-palestinskij;0:2=~manefa-kesarijskaja-palestinskaja;0:3=~damaskin-afonskij-konstantinopolskij',
+    '2027-11-27': '0:0=~filipp-apostol;0:1=~grigorij-palama-solunskij-fessalonikijskij;0:2=svv-iustinian-i-upravda-feodora-grecheskaja-carica;0:3=~konstantin-rodosskij;0:4=~filipp-irapskij',
+    '2027-11-28': '2:0=svv-gurij-edesskij-samon-edesskij-aviv-edesskij;2:1=~paisij-velichkovskij;2:2=svv-elpidij-markell-drugoj-evstohij;2:3=~dimitrij-dabudskij',
+    '2027-11-29': '2:0=~matfej-levij;2:1=~fulvian-v-kreshchenii-matfej-efiopskij',
+    '2027-11-30': '0:0=~grigorij-chudotvorec;0:1=~nikon-radonezhskij;0:2=~lazar-konstantinopolskij;0:3=~gennadij-vatopedskij;0:4=~gobron-v-kreshchenii-mihail-kahetinskij',
+    '2027-12-01': '0:0=~platon-ankirskij;0:1=svv-roman-kesarijskij-varul-antiohijskij;0:2=svv-zakhej-gadarinskij-alfej-kesarijskij-palestinskij',
+    '2027-12-02': '0:0=~avdij;0:1=~varlaam-antiohiec;0:2=~varlaam-pecherskij;0:3=svv-varlaam-indijskij-ioasaf-indijskij-avenir-indijskij;0:4=~aza-isavrijskij;0:5=~iliodor-magidskij-pamfilijskij;0:6=~filaret-moskovskij-drozdov;0:7=~porfirij-kavsokalivit-bairaktaris',
+    '2027-12-03': '0:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;2:0=~grigorij-dekapolit;2:1=~prokl-konstantinopolskij;2:2=~dasij-dorostolskij;2:3=svv-evstafij-nikejskij-fespesij-nikejskij-anatolij-nikejskij;2:4=svv-isaakij-isakij-persidskij-ipatij-persidskij-azat-gadiabskij-persidskij-sasonij-guzitskij-persidskij-fekla',
+    '2027-12-04': '0:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;1:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii',
+    '2027-12-05': '2:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;3:0=svv-filimon-gazskij-arhipp-kolosskij-apfija-appija-kolosskaja;3:1=~mihail-jaroslavich-tverskoj;3:2=svv-kikilija-cecilija-rimskaja-valerian-rimskij-tivurtij-rimskij-maksim-rimskij-eparh;3:3=~prokopij-kesarijskij-palestinskij;3:4=~menign;3:5=~agavva-ismailtjanin;3:6=~kallist-ii-ksanfopula-konstantinopolskij;3:7=~jaropolk-v-kreshchenii-petr-vladimiro-volynskij;3:8=~mihail-bolgarskij',
+    '2027-12-06': '2:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;4:0=~aleksandr-v-shime-aleksij-nevskij;4:1=~mitrofan-v-shime-makarij;4:2=~amfilohij-ikonijskij;4:3=~grigorij-akragantijskij;4:4=~sisinij-kizicheskij',
+    '2027-12-07': '0:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;2:0=~ekaterina-aleksandrijskaja;2:1=~merkurij-kesarijskij-kappadokijskij;2:2=~merkurij-smolenskij;2:3=svv-avgusta-vasilissa-rimskaja-porfirij-stratilat;2:4=~mastridija-aleksandrijskaja;2:5=~simon-sojginskij;2:6=~merkurij-pecherskij',
+    '2027-12-08': '0:0=prazdnik-vvedenie-vhod-vo-hram-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;1:0=~kliment-rimskij;1:1=~petr-galatijskij',
+    '2027-12-09': '0:0=~alipij-stolpnik;0:1=~iakov-sirijskij-otshelnik;0:2=~stilian-paflagonskij;0:4=~innokentij-kulchickij',
+    '2027-12-10': '0:0=prazdnik-ikony-bozhiej-materi-imenuemoj-znamenie;0:1=prazdnik-znamenie-presvjatoj-bogorodicy-byvshee-v-novgorode-velikom-v-1170-godu;0:2=~iakov-persijanin;0:3=~palladij-aleksandrijskij;0:4=~iakov-rostovskij;0:5=~sobor-prmchch-monahi-17-v-indii;0:6=~roman-antiohijskij-sirijskij',
+    '2027-12-11': '0:0=~stefan-novyj;0:1=~irinarh-sevastijskij;0:2=svv-stefan-vizantijskij-vasilij-vizantijskij-grigorij-vizantijskij-muchenik-grigorij-vizantijskij-drugoj-ioann;0:3=~feodor-rostovskij-svjatitel',
+    '2027-12-12': '3:0=~paramon-vifinskij;3:1=~filumen-ankirskij;3:2=~akakij-sinajskij;3:3=~nektarij-pecherskij;3:4=~aviv-nekresskij-kahetinskij',
+    '2027-12-13': '2:0=~andrej-pervozvannyj;2:1=~frumentij-indijskij-efiopskij',
+    '2027-12-14': '0:0=~naum;0:1=~filaret-milostivyj;0:2=~ananija-persijanin',
+    '2027-12-15': '0:0=~avvakum;0:1=~miropija-hiosskaja;0:2=svv-ioann-andrej-iraklemon-iraklamvon-oksirinfskie-egipetskie;0:3=~afanasij-pecherskij;0:4=~ise-iessej-cilkanskij;0:5=~stefan-urosh-v',
+    '2027-12-16': '0:0=~sofonija;0:1=~savva-storozhevskij-zvenigorodskij;0:2=~feodul-konstantinopolskij;0:3=~ioann-bezmolvnik-molchalnik;0:4=~feodor-aleksandrijskij',
+    '2027-12-17': '0:0=svv-varvara-iliopolskaja-iulianija-iliopolskaja;0:1=~ioann-damaskin;0:2=~ioann-polivotskij;0:3=~serafim-fanarijskij;0:4=~gennadij-novgorodskij',
+    '2027-12-18': '0:0=ikona-v-skorbeh-i-pechaleh-uteshenie;0:1=~savva-osvjashchennyj;0:2=~anastasij-akvilejskij;0:3=svv-karion-skitskij-zaharija-egiptjanin;0:4=~nektarij-bitolskij-karejskij-afonskij;0:6=~gurij-kazanskij',
+    '2027-12-19': '2:0=~nikolaj-mirlikijskij',
+    '2027-12-20': '2:0=~amvrosij-mediolanskij;2:1=~grigorij-serb-molchalnik-afonskij-ktitor;2:2=~antonij-sijskij;2:3=~nil-stolobenskij;2:4=~afinodor-mesopotamskij;2:5=~pavel-poslushlivyj-povinnik;2:6=~gerasim-evbejskij;2:7=~ioann-pecherskij-postnik;2:8=~filofeja-rumynskaja',
+    '2027-12-21': '0:0=~patapij-fivskij;0:1=svv-sosfen-kolofonskij-apollos-apellij-aleksandriec-kifa-ikonijskij-kolofonskij-tihik-kolofonskij-epafrodit;0:2=~sobor-mucheniki-62-iereja-i-300-mirjan;0:3=~anfisa-rimskaja;0:4=~kirill-chelmogorskij',
+    '2027-12-22': '0:0=ikona-nechajannaja-radost;0:1=prazdnik-zachatie-prav-annoju-presvjatoj-bogorodicy;0:2=~anna-prorochica-mat-proroka-samuila;0:3=~sofronij-kiprskij;0:4=~stefan-novosijatel',
+    '2027-12-23': '0:0=svv-mina-aleksandrijskij-ermogen-aleksandrijskij-evgraf-aleksandrijskij;0:1=~gemell-paflagonjanin;0:2=~foma-defurkin;0:3=svv-ioann-serbskij-stefan-serbskij-brankovich-angelina-serbskaja-brankovich;0:4=~ioasaf-belgorodskij',
+    '2027-12-24': '0:0=~daniil-stolpnik;0:1=~miraks-egiptjanin;0:2=svv-akepsij-arbesskij-persidskij-aifal-arbesskij-persidskij;0:3=~luka-stolpnik;0:4=~nikon-suhoj',
+    '2027-12-25': '0:0=~spiridon-trimifuntskij;0:1=~aleksandr-ierusalimskij;0:2=~razumnik-sinezij;0:3=~ferapont-monzenskij',
+    '2027-12-26': '1:0=nedelja-svjatyh-praotec;2:0=svv-evstratij-sevastijskij-avksentij-sevastijskij-evgenij-sevastijskij-mardarij-sevastijskij-orest-sevastijskij;2:1=~lukija-sirakuzskaja;2:2=~arsenij-latrijskij;2:3=~gavriil-i-rajich-serbskij;2:4=~arkadij-novotorzhskij-vjazemskij;2:5=~mardarij-pecherskij;2:6=~german-aljaskinskij',
+    '2027-12-27': '2:0=svv-firs-kesarijskij-vifinskij-levkij-kesarijskij-vifinskij-kallinik-kesarijskij-vifinskij;2:1=svv-filimon-antinojskij-apollonij-antinojskij-arian-antinojskij-feotih-antinojskij',
+    '2027-12-28': '0:0=svv-elevferij-illirijskij-anfija-rimskaja-koriv-rimskij;0:1=~pavel-latrijskij;0:2=~stefan-surozhskij;0:3=~elevferij-vizantijskij;0:4=~pard-rimljanin',
+    '2027-12-29': '0:0=~aggej;0:1=~marin-rimskij;0:2=~feofanija-vizantijskaja;0:3=~memnon-efesskij',
+    '2027-12-30': '0:0=svv-daniil-prorok-ananija-vavilonskij-azarija-vavilonskij-misail-vavilonskij;0:1=~dionisij-zakinfskij;0:2=~daniil-v-sxime-stefan-nivertskij',
+    '2027-12-31': '0:0=~modest-ierusalimskij;0:1=svv-sevastian-mediolanskij-nikostrat-rimskij-zoja-rimskaja-kastorij-rimskij-trankvillin-rimskij-markellin-rimskij;0:2=~sevastian-sohotskij;0:3=~flor-amijskij;0:4=~mihail-singell-konstantinopolskij;0:5=~simeon-verhoturskij-merkushinskij;0:6=~faddej-uspenskij',
+    '2028-01-01': '1:0=~vonifatij-tarsijskij;1:1=svv-prov-egiptjanin-aris-egiptjanin;1:2=svv-polievkt-kesarijskij-kappadokijskij-timofej-mavritanskij;1:3=~vonifatij-milostivyj;1:4=~grigorij-omiritskij;1:5=~ilija-muromec',
+    '2028-01-02': '2:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;3:0=~ignatij-bogonosec;3:1=~ignatij-pecherskij;3:2=~ioann-kronshtadtskij;3:3=~filogonij-antiohijskij;3:4=~daniil-ii-serbskij;3:5=~ioann-fasskij',
+    '2028-01-03': '2:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;3:0=~iulianija-nikomidijskaja;3:1=~petr-moskovskij;3:2=~femistoklej-mirlikijskij;3:3=~filaret-kievskij-amfiteatrov-v-shime-feodosij',
+    '2028-01-04': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~anastasija-uzoreshitelnica;1:1=svv-hrisogon-rimljanin-feodotija-nikejskaja-evod-nikejskij-evtihian-illirijskij',
+    '2028-01-05': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=svv-feodul-satornin-evpor-gelasij-evnikian-zotik-pompij-kritskie;1:1=~nifont-kiprskij;1:2=~pavel-neokesarijskij;1:3=~feoktist-novgorodskij',
+    '2028-01-06': '0:0=prazdnik-navecherie-rozhdestva-hristova-rozhdestvenskij-sochelnik;1:0=prazdnik-navecherie-rozhdestva-hristova-rozhdestvenskij-sochelnik;2:0=svv-evgenija-rimskaja-prot-rimskij-iakinf-rimskij-klavdija-rimskaja;2:1=~nikolaj-slavjanin',
+    '2028-01-07': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista',
+    '2028-01-08': '1:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;2:0=~sobor-presvjatoj-bogorodicy;2:2=~evfimij-sardijskij;2:3=~konstantin-sinadskij-frigijskij;2:4=~evarest-studit;2:5=~nikodim-tismanskij',
+    '2028-01-09': '2:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;3:0=svv-iosif-obruchnik-david-car-iakov-brat-gospoden-po-ploti;3:1=~stefan-pervomuchenik;3:2=~feodor-nachertannyj;3:3=~feodor-i-konstantinopolskij',
+    '2028-01-10': '2:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;3:0=svv-muchenikov-20000-v-nikomidii-v-cerkvi-sozhzhennyh-i-prochih-tamo-zhe-vne-cerkvi-postradavshih;3:1=~nikanor;3:2=~mirotochivyj-simopetrskij-afonskij',
+    '2028-01-11': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~sobor-mucheniki-14-000-mladencev-ot-iroda-v-vifleeme-izbiennye;1:1=~markell-apamejskij-igumen;1:2=~faddej-studit;1:3=svv-mark-pecherskij-grobokopatel-feofil-pecherskij-ioann-pecherskij;1:4=~feofil-omuchskij',
+    '2028-01-12': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~anisija-solunskaja-fessalonikijskaja;1:1=~gedeon-karakallskij-afonskij;1:2=~makarij-moskovskij;1:3=~zotik-siropitatel;1:4=~timon-bostrijskij;1:5=~fileter-nikomidijskij;1:6=~feodora-kesarijskaja;1:7=~feodora-konstantinopolskaja',
+    '2028-01-13': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~melanija-rimljanynja'
   };
   function table(day) {
     const raw = LINKS[day];
@@ -4998,7 +5065,7 @@ window.SAINTS = (function () {
     for (let i = cuts.length - 1; i >= 0; i--) html = html.slice(0, cuts[i][0]) + cuts[i][2] + html.slice(cuts[i][1]);
     return html;
   }
-  return { entries, plain, linkify, LINKS, FROM: '2026-11-08', TO: '2027-01-13' };
+  return { entries, plain, linkify, LINKS, FROM: '2026-11-08', TO: '2028-01-13' };
 })();
 
 </script>
@@ -6478,10 +6545,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   }
   if (!window.CAL.part) setTimeout(function () { if (typeof DecompressionStream !== 'undefined') calLoad().catch(function () { /* старый браузер */ }); }, 1200);   /* часть (27.11) — берётся, когда открыт календарь */
   var tpIcon = function (k) { return '<svg class="tp" viewBox="0 0 24 24" aria-hidden="true"><use href="#tp-' + k + '"/></svg>'; };
-  var calPar = function (p) { var c = p[0], h = p[1]; return '<p' + (c ? ' class="' + c + '"' : '') + '>' + h.replace(/<i class="tp tp-(\w)"><\/i>/g, function (m, k) { return tpIcon(k); }) + '</p>'; };
+  var calPar = function (p) { var c = p[0], h = p[1]; if (!h || !h.trim()) return ''; return '<p' + (c ? ' class="' + c + '"' : '') + '>' + h.replace(/<i class="tp tp-(\w)"><\/i>/g, function (m, k) { return tpIcon(k); }) + '</p>'; };
   var calBibDay = function (g) { return !!window.BIB && g >= window.BIB.FROM && g <= window.BIB.TO; };
   var calParBib = function (g) { return function (p, pi) { var c = p[0], h = p[1]; if (window.SAINTS) h = window.SAINTS.linkify(h, g, pi, /(^| )c( |$)/.test(c), CLANG); return calPar([c, window.BIB ? window.BIB.linkify(h, CLANG) : h]); }; };
-  var CAL_FIX = CLANG !== 'ru' ? {} : { '2026-11-24': [['1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-1.', '1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-14.']] };
+  var CAL_FIX = CLANG !== 'ru' ? {} : { '2026-11-24': [['1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-1.', '1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-14.']], '2027-06-10': [['(<u>а</u></s><u>҃</u><s>) зач.', '(<u>а҃</u>) зач.']], '2027-09-10': [['26-29.', ''], ['(отъ полу́), I,', '(отъ полу́), I, 26-29.']], '2027-11-08': [['18.', ''], ['(отъ полу́), VI, 16-', '(отъ полу́), VI, 16-18.']] };
   /* памятка значков (праздник, бдение, полиелей) — в шапке каждого месяца, всегда на виду (Папа 16.11) */
   var calLegend = (function () { var l = document.querySelector('.cal-legend'); return l ? '<span class="cm-lg" aria-hidden="true">' + l.innerHTML + '</span>' : ''; })();
   /* кнопка месяца (нижняя панель): ближайший такой месяц — этот или в следующем году (в ленте 2026 и 2027 годы, Папа 15.12) */
