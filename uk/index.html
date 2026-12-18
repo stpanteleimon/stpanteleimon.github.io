@@ -6784,8 +6784,9 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   var tpIcon = function (k) { return '<svg class="tp" viewBox="0 0 24 24" aria-hidden="true"><use href="#tp-' + k + '"/></svg>'; };
   var calPar = function (p) { var c = p[0], h = p[1]; if (!h || !h.trim()) return ''; return '<p' + (c ? ' class="' + c + '"' : '') + '>' + h.replace(/<i class="tp tp-(\w)"><\/i>/g, function (m, k) { return tpIcon(k); }) + '</p>'; };
   var calBibDay = function (g) { return !!window.BIB && g >= window.BIB.FROM && g <= window.BIB.TO; };
-  var calParBib = function (g) { return function (p, pi) { var c = p[0], h = p[1]; if (window.SAINTS) h = window.SAINTS.linkify(h, g, pi, /(^| )c( |$)/.test(c), CLANG); return calPar([c, window.BIB ? window.BIB.linkify(h, CLANG) : h]); }; };
-  var CAL_FIX = CLANG !== 'ru' ? {} : { '2026-11-24': [['1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-1.', '1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-14.']], '2027-06-10': [['(<u>а</u></s><u>҃</u><s>) зач.', '(<u>а҃</u>) зач.']], '2027-09-10': [['26-29.', ''], ['(отъ полу́), I,', '(отъ полу́), I, 26-29.']], '2027-11-08': [['18.', ''], ['(отъ полу́), VI, 16-', '(отъ полу́), VI, 16-18.']] };
+  var calParBib = function (g) { return function (p, pi) { var c = p[0], h = p[1]; if (window.SAINTS) h = window.SAINTS.linkify(h, g, pi, /(^| )c( |$)/.test(c), CLANG); var hb = window.BIB ? window.BIB.linkify(h, CLANG) : h; if (/(^| )c( |$)/.test(c) && /class="bib"/.test(hb)) c = c.replace(/(^| )c(?= |$)/, '').trim();   /* чтение не посередине (Папа 18.12) */ return calPar([c, hb]); }; };
+  var CAL_FIX = CLANG !== 'ru' ? {} : { '2026-11-24': [['1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-1.', '1 Тим., 279 (<u>сѻ҃ѳ</u>) зач., I, 8-14.']], '2027-06-10': [['(<u>а</u></s><u>҃</u><s>) зач.', '(<u>а҃</u>) зач.']], '2027-09-10': [['26-29.', ''], ['(отъ полу́), I,', '(отъ полу́), I, 26-29.']], '2027-11-08': [['18.', ''], ['(отъ полу́), VI, 16-', '(отъ полу́), VI, 16-18.']], '2027-07-25': [[', пе</s>', ',</s>'], ['<s>реносится', '<s>переносится']], '2027-12-07': [['– II, 2.', ''], ['(отъ полу́), I, 10', '(отъ полу́), I, 10 – II, 2.']] };
+  var CAL_CLS = CLANG !== 'ru' ? {} : {"2027-01-18":{"4":"c m"},"2027-02-01":{"4":"c m"},"2027-02-04":{"2":"c m"},"2027-03-14":{"1":"rt"},"2027-04-27":{"1":"rt","6":"c m"},"2027-05-10":{"3":"c m"},"2027-05-23":{"3":"c m"},"2027-06-28":{"3":"c m"},"2027-07-02":{"2":"c m"},"2027-07-09":{"2":"c m"},"2027-08-01":{"1":"rt"},"2027-08-04":{"2":"c m"},"2027-08-08":{"1":"rt"},"2027-08-17":{"2":"c m"},"2027-11-06":{"3":"c m"},"2027-11-12":{"2":"c m"},"2027-11-27":{"2":"c m"}};   /* Папа 18.12: продолжение строки — того же вида, что и начало */
   /* памятка значков (праздник, бдение, полиелей) — в шапке каждого месяца, всегда на виду (Папа 16.11) */
   var calLegend = (function () { var l = document.querySelector('.cal-legend'); return l ? '<span class="cm-lg" aria-hidden="true">' + l.innerHTML + '</span>' : ''; })();
   /* кнопка месяца (нижняя панель): ближайший такой месяц — этот или в следующем году (в ленте 2026 и 2027 годы, Папа 15.12) */
@@ -6844,7 +6845,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   }
   function calArt(it) {
     var g = it[0], pk = it[1], hd = it[2], wt = it[3], raw = it[4];
-    var pars = CAL_FIX[g] ? raw.map(function (p) { return [p[0], CAL_FIX[g].reduce(function (x, ab) { return x.split(ab[0]).join(ab[1]); }, p[1])]; }) : raw;
+    var pars = (CAL_FIX[g] || CAL_CLS[g]) ? raw.map(function (p, i) { return [CAL_CLS[g] && CAL_CLS[g][i] != null ? CAL_CLS[g][i] : p[0], CAL_FIX[g] ? CAL_FIX[g].reduce(function (x, ab) { return x.split(ab[0]).join(ab[1]); }, p[1]) : p[1]]; }) : raw;
     return '<article class="cd' + (pk ? ' pk' : '') + '" data-g="' + g + '"><h4 class="cd-h"><span>' + calDayLabel(hd, g) + '</span><span class="cd-today"></span><span>' + wt + '</span></h4>' + pars.map(calBibDay(g) ? calParBib(g) : calPar).join('') + '</article>';
   }
   /* третья версия (Папа 29.11): «Календарь на сегодня» — окошком поверх главной, а не переходом на другую вкладку */
