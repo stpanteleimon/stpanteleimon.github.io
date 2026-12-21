@@ -8,6 +8,8 @@ const prune = (c, path) => {
   const base = path.replace(/\.[0-9a-f]{10}\.bin$/, '');
   return c.keys().then(ks => { const same = ks.filter(q => new URL(q.url).pathname.replace(/\.[0-9a-f]{10}\.bin$/, '') === base); return Promise.all(same.slice(0, Math.max(0, same.length - 2)).map(q => c.delete(q))); }).catch(() => {});
 };
+const APPS = { '/arch/': 1, '/sluzhba/': 1, '/workers/': 1 };   // рабочие приложения братии: открываются и без связи
+const APP_WAIT = 3000;
 const KEEP = ['filox-off'];   // копии экранов архондарика и службы для работы без связи — их кладут сами приложения
 const SHELL = ['/', '/app/', '/logo.webp', '/manifest.webmanifest', '/app/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/apple-touch-icon.png', '/favicon-32.png', '/offline.html'];
 /* страницы-оболочки: главная и приложения (/app/, /arch/, /sluzhba/, /workers/) — без связи открываются сохранённые */
@@ -26,12 +28,27 @@ self.addEventListener('fetch', e => {
   if (u.origin !== self.location.origin) return;
   if (r.mode === 'navigate' || SHELL_PAGE[u.pathname]) {   // Папа 10.12: и запрос страницы из приложения (/app/ → fetch('/')) — из сети
     // страница — всегда из сети (свежая); без связи — сохранённая оболочка
-    e.respondWith(fetch(r).then(res => {
-      const key = SHELL_PAGE[u.pathname];
-      if (res.ok && key) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
+    const key = SHELL_PAGE[u.pathname];
+    const net = fetch(r).then(res => {
+      if (res.ok && key) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}).then(() => res); }
       return res;
-    }).catch(() => (SHELL_PAGE[u.pathname] ? caches.match(SHELL_PAGE[u.pathname]) : Promise.resolve(null))
-      .then(m => m || caches.match('/offline.html'))));
+    });
+    const saved = () => (key ? caches.match(key) : Promise.resolve(null)).catch(() => null);
+    if (APPS[key]) {
+      /* Папа 21.12: в архондарике нет интернета, сигнал слабый — телефон «в сети», а ответа нет, и приложение не открывалось.
+         Рабочие приложения: ждём сеть не дольше 3 секунд, дальше — сохранённая копия; свежая, если дойдёт, сама ляжет в память.
+         Сервер ответил ошибкой — тоже сохранённая копия. */
+      e.respondWith(new Promise(resolve => {
+        let done = false, tm = 0;
+        const give = x => { if (!done && x) { done = true; clearTimeout(tm); resolve(x); } };
+        tm = setTimeout(() => saved().then(give), APP_WAIT);
+        net.then(res => (res.ok || res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) ? give(res) : saved().then(m => give(m || res))),
+          () => saved().then(m => m || caches.match('/offline.html')).then(m => give(m || Response.error())));
+      }));
+      e.waitUntil(net.catch(() => null));
+      return;
+    }
+    e.respondWith(net.catch(() => saved().then(m => m || caches.match('/offline.html'))));
     return;
   }
   if (u.pathname.indexOf('/s/') === 0) {
