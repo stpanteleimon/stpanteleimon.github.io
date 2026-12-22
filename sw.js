@@ -29,10 +29,15 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate' || SHELL_PAGE[u.pathname]) {   // Папа 10.12: и запрос страницы из приложения (/app/ → fetch('/')) — из сети
     // страница — всегда из сети (свежая); без связи — сохранённая оболочка
     const key = SHELL_PAGE[u.pathname];
+    /* Папа 22.12, 08:09: с Google открывалась пустая страница и стояла. С 21.12 страница отдавалась браузеру только ПОСЛЕ того,
+       как вся (2,6 МБ) скачается и ляжет в память, — до тех пор экран пустой. Теперь — как раньше: страница сразу идёт на экран,
+       а копия в память кладётся параллельно (sw живёт, пока не положит). */
+    let saved_ = null; e.waitUntil(new Promise(ok => { saved_ = ok; }));
     const net = fetch(r).then(res => {
-      if (res.ok && key) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}).then(() => res); }
+      if (res.ok && key) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}).then(saved_); }
+      else saved_();
       return res;
-    });
+    }, err => { saved_(); throw err; });
     const saved = () => (key ? caches.match(key) : Promise.resolve(null)).catch(() => null);
     if (APPS[key]) {
       /* Папа 21.12: в архондарике нет интернета, сигнал слабый — телефон «в сети», а ответа нет, и приложение не открывалось.
@@ -45,7 +50,6 @@ self.addEventListener('fetch', e => {
         net.then(res => (res.ok || res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400) ? give(res) : saved().then(m => give(m || res))),
           () => saved().then(m => m || caches.match('/offline.html')).then(m => give(m || Response.error())));
       }));
-      e.waitUntil(net.catch(() => null));
       return;
     }
     e.respondWith(net.catch(() => saved().then(m => m || caches.match('/offline.html'))));
