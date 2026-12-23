@@ -45,10 +45,524 @@
 <script>window.goatcounter={no_onload:true};window.SPT_count=function(p,t,ev){var g=window.goatcounter;if(g&&g.count)g.count({path:p,title:t||p,event:!!ev});else(window.__gcq=window.__gcq||[]).push([p,t,ev]);};</script>
 <script data-goatcounter="https://stpanteleimon.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="(window.__gcq||[]).forEach(function(a){window.SPT_count(a[0],a[1],a[2])});window.__gcq=[]"></script>
 <meta name="description" content="The Russian Monastery of Saint Panteleimon is dedicated to the Holy Great-martyr and Healer Panteleimon and stands on the south-west coast of Mount Athos, right by the sea. Of the twenty ruling monasteries of Athos it is the only Russian one. The Greeks call it Rossikon; Russian pilgrims call it Rus">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://media.stpanteleimon.gr">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style id="gf">/* Шрифты Google (Fira Sans, Literata, Old Standard TT) — правила с fonts.googleapis.com/css2 от 23.12.2026, без изменений:
+страница не ждёт отдельного ответа Google. Запрос: https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5VvmojLeTY.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5Vvk4jLeTY.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5Vvm4jLeTY.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5VvlIjLeTY.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5VvmIjLeTY.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5VvmYjLeTY.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9E4kDNxMZdWfMOD5Vvl4jL.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveSxf6TF0.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveQhf6TF0.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveShf6TF0.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveRRf6TF0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveSRf6TF0.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveSBf6TF0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnZKveRhf6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeSxf6TF0.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeQhf6TF0.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeShf6TF0.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeRRf6TF0.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeSRf6TF0.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeSBf6TF0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Fira Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/firasans/v18/va9B4kDNxMZdWfMOD5VnSKzeRhf6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5Z5ClqOw.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5Q5ClqOw.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5Y5ClqOw.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5X5ClqOw.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5b5ClqOw.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5a5ClqOw.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3yQ6P12-iJxAIgLYT1PLs1a-t7PU0AbeE9KK5U5Ck.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_zWTFCW.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_XWTFCW.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_3WTFCW.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_LWTFCW.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_7WTFCW.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J__WTFCW.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_zWTFCW.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_XWTFCW.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_3WTFCW.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_LWTFCW.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_7WTFCW.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J__WTFCW.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/literata/v40/or3PQ6P12-iJxAIgLa78DkTtAoDhk0oVpaK3YLanFLHpPf2TbLi4J_HWTA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQsbh3o1vLImiwAVvYawgcf2eVer2q3bHNiZg.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQsbh3o1vLImiwAVvYawgcf2eVer2q-bHNiZg.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQsbh3o1vLImiwAVvYawgcf2eVer2q1bHNiZg.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQsbh3o1vLImiwAVvYawgcf2eVer2q0bHNiZg.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQsbh3o1vLImiwAVvYawgcf2eVer2q6bHM.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVep1q4dHc.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVerlq4dHc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVepVq4dHc.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVepFq4dHc.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQubh3o1vLImiwAVvYawgcf2eVeqlq4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQrbh3o1vLImiwAVvYawgcf2eVWEX-tRlZfX80.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQrbh3o1vLImiwAVvYawgcf2eVWEX-tT1ZfX80.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQrbh3o1vLImiwAVvYawgcf2eVWEX-tRFZfX80.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQrbh3o1vLImiwAVvYawgcf2eVWEX-tRVZfX80.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/oldstandardtt/v22/MwQrbh3o1vLImiwAVvYawgcf2eVWEX-tS1Zf.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 @font-face{font-family:"Ponomar Full";src:url(https://fonts.gstatic.com/s/ponomar/v5/or3iQ6zp3fKD2wImbJQ.ttf) format("truetype");font-display:swap}
 /* Свято-Пантелеимонов монастырь — образец всего сайта в духе houseofhoney.com (как образец Крумицы).
@@ -3653,7 +4167,7 @@ html.au-on body{padding-bottom:84px}
     </div>
   </section>
 
-  <section class="pant" data-tone="night" aria-labelledby="pant-h"><div class="wrap pant-w"><div class="pant-ic" data-r="fade"><figure class="fig"><button type="button" class="zoom" data-pid="6f029937" aria-label="Open photo: Icon of the Holy Great-martyr and Healer Panteleimon"><div class="im" data-r="mask"><img src="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp" srcset="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp 1200w" sizes="(max-aspect-ratio: 3/4) 86vw, calc(72vh * 0.75)" data-fid="1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL" alt="Icon of the Holy Great-martyr and Healer Panteleimon" width="1434" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button></figure></div><p class="pant-b" id="pant-h" data-r="up">May the blessing of the Holy Great-martyr and Healer Panteleimon be with you.</p><button type="button" class="pant-open" data-pop="pop-pant" aria-haspopup="dialog"><span class="pant-ot">The Life of the Holy Great-martyr and Healer Panteleimon</span><span class="pl" aria-hidden="true">+</span></button><template id="pop-pant"><figure class="v3-pf"><img loading="lazy" src="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp" srcset="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 340px" data-fid="1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL" alt="Icon of the Holy Great-martyr and Healer Panteleimon" width="1434" height="1920" decoding="async" referrerpolicy="no-referrer"></figure><div class="v3-pt"><p class="v3-y">Feast day — 9 August (27 July, Old Style)</p><h3 id="v3-pop-h">Holy Great Martyr and Healer Panteleimon</h3><button type="button" class="au-b" data-au="pop-pant" data-t="Holy Great Martyr and Healer Panteleimon" aria-label="Listen: Holy Great Martyr and Healer Panteleimon"><span class="au-i" aria-hidden="true"></span><span class="au-l">Listen</span><span class="au-d">1 min</span></button><p>The Holy Great Martyr and Healer Panteleimon (originally Pantoleon) was born in Nicomedia into the family of the pagan Eustorgius and the Christian Saint Eubula. He studied the art of medicine and, under the influence of the priest Hermolaus, embraced Christianity. After his Baptism he healed a blind man and thereby brought his father to the Christian faith. He treated the sick without payment in the name of Christ, for which he was handed over to the Emperor Maximian.</p><p>He endured cruel tortures (the wheel, boiling tin, wild beasts) and remained unharmed. Before his execution the Lord named him Panteleimon (“all-merciful”). When he was beheaded with the sword, blood and milk flowed from his wound. The relics of the Saint, above all his venerable head on Mount Athos, have become renowned for countless miracles.</p><p class="v3-pmore"><button type="button" class="btn" data-more="full-pant"><span>Read the full life</span><span class="ar" aria-hidden="true">→</span></button></p></div></template><template id="full-pant" data-short="pop-pant"><div class="v3-lt" lang="en"><h3>The Life of the Holy Great-martyr and Healer Panteleimon</h3><button type="button" class="au-b" data-au="full-pant" data-t="The Life of the Holy Great-martyr and Healer Panteleimon" aria-label="Listen: The Life of the Holy Great-martyr and Healer Panteleimon"><span class="au-i" aria-hidden="true"></span><span class="au-l">Listen</span><span class="au-d">10 min</span></button><p>The holy Great-martyr and Healer Panteleimon was born in Bithynia (Asia Minor), in the city of Nicomedia, into the family of the noble pagan Eustorgius, and was named Pantoleon (which means “a lion in all things”), for his parents wished to see him grow into a courageous and fearless young man. His mother, Saint Eubula (commemorated on 30 March), brought the boy up in the Christian faith, but she ended her earthly life early. His father then sent Pantoleon to a pagan school, and afterwards had him taught the art of medicine by Euphrosynus, a physician renowned in Nicomedia. Distinguished by his eloquence, good conduct and extraordinary beauty, the young Pantoleon was presented to the Emperor Maximian (284–305), who wished to keep him as his court physician.</p><p>At that time the hieromartyrs Hermolaus, Hermippus and Hermocrates, presbyters, were living in secret in Nicomedia; they had survived the burning of twenty thousand Christians (commemorated on 28 December) in the church of Nicomedia in 303 and the sufferings of the hieromartyr Anthimus (commemorated on 3 September). From the window of his secluded little house Saint Hermolaus often saw the comely youth, and with spiritual insight he discerned in him a chosen vessel of the grace of God. One day the presbyter called Pantoleon to him and began a conversation, in the course of which he set out for him the fundamental truths of the Christian faith. From then on Pantoleon came to the hieromartyr Hermolaus every day and listened with delight to what the servant of God revealed to him about the Most Sweet Jesus Christ.</p><p>Once, returning from his teacher, the youth saw a dead child lying on the road, bitten by a viper that was writhing right beside it. Filled with compassion and pity, Pantoleon began to beg the Lord to raise the dead child and to slay the venomous reptile. He firmly resolved that if his prayer were granted he would become a Christian and receive Holy Baptism. And by the working of divine grace the child came back to life, while the viper burst into pieces before the eyes of the astonished Pantoleon.</p><p>After this miracle Saint Hermolaus baptized the youth in the name of the Father and of the Son and of the Holy Spirit. The newly baptized spent seven days with his Spirit-bearing teacher, taking into his heart the God-revealed truths of the holy Gospel. Having become a Christian, Pantoleon often talked with his father, showing him the falsehood of paganism and gradually preparing him to accept Christianity. By this time Pantoleon was already known as a good physician, and so a blind man whom no one else could heal was brought to him. “The Father of light, the true God, will give back the light to your eyes,” the saint said to him. “In the name of my Lord Jesus Christ, who enlightens the blind, receive your sight!” The blind man at once received his sight, and together with him the saint’s father, Eustorgius, received spiritual sight, and both joyfully accepted Holy Baptism.</p><p>After his father’s death Saint Pantoleon devoted his life to the suffering, the sick, the destitute and the poor. He treated without payment all who turned to him and visited prisoners in the dungeons, healing the suffering not so much by medical means as by calling upon the Lord Jesus Christ. This aroused envy, and the physicians denounced him to the emperor, saying that Saint Pantoleon was a Christian and was treating Christian prisoners.</p><p>Maximian urged the saint to refute the denunciation and to offer sacrifice to the idols, but the chosen passion-bearer of Christ and grace-filled physician confessed himself a Christian and, before the emperor’s eyes, healed a paralysed man: “In the name of the Lord Jesus Christ, rise and be well,” said Saint Pantoleon, and the sick man was healed at once. The embittered Maximian ordered the healed man to be executed and gave Saint Pantoleon over to the most cruel tortures. “Lord Jesus Christ! Stand by me in this hour, give me patience, that I may endure the torment to the end!” the saint prayed, and he heard a voice: “Do not be afraid, I am with you.” The Lord appeared to him “in the likeness of the presbyter Hermolaus” and strengthened him before his sufferings. They hung the Great-martyr Pantoleon on a tree and tore his body with iron hooks, burned him with candles, stretched him on a wheel, threw him into boiling tin and cast him into the sea with a stone around his neck. Yet in all these torments the courageous Pantoleon remained unharmed and boldly denounced the emperor. Again and again the Lord appeared to the saint and strengthened him. At the same time the presbyters Hermolaus, Hermippus and Hermocrates were brought before the pagan court. They courageously confessed the Most Sweet Lord Jesus and were beheaded (commemorated on 26 July).</p><p>By the emperor’s command the holy Great-martyr Pantoleon was led into the circus and thrown to the wild beasts to be torn apart. But the beasts licked his feet and pushed one another aside, each trying to touch the saint’s hand. Seeing this, the spectators rose from their seats and began to shout: “Great is the God of the Christians! Let the innocent and righteous youth be set free!” The enraged Maximian ordered his soldiers to put to the sword all who glorified the Lord Jesus, and even to kill the beasts that had not touched the holy martyr. Seeing this, Saint Pantoleon exclaimed: “Glory to Thee, O Christ God, that not only men but even beasts die for Thee!”</p><p>At last Maximian, beside himself with rage, ordered the Great-martyr Pantoleon to be beheaded. The soldiers led the saint to the place of execution and tied him to an olive tree. When the Great-martyr began to pray to the Lord, one of the soldiers struck him with a sword, but the sword became soft as wax and did not wound him. Struck by the miracle, the soldiers cried out: “Great is the God of the Christians!” At that moment the Lord revealed Himself to the saint once more and called him Panteleimon (which means “all-merciful”) instead of his former name Pantoleon, for his great mercy and compassion. Hearing the Voice from Heaven, the soldiers fell on their knees before the martyr and asked his forgiveness. The executioners refused to go on with the execution, but the Great-martyr Panteleimon commanded them to carry out the emperor’s order. Then the soldiers, weeping, took leave of the Great-martyr and kissed his hand. When the martyr’s head was cut off, milk flowed from the wound together with the blood, and the olive tree to which the saint had been tied blossomed at that moment and was filled with healing fruit. Seeing this, many people came to believe in Christ Jesus. The body of Saint Panteleimon, thrown into a fire, remained unharmed, and then the passion-bearer of Nicomedia was buried by Christians on the nearby land of the scholastic Adamantius.</p><p>Laurence, Bassus and Provian, servants of the Great-martyr, wrote an account of his life, sufferings and end. The memory of Saint Panteleimon has been venerated by the Orthodox East since ancient times. Already in the 4th century churches were built in the saint’s name in Sebastea in Armenia and in Constantinople. The blood and milk that flowed at the saint’s beheading were preserved until the 10th century and granted healing to the faithful.</p><p>The precious relics of the Great-martyr Panteleimon were distributed in portions throughout the whole Christian world. There are especially many of them on the Holy Mountain of Athos. His precious and much-healing head is kept in the Russian Athonite Monastery of Saint Panteleimon, in the cathedral church dedicated to his name.</p><p>In Nicomedia, on the eve of 27 July – the day of the holy Great-martyr’s memory – a solemn procession takes place with the wonder-working icon of the saint. Thousands of people – Orthodox Christians and people of other confessions: Armenians, Catholics and even Muslims – come here and bring hundreds of sick people, who receive healing through the prayers of the saint. In the church book “Kondak”, kept in the Metropolis of Nicomedia, two thousand signatures have been recorded of Greeks, Turks, Italians and Armenians who received healing through the prayers of the Great-martyr Panteleimon.</p><p>The veneration of the holy martyr in the Russian Orthodox Church has been known since the 12th century. Grand Prince Iziaslav, Panteleimon in Holy Baptism, had an image of the Great-martyr on his battle helmet and through his intercession survived the battle of 1151. Under the command of Peter I the Russian forces won two naval victories over the Swedes on the day of the Great-martyr Panteleimon’s memory: in 1714 at Gangut (Finland) and in 1720 at Grengam (a small harbour in the Åland Islands).</p><p>The name of the holy Great-martyr Panteleimon is invoked in the Mystery of Holy Unction, at the blessing of water and in the prayer for the sick. His memory is celebrated with particular solemnity in the Russian Monastery of Saint Panteleimon on Athos. The cathedral in his name was built in 1826 on the model of the ancient Athonite churches. In the altar, in a precious reliquary, the chief holy treasure of the monastery is kept – the head of the holy Great-martyr Panteleimon. The forefeast begins eight days before the feast. On these days, after Vespers, supplicatory canons in the eight tones are sung; notably, each day has its own particular canon. On the day of the feast a solemn All-night Vigil is served, and thousands of guests and pilgrims take part in the Divine services. The refrains for the ninth ode of the canon to the Great-martyr have been printed from the handwritten Athonite service. By ancient tradition, pilgrims of the Russian Orthodox Church travel every year to Greece and to the Holy Mountain of Athos for the day of the holy Great-martyr Panteleimon’s memory.</p></div></template></div></section>
+  <section class="pant" data-tone="night" aria-labelledby="pant-h"><div class="wrap pant-w"><div class="pant-ic" data-r="fade"><figure class="fig"><button type="button" class="zoom" data-pid="6f029937" aria-label="Open photo: Icon of the Holy Great-martyr and Healer Panteleimon"><div class="im" data-r="mask"><img class="dfr" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1434 1920'/%3E" data-src="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp 1200w" sizes="(max-aspect-ratio: 3/4) 86vw, calc(72vh * 0.75)" data-fid="1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL" alt="Icon of the Holy Great-martyr and Healer Panteleimon" width="1434" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></button></figure></div><p class="pant-b" id="pant-h" data-r="up">May the blessing of the Holy Great-martyr and Healer Panteleimon be with you.</p><button type="button" class="pant-open" data-pop="pop-pant" aria-haspopup="dialog"><span class="pant-ot">The Life of the Holy Great-martyr and Healer Panteleimon</span><span class="pl" aria-hidden="true">+</span></button><template id="pop-pant"><figure class="v3-pf"><img loading="lazy" src="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp" srcset="https://media.stpanteleimon.gr/p/1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 340px" data-fid="1Avcg0rSYYtnHe1JDltP7JxwK8oR30DUL" alt="Icon of the Holy Great-martyr and Healer Panteleimon" width="1434" height="1920" decoding="async" referrerpolicy="no-referrer"></figure><div class="v3-pt"><p class="v3-y">Feast day — 9 August (27 July, Old Style)</p><h3 id="v3-pop-h">Holy Great Martyr and Healer Panteleimon</h3><button type="button" class="au-b" data-au="pop-pant" data-t="Holy Great Martyr and Healer Panteleimon" aria-label="Listen: Holy Great Martyr and Healer Panteleimon"><span class="au-i" aria-hidden="true"></span><span class="au-l">Listen</span><span class="au-d">1 min</span></button><p>The Holy Great Martyr and Healer Panteleimon (originally Pantoleon) was born in Nicomedia into the family of the pagan Eustorgius and the Christian Saint Eubula. He studied the art of medicine and, under the influence of the priest Hermolaus, embraced Christianity. After his Baptism he healed a blind man and thereby brought his father to the Christian faith. He treated the sick without payment in the name of Christ, for which he was handed over to the Emperor Maximian.</p><p>He endured cruel tortures (the wheel, boiling tin, wild beasts) and remained unharmed. Before his execution the Lord named him Panteleimon (“all-merciful”). When he was beheaded with the sword, blood and milk flowed from his wound. The relics of the Saint, above all his venerable head on Mount Athos, have become renowned for countless miracles.</p><p class="v3-pmore"><button type="button" class="btn" data-more="full-pant"><span>Read the full life</span><span class="ar" aria-hidden="true">→</span></button></p></div></template><template id="full-pant" data-short="pop-pant"><div class="v3-lt" lang="en"><h3>The Life of the Holy Great-martyr and Healer Panteleimon</h3><button type="button" class="au-b" data-au="full-pant" data-t="The Life of the Holy Great-martyr and Healer Panteleimon" aria-label="Listen: The Life of the Holy Great-martyr and Healer Panteleimon"><span class="au-i" aria-hidden="true"></span><span class="au-l">Listen</span><span class="au-d">10 min</span></button><p>The holy Great-martyr and Healer Panteleimon was born in Bithynia (Asia Minor), in the city of Nicomedia, into the family of the noble pagan Eustorgius, and was named Pantoleon (which means “a lion in all things”), for his parents wished to see him grow into a courageous and fearless young man. His mother, Saint Eubula (commemorated on 30 March), brought the boy up in the Christian faith, but she ended her earthly life early. His father then sent Pantoleon to a pagan school, and afterwards had him taught the art of medicine by Euphrosynus, a physician renowned in Nicomedia. Distinguished by his eloquence, good conduct and extraordinary beauty, the young Pantoleon was presented to the Emperor Maximian (284–305), who wished to keep him as his court physician.</p><p>At that time the hieromartyrs Hermolaus, Hermippus and Hermocrates, presbyters, were living in secret in Nicomedia; they had survived the burning of twenty thousand Christians (commemorated on 28 December) in the church of Nicomedia in 303 and the sufferings of the hieromartyr Anthimus (commemorated on 3 September). From the window of his secluded little house Saint Hermolaus often saw the comely youth, and with spiritual insight he discerned in him a chosen vessel of the grace of God. One day the presbyter called Pantoleon to him and began a conversation, in the course of which he set out for him the fundamental truths of the Christian faith. From then on Pantoleon came to the hieromartyr Hermolaus every day and listened with delight to what the servant of God revealed to him about the Most Sweet Jesus Christ.</p><p>Once, returning from his teacher, the youth saw a dead child lying on the road, bitten by a viper that was writhing right beside it. Filled with compassion and pity, Pantoleon began to beg the Lord to raise the dead child and to slay the venomous reptile. He firmly resolved that if his prayer were granted he would become a Christian and receive Holy Baptism. And by the working of divine grace the child came back to life, while the viper burst into pieces before the eyes of the astonished Pantoleon.</p><p>After this miracle Saint Hermolaus baptized the youth in the name of the Father and of the Son and of the Holy Spirit. The newly baptized spent seven days with his Spirit-bearing teacher, taking into his heart the God-revealed truths of the holy Gospel. Having become a Christian, Pantoleon often talked with his father, showing him the falsehood of paganism and gradually preparing him to accept Christianity. By this time Pantoleon was already known as a good physician, and so a blind man whom no one else could heal was brought to him. “The Father of light, the true God, will give back the light to your eyes,” the saint said to him. “In the name of my Lord Jesus Christ, who enlightens the blind, receive your sight!” The blind man at once received his sight, and together with him the saint’s father, Eustorgius, received spiritual sight, and both joyfully accepted Holy Baptism.</p><p>After his father’s death Saint Pantoleon devoted his life to the suffering, the sick, the destitute and the poor. He treated without payment all who turned to him and visited prisoners in the dungeons, healing the suffering not so much by medical means as by calling upon the Lord Jesus Christ. This aroused envy, and the physicians denounced him to the emperor, saying that Saint Pantoleon was a Christian and was treating Christian prisoners.</p><p>Maximian urged the saint to refute the denunciation and to offer sacrifice to the idols, but the chosen passion-bearer of Christ and grace-filled physician confessed himself a Christian and, before the emperor’s eyes, healed a paralysed man: “In the name of the Lord Jesus Christ, rise and be well,” said Saint Pantoleon, and the sick man was healed at once. The embittered Maximian ordered the healed man to be executed and gave Saint Pantoleon over to the most cruel tortures. “Lord Jesus Christ! Stand by me in this hour, give me patience, that I may endure the torment to the end!” the saint prayed, and he heard a voice: “Do not be afraid, I am with you.” The Lord appeared to him “in the likeness of the presbyter Hermolaus” and strengthened him before his sufferings. They hung the Great-martyr Pantoleon on a tree and tore his body with iron hooks, burned him with candles, stretched him on a wheel, threw him into boiling tin and cast him into the sea with a stone around his neck. Yet in all these torments the courageous Pantoleon remained unharmed and boldly denounced the emperor. Again and again the Lord appeared to the saint and strengthened him. At the same time the presbyters Hermolaus, Hermippus and Hermocrates were brought before the pagan court. They courageously confessed the Most Sweet Lord Jesus and were beheaded (commemorated on 26 July).</p><p>By the emperor’s command the holy Great-martyr Pantoleon was led into the circus and thrown to the wild beasts to be torn apart. But the beasts licked his feet and pushed one another aside, each trying to touch the saint’s hand. Seeing this, the spectators rose from their seats and began to shout: “Great is the God of the Christians! Let the innocent and righteous youth be set free!” The enraged Maximian ordered his soldiers to put to the sword all who glorified the Lord Jesus, and even to kill the beasts that had not touched the holy martyr. Seeing this, Saint Pantoleon exclaimed: “Glory to Thee, O Christ God, that not only men but even beasts die for Thee!”</p><p>At last Maximian, beside himself with rage, ordered the Great-martyr Pantoleon to be beheaded. The soldiers led the saint to the place of execution and tied him to an olive tree. When the Great-martyr began to pray to the Lord, one of the soldiers struck him with a sword, but the sword became soft as wax and did not wound him. Struck by the miracle, the soldiers cried out: “Great is the God of the Christians!” At that moment the Lord revealed Himself to the saint once more and called him Panteleimon (which means “all-merciful”) instead of his former name Pantoleon, for his great mercy and compassion. Hearing the Voice from Heaven, the soldiers fell on their knees before the martyr and asked his forgiveness. The executioners refused to go on with the execution, but the Great-martyr Panteleimon commanded them to carry out the emperor’s order. Then the soldiers, weeping, took leave of the Great-martyr and kissed his hand. When the martyr’s head was cut off, milk flowed from the wound together with the blood, and the olive tree to which the saint had been tied blossomed at that moment and was filled with healing fruit. Seeing this, many people came to believe in Christ Jesus. The body of Saint Panteleimon, thrown into a fire, remained unharmed, and then the passion-bearer of Nicomedia was buried by Christians on the nearby land of the scholastic Adamantius.</p><p>Laurence, Bassus and Provian, servants of the Great-martyr, wrote an account of his life, sufferings and end. The memory of Saint Panteleimon has been venerated by the Orthodox East since ancient times. Already in the 4th century churches were built in the saint’s name in Sebastea in Armenia and in Constantinople. The blood and milk that flowed at the saint’s beheading were preserved until the 10th century and granted healing to the faithful.</p><p>The precious relics of the Great-martyr Panteleimon were distributed in portions throughout the whole Christian world. There are especially many of them on the Holy Mountain of Athos. His precious and much-healing head is kept in the Russian Athonite Monastery of Saint Panteleimon, in the cathedral church dedicated to his name.</p><p>In Nicomedia, on the eve of 27 July – the day of the holy Great-martyr’s memory – a solemn procession takes place with the wonder-working icon of the saint. Thousands of people – Orthodox Christians and people of other confessions: Armenians, Catholics and even Muslims – come here and bring hundreds of sick people, who receive healing through the prayers of the saint. In the church book “Kondak”, kept in the Metropolis of Nicomedia, two thousand signatures have been recorded of Greeks, Turks, Italians and Armenians who received healing through the prayers of the Great-martyr Panteleimon.</p><p>The veneration of the holy martyr in the Russian Orthodox Church has been known since the 12th century. Grand Prince Iziaslav, Panteleimon in Holy Baptism, had an image of the Great-martyr on his battle helmet and through his intercession survived the battle of 1151. Under the command of Peter I the Russian forces won two naval victories over the Swedes on the day of the Great-martyr Panteleimon’s memory: in 1714 at Gangut (Finland) and in 1720 at Grengam (a small harbour in the Åland Islands).</p><p>The name of the holy Great-martyr Panteleimon is invoked in the Mystery of Holy Unction, at the blessing of water and in the prayer for the sick. His memory is celebrated with particular solemnity in the Russian Monastery of Saint Panteleimon on Athos. The cathedral in his name was built in 1826 on the model of the ancient Athonite churches. In the altar, in a precious reliquary, the chief holy treasure of the monastery is kept – the head of the holy Great-martyr Panteleimon. The forefeast begins eight days before the feast. On these days, after Vespers, supplicatory canons in the eight tones are sung; notably, each day has its own particular canon. On the day of the feast a solemn All-night Vigil is served, and thousands of guests and pilgrims take part in the Divine services. The refrains for the ninth ode of the canon to the Great-martyr have been printed from the handwritten Athonite service. By ancient tradition, pilgrims of the Russian Orthodox Church travel every year to Greece and to the Holy Mountain of Athos for the day of the holy Great-martyr Panteleimon’s memory.</p></div></template></div></section>
 
   <section class="pad" data-tone="dome" aria-labelledby="today-h">
     <div class="wrap today">
@@ -5393,6 +5907,49 @@ window.SAINTS = (function () {
 window.V3 = 1; window.PARENT = {history: "about", filoxenia: "pilgrims"};
 if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) [].forEach.call(document.querySelectorAll('.strip[data-sw]'), function (s) { s.classList.add('sw'); });
 [].forEach.call(document.querySelectorAll('.strip[data-au]'), function (s) { s.classList.add('au'); });
+/* ===== 23.12.2026 (Папа: «на Афоне связь не всегда хорошая… некоторые говорят, что долго грузится, особенно с телефонов»).
+   Всё, что качается «про запас» (видео трапезной 6 МБ, снимки лент ~3 МБ), на медленной связи не качаем заранее — оно загрузится,
+   когда до него дойдут; на быстрой — как раньше, но после того, как страница полностью загружена.
+   Скорость — по тому, сколько шла из сети сама страница (работает в любом браузере, и когда страницу отдаёт sw.js).
+   Страница из памяти телефона — скорость не измерить: полчаса помним прошлое измерение (spt-net), потом — по сведениям
+   браузера о связи; ничего не известно — считаем быстрой (тогда всё как раньше). ===== */
+window.SPT_slow = function () {
+  var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var ms = 0, sz = 0, sure = false, kb = 0;
+  try {
+    var n = performance.getEntriesByType('navigation')[0];
+    if (!n || !(n.decodedBodySize > 200000)) {   /* приложение (/app/): страница сайта приходит отдельным запросом …?app=1 */
+      var rs = performance.getEntriesByType('resource'), i;
+      for (i = rs.length - 1; i >= 0; i--) if (/[?&]app=1$/.test(rs[i].name) && rs[i].responseEnd > rs[i].responseStart) { n = rs[i]; break; }
+    }
+    if (n) {
+      ms = n.responseEnd - n.responseStart;
+      var enc = n.encodedBodySize || 0, dec = n.decodedBodySize || 0;
+      if (enc > 200000 && enc < dec * 0.9) { sz = enc; sure = n.transferSize > enc * 0.8; }   /* страница пришла сжатой прямо из сети */
+      else if (dec > 200000) sz = dec * 0.27;   /* через sw.js (приложение) вес «в пути» не виден — страница сжимается примерно до 27 % */
+    }
+  } catch (e) { /* старый браузер */ }
+  if (!(ms > 0)) try { var t = performance.timing; ms = t.responseEnd - t.responseStart; } catch (e) { ms = 0; }
+  if (ms > 0) kb = (sz || 680000) * 8 / ms;   /* кбит/с; размер неизвестен — берём примерный вес страницы в пути (680 КБ) */
+  var slow = kb > 0 && kb < 2000;             /* страница шла дольше ≈ 2,7 с */
+  try {
+    if (slow || sure) localStorage.setItem('spt-net', Math.round(kb) + ' ' + Date.now());   /* измерено по сети */
+    else { var m = (localStorage.getItem('spt-net') || '').split(' '); if (m.length === 2 && Date.now() - m[1] < 18e5 && +m[0] > 0 && +m[0] < 2000) slow = true; }
+  } catch (e) { /* память закрыта (частный режим) */ }
+  if (slow) return true;
+  if (c && (/(^|-)[23]g$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 1.5))) return true;
+  return false;
+};
+window.SPT_bg = function (fn, ms) {
+  var go = function () { setTimeout(function () { if (!window.SPT_slow()) fn(); }, ms || 1500); };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+};
+/* снимок ниже первого экрана (икона на главной): адрес снимку даём здесь, когда страница уже пришла, — иначе он качался
+   одновременно со страницей и задерживал её на медленной связи; место под снимок занято с самого начала (страница не прыгает) */
+[].forEach.call(document.querySelectorAll('img.dfr[data-src]'), function (im) {
+  if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src;
+  im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+});
 (function () {
   'use strict';
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5740,7 +6297,13 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   function startShows() {
     clearInterval(showT); clearTimeout(slPre);
     shows.forEach(function (s) { if (s.page === active) slWake(s); });
-    slPre = setTimeout(function () { shows.forEach(function (s) { if (s.page === active && s.sl.length > 1) slPrep(s); }); }, 2500);
+    /* 23.12: следующий снимок обложки начинаем качать, когда нынешний уже загружен (на медленной связи они мешали друг другу); ждём не дольше 1,5 мин */
+    var slTry = 0;
+    slPre = setTimeout(function pre() {
+      var wait = false;
+      shows.forEach(function (s) { if (s.page === active && s.sl.length > 1) { if (slReady(s.sl[s.i]) || slTry > 88) slPrep(s); else wait = true; } });
+      if (wait) { slTry++; slPre = setTimeout(pre, 1000); }
+    }, 2500);
     if (RM) return;
     shows.forEach(function (s) { if (s.page === active && s.sl.length > 1) hbRun(s); });
     showT = setInterval(function () {
@@ -5748,7 +6311,11 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
       shows.forEach(function (s) {
         if (s.page !== active || s.sl.length < 2) return;
         if (s.el.getBoundingClientRect().bottom < 0) return;
-        if (!slReady(s.sl[(s.i + 1) % s.sl.length]) && (s.wait = (s.wait || 0) + 1) < 3) { slPrep(s); return; }   /* следующий ещё не готов — подождём (не больше двух раз) */
+        /* 23.12: на медленной связи обложка не уходит в темноту — пока нынешний снимок не загружен, ничего не меняем и не качаем;
+           следующий показываем, когда он готов (ждём до 12 раз ≈ 1,5 мин; раньше — 2 раза, и на слабой связи экран оставался тёмным) */
+        if (!slReady(s.sl[s.i]) && (s.wait0 = (s.wait0 || 0) + 1) < 13) return;
+        s.wait0 = 0;
+        if (!slReady(s.sl[(s.i + 1) % s.sl.length]) && (s.wait = (s.wait || 0) + 1) < 13) { slPrep(s); return; }
         s.wait = 0;
         /* прежний снимок чуть отъезжает влево и уменьшается, новый «наезжает» на него справа (style.css: .sl.out / .sl.in) */
         var was = s.sl[s.i]; was.classList.remove('on', 'in'); was.classList.add('out');
@@ -7296,7 +7863,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     { type: 'video/mp4; codecs="hvc1.1.6.L120.90"', src: 'video/trapeza-reel-hevc.mp4', emb: 'vid-hevc' },
     { type: 'video/mp4; codecs="avc1.64001F"', src: 'video/trapeza-reel-h264.mp4', emb: 'vid-h264' }
   ];
-  var reelState = 'idle', reelSeen = false, reelUserPause = false, reelUserPlay = false;
+  var reelState = 'idle', reelSeen = false, reelUserPause = false, reelUserPlay = false, reelTab = 0;
   var slowNet = false;   /* Папа 14.11: видео играет само, когда до него доходишь; 20.11: и на телефоне — сразу, даже в режиме экономии трафика */
   var reelBad = {};      /* видео, которое этот телефон не смог показать, — берём следующее */
   function reelPick() {
@@ -7337,6 +7904,7 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
   function reelSync() {
     if (!reelVid) return;
     var rpg = pgOf(reel);   /* Папа 29.11: в третьей версии трапезная — во вкладке «Братия» */
+    if (cur !== rpg) reelTab = 0; else if (reelState === 'idle' && !slowNet) { reelTab = reelTab || Date.now(); if (Date.now() - reelTab > 2500) reelPrep(); }   /* вкладку с видео открыли — начинаем качать (23.12) */
     if (cur !== rpg && (reelState !== 'ready' || reelVid.paused)) return;   /* на других вкладках не трогать страницу при каждой прокрутке (Крумица дрожала) */
     var r = reel.getBoundingClientRect(), vis = cur === rpg && r.bottom > innerHeight * 0.08 && r.top < innerHeight * 0.92;
     if (vis && !reelSeen) { reelSeen = true; reel.classList.add('in'); }
@@ -7361,7 +7929,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     document.addEventListener('visibilitychange', reelSync);
     setInterval(reelSync, 1000);
     /* заранее: открыли главную — сразу начинаем грузить (Папа 20.11: на телефоне видео должно сразу идти); на других разделах — через 5 секунд */
-    setTimeout(function () { reelPrep(); }, cur === pgOf(reel) ? 600 : 5000);
+    /* 23.12: на быстрой связи — заранее, как раньше (через 5 с после загрузки страницы); на медленной 6 МБ видео не качаем,
+       пока не открыли вкладку с ним (reelSync) — иначе оно занимало всю связь */
+    if (cur === pgOf(reel)) setTimeout(function () { reelPrep(); }, 600);
+    else if (window.SPT_bg) window.SPT_bg(function () { reelPrep(); }, 5000); else setTimeout(function () { reelPrep(); }, 5000);
     /* браузер не дал запустить само (режим энергосбережения и т. п.) — запускаем при первом касании экрана */
     ['touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { if (reelState === 'ready' && reelVid.paused && !reelUserPause) reelSync(); }, { passive: true }); });
     if (RM || slowNet) { reelPP.hidden = false; reel.classList.add('paused'); }
@@ -7993,7 +8564,10 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     tr.parentNode.insertBefore(vp, tr); vp.appendChild(tr);
     function addSet() {
       orig.forEach(function (c) {
-        var k = c.cloneNode(true); k.classList.add('au-c'); k.setAttribute('aria-hidden', 'true');
+        /* 23.12: копия карточки — «в стороне» (template): при обычном копировании браузер сразу качал снимки всех лент, даже скрытых */
+        var k = null; try { var tp = document.createElement('template'); tp.innerHTML = c.outerHTML; k = tp.content.firstElementChild; } catch (er) { k = null; }
+        if (!k) k = c.cloneNode(true);
+        k.classList.add('au-c'); k.setAttribute('aria-hidden', 'true');
         $$('[id]', k).forEach(function (x) { x.removeAttribute('id'); });
         $$('.zoom', k).forEach(function (z) { z.classList.remove('zoom'); z.classList.add('zoom-c'); z.setAttribute('tabindex', '-1'); });
         tr.appendChild(k);
@@ -8048,11 +8622,14 @@ if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').match
     function go() { if (!raf && vis) raf = requestAnimationFrame(frame); }
     function pause(ms) { resumeAt = performance.now() + ms; }
     /* видна ли лента: вне экрана и на другой вкладке не работает */
+    /* снимки ленты: когда лента рядом с экраном; на быстрой связи — заранее, после загрузки страницы (23.12) */
+    function auEager() { if (st._eager) return; st._eager = 1; $$('img[loading="lazy"]', tr).forEach(function (im) { im.loading = 'eager'; }); }
+    if (window.SPT_bg) window.SPT_bg(auEager, 1500);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           vis = e.isIntersecting;
-          if (vis && !st._eager) { st._eager = 1; $$('img[loading="lazy"]', tr).forEach(function (im) { im.loading = 'eager'; }); }
+          if (vis) auEager();
           if (vis && (per <= 1 || !offs.length || !offs[offs.length - 1])) measure();   /* вкладку только что открыли — размеры появились сейчас */
           if (vis) go();
         });
