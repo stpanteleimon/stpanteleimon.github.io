@@ -7,6 +7,8 @@
   var L = "ru", LG = ["ru", "el", "en", "uk", "sr", "ro", "de", "fr"], P = {"d-cal-de": "s/o-d-cal-de.c49ecbc618.bin", "d-cal-el": "s/o-d-cal-el.134c04adaf.bin", "d-cal-en": "s/o-d-cal-en.ec59d02156.bin", "d-cal-fr": "s/o-d-cal-fr.6f7127e56d.bin", "d-cal-ro": "s/o-d-cal-ro.a63b85d9a6.bin", "d-cal-ru": "s/o-d-cal-ru.72d24c47db.bin", "d-cal-sr": "s/o-d-cal-sr.d985f6ddef.bin", "d-cal-uk": "s/o-d-cal-uk.9e8c8bd409.bin", "d-pb": "s/o-d-pb.0958bfe9f2.bin", "vid-av1": "s/o-vid-av1.97475d4d83.bin", "vid-bell": "s/o-vid-bell.8c9775e825.bin", "vid-h264": "s/o-vid-h264.792ed8d158.bin", "vid-hevc": "s/o-vid-hevc.443334baee.bin"}, U = function (l) { return l === "ru" ? "/" : "/" + l + "/"; };
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch (e) { /* без памяти */ } return ""; };
   var V = window.__V2 = window.__V2 || {};
+  /* 23.12 (iPhone): вход через Google «переходом» — Google вернул на сайт с меткой после «#»: сразу убираем её из адреса (в память вкладки), её возьмёт Филоксения */
+  try { var gh = location.hash || ""; if (/[#&]state=gid\./.test(gh) && /[#&](id_token|error)=/.test(gh)) { sessionStorage.setItem("sp-gid-ret", gh.slice(1)); history.replaceState(history.state, "", location.pathname + location.search + "#filoxenia"); } } catch (e) { /* как обычно */ }
   if (!V.app && location.pathname === "/") {
     var q0 = new URLSearchParams(location.search);
     /* вход через Google / Mail.ru начат в приложении (/app/) — вернули на главную: обратно в приложение, с той же меткой */
@@ -3553,6 +3555,9 @@ button.v3-more{font:inherit;font-family:var(--f-ui);font-size:.8rem;line-height:
 .kur-dial{position:absolute;display:block;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 .5px 1px rgba(0,0,0,.35))}
 .kur-dial svg{display:block;width:100%;height:100%;overflow:visible}
 .kur-ph .kur-dial{filter:drop-shadow(0 .5px 1px rgba(0,0,0,.35)) blur(.2px)}
+/* 23.12 (Папа 20:19): часы на снимке — только вместе со снимком башни */
+.kur-ph .kur-dial{opacity:0;transition:opacity .45s ease}
+.kur-ph.is-ld .kur-dial{opacity:1}
 .kur-tx{padding:clamp(22px,4vh,40px) 0 clamp(28px,5vh,52px)}
 .kur-tx .eyebrow{color:var(--gold)}
 .kur-tx h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,1.8rem + 4vw,5.2rem);line-height:1.02;margin:.2em 0 .3em}
@@ -4107,12 +4112,14 @@ html.au-on body{padding-bottom:84px}
 .vst-play .vst-sp::before{border-width:3px}.vst-play .vst-sp::after{border-width:2px;border-color:#fff;border-right-color:transparent;border-bottom-color:transparent}
 @media (prefers-reduced-motion:reduce){.mk-b svg.mk-o,.btn .bz::before,.btn .bz::after,.vst-sp::before,.vst-sp::after,.fxw .g-spin::before,.fxw .g-spin::after{animation:none!important}}
 </style><style id="st-1223cue">
-/* 23.12 (Папа 17:23): «Листайте вниз» — кнопка внизу обложки, по центру */
-.scue{position:absolute;left:50%;bottom:clamp(12px,2.2svh,22px);z-index:4;display:inline-flex;align-items:center;gap:12px;box-sizing:border-box;height:46px;margin:0;padding:0 7px 0 20px;border:0;border-radius:999px;background:rgba(251,248,241,.96);color:#123E30;font-family:var(--f-ui);font-size:.97rem;font-weight:600;letter-spacing:.01em;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 14px 32px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.7);-webkit-tap-highlight-color:transparent;transform:translate(-50%,0);animation:scueIn .9s 1.5s both,scueBob 2.4s 2.6s ease-in-out infinite}
-.scue:hover{background:#fff}
+/* 23.12 (Папа 17:23): «Листайте вниз» — кнопка внизу обложки, по центру.
+   Папа 20:37: без надписи и без светлой подложки — только зелёный кружок с белой стрелкой; кружок тихо покачивается, стрелка «идёт» вниз */
+.scue{position:absolute;left:50%;bottom:clamp(12px,2.2svh,22px);z-index:4;display:grid;place-items:center;box-sizing:border-box;width:46px;height:46px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#fff;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translate(-50%,0);animation:scueIn .9s 1.5s both,scueBob 2.4s 2.6s ease-in-out infinite}
+.scue-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scue:focus-visible{outline:3px solid #C9A04A;outline-offset:3px}
-.scue-a{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1C6650;color:#fff;overflow:hidden}
-.scue-a svg{display:block;width:18px;height:18px;animation:scueDrop 1.6s cubic-bezier(.45,0,.25,1) infinite}
+.scue-a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1C6650;color:#fff;overflow:hidden;box-shadow:0 10px 22px -8px rgba(0,0,0,.8)}
+.scue:hover .scue-a{background:#217A60}
+.scue-a svg{display:block;width:22px;height:22px;animation:scueDrop 1.6s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes scueIn{from{opacity:0}to{opacity:1}}
 @keyframes scueBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
 @keyframes scueDrop{0%{transform:translateY(-130%);opacity:0}35%,62%{transform:translateY(0);opacity:1}100%{transform:translateY(130%);opacity:0}}
@@ -4121,12 +4128,8 @@ html.au-on body{padding-bottom:84px}
 .hero.home .scue ~ .hd{padding-bottom:calc(clamp(12px,2.2svh,22px) + 60px)}
 }
 @media (max-height:520px){
-.scue{left:auto;right:var(--gut);top:calc(var(--vh0,100svh) - 58px);bottom:auto;transform:none;padding:0 7px;animation:scueIn .9s 1.5s both}
-.scue-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scue{left:auto;right:var(--gut);top:calc(var(--vh0,100svh) - 58px);bottom:auto;transform:none;animation:scueIn .9s 1.5s both}
 .hero .scue ~ .tx{padding-right:calc(var(--gut) + 58px)}
-main[data-pg="filoxenia"] .hero.sub{min-height:0}
-main[data-pg="filoxenia"] .hero .eyebrow,main[data-pg="filoxenia"] .hero .lead{display:none}
-main[data-pg="filoxenia"] .hero h1{font-size:clamp(1.9rem,11vh,3rem)}
 .fxq{gap:8px}
 .fxq-q{font-size:1.3rem}
 .fxq-b button{min-height:48px;padding-top:6px;padding-bottom:6px}
@@ -5065,11 +5068,11 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
 <main class="pg" data-pg="filoxenia" data-title="Филоксения" hidden>
   <section class="hero sub" data-tone="night">
     <div class="sl d" data-cap="Монастырская гавань"><img loading="lazy" data-src="https://media.stpanteleimon.gr/p/1Z04VtgY_bgqgfJzYz6dYEAHmfd1e4e2O-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1Z04VtgY_bgqgfJzYz6dYEAHmfd1e4e2O-1200.webp 1200w, https://media.stpanteleimon.gr/p/1Z04VtgY_bgqgfJzYz6dYEAHmfd1e4e2O-2400.webp 2400w" sizes="(max-aspect-ratio: 2397/1000) calc(130vh * 2.139), 116vw" data-fid="1Z04VtgY_bgqgfJzYz6dYEAHmfd1e4e2O" alt="Монастырская гавань" width="1920" height="898" decoding="async" referrerpolicy="no-referrer"></div><div class="sl d" data-cap="Паром у пристани"><img data-src="https://media.stpanteleimon.gr/p/1VHRkB72FAYVeDbPWR8Toz_bb3ZF7x_pM-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1VHRkB72FAYVeDbPWR8Toz_bb3ZF7x_pM-1200.webp 1200w, https://media.stpanteleimon.gr/p/1VHRkB72FAYVeDbPWR8Toz_bb3ZF7x_pM-2400.webp 2400w" sizes="(max-aspect-ratio: 1494/1000) calc(130vh * 1.333), 116vw" data-fid="1VHRkB72FAYVeDbPWR8Toz_bb3ZF7x_pM" alt="Паром у пристани" width="1920" height="1440" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl d" data-cap="Раздача пищи в трапезной"><img data-src="https://media.stpanteleimon.gr/p/1inn2mmfF0oA1xuLyzAYGkrL2VxhPLKzb-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1inn2mmfF0oA1xuLyzAYGkrL2VxhPLKzb-1200.webp 1200w, https://media.stpanteleimon.gr/p/1inn2mmfF0oA1xuLyzAYGkrL2VxhPLKzb-2400.webp 2400w" sizes="(max-aspect-ratio: 1494/1000) calc(130vh * 1.333), 116vw" data-fid="1inn2mmfF0oA1xuLyzAYGkrL2VxhPLKzb" alt="Раздача пищи в трапезной" width="1920" height="1440" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl d" data-cap="Перед трапезой"><img data-src="https://media.stpanteleimon.gr/p/1cLZWc3OzAd_P67ViFQKSV_Vwo4ucXDTG-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1cLZWc3OzAd_P67ViFQKSV_Vwo4ucXDTG-1200.webp 1200w, https://media.stpanteleimon.gr/p/1cLZWc3OzAd_P67ViFQKSV_Vwo4ucXDTG-2400.webp 2400w" sizes="(max-aspect-ratio: 1494/1000) calc(130vh * 1.333), 116vw" data-fid="1cLZWc3OzAd_P67ViFQKSV_Vwo4ucXDTG" alt="Перед трапезой" width="1920" height="1440" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl d" data-cap="В трапезной"><img data-src="https://media.stpanteleimon.gr/p/1ist2pM6bY7CwmwJMbJ6qSvrRU184uzHX-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1ist2pM6bY7CwmwJMbJ6qSvrRU184uzHX-1200.webp 1200w, https://media.stpanteleimon.gr/p/1ist2pM6bY7CwmwJMbJ6qSvrRU184uzHX-2400.webp 2400w" sizes="(max-aspect-ratio: 1494/1000) calc(130vh * 1.333), 116vw" data-fid="1ist2pM6bY7CwmwJMbJ6qSvrRU184uzHX" alt="В трапезной" width="1920" height="1440" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl m" data-cap="Праздничный салат"><img data-src="https://media.stpanteleimon.gr/p/1Ili8nSCyBkmnGLs1dMce6RToU7Spxdos-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1Ili8nSCyBkmnGLs1dMce6RToU7Spxdos-1200.webp 1200w" sizes="(max-aspect-ratio: 841/1000) calc(130vh * 0.750), 116vw" data-fid="1Ili8nSCyBkmnGLs1dMce6RToU7Spxdos" alt="Праздничный салат" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl m" data-cap="Украшенное блюдо к празднику"><img data-src="https://media.stpanteleimon.gr/p/196Kvq8fY--pC8W122LMf3jThuIZOJ1NJ-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/196Kvq8fY--pC8W122LMf3jThuIZOJ1NJ-1200.webp 1200w" sizes="(max-aspect-ratio: 841/1000) calc(130vh * 0.750), 116vw" data-fid="196Kvq8fY--pC8W122LMf3jThuIZOJ1NJ" alt="Украшенное блюдо к празднику" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl m" data-cap="Монастырский двор и бирюзовый Покровский корпус"><img data-src="https://media.stpanteleimon.gr/p/1G-z9Rq0n6tmC8vxKgMYkTxnpLKRyJGy7-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1G-z9Rq0n6tmC8vxKgMYkTxnpLKRyJGy7-1200.webp 1200w" sizes="(max-aspect-ratio: 841/1000) calc(130vh * 0.750), 116vw" data-fid="1G-z9Rq0n6tmC8vxKgMYkTxnpLKRyJGy7" alt="Монастырский двор и бирюзовый Покровский корпус" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position:50% 36%;transform-origin:50% 36%"></div><div class="sl m" data-cap="Рыба к праздничной трапезе"><img data-src="https://media.stpanteleimon.gr/p/1Nsqo7vUnqOy-UBuEZ6dl5o8beWB9EEq3-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/1Nsqo7vUnqOy-UBuEZ6dl5o8beWB9EEq3-1200.webp 1200w" sizes="(max-aspect-ratio: 841/1000) calc(130vh * 0.750), 116vw" data-fid="1Nsqo7vUnqOy-UBuEZ6dl5o8beWB9EEq3" alt="Рыба к праздничной трапезе" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="sl m" data-cap="Праздничная трапеза готовится на кострах"><img data-src="https://media.stpanteleimon.gr/p/12Wfxi5wAuFugZ2UclXcq1dKmZYs0HSvL-1200.webp" data-srcset="https://media.stpanteleimon.gr/p/12Wfxi5wAuFugZ2UclXcq1dKmZYs0HSvL-1200.webp 1200w" sizes="(max-aspect-ratio: 841/1000) calc(130vh * 0.750), 116vw" data-fid="12Wfxi5wAuFugZ2UclXcq1dKmZYs0HSvL" alt="Праздничная трапеза готовится на кострах" width="1440" height="1920" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    <p class="cap" aria-hidden="true"></p><i class="hpg" aria-hidden="true" hidden><b></b></i>
+    <button type="button" class="scue"><span class="scue-t">Листайте вниз</span><span class="scue-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="cap" aria-hidden="true"></p><i class="hpg" aria-hidden="true" hidden><b></b></i>
     <div class="tx wrap"><div class="ttl">
       <p class="eyebrow hin">Φιλοξενία · гостеприимство</p>
       <h1 class="hin" data-r="lines" tabindex="-1"><span class="ln"><span>Филоксения</span></span></h1>
-      <p class="lead hin">Паломническая служба Свято-Пантелеимонова монастыря</p><div class="fxq hin"><p class="fxq-q" id="fxq-qh">Вы уже зарегистрированы?</p><div class="fxq-b" role="group" aria-labelledby="fxq-qh"><button type="button" class="fxq-y" data-fxq="login" aria-pressed="false"><b>Да</b><span>Вход</span><i aria-hidden="true">→</i></button><button type="button" class="fxq-n" data-fxq="register" aria-pressed="false"><b>Нет</b><span>Регистрация</span><i aria-hidden="true">→</i></button></div></div>
+      <p class="lead hin">Паломническая служба Свято-Пантелеимонова монастыря</p>
     </div></div>
   </section>
   <section class="obs obs-g" data-tone="stone" aria-hidden="true"><canvas class="obd ob-vine" data-b="vine" data-c="g"></canvas></section>
@@ -8572,6 +8575,17 @@ window.SPT_bg = function (fn, ms) {
      (и тонкая секундная, плавная, чтобы было видно, что часы идут); время — обители (византийское, как часы в шапке) ===== */
   (function () {
     var dials = $$('[data-kur-dial]'); if (!dials.length) return;
+    /* 23.12 (Папа 20:19): снимок башни и часы — вместе. Снимок этого экрана качаем заранее в фоне (не на медленной связи);
+       часы на снимке видны только когда снимок уже на месте */
+    $$('.kur-ph').forEach(function (ph) {
+      var im = ph.querySelector('img'); if (!im) { ph.classList.add('is-ld'); return; }
+      var ok = function () { ph.classList.add('is-ld'); };
+      if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', ok); }
+    });
+    var kurNow = function () { var ph = document.querySelector(window.matchMedia && matchMedia('(min-width:761px)').matches ? '.kur-wide' : '.kur-tall'), im = ph && ph.querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; };
+    if (window.SPT_bg) window.SPT_bg(kurNow, 2500);
+    var kurM = document.querySelector('main.pg[data-pg="kuranty"]');
+    if (kurM) { if (!kurM.hidden) kurNow(); else if (window.MutationObserver) new MutationObserver(function () { if (!kurM.hidden) kurNow(); }).observe(kurM, { attributes: true, attributeFilter: ['hidden'] }); }
     var R = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
     /* Папа 30.11, 08:11–08:12: стрелки — как на башне (часовая с ажурным концом и грузиком-овалом, минутная тонкая с бусинами), секундная — тонкая;
        по краю — минутные точки, римские цифры ближе к краю */
@@ -11881,10 +11895,53 @@ window.SPT_bg = function (fn, ms) {
     try { const p = navigator.credentials && navigator.credentials.get({ identity: Object.defineProperty({}, 'mode', { get() { yes = true; return 'active'; } }) }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* нет FedCM */ }
     return yes;
   }
+  /* ===== 23.12 (Папа 20:18): на iPhone вход через Google уводил на страницу Apps Script («приложение создано пользователем Google Apps Script»).
+     У iPhone нет нижней панели Google (FedCM), а всплывающее окно Google на телефонах остаётся белым. Теперь — вход «переходом» (OpenID Connect):
+     кнопка ведёт на выбор аккаунта у самого Google, Google возвращает на stpanteleimon.gr с ID-токеном после «#» — тем же, что даёт кнопка Google
+     на компьютере; его принимает тот же apiGoogleIdLogin. В ключе входа Google адрес https://stpanteleimon.gr/ должен стоять в «Authorized redirect URIs».
+     Запасной путь (прежняя страница входа) — ссылкой под кнопкой. ===== */
+  const G_BACK = 'https://stpanteleimon.gr/';
+  function gRand(n) { const a = new Uint8Array(n); window.crypto.getRandomValues(a); return Array.from(a, x => ('0' + x.toString(16)).slice(-2)).join(''); }
+  function gRedirHref() {
+    const nonce = gRand(16), st = 'gid.' + (lang || 'ru') + '.' + gRand(8);
+    store.set('localStorage', 'sp-gid', { n: nonce, s: st, t: Date.now() });
+    if ((store.get('localStorage', 'sp-gid', null) || {}).n !== nonce) return '';   /* память закрыта — проверить ответ Google будет нечем: остаётся прежняя ссылка */
+    return 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + encodeURIComponent(GSI_CLIENT) + '&redirect_uri=' + encodeURIComponent(G_BACK)
+      + '&response_type=id_token&scope=' + encodeURIComponent('openid email') + '&nonce=' + nonce + '&state=' + encodeURIComponent(st) + '&prompt=select_account&hl=' + encodeURIComponent(lang || 'ru');
+  }
+  function gLinkMode() {
+    if (location.origin + '/' !== G_BACK) return;
+    $$('.g-sign').forEach(box => {
+      const a = $('a.btn-google', box); if (!a || a.dataset.gr) return; a.dataset.gr = '1';
+      a.addEventListener('click', e => { let u = ''; try { u = gRedirHref(); } catch (er) { u = ''; } if (!u) return; e.preventDefault(); location.href = u; });
+      if (!$('.gsi-alt', box)) {
+        const p = document.createElement('p'); p.className = 'gsi-alt';
+        p.innerHTML = '<a href="' + esc(googleWebHref()) + '">' + esc(t('gAlt')) + '</a>';
+        p.firstChild.addEventListener('click', markReturn);
+        a.after(p);
+      }
+    });
+  }
+  function jwtNonce(c) {
+    try { let b = String(c).split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), x => x.charCodeAt(0)))); return o.nonce || ''; } catch (e) { return ''; }
+  }
+  /* вернулись от Google «переходом»: метку из адреса загрузчик страницы уже убрал в память вкладки (sp-gid-ret) */
+  function gRedirReturn() {
+    let raw = ''; try { raw = sessionStorage.getItem('sp-gid-ret') || ''; sessionStorage.removeItem('sp-gid-ret'); } catch (e) { raw = ''; }
+    if (!raw) return false;
+    const q = new URLSearchParams(raw), saved = store.get('localStorage', 'sp-gid', null), c = q.get('id_token') || '';
+    store.del('localStorage', 'sp-gid');
+    const good = !!c && !!saved && saved.s === q.get('state') && Date.now() - saved.t < 900000 && !!saved.n && jwtNonce(c) === saved.n;
+    if (location.hash !== '#filoxenia') location.hash = '#filoxenia';
+    if (good) setTimeout(() => gsiCred({ credential: c }), 300);
+    else setTimeout(() => { fromSign = true; fxBare(); go('login'); setFormErr('g-err', c || !q.get('error') ? 'errGoogle' : null); }, 300);   /* отказался у Google — просто «Вход», без ошибки */
+    return true;
+  }
   function gsiInit() {
     if (!gsiHere || gsiState || IN_APP) return;   /* в приложении — вход через браузер (см. appBridge) */
     const fed = GSI_TOUCH && fedcmButton();
-    if (GSI_TOUCH && !fed) { gsiState = 'link'; return; }   // телефон без нижней панели Google — остаётся ссылка «Войти через Google»
+    if (GSI_TOUCH && !fed) { gsiState = 'link'; gLinkMode(); return; }   // телефон без нижней панели Google (iPhone): вход «переходом» к Google и обратно, без страницы Apps Script (23.12)
     gsiState = 'loading';
     const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.defer = true;
     sc.onload = () => {
@@ -12179,6 +12236,7 @@ window.SPT_bg = function (fn, ms) {
       location.hash = '#filoxenia';
       setTimeout(() => signReturn(mt || gt, mt ? 'Mail.ru' : 'Google'), 300);
     }
+    if (!ct && !gc && !mt && !gt) gRedirReturn();   // 23.12: вернулись от Google «переходом» (iPhone)
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
