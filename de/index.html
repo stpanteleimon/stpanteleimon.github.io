@@ -4101,6 +4101,140 @@ main[data-pg="filoxenia"]:not(.fx-in) .fxw[data-gate="q"] > .fx-p{display:none}
 main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,main[data-pg="filoxenia"].fx-in .fx-alt{display:none}
 .fx-ph{margin:0 0 14px;font-family:var(--f-display);font-weight:400;font-style:italic;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem);line-height:1.15;color:var(--fg)}
 </style>
+<style id="wz-css">
+/* ===== Папа 24.12, 06:38: анкета Реестра и заявка — по шагам, один вопрос на экран (как в образцах, которые он утвердил 24.12).
+   Шаги показывают по одному полю прежней формы; без класса .wz (шаги не собрались) форма выглядит по-прежнему. ===== */
+.sform:not(.wz) .wz-top>:not(.wz-slot),.sform:not(.wz) .wz-end{display:none}
+.fxw .sform.wz{--wz-ink:#123E30;--wz-soft:#4F6B60;--wz-acc:#1C6650;--wz-acc2:#155240;--wz-rule:#C9D8CD;--wz-gold:#8A6417;--wz-bad:#A6402B;
+  max-width:520px;min-height:430px;margin-top:14px;padding:18px 18px 20px;border:1px solid var(--wz-rule);border-radius:20px;background:#FBFAF5;color:var(--wz-ink);box-shadow:0 10px 30px -22px rgba(18,62,48,.55)}
+.fxw .sform.wz *{min-width:0}
+.wz-w>.intro:not(.fx-alt){display:none}
+.wz-top{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.wz-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;font-family:var(--f-ui);font-size:.82rem;color:var(--wz-soft)}
+.wz-track{height:6px;border-radius:3px;background:#DCE7DF;overflow:hidden}
+.wz-track i{display:block;height:100%;width:100%;background:var(--wz-acc);border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s ease}
+.wz-sec{margin:4px 0 0;font-family:var(--f-ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--wz-gold)}
+.wz-q{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.75rem;line-height:1.14;letter-spacing:0;color:var(--wz-ink);text-wrap:balance;overflow-wrap:break-word;outline:none}
+.wz-hint{margin:-4px 0 0;font-family:var(--f-text);font-size:.98rem;line-height:1.45;color:var(--wz-soft);max-width:none}
+.wz-body{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.wz-cap{margin:4px 0 -18px;font-family:var(--f-ui);font-size:.95rem;font-weight:600;color:var(--wz-ink)}
+.wz-ch{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.wz-ch.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wz-ch.nums{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wz-ch button{-webkit-appearance:none;appearance:none;margin:0;min-height:58px;padding:12px 16px;border:2px solid var(--wz-rule);border-radius:14px;background:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.08rem;font-weight:500;line-height:1.25;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+.wz-ch button::after{content:"→";flex:none;color:var(--wz-soft);font-weight:400}
+.wz-ch-t{display:grid;gap:3px}
+.wz-ch-t b{font-weight:inherit}
+.wz-ch-t small{font-size:.9rem;font-weight:400;line-height:1.35;color:var(--wz-soft)}
+.wz-ch.two button{padding:12px;font-size:1rem}
+.wz-ch.two button::after,.wz-ch.nums button::after{content:none}
+.wz-ch.nums button{justify-content:center;padding:0;font-size:1.25rem}
+.wz-ch button[aria-pressed="true"]{border-color:var(--wz-acc);background:#EAF3EC;font-weight:600}
+.wz-ch:not(.two):not(.nums) button[aria-pressed="true"]::after{content:"✓";color:var(--wz-acc)}
+@media (hover:hover){.wz-ch button:hover,.wz-cal-g button:not([disabled]):hover{border-color:#8FB3A1}.wz-back:hover{background:#EAF3EC}.wz-go:hover{background:var(--wz-acc2)}}
+.wz-ch button:focus-visible,.wz-more:focus-visible,.wz-back:focus-visible,.wz-go:focus-visible,.wz-skip:focus-visible,.wz-sum button:focus-visible,.wz-cal button:focus-visible{outline:3px solid #A87B25;outline-offset:2px}
+/* прежние поля формы: всё скрыто, виден только шаг */
+.fxw .sform.wz fieldset{display:block;margin:0;padding:0;border:0}
+.fxw .sform.wz legend{display:none}
+.fxw .sform.wz .grid{display:block}
+.fxw .sform.wz .grid>*,.fxw .sform.wz>.field,.fxw .sform.wz>.form-foot,.fxw .sform.wz>.form-err{display:none}
+.fxw .sform.wz .grid>.wz-on,.fxw .sform.wz>.field.wz-on{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;margin:14px 0 0}
+.fxw .sform.wz .field.fx-next{background:none;box-shadow:none}
+.fxw .sform.wz .field.fx-next::before{content:none}
+.fxw .sform.wz .field>label:not(.check),.fxw .sform.wz .field>.lbl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fxw .sform.wz.wz-multi .field>label:not(.check){position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:.95rem;font-weight:600;color:var(--wz-ink)}
+.fxw .sform.wz .field .hint{display:none}
+.fxw .sform.wz .field .err{font-family:var(--f-ui);font-size:.95rem;font-weight:500;color:var(--wz-bad)}
+.fxw .sform.wz .field .err:empty{display:none}
+.fxw .sform.wz input:not([type="checkbox"]):not([type="radio"]),.fxw .sform.wz select,.fxw .sform.wz textarea{width:100%;min-height:56px;padding:12px 14px;border:2px solid var(--wz-rule);border-radius:14px;background-color:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.15rem;line-height:1.3}
+.fxw .sform.wz select{padding-right:34px;background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;text-overflow:ellipsis}
+.fxw .sform.wz textarea{min-height:120px}
+.fxw .sform.wz input:not([type="checkbox"]):not([type="radio"]):focus,.fxw .sform.wz select:focus,.fxw .sform.wz textarea:focus{border-color:var(--wz-acc);outline:none}
+.fxw .sform.wz .invalid input:not([type="checkbox"]):not([type="radio"]),.fxw .sform.wz .invalid select,.fxw .sform.wz .invalid textarea{border-color:var(--wz-bad)}
+.fxw .sform.wz .dob{gap:6px;grid-template-columns:minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,1.1fr)}
+.fxw .sform.wz .dob select{padding-left:9px;padding-right:18px;font-size:1.05rem;background-position:calc(100% - 10px) 50%,calc(100% - 5px) 50%}
+.fxw .sform.wz .phone-row{grid-template-columns:minmax(0,1fr);gap:8px}
+.fxw .sform.wz .phone-row>.xo-in{grid-column:auto;grid-row:auto}
+.fxw .sform.wz .pw-eye{right:8px}
+.fxw .sform.wz .xo-in{margin-top:8px}
+/* прежние переключатели («Для кого заявка», «Заказать диамонитирион») — большими кнопками */
+.fxw .sform.wz .chips{display:grid;gap:10px;margin:0;grid-template-columns:minmax(0,1fr)}
+.fxw .sform.wz .chip{display:block;position:relative}
+.fxw .sform.wz .chip span{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:12px 16px;border:2px solid var(--wz-rule);border-radius:14px;background:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.08rem;font-weight:500;line-height:1.25;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.fxw .sform.wz .chip span::after{content:"→";flex:none;color:var(--wz-soft);font-weight:400}
+.fxw .sform.wz .chip input:checked+span{border-color:var(--wz-acc);background:#EAF3EC;color:var(--wz-ink);font-weight:600}
+.fxw .sform.wz .chip input:checked+span::after{content:"✓";color:var(--wz-acc)}
+.fxw .sform.wz .chip input:focus-visible+span{outline:3px solid #A87B25;outline-offset:2px}
+/* ночь, спутники, паспорта по фото */
+.fxw .sform.wz .grid>.night-out.wz-on{display:flex;margin:12px 0 0;padding:12px 14px;border:0;border-radius:14px;background:#EAF3EC;color:var(--wz-ink);font-family:var(--f-ui);font-size:1rem;font-weight:500}
+.fxw .sform.wz .grid>.companions.wz-on{display:block;margin:0}
+.fxw .sform.wz .comp-card{display:none;border:0;padding:0}
+.fxw .sform.wz .comp-card.wz-on{display:block}
+.fxw .sform.wz .comp-card .comp-head{display:none}
+.fxw .sform.wz .comp-card .pp-note{margin:12px 0 0;font-family:var(--f-ui);font-size:.95rem}
+.fxw .sform.wz .wz-slot>*{display:none}
+.fxw .sform.wz .wz-slot>.wz-on{display:block}
+.fxw .sform.wz .pp-box{border:0;padding:0;margin:0}
+.fxw .sform.wz .pp-box .pp-h,.fxw .sform.wz .pp-box .pp-hint{display:none}
+.fxw .sform.wz .pp-btns{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.fxw .sform.wz .pp-btns .btn{display:flex;width:100%;min-height:58px;padding:12px 16px;border:2px solid var(--wz-rule);border-radius:14px;background:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.08rem;font-weight:500;line-height:1.25;letter-spacing:0;text-transform:none;text-align:left;justify-content:flex-start;gap:0;overflow:visible}
+.fxw .sform.wz .pp-btns .btn span,.fxw .sform.wz .pp-btns .btn:hover span{color:var(--wz-ink)}
+.fxw .sform.wz .pp-btns .btn.pp-cam{border-color:var(--wz-acc);background:#EAF3EC;font-weight:600}
+@media (hover:hover) and (pointer:fine){.fxw .sform.wz .pp-btns .btn.pp-cam{display:none}.fxw .sform.wz .pp-btns #pp-pick-btn{border-color:var(--wz-acc);background:#EAF3EC;font-weight:600}}
+.fxw .sform.wz .pp-btns .btn::before{content:none}
+.fxw .sform.wz .pp-btns .btn.pp-on::before,.fxw .sform.wz .pp-btns .btn.pp-wt::before{content:"";position:static;inset:auto;z-index:auto;flex:none;display:inline-block;width:1em;height:1em;margin-right:.6em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;background:none;animation:ppspin .8s linear infinite}
+.fxw .sform.wz .pp-list{margin-top:10px;font-family:var(--f-ui);font-size:1rem}
+.fxw .sform.wz .pp-drop{font-family:var(--f-ui);font-size:.9rem;color:var(--wz-soft)}
+/* вход: Google / Mail.ru — в первом шаге анкеты */
+.fxw .sform.wz .g-sign .sso{display:grid;gap:10px;margin:0;grid-template-columns:minmax(0,1fr)}
+.fxw .sform.wz .g-sign .sso .btn{min-height:58px;justify-content:center;border-radius:14px;font-size:.95rem;letter-spacing:.06em}
+.fxw .sform.wz .g-sign .gsi-b{justify-content:center;width:100%}
+.fxw .sform.wz .g-sign .or{margin:14px 0 0}
+/* календарь */
+.wz-cal{display:grid;gap:10px}
+.wz-cal-h{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;font-family:var(--f-ui);font-weight:600;text-align:center;font-size:1.05rem;color:var(--wz-ink)}
+.wz-cal-m{display:block}
+.wz-cal-m::first-letter{text-transform:uppercase}
+.wz-cal-h button{height:44px;padding:0;border:2px solid var(--wz-rule);border-radius:12px;background:#fff;color:var(--wz-ink);font-size:1.2rem;line-height:1;cursor:pointer}
+.wz-cal-h button[disabled]{opacity:.35;cursor:default}
+.wz-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-family:var(--f-ui);font-variant-numeric:tabular-nums}
+.wz-cal-g span{text-align:center;font-size:.74rem;color:var(--wz-soft);padding-bottom:2px;overflow:hidden}
+.wz-cal-g button{aspect-ratio:1;min-height:38px;padding:0;border:2px solid var(--wz-rule);border-radius:12px;background:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.05rem;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (min-width:560px){.wz-cal-g button{aspect-ratio:auto;height:50px}}
+.wz-cal-g button[disabled]{border-color:transparent;background:none;color:#A9B8AF;cursor:default}
+.wz-cal-g button[aria-pressed="true"]{background:var(--wz-acc);border-color:var(--wz-acc);color:#fff;font-weight:600}
+/* проверка */
+.wz-sum{margin:0;padding:0;list-style:none;display:grid}
+.wz-sum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--wz-rule);align-items:center}
+.wz-sum li:first-child{border-top:0}
+.wz-sum span{grid-column:1;font-family:var(--f-ui);font-size:.8rem;color:var(--wz-soft)}
+.wz-sum b{grid-column:1;font-family:var(--f-ui);font-weight:500;font-size:1.02rem;color:var(--wz-ink);overflow-wrap:anywhere}
+.wz-sum button{grid-column:2;grid-row:1 / span 2;border:0;background:none;padding:10px 0 10px 8px;font-family:var(--f-ui);font-size:.9rem;color:var(--wz-acc);text-decoration:underline;cursor:pointer}
+.wz-brief{margin:0;padding:12px 14px;list-style:none;display:grid;gap:6px;border-radius:14px;background:#EEF4EF;font-family:var(--f-ui);font-size:.98rem;line-height:1.35;color:var(--wz-ink)}
+.wz-brief span{color:var(--wz-soft)}
+.wz-brief b{font-weight:600;overflow-wrap:anywhere}
+.wz-more{justify-self:start;min-height:48px;padding:0 20px;border:2px solid var(--wz-rule);border-radius:999px;background:#fff;color:var(--wz-acc);font-family:var(--f-ui);font-size:.98rem;font-weight:600;cursor:pointer}
+.fxw .sform.wz>.field.consent.wz-on,.fxw .sform.wz .grid>.field.consent.wz-on{margin-top:16px;padding-top:14px;border-top:1px solid var(--wz-rule)}
+.fxw .sform.wz .check{font-family:var(--f-ui);font-size:.98rem;color:var(--wz-ink)}
+.fxw .sform.wz .check input{width:24px;height:24px;accent-color:#1C6650}
+.fxw .sform.wz.wz-rev>.form-err:not(:empty){display:block;margin:12px 0 0;font-weight:500;color:var(--wz-bad)}
+.fxw .sform.wz.wz-rev>.form-foot{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.fxw .sform.wz>.form-foot .note{display:none}
+.fxw .sform.wz>.form-foot .btn{width:100%;min-height:58px;justify-content:center;border-radius:999px;font-size:1.02rem;font-weight:600;letter-spacing:.08em}
+.fxw .sform.wz>.form-foot .btn.solid{background:#1C6650;border-color:#1C6650;color:#fff}
+.fxw .sform.wz>.form-foot .btn:not(.solid){border:2px solid #1C6650;background:#fff;color:#1C6650}
+/* низ шага: ошибка, «Назад» и «Далее», «Пропустить» */
+.wz-end{display:grid;gap:10px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.wz-err{margin:0;font-family:var(--f-ui);font-size:.95rem;font-weight:500;color:var(--wz-bad)}
+.wz-nav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.wz-nav.one{grid-template-columns:minmax(0,1fr)}
+.wz-back{min-height:58px;padding:0 20px;border:2px solid var(--wz-acc);border-radius:999px;background:#fff;color:var(--wz-acc);font-family:var(--f-ui);font-size:1rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wz-go{min-height:58px;padding:0 18px;border:0;border-radius:999px;background:var(--wz-acc);color:#fff;font-family:var(--f-ui);font-size:1.02rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;-webkit-tap-highlight-color:transparent}
+.fxw .sform.wz>.form-foot:has(.btn.busy)+.wz-end .wz-back{pointer-events:none;opacity:.5}
+.wz-skip{justify-self:center;border:0;background:none;padding:8px 12px;font-family:var(--f-ui);font-size:.95rem;color:var(--wz-soft);text-decoration:underline;cursor:pointer}
+@media (max-width:359px){.fxw .sform.wz .dob select{padding:12px 6px 12px 8px;background-image:none;font-size:1rem}.fxw .sform.wz{padding:16px 14px 18px}.wz-q{font-size:1.55rem}.wz-back{padding:0 14px;font-size:.92rem}.wz-go{font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.wz-track i{transition:none}}
+</style>
 </head>
 <body data-tone="night" class="home-top">
 <script>document.documentElement.classList.add('js')</script>
@@ -11988,6 +12122,558 @@ window.SPT_bg = function (fn, ms) {
       set(false); w.appendChild(b);
     });
   }
+  /* ===== Папа 24.12, 06:38: анкета Реестра и заявка — «по шагам»: один вопрос на экран (образцы он утвердил 24.12, 06:07–06:36).
+     Поля, проверки, отправка и сервер — прежние. Шаги только показывают по одному полю прежней формы (остальные скрыты),
+     кнопки-ответы ставят значение в прежний список или переключатель, «Зарегистрироваться» / «Отправить заявку» — прежние кнопки формы.
+     Если шаги не собрались или сломались — форма сама возвращается к прежнему виду (все поля на одном экране), ничего не теряется. ===== */
+  const WZT = {"wzNext":"Weiter","wzBack":"Zurück","wzSkip":"Überspringen","wzDone":"Fertig","wzOf":"{a} von {b}","wzEdit":"Ändern","wzPick":"Bitte wählen Sie eine der Antworten.","wzYes":"Ja","wzNo":"Nein","wzRev":"Prüfung","wzRevQ":"Prüfen Sie, ob alles stimmt","wzLoginQ":"Wie möchten Sie sich auf der Website anmelden?","wzLoginH":"Die Registrierung erfolgt nur einmal. Sie brauchen Ihren Reisepass.","wzLoginMail":"Mit E-Mail und Passwort","wzEmailQ":"Ihre E-Mail-Adresse","wzEmailH":"An diese Adresse kommt die Antwort auf Ihre Anfrage.","wzPassQ":"Wählen Sie ein Passwort","wzSurQ":"Ihr Nachname","wzNameQ":"Ihr Vorname","wzCountryQ":"In welchem Land wohnen Sie?","wzOther":"Anderes Land — aus der Liste wählen:","wzCityQ":"In welcher Stadt?","wzChurchQ":"Welcher Kirche gehören Sie an?","wzChurchOwn":"Andere — bitte eintragen:","wzChurches":["Russische Orthodoxe Kirche","Kirche von Griechenland","Serbische Orthodoxe Kirche","Rumänische Orthodoxe Kirche","Bulgarische Orthodoxe Kirche","Georgische Orthodoxe Kirche"],"wzDocCQ":"Welches Land hat Ihren Reisepass ausgestellt?","wzDqQ":"Sind Sie Abgeordneter oder Diplomat?","wzDqH":"Wir fragen, weil Abgeordnete und Diplomaten eine Ermäßigung beim Diamonitirion erhalten.","wzDkQ":"Was davon sind Sie?","wzDpQ":"Können Sie Ihren Ausweis vorzeigen?","wzDpH":"Die Ermäßigung gibt es nur gegen Vorlage des Ausweises. Wenn Sie ihn nicht vorzeigen können, wird der besondere Status im Formular nicht vermerkt.","wzDpY":"Ja, das kann ich","wzDpN":"Nein, das kann ich nicht","wzSArr":"Ankunft","wzSRoad":"Anreise","wzSPil":"Pilger","wzSDiam":"Diamonitirion","wzArrQ":"Wann kommen Sie im Kloster an?","wzArrE":"Wählen Sie einen Tag im Kalender.","wzHowQ":"Womit fahren Sie von Ouranoupoli zum Kloster?","wzHowH":"Fast alle Pilger nehmen die Fähre oder das Schnellboot nach Fahrplan. Ein Wassertaxi ist etwas anderes: Es wird eigens gemietet.","wzFerry":"Mit der Fähre","wzFerryS":"Linienverkehr nach Fahrplan. Jeder Pilger kauft sein Ticket selbst.","wzSpeed":"Mit dem Schnellboot","wzSpeedS":"Linienverkehr nach Fahrplan, schneller als die Fähre. Der Platz muss im Voraus reserviert werden.","wzTaxi":"Mit einem gemieteten Wassertaxi","wzTaxiS":"Ein Boot, das Sie selbst komplett gemietet haben — nur für sich oder Ihre Gruppe. Meist ab 220 € pro Boot.","wzBoatH":"Wenn Sie die genaue Zeit noch nicht kennen, geben Sie eine ungefähre an.","wzBoatE":"Geben Sie die Abfahrtszeit an.","wzNQ":"Wie viele Begleiter reisen mit Ihnen?","wzNQG":"Wie viele Pilger reisen?","wzModeQ":"Wie sollen seine Daten eingetragen werden?","wzModeH":"Am einfachsten fotografieren Sie die Passseite mit dem Foto — die Daten werden automatisch eingetragen. Die Fotos werden nirgends gespeichert.","wzModeHand":"Selbst eintragen","wzModeReg":"Er ist bereits auf der Website registriert","wzCNameQ":"Sein Nachname und Vorname","wzCDocQ":"Seine Reisepassnummer","wzCRevQ":"Prüfen Sie seine Daten","wzCRevH":"Land, Stadt und Kirche haben wir aus Ihrem eigenen Formular übernommen. Wenn es bei ihm anders ist, tippen Sie auf „Ändern“.","wzCRegH":"Seine Daten werden aus seinem Eintrag im Register übernommen.","wzDwQ":"Ab welchem Tag soll das Diamonitirion gelten?","wzDwArr":"Am Ankunftstag — {d}","wzDwEarly":"Früher — ich wähle den Tag","wzComQ":"Möchten Sie etwas hinzufügen?"};
+  const wt = k => (Object.prototype.hasOwnProperty.call(WZT, k) ? WZT[k] : t(k));
+  const WZ = {};
+  const wzFire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+  const wzEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  function wzFail(W, e) {
+    try { if (window.console && console.error) console.error('wz', e); } catch (x) { /* ignore */ }
+    (W ? [W] : [WZ.reg, WZ.req]).forEach(w => { if (w && w.off) w.off(); });
+  }
+  /* кнопки-ответы: opts — [{ v, t, s }], cur — выбранное значение, pick(v) — что делать по нажатию */
+  function wzChoice(W, body, opts, cur, pick, cls) {
+    const g = wzEl('div', 'wz-ch' + (cls ? ' ' + cls : ''));
+    g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', W.E.q.id);
+    opts.forEach(o => {
+      const b = wzEl('button'), tx = wzEl('span', 'wz-ch-t');
+      b.type = 'button'; b.dataset.v = String(o.v);
+      tx.appendChild(wzEl('b', '', o.t)); if (o.s) tx.appendChild(wzEl('small', '', o.s));
+      b.appendChild(tx);
+      b.setAttribute('aria-pressed', cur != null && cur !== '' && String(cur) === String(o.v) ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        W.E.err.hidden = true;
+        try { pick(o.v); } catch (e) { wzFail(W, e); }
+      });
+      g.appendChild(b);
+    });
+    body.appendChild(g);
+    return g;
+  }
+  const wzPress = (body, v) => { $$('.wz-ch button', body).forEach(b => b.setAttribute('aria-pressed', v !== '' && b.dataset.v === String(v) ? 'true' : 'false')); };
+  /* календарь: день ставится в прежнее поле даты (с его же проверками и границами) */
+  function wzCal(W, body, inp, min, max) {
+    const box = wzEl('div', 'wz-cal');
+    const pad = n => ('0' + n).slice(-2), iso = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d), utc = (y, m, d) => new Date(Date.UTC(y, m, d));
+    const fM = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const fW = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' });
+    const fD = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const last = (max || addDays(min, 550)).slice(0, 7);
+    let ym = (inp.value && inp.value >= min && (!max || inp.value <= max) ? inp.value : (max && max >= min ? max : min)).slice(0, 7);
+    const paint = () => {
+      box.textContent = '';
+      const y = +ym.slice(0, 4), m = +ym.slice(5) - 1;
+      const h = wzEl('div', 'wz-cal-h'), pv = wzEl('button', '', '‹'), nx = wzEl('button', '', '›'), g = wzEl('div', 'wz-cal-g');
+      pv.type = nx.type = 'button';
+      pv.setAttribute('aria-label', fM.format(utc(y, m - 1, 1))); nx.setAttribute('aria-label', fM.format(utc(y, m + 1, 1)));
+      pv.disabled = ym <= min.slice(0, 7); nx.disabled = ym >= last;
+      pv.addEventListener('click', () => { ym = utc(y, m - 1, 1).toISOString().slice(0, 7); paint(); });
+      nx.addEventListener('click', () => { ym = utc(y, m + 1, 1).toISOString().slice(0, 7); paint(); });
+      h.appendChild(pv); h.appendChild(wzEl('span', 'wz-cal-m', fM.format(utc(y, m, 1)))); h.appendChild(nx); box.appendChild(h);
+      for (let i = 0; i < 7; i++) g.appendChild(wzEl('span', '', fW.format(utc(2024, 0, 1 + i))));   /* 1 января 2024 — понедельник */
+      const first = (utc(y, m, 1).getUTCDay() + 6) % 7, days = utc(y, m + 1, 0).getUTCDate();
+      for (let i = 0; i < first; i++) g.appendChild(wzEl('span', '', ''));
+      for (let n = 1; n <= days; n++) {
+        const d = iso(y, m, n), b = wzEl('button', '', String(n));
+        b.type = 'button'; b.disabled = d < min || (!!max && d > max);
+        b.setAttribute('aria-pressed', inp.value === d ? 'true' : 'false');
+        b.setAttribute('aria-label', fD.format(utc(y, m, n)));
+        b.addEventListener('click', () => {
+          inp.value = d; if (/diamFrom$/.test(inp.id)) inp.dataset.touched = '1';
+          wzFire(inp); W.E.err.hidden = true; paint(); W.nav();
+        });
+        g.appendChild(b);
+      }
+      box.appendChild(g);
+    };
+    paint(); body.appendChild(box);
+  }
+  /* как показать ответ в «Проверке» */
+  function wzDisp(W, n) {
+    const c = W.ctl(n); if (!c) return '';
+    const base = n.replace(/^c\d+_/, ''), v = String(c.value || '').trim();
+    if (!v) return '';
+    if (/^password/.test(base)) return '••••••••';
+    if (base === 'birth') { try { return fmtDay(v, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return v; } }
+    if (base === 'mobile') {
+      const cc = W.ctl(n + 'Cc'), code = cc ? String(cc.value || '') : '';
+      return (CC[code] && CC[code][1] ? '+' + CC[code][1] + ' ' : /^ZZ:/.test(code) ? code.slice(3).trim() + ' ' : '') + v;
+    }
+    if (c.tagName === 'SELECT') {
+      if (/^ZZ:/.test(v)) return v.slice(3).trim();
+      if (c.dataset.kind === 'country' || c.dataset.kind === 'country3') return regionName(v, lang);
+      const o = c.options[c.selectedIndex]; return o ? o.textContent : v;
+    }
+    return v;
+  }
+  /* «Проверка»: строки «что — ответ — Изменить» */
+  function wzSum(W, body, rows, ret) {
+    const ul = wzEl('ul', 'wz-sum');
+    rows.forEach(r => {
+      const li = wzEl('li'), b = wzEl('button', '', wt('wzEdit'));
+      li.appendChild(wzEl('span', '', r.l)); li.appendChild(wzEl('b', '', r.v || '—'));
+      b.type = 'button'; b.setAttribute('aria-label', wt('wzEdit') + ': ' + r.l);
+      b.addEventListener('click', () => { W.ret = ret || ''; W.to(r.to); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+
+  /* ----- движок шагов: одна форма — один W ----- */
+  function wzMake(key, form, prefix, build, errsAll) {
+    const W = { key, form, prefix, cur: '', hist: [], seen: {}, fin: false, ret: '', st: {}, picked: '', on: false, busy: false, aT: 0 };
+    const top = wzEl('div', 'wz-top'), end = wzEl('div', 'wz-end');
+    top.innerHTML = '<div class="wz-bar"><div class="wz-track" aria-hidden="true"><i></i></div><span class="wz-count"></span></div>' +
+      '<p class="wz-sec"></p><h3 class="wz-q" id="wz-q-' + key + '" tabindex="-1"></h3><p class="wz-hint" hidden></p><div class="wz-slot"></div><div class="wz-body"></div>';
+    end.innerHTML = '<p class="wz-err" role="alert" hidden></p><div class="wz-nav"><button type="button" class="wz-back"></button>' +
+      '<button type="button" class="wz-go"><span class="wz-go-t"></span><span aria-hidden="true">→</span></button></div><button type="button" class="wz-skip" hidden></button>';
+    form.insertBefore(top, form.firstChild); form.appendChild(end);
+    const E = W.E = { fill: $('.wz-track i', top), count: $('.wz-count', top), sec: $('.wz-sec', top), q: $('.wz-q', top), hint: $('.wz-hint', top), slot: $('.wz-slot', top), body: $('.wz-body', top),
+      err: $('.wz-err', end), nav: $('.wz-nav', end), back: $('.wz-back', end), go: $('.wz-go', end), goT: $('.wz-go-t', end), skip: $('.wz-skip', end) };
+    E.back.textContent = '← ' + wt('wzBack'); E.skip.textContent = wt('wzSkip');
+    W.ctl = n => document.getElementById(prefix + '-' + n);
+    W.fOn = n => { const c = W.ctl(n); if (!c) return false; for (let x = c; x && x !== form; x = x.parentElement) if (x.hidden) return false; return true; };
+    W.steps = () => build(W);
+    const act = s => (s.on ? !!s.on() : (s.f || []).some(W.fOn));
+    const isLin = s => (typeof s.lin === 'function' ? !!s.lin() : s.lin !== false);
+    const names = s => s.names || s.f || [];
+    const errsOf = s => { const all = errsAll(), o = {}; names(s).forEach(n => { if (all[n]) o[n] = all[n]; }); return o; };
+    const invalid = s => !!(s.bad && s.bad()) || Object.keys(errsOf(s)).length > 0;
+    const shown = n => { const c = W.ctl(n), f = c && c.closest('.field'); return !!(f && f.classList.contains('wz-on')); };
+    W.act = act;
+    W.step = () => W.steps().find(x => x.id === W.cur) || null;
+    W.nav = function () {
+      const s = W.step(); if (!s) return;
+      const empty = !!s.auto && !W.seen[s.id] && !(s.val && s.val());
+      E.go.hidden = s.rev === 'final' || empty;
+      E.goT.textContent = wt(W.ret || (W.fin && W.seen[s.id] && !s.rev) ? 'wzDone' : 'wzNext');
+      E.back.hidden = !W.hist.length;
+      E.skip.hidden = !(s.opt && !W.ret && !W.fin);
+      E.nav.hidden = E.back.hidden && E.go.hidden;
+      E.nav.classList.toggle('one', E.back.hidden || E.go.hidden);
+    };
+    W.show = function (focus) {
+      if (!W.on || W.busy) return;
+      W.busy = true;
+      try {
+        const S = W.steps();
+        let s = S.find(x => x.id === W.cur);
+        if (!s || !act(s)) {   /* шаг пропал (условие изменилось) — ближайший следующий по порядку */
+          const k = s ? S.indexOf(s) : -1;
+          s = S.slice(k + 1).find(x => act(x) && isLin(x)) || S[S.length - 1];
+          W.cur = s.id; W.ret = '';
+        }
+        $$('.wz-on', form).forEach(e => e.classList.remove('wz-on'));
+        E.body.textContent = '';
+        form.classList.toggle('wz-rev', s.rev === 'final');
+        form.classList.toggle('wz-multi', !!s.multi);
+        (s.f || []).forEach(n => { const c = W.ctl(n), f = c && c.closest('.field'); if (f) f.classList.add('wz-on'); });
+        if (s.card) {
+          const cw = $('#companions', form), cd = $('.comp-card[data-i="' + s.card + '"]', form);
+          if (cw) cw.classList.add('wz-on'); if (cd) cd.classList.add('wz-on');
+        }
+        (s.extra || []).forEach(x => { const e = typeof x === 'string' ? $(x, form) : x; if (e) e.classList.add('wz-on'); });
+        E.sec.textContent = s.sec || ''; E.sec.hidden = !s.sec;
+        E.q.textContent = s.q || '';
+        E.hint.textContent = s.hint || ''; E.hint.hidden = !s.hint;
+        if (s.draw) s.draw(E.body, s);
+        E.body.hidden = !E.body.firstChild;
+        const lin = S.filter(x => act(x) && isLin(x));
+        const k = lin.indexOf(isLin(s) ? s : (S.find(x => x.id === W.ret) || s));
+        E.count.textContent = k >= 0 ? wt('wzOf').replace('{a}', k + 1).replace('{b}', lin.length) : '';
+        E.fill.style.transform = 'scaleX(' + (k >= 0 ? (lin.length > 1 ? k / (lin.length - 1) : 1) : 1).toFixed(3) + ')';
+        W.nav();
+        /* ошибка поля, которого на этом шаге не видно (календарь, кнопки-ответы), — строкой над кнопками */
+        const hid = names(s).filter(n => !shown(n)).map(n => document.getElementById(prefix + '-' + n + '-err')).find(e => e && e.textContent);
+        E.err.textContent = hid ? hid.textContent : ''; E.err.hidden = !hid;
+        if (focus) {
+          const c = s.nofocus ? null : (s.f || []).map(W.ctl).find(x => x && /^(INPUT|TEXTAREA)$/.test(x.tagName) && !/^(hidden|checkbox|radio|date|time)$/.test(x.type) && !x.readOnly);
+          try { (c || E.q).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+        }
+      } catch (e) { W.busy = false; wzFail(W, e); return; }
+      W.busy = false;
+    };
+    /* шаг — на виду целиком: если карточка не помещается на экране (или её начало ушло вверх после длинной «Проверки»), ставим её начало
+       к верху экрана. Двигаем один раз: дальше начало карточки стоит на месте, меняется только её содержимое */
+    W.scroll = function () {
+      try {
+        const r = form.getBoundingClientRect(), br = $('#bar'), bh = (br && br.offsetHeight) || 84, up = !!(br && br.classList.contains('up'));
+        const vh = window.innerHeight || 700, minTop = (up ? 0 : bh) - 8;
+        const mk = $('.mk-b'), mr = mk ? mk.getBoundingClientRect() : null;
+        const low = mr && mr.width && r.left < mr.right + 6 ? Math.round(mr.bottom + 12) : 14;
+        if (r.top >= minTop && (r.bottom <= vh - 8 || r.top <= Math.max(low, bh) + 24)) return;
+        const y = r.top + window.scrollY, t1 = y - low, t2 = y - bh - 12;
+        const to = t1 - window.scrollY > 40 ? t1 : t2 - window.scrollY < -6 ? t2 : up ? t1 : t2;
+        window.scrollTo({ top: Math.max(0, Math.round(to)), behavior: 'auto' });
+      } catch (e) { /* ignore */ }
+    };
+    W.to = function (id) {
+      clearTimeout(W.aT);
+      if (id !== W.cur && W.cur) { W.hist.push(W.cur); if (W.hist.length > 150) W.hist.shift(); }
+      W.cur = id; W.picked = ''; W.show(true); W.scroll();
+    };
+    W.auto = function () { clearTimeout(W.aT); const id = W.cur; W.nav(); W.aT = setTimeout(() => { if (W.on && W.cur === id) W.next(); }, 190); };
+    W.applyAll = function () { W.steps().forEach(s => { if (s.apply && act(s)) s.apply(); }); };
+    /* перейти к первому шагу, где есть ошибка из списка er (имена полей формы); ret — куда потом вернуться */
+    W.toBad = function (er, ret) {
+      const ks = Object.keys(er), S = W.steps();
+      const s = S.find(x => !x.rev && act(x) && names(x).some(n => ks.indexOf(n) >= 0));
+      if (!s) return false;
+      if (ret != null) W.ret = ret;
+      W.to(s.id);
+      const c = names(s).filter(n => ks.indexOf(n) >= 0 && shown(n)).map(W.ctl)[0];
+      if (c) { try { c.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      return true;
+    };
+    W.next = function (skip) {
+      if (!W.on) return;
+      try {
+        clearTimeout(W.aT);
+        let S = W.steps();
+        const s = S.find(x => x.id === W.cur);
+        if (!s || s.rev === 'final') return;
+        if (!skip) {
+          const msg = s.bad ? s.bad() : '';
+          if (msg) { E.err.textContent = msg; E.err.hidden = false; return; }
+          const er = errsOf(s);
+          wzSE0(form, prefix, er);
+          if (Object.keys(er).length) {
+            if (s.rev === 'mini') { W.toBad(er, s.id); return; }
+            const hid = names(s).find(n => er[n] && !shown(n));
+            if (hid) { E.err.textContent = tErr(er[hid]); E.err.hidden = false; }
+            else { const c = names(s).filter(n => er[n]).map(W.ctl)[0]; if (c) { try { c.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
+            return;
+          }
+        }
+        if (s.apply) s.apply();
+        W.seen[s.id] = 1;
+        setFormErr(prefix + '-form-err', null);
+        S = W.steps();
+        const k = S.findIndex(x => x.id === s.id), lim = W.ret ? S.findIndex(x => x.id === W.ret) : -1;
+        let nx = null;
+        if (W.ret && lim > k) nx = S.slice(k + 1, lim).find(x => act(x) && !x.rev && invalid(x)) || S[lim];   /* правка из «Проверьте данные спутника» */
+        else if (W.fin) nx = S.slice(k + 1).find(x => act(x) && isLin(x) && (x.rev === 'final' || !W.seen[x.id] || invalid(x)));   /* правка из общей «Проверки»: сначала то, что ещё не пройдено */
+        else nx = S.slice(k + 1).find(x => act(x) && isLin(x));
+        if (!nx) nx = S[S.length - 1];
+        if (nx.id === W.ret || nx.rev) W.ret = '';
+        if (nx.rev === 'final') { W.fin = true; W.applyAll(); }
+        W.to(nx.id);
+      } catch (e) { wzFail(W, e); }
+    };
+    W.back = function () {
+      clearTimeout(W.aT);
+      const S = W.steps();
+      let id = W.hist.pop();
+      while (id != null && !S.some(x => x.id === id && act(x))) id = W.hist.pop();
+      if (id == null) { W.nav(); return; }
+      W.ret = ''; W.cur = id; W.picked = ''; W.show(true); W.scroll();
+    };
+    W.restart = function () {
+      clearTimeout(W.aT);
+      W.hist = []; W.seen = {}; W.fin = false; W.ret = ''; W.st = {}; W.picked = ''; W.cur = '';
+      W.show(false);
+    };
+    /* форма уже заполнена (своя анкета, анкета из прежней базы): пройденным считаем всё, что заполнено верно, — и к первому незаполненному или к «Проверке» */
+    W.settle = function (home) {
+      try {
+        clearTimeout(W.aT);
+        W.hist = []; W.seen = {}; W.fin = false; W.ret = ''; W.st = {}; W.picked = '';
+        const S = W.steps();
+        S.forEach(s => { if (!s.rev && act(s) && isLin(s) && (s.done ? s.done() : !invalid(s))) W.seen[s.id] = 1; });
+        /* home — своя анкета («Редактировать анкету»): всегда сразу «Проверка» — там и «Сохранить», и «Отмена»; незаполненное покажет сама отправка */
+        const nx = (home ? null : S.find(x => act(x) && isLin(x) && (x.rev === 'final' || !W.seen[x.id]))) || S[S.length - 1];
+        W.fin = true;   /* дальше — только то, что ещё не заполнено, и «Проверка» со всеми ответами */
+        if (nx.rev === 'final') W.applyAll();
+        W.cur = nx.id; W.show(false);
+      } catch (e) { wzFail(W, e); }
+    };
+    W.off = function () {
+      W.on = false; clearTimeout(W.aT);
+      form.classList.remove('wz', 'wz-rev', 'wz-multi');
+      $$('.wz-on', form).forEach(e => e.classList.remove('wz-on'));
+      const w = form.parentElement; if (w) w.classList.remove('wz-w');
+    };
+    E.go.addEventListener('click', () => W.next());
+    E.skip.addEventListener('click', () => W.next(true));
+    E.back.addEventListener('click', () => W.back());
+    /* Enter в поле и «Готово» на клавиатуре телефона — это «Далее», а не отправка всей формы */
+    form.addEventListener('keydown', e => {
+      if (!W.on || e.key !== 'Enter' || e.isComposing) return;
+      const el = e.target, s = W.step();
+      if (!el || el.tagName !== 'INPUT' || /^(checkbox|radio|button|submit|file)$/.test(el.type) || !s || s.rev === 'final') return;
+      e.preventDefault(); W.next();
+    });
+    form.addEventListener('submit', e => {
+      if (!W.on) return;
+      const s = W.step();
+      if (s && s.rev !== 'final') { e.preventDefault(); e.stopImmediatePropagation(); W.next(); return; }
+      try { W.applyAll(); } catch (x) { /* отправку не задерживаем */ }
+    }, true);
+    /* прежние переключатели («Для кого заявка», «Заказать диамонитирион»): нажал ответ — сразу дальше (с клавиатуры — кнопкой «Далее») */
+    form.addEventListener('click', e => {
+      const r = e.target;
+      if (!W.on || !r || r.type !== 'radio' || !e.detail || !r.closest('.wz-on')) return;
+      const s = W.step(); if (s && s.radio) { W.picked = s.id; W.auto(); }
+    });
+    const live = e => {
+      if (!W.on || W.busy) return;
+      if (e.target && e.target.closest && e.target.closest('.wz-on, .wz-body')) E.err.hidden = true;
+      const s = W.step(); if (!s) return;
+      try { if (s.onChange) s.onChange(E.body, e); W.nav(); } catch (x) { /* ignore */ }
+    };
+    form.addEventListener('input', live); form.addEventListener('change', live);
+    return W;
+  }
+
+  /* ----- готовые виды шагов ----- */
+  /* список с двумя–шестью ответами (вероисповедание, церковный статус…) — кнопками; значение ставится в прежний список */
+  function wzSelStep(W, n, o) {
+    const sel = () => W.ctl(n);
+    return Object.assign({ id: n, names: [n], auto: true, on: () => W.fOn(n),
+      val() { const c = sel(); return c ? c.value || (this.none && (W.seen[this.id] || W.picked === this.id) ? 'none' : '') : ''; },
+      draw: (body, s) => {
+        const c = sel(); if (!c) return;
+        const opts = Array.from(c.options).filter(x => !x.disabled && (x.value || s.none)).map(x => ({ v: x.value, t: x.textContent }));
+        wzChoice(W, body, opts, c.value, v => { const was = c.value; c.value = v; wzFire(c); W.picked = s.id; if (s.onPick && was !== v) s.onPick(v); W.auto(); }, s.cls);
+        if (s.none && !c.value && (W.seen[s.id] || W.picked === s.id)) { const b = $('.wz-ch button[data-v=""]', body); if (b) b.setAttribute('aria-pressed', 'true'); }
+      } }, o || {});
+  }
+  /* страна: десять частых — кнопками, остальные — в прежнем полном списке ниже */
+  function wzCountryStep(W, n, o) {
+    return Object.assign({ id: n, f: [n],
+      draw: (body, s) => {
+        const c = W.ctl(n); if (!c) return;
+        wzChoice(W, body, PRIORITY.slice(0, 10).map(k => ({ v: k, t: regionName(k, lang) })), c.value, v => { c.value = v; wzFire(c); W.picked = s.id; W.auto(); }, 'two');
+        body.appendChild(wzEl('p', 'wz-cap', wt('wzOther')));
+      },
+      onChange: body => { const c = W.ctl(n); if (c) wzPress(body, c.value); } }, o || {});
+  }
+  /* Церковь: шесть частых — кнопками (только православным), своя — в прежнем поле ниже */
+  function wzChurchStep(W, n, o) {
+    const pre = n.replace(/church$/, '');
+    return Object.assign({ id: n, f: [n], nofocus: true,
+      draw: (body, s) => {
+        const c = W.ctl(n), fa = W.ctl(pre + 'faith'); if (!c || (fa && fa.value && fa.value !== 'orth')) return;
+        wzChoice(W, body, (WZT.wzChurches || []).map(x => ({ v: x, t: x })), c.value, v => { c.value = v; wzFire(c); W.picked = s.id; W.auto(); });
+        body.appendChild(wzEl('p', 'wz-cap', wt('wzChurchOwn')));
+      },
+      onChange: body => { const c = W.ctl(n); if (c) wzPress(body, c.value); } }, o || {});
+  }
+
+  /* Кнопку Google рисует сам Google заданной шириной; пока анкета скрыта, ширину измерить нечем, и берётся 300 — в карточке шага на узком
+     телефоне это шире места. Как только первый шаг показан — перерисовываем кнопку по ширине карточки (один раз). */
+  function wzGsiFit(gs) {
+    try {
+      const d = gs && $('.gsi-b', gs), a = gs && $('a.btn-google', gs);
+      if (!d || !a || d.dataset.wzFit || !(window.google && google.accounts && google.accounts.id)) return;
+      const room = gs.getBoundingClientRect().width;
+      if (!room) return;
+      const fr = $('iframe', d) || d.firstElementChild, cur = fr ? fr.getBoundingClientRect().width : 0;
+      if (cur && cur > room + 1) { d.remove(); a.hidden = false; gsiRender(); }
+      const d2 = $('.gsi-b', gs); if (d2) d2.dataset.wzFit = '1';
+    } catch (e) { /* остаётся как есть */ }
+  }
+  /* ----- шаги анкеты Реестра ----- */
+  function wzRegSteps(W) {
+    const st = W.st, S = [], ds = W.ctl('dstat'), gs = $('.g-sign', W.E.slot);
+    const A = t('gAccess'), P = t('gPerson'), C = t('gChurch'), D = t('gDoc');
+    const pick = k => (st[k] ? '' : wt('wzPick'));
+    const dqInit = () => { if (!st.dq && ds && ds.value) { st.dq = 'yes'; st.dk = ds.value; st.dp = 'yes'; } };
+    const dqApply = () => { if (!ds || !st.dq) return; const v = st.dq === 'yes' && st.dp === 'yes' && st.dk ? st.dk : ''; if (ds.value !== v) { ds.value = v; wzFire(ds); } };
+    S.push({ id: 'login', sec: A, q: wt('wzLoginQ'), hint: wt('wzLoginH'), names: [], auto: true, extra: gs ? [gs] : [], on: () => !!gs && !gs.hidden && !gReg && !prof && W.fOn('email'),
+      val: () => st.login, draw: body => wzChoice(W, body, [{ v: 'mail', t: wt('wzLoginMail') }], st.login, v => { st.login = v; W.auto(); }), done: () => true });
+    S.push({ id: 'email', sec: A, q: wt('wzEmailQ'), hint: wt('wzEmailH'), f: ['email'], on: () => W.fOn('email') && !W.ctl('email').readOnly });
+    S.push({ id: 'pass', sec: A, q: wt('wzPassQ'), hint: t('passHint'), f: ['password', 'password2'], multi: true });
+    S.push({ id: 'sur', sec: P, q: wt('wzSurQ'), hint: t('latHint'), f: ['surLat'] });
+    S.push({ id: 'name', sec: P, q: wt('wzNameQ'), hint: t('latHint'), f: ['nameLat'] });
+    S.push({ id: 'birth', sec: P, q: t('fBirth'), f: ['birth'] });
+    S.push(wzCountryStep(W, 'country', { sec: P, q: wt('wzCountryQ') }));
+    S.push({ id: 'city', sec: P, q: wt('wzCityQ'), f: ['city'] });
+    S.push({ id: 'work', sec: P, q: t('fProfession'), f: ['profession'], opt: true });
+    S.push(wzSelStep(W, 'faith', { sec: C, q: t('fFaith') }));
+    S.push(wzChurchStep(W, 'church', { sec: C, q: wt('wzChurchQ') }));
+    S.push(wzSelStep(W, 'rank', { sec: C, q: t('fRank'), onPick: () => { delete W.seen.clergy; } }));   /* статус сменили — про сан спросим заново */
+    S.push({ id: 'clergy', sec: C, q: t('fClergy'), f: ['clergy'] });
+    S.push(wzCountryStep(W, 'docCountry', { sec: D, q: wt('wzDocCQ') }));
+    S.push({ id: 'docNum', sec: D, q: t('fDocNum'), hint: t('docHint'), f: ['docNum'] });
+    /* Папа 24.12, 06:27: «Вы депутат или дипломат?» — Нет / Да; только на «Да» — кто именно и сможет ли показать удостоверение */
+    S.push({ id: 'dq', sec: D, q: wt('wzDqQ'), hint: wt('wzDqH'), names: [], auto: true, on: () => W.fOn('dstat'), val: () => st.dq, bad: () => pick('dq'), apply: dqApply, row: 1,
+      draw: body => { dqInit(); wzChoice(W, body, [{ v: 'no', t: wt('wzNo') }, { v: 'yes', t: wt('wzYes') }], st.dq, v => { st.dq = v; W.auto(); }, 'two'); },
+      done: () => { dqInit(); if (!st.dq) st.dq = 'no'; return true; } });
+    S.push({ id: 'dk', sec: D, q: wt('wzDkQ'), names: [], auto: true, on: () => W.fOn('dstat') && st.dq === 'yes', val: () => st.dk, bad: () => pick('dk'), apply: dqApply,
+      draw: body => wzChoice(W, body, [{ v: 'mp', t: t('dstatMp') }, { v: 'dipl', t: t('dstatDipl') }], st.dk, v => { st.dk = v; W.auto(); }) });
+    S.push({ id: 'dp', sec: D, q: wt('wzDpQ'), hint: wt('wzDpH'), names: [], auto: true, on: () => W.fOn('dstat') && st.dq === 'yes', val: () => st.dp, bad: () => pick('dp'), apply: dqApply,
+      draw: body => wzChoice(W, body, [{ v: 'yes', t: wt('wzDpY') }, { v: 'no', t: wt('wzDpN') }], st.dp, v => { st.dp = v; W.auto(); }) });
+    S.push({ id: 'mobile', sec: t('gContact'), q: t('fMobile'), hint: t('mobileHint'), f: ['mobile'], opt: true });
+    S.push({ id: 'review', rev: 'final', sec: wt('wzRev'), q: wt('wzRevQ'), names: [], on: () => true, extra: [$('#reg-consent') ? $('#reg-consent').closest('.field') : null].filter(Boolean),
+      draw: body => {
+        const R = [];
+        S.forEach(s => {
+          if (s.rev || !W.act(s)) return;
+          if (s.id === 'dq') { R.push({ l: t('fDStat'), v: ds && ds.value ? ds.options[ds.selectedIndex].textContent : wt('wzNo'), to: 'dq' }); return; }
+          (s.f || (s.auto && s.names) || []).forEach(n => { if (n !== 'password2' && SPEC[n] && W.fOn(n)) R.push({ l: t(SPEC[n].l), v: wzDisp(W, n), to: s.id }); });
+        });
+        wzSum(W, body, R, '');
+      } });
+    return S;
+  }
+
+  /* ----- шаги заявки ----- */
+  function wzReqSteps(W) {
+    const st = W.st, S = [], form = W.form;
+    const ar = W.ctl('arrive'), boat = W.ctl('boat'), df = W.ctl('diamFrom'), per = W.ctl('persons'), pp = $('#pp-box', form);
+    const tomorrow = () => addDays(athensYMD(new Date()), 1);
+    const radio = n => (($('input[name="' + n + '"]:checked', form) || {}).value || '');
+    const radioT = n => { const r = $('input[name="' + n + '"]:checked', form), sp = r && r.parentElement && $('span', r.parentElement); return sp ? sp.textContent : ''; };
+    const many = () => { const w = radio('who'); return w === 'group' || w === 'guide'; };
+    const day = (ymd, o) => { try { return fmtDay(ymd, o || { day: 'numeric', month: 'long' }); } catch (e) { return ymd; } };
+    const pick = k => (st[k] ? '' : wt('wzPick'));
+    const early = () => radio('diam') === 'yes' && !!ar.value && ar.value > tomorrow();
+    const dwApply = () => { if (radio('diam') !== 'yes' || !ar.value) return; if (st.dw !== 'early' || !early() || !df.value) { if (df.value !== ar.value) df.value = ar.value; delete df.dataset.touched; } };
+    const P = wt('wzSPil'), DM = wt('wzSDiam'), R0 = wt('wzSRoad');
+    S.push({ id: 'arrive', sec: wt('wzSArr'), q: wt('wzArrQ'), names: ['arrive'], on: () => true, extra: ['#night-out'], bad: () => (ar.value ? '' : wt('wzArrE')), apply: dwApply,
+      draw: body => wzCal(W, body, ar, tomorrow(), '') });
+    /* Папа 24.12, 06:25–06:30: паром, скоростная лодка и заказная лодка-такси — с пояснением, чтобы не путали; серверу, как и прежде, уходит только время лодки-такси */
+    S.push({ id: 'how', sec: R0, q: wt('wzHowQ'), hint: wt('wzHowH'), names: [], auto: true, on: () => true, val: () => st.how, bad: () => pick('how'),
+      draw: body => { if (!st.how && boat.value) st.how = 'taxi';
+        wzChoice(W, body, [{ v: 'ferry', t: wt('wzFerry'), s: wt('wzFerryS') }, { v: 'speed', t: wt('wzSpeed'), s: wt('wzSpeedS') }, { v: 'taxi', t: wt('wzTaxi'), s: wt('wzTaxiS') }], st.how, v => { st.how = v; W.auto(); }); },
+      apply: () => { if (st.how && st.how !== 'taxi' && boat.value) { boat.value = ''; wzFire(boat); } },
+      done: () => { if (!st.how && boat.value) st.how = 'taxi'; return !!st.how; } });
+    S.push({ id: 'boat', sec: R0, q: t('fBoat'), hint: wt('wzBoatH'), f: ['boat'], names: [], on: () => st.how === 'taxi', bad: () => (boat.value ? '' : wt('wzBoatE')) });
+    S.push({ id: 'who', sec: P, q: t('fWho'), f: ['who'], auto: true, radio: true, val: () => radio('who') });
+    S.push({ id: 'n', sec: P, q: wt(isGuide() ? 'wzNQG' : 'wzNQ'), names: ['persons'], auto: true, on: many,
+      val: () => (W.seen.n || W.picked === 'n' ? per.value : ''), bad: () => (W.seen.n || W.picked === 'n' ? '' : wt('wzPick')), done: () => true,
+      draw: body => {
+        const g = isGuide(), cur = parseInt(per.value, 10) || 0;
+        wzChoice(W, body, Array.from({ length: g ? 10 : 9 }, (_, i) => ({ v: i + 1, t: String(i + 1) })), W.seen.n || W.picked === 'n' ? (g ? cur : cur - 1) : null,
+          v => { W.picked = 'n'; per.value = String(g ? v : v + 1); per.dispatchEvent(new Event('input', { bubbles: true })); W.auto(); }, 'nums');
+      } });
+    $$('#companions .comp-card', form).forEach(cardEl => {
+      const i = +cardEl.dataset.i, pre = 'c' + i + '_', sec = t(isGuide() ? 'fCompanionNG' : 'fCompanionN') + ' ' + i, mk = 'm' + i;
+      const card = () => $('#companions .comp-card[data-i="' + i + '"]', form);
+      const mode = () => { const c = card(), r = c && $('input[type="radio"][value="reg"]', c); return r && r.checked ? 'reg' : 'data'; };
+      const note = () => { const c = card(), p = c && $('.pp-note', c); return p ? p.textContent : ''; };
+      const photo = () => !!note();
+      const setMode = m => { const c = card(), r = c && $('input[type="radio"][value="' + m + '"]', c); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } };
+      const data = () => many() && !!card() && mode() === 'data';
+      const o = x => Object.assign({ sec, card: i }, x);
+      /* Как внести данные: фото паспорта (прежние кнопки «Сфотографировать паспорт» / «Выбрать фото»), вручную или «уже зарегистрирован» */
+      S.push({ id: pre + 'mode', sec, q: wt('wzModeQ'), hint: wt('wzModeH'), names: [], auto: true, extra: pp ? [pp] : [], on: () => many() && !!card() && !photo(), val: () => st[mk], bad: () => pick(mk),
+        draw: body => wzChoice(W, body, [{ v: 'data', t: wt('wzModeHand') }, { v: 'reg', t: wt('wzModeReg') }], st[mk], v => { st[mk] = v; setMode(v); W.auto(); }),
+        done: () => { if (!st[mk] && (mode() === 'reg' || !ppEmpty(i))) st[mk] = mode(); return !!st[mk]; } });
+      S.push(o({ id: pre + 'name', q: wt('wzCNameQ'), hint: t('latHint'), f: [pre + 'surLat', pre + 'nameLat'], multi: true, lin: () => !photo() }));
+      S.push(o({ id: pre + 'birth', q: t('fBirth'), f: [pre + 'birth'], lin: () => !photo() }));
+      S.push(o({ id: pre + 'docNum', q: wt('wzCDocQ'), f: [pre + 'docNum'], lin: () => !photo() }));
+      const sub = [
+        wzCountryStep(W, pre + 'docCountry', o({ q: t('fDocCountry'), lin: false })),
+        wzCountryStep(W, pre + 'country', o({ q: t('fCountry'), lin: false })),
+        o({ id: pre + 'city', q: t('fCity'), f: [pre + 'city'], lin: false }),
+        wzSelStep(W, pre + 'faith', { sec, q: t('fFaith'), lin: false }),
+        wzChurchStep(W, pre + 'church', o({ q: t('fChurch'), lin: false })),
+        wzSelStep(W, pre + 'rank', { sec, q: t('fRank'), lin: false }),
+        o({ id: pre + 'clergy', q: t('fClergy'), f: [pre + 'clergy'], lin: false }),
+        o({ id: pre + 'profession', q: t('fProfession'), f: [pre + 'profession'], lin: false }),
+        wzSelStep(W, pre + 'dstat', { sec, q: t('fDStat'), hint: t('dstatHint'), lin: false, none: true }),
+        o({ id: pre + 'mobile', q: t('fMobile'), hint: t('mobileHint'), f: [pre + 'mobile'], lin: false })
+      ];
+      sub.forEach(x => S.push(x));
+      /* «Проверьте его данные»: то, что вписано по фото или может отличаться, — строками с «Изменить»; остальное (подставлено из анкеты
+         заявителя) — коротко, одним списком; «Изменить» под ним раскрывает все строки */
+      const all = COMP_SPEC.map(f => pre + f.n), ord = ['surLat', 'nameLat', 'birth', 'docNum', 'docCountry', 'country', 'city', 'faith', 'church', 'rank', 'clergy', 'profession', 'dstat', 'mobile'];
+      const xk = 'x' + i;
+      S.push({ id: pre + 'rev', rev: 'mini', sec, q: wt('wzCRevQ'), hint: note() || wt('wzCRevH'), names: all, on: data,
+        draw: body => {
+          const row = base => { const n = pre + base, to = base === 'surLat' || base === 'nameLat' ? pre + 'name' : n; return { l: t(SPEC[base].l), v: base === 'dstat' && !W.ctl(n).value ? t('dstatNone') : wzDisp(W, n), to }; };
+          const on = ord.filter(b => SPEC[b] && W.fOn(pre + b));
+          const top = st[xk] ? on : photo() ? on.filter(b => /^(surLat|nameLat|birth|docNum|docCountry|country)$/.test(b)) : [];
+          const rest = st[xk] ? [] : on.filter(b => top.indexOf(b) < 0 && /^(docCountry|country|city|faith|church|rank|clergy)$/.test(b));
+          if (top.length) wzSum(W, body, top.map(row), pre + 'rev');
+          if (rest.length) {
+            const dl = wzEl('ul', 'wz-brief');
+            rest.forEach(b => { const r = row(b), li = wzEl('li'); li.appendChild(wzEl('span', '', r.l + ': ')); li.appendChild(wzEl('b', '', r.v || '—')); dl.appendChild(li); });
+            body.appendChild(dl);
+            const eb = wzEl('button', 'wz-more', wt('wzEdit')); eb.type = 'button';
+            eb.addEventListener('click', () => { st[xk] = 1; W.show(false); });
+            body.appendChild(eb);
+          }
+        } });
+      S.push(o({ id: pre + 'reg', q: t(isGuide() ? 'fCompanionG' : 'fCompanion'), hint: wt('wzCRegH'), f: [pre + 'regnum'], on: () => many() && !!card() && mode() === 'reg' }));
+    });
+    S.push({ id: 'diam', sec: DM, q: t('fDiamOrder'), hint: t('diamHint'), f: ['diam'], auto: true, radio: true, val: () => radio('diam'), apply: dwApply });
+    S.push({ id: 'dw', sec: DM, q: wt('wzDwQ'), hint: t('diamFromHint'), names: [], auto: true, on: early, val: () => st.dw, bad: () => pick('dw'), apply: dwApply,
+      draw: body => wzChoice(W, body, [{ v: 'arr', t: wt('wzDwArr').replace('{d}', day(ar.value)) }, { v: 'early', t: wt('wzDwEarly') }], st.dw, v => { st.dw = v; if (v === 'arr') dwApply(); W.auto(); }),
+      done: () => { if (!st.dw) st.dw = df.value && df.value !== ar.value ? 'early' : 'arr'; return true; } });
+    S.push({ id: 'diamFrom', sec: DM, q: t('fDiamFrom'), hint: t('errDiamFrom'), names: ['diamFrom'], on: () => early() && st.dw === 'early', bad: () => (df.value ? '' : wt('wzArrE')),
+      draw: body => wzCal(W, body, df, tomorrow(), ar.value) });
+    S.push({ id: 'comment', sec: t('fComment'), q: wt('wzComQ'), f: ['comment'], opt: true });
+    S.push({ id: 'review', rev: 'final', sec: wt('wzRev'), q: wt('wzRevQ'), names: [], on: () => true, extra: ['#comp-consent-wrap'],
+      draw: body => {
+        const R = [], cm = W.ctl('comment');
+        R.push({ l: t('fArriveDate'), v: ar.value ? day(ar.value, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : '', to: 'arrive' });
+        R.push({ l: R0, v: st.how === 'taxi' ? wt('wzTaxi') + (boat.value ? ', ' + boat.value : '') : st.how === 'speed' ? wt('wzSpeed') : st.how === 'ferry' ? wt('wzFerry') : '', to: 'how' });
+        R.push({ l: t('fWho'), v: radioT('who'), to: 'who' });
+        if (many()) {
+          const cs = $$('#companions .comp-card', form);
+          R.push({ l: wt(isGuide() ? 'wzNQG' : 'wzNQ'), v: String(cs.length), to: 'n' });
+          cs.forEach(c => {
+            const i = c.dataset.i, pre = 'c' + i + '_', reg = ($('input[type="radio"][value="reg"]', c) || {}).checked;
+            const v = n => ((W.ctl(pre + n) || {}).value || '').trim();
+            R.push({ l: t(isGuide() ? 'fCompanionNG' : 'fCompanionN') + ' ' + i, v: reg ? v('regnum') : (v('surLat') + ' ' + v('nameLat')).trim(), to: pre + (reg ? 'reg' : 'rev') });
+          });
+        }
+        R.push({ l: t('fDiamOrder'), v: radioT('diam') + (radio('diam') === 'yes' && df.value ? ' · ' + day(df.value) : ''), to: 'diam' });
+        R.push({ l: t('fComment'), v: cm ? cm.value.trim() : '', to: 'comment' });
+        wzSum(W, body, R, '');
+      } });
+    return S;
+  }
+
+  /* прежние действия формы — с оглядкой на шаги */
+  const wzSE0 = setErrors, wzFFI0 = focusFirstInvalid, wzRC0 = renderCompanions, wzPM0 = ppMark, wzRR0 = resetRequestForm, wzSG0 = setGoogleReg, wzPF0 = profMode, wzCF0 = claimFill;
+  /* отправка нашла ошибку (сама или сервер) — открываем шаг с этим полем; после правки «Готово» вернёт к проверке */
+  focusFirstInvalid = function (form) {
+    const W = WZ.reg && WZ.reg.form === form ? WZ.reg : WZ.req && WZ.req.form === form ? WZ.req : null;
+    if (W && W.on) {
+      try {
+        const er = {};
+        $$('.err', form).forEach(e => { if (e.dataset.key && e.id) er[e.id.slice(W.prefix.length + 1, -4)] = e.dataset.key; });
+        if (W.toBad(er, '')) return;
+      } catch (e) { wzFail(W, e); }
+    }
+    wzFFI0(form);
+  };
+  const wzPaint = k => { const W = WZ[k]; if (W && W.on) W.show(false); };
+  renderCompanions = function () { wzRC0(); wzPaint('req'); };
+  ppMark = function () { wzPM0(); wzPaint('req'); };
+  resetRequestForm = function () {
+    wzRR0();
+    const W = WZ.req;
+    if (W && W.on) { $$('input[name="diam"]', W.form).forEach(r => { r.checked = false; }); toggleDiam(); W.restart(); }   /* в шагах на «Заказать диамонитирион?» человек отвечает сам */
+  };
+  setGoogleReg = function (g) { wzSG0(g); const W = WZ.reg; if (W && W.on) { if (g && g.claim) W.settle(); else W.restart(); } };
+  profMode = function (on, email) { wzPF0(on, email); const W = WZ.reg; if (W && W.on) W.restart(); };
+  claimFill = function (c) { wzCF0(c); const W = WZ.reg; if (W && W.on) W.settle(!!prof); };
+  function wzInit() {
+    try {
+      const reg = $('#reg-form'), req = $('#req-form');
+      if (!reg || !req || !window.Intl || !Intl.DateTimeFormat || !reg.closest('.fxw')) return;
+      WZ.reg = wzMake('reg', reg, 'reg', wzRegSteps, () => validateReg(readForm(reg)));
+      WZ.req = wzMake('req', req, 'req', wzReqSteps, () => validateReq(readForm(req), readCompanions()));
+      const gs = $('#reg-form-wrap .g-sign'), pp = $('#pp-box');
+      if (gs) { WZ.reg.E.slot.appendChild(gs); if ('ResizeObserver' in window) new ResizeObserver(() => wzGsiFit(gs)).observe(gs); }
+      if (pp) WZ.req.E.slot.appendChild(pp);
+      $$('input[name="diam"]', req).forEach(r => { r.checked = false; }); toggleDiam();
+      reg.addEventListener('reset', () => setTimeout(() => { if (WZ.reg.on && !prof) WZ.reg.restart(); }, 0));
+      [WZ.reg, WZ.req].forEach(W => { W.on = true; W.form.classList.add('wz'); const w = W.form.parentElement; if (w) w.classList.add('wz-w'); });
+      WZ.reg.show(false); WZ.req.show(false);
+      window.SPT_wz = WZ;   /* для проверки страницы */
+    } catch (e) { wzFail(null, e); }
+  }
   function init() {
     if (appBridge()) return;
     if (!$('#reg-form')) return;
@@ -12011,6 +12697,7 @@ window.SPT_bg = function (fn, ms) {
     liveClear(reg); liveClear(req); if (log) liveClear(log); if (rs) liveClear(rs);
     const yes = $('#req-form input[name="diam"][value="yes"]'); if (yes) yes.checked = true;   // как на сайте: по умолчанию обитель заказывает диамонитирион
     setDateLimits(); renderNight(); toggleDiam(); renderCompanions(); syncWho(); toggleClergy();
+    wzInit();   /* 24.12: анкета и заявка — по шагам (один вопрос на экран) */
     $('#reg-rank').addEventListener('change', toggleClergy);
     req.addEventListener('change', e => {
       const el = e.target;
