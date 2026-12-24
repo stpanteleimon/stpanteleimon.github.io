@@ -4029,6 +4029,16 @@ html[data-pg="kromitsa"] .end .cont{margin-top:clamp(6px,1.4svh,20px)}
   html[data-pg="kromitsa"] .end-hw > h2.kg-fh{font-size:clamp(2rem,10.5vw,3rem)}}
 .kg-anchor{display:block;height:0}
 
+/* подвал (Папа 24.12, 13:04): телефона метоха на других вкладках нет; на Крумице — только он и кому писать об опте вина */
+html:not([data-pg="kromitsa"]) .cont .c-kr,html[data-pg="kromitsa"] .cont .c-m{display:none}
+@media (min-width:981px){.cont{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.cont .c-ad{grid-column:1 / -1}}
+html[data-pg="kromitsa"] .end .cont{grid-template-columns:minmax(0,1fr);justify-content:center}
+.cont .c-kr{justify-items:center;text-align:center;gap:clamp(4px,.8svh,10px)}
+.cont .c-kr p{margin:0;max-width:100%;font-family:var(--f-display);font-style:italic;font-weight:400;font-size:clamp(1.15rem,1rem + .55vw,1.5rem);line-height:1.35;color:var(--l-green);text-wrap:balance}
+.cont .c-kr b{font-weight:400;white-space:nowrap}
+.cont .c-kr a{white-space:nowrap;font-size:clamp(1.05rem,.95rem + .6vw,1.4rem)}
+
 .krm .k-end,html[data-pg="kromitsa"] .end-hw{overflow-x:clip}</style><style id="au-css">/* Озвучка: кнопка «▶ Слушать» под заглавием и проигрыватель внизу экрана. Кнопки стоят в странице с самого начала
    (вставлены при сборке), проигрыватель — поверх страницы (position:fixed): страница не сдвигается и не дрожит. */
 .au-b{display:inline-flex;align-items:center;justify-self:start;align-self:flex-start;width:max-content;max-width:100%;font-family:var(--f-ui,system-ui,sans-serif)!important;gap:.5em;margin:.55em 0 .2em;padding:.42em .95em .42em .6em;border:1px solid currentColor;border-radius:999px;
@@ -5292,10 +5302,10 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
     </div>
     <ul class="end-pr" data-r="up"><li>Господи Иисусе Христе, помилуй мя грешнаго</li><li>Пресвятая Богородице, спаси нас</li><li>Пресвятая Троице, Боже наш, слава Тебе</li></ul>
     <div class="cont">
-      <div data-r="up"><span class="eyebrow">Монастырь</span><a href="tel:+302377023252">+30&nbsp;23770&nbsp;23252</a></div>
-      <div data-r="up" data-d="1"><span class="eyebrow">Паломникам</span><a href="mailto:palomnik@stpanteleimon.gr">palomnik@stpanteleimon.gr</a></div>
-      <div data-r="up" data-d="2"><span class="eyebrow">Метох Крумица</span><a href="tel:+306942222483">+30&nbsp;694&nbsp;222&nbsp;2483</a></div>
-      <div data-r="up" data-d="3"><span class="eyebrow">Почтовый адрес</span><span class="v">63087 Дафни, Святая Гора Афон, Греция</span></div>
+      <div class="c-m" data-r="up"><span class="eyebrow">Монастырь</span><a href="tel:+302377023252">+30&nbsp;23770&nbsp;23252</a></div>
+      <div class="c-m" data-r="up" data-d="1"><span class="eyebrow">Паломникам</span><a href="mailto:palomnik@stpanteleimon.gr">palomnik@stpanteleimon.gr</a></div>
+      <div class="c-m c-ad" data-r="up" data-d="2"><span class="eyebrow">Почтовый адрес</span><span class="v">63087 Дафни, Святая Гора Афон, Греция</span></div>
+      <div class="c-kr" data-r="up"><p>По всем вопросам оптовых закупок вина обращайтесь к <b>Анестису Хаитидису</b>.</p><a href="tel:+306942222483">+30&nbsp;694&nbsp;222&nbsp;2483</a></div>
     </div>
     <div class="legal"><span>© 2026 Ιερά Μονή Αγίου Παντελεήμονος Ρωσικού · ΑΦΜ 090003938 · ΔΟΥ Πολυγύρου</span><a href="#privacy">Политика конфиденциальности</a></div>
     <p class="rights">Фотографии и тексты сайта принадлежат обители. Копировать и публиковать их можно только с письменного разрешения монастыря.</p>
