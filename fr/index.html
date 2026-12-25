@@ -5495,6 +5495,16 @@ window.BIB = (function () {
    Адрес собран по частям: Apps Script вырезает из скрипта всё после двух косых черт. */
 window.SAINTS = (function () {
   const AZD = ['https:', '', 'azbyka.ru', 'days', ''].join('/');
+  /* Жития по-грузински — «წმიდანთა ცხოვრება», т. I–IV (Тбилиси, 2001–2003) на orthodoxy.ge; только на грузинской странице.
+     OG[день] = страницы в том же порядке, что и записи дня в LINKS; имя без «/» — месяц и число этого дня по старому стилю. */
+  const OGD = ['https:', '', 'www.orthodoxy.ge', 'tveni', ''].join('/');
+  const OGM = 'ianvari tebervali marti aprili maisi ivnisi ivlisi agvisto seqtemberi oqtomberi noemberi dekemberi'.split(' ');
+  const OG = null;
+  function ogPath(day, x) {
+    if (x.indexOf('/') >= 0) return x;
+    const d = new Date(Date.parse(day + 'T12:00:00Z') - 13 * 864e5);
+    return OGM[d.getUTCMonth()] + '/' + ('0' + d.getUTCDate()).slice(-2) + '-' + x;
+  }
   /* сокращения, после точки которых память не кончается */
   const ABBR = new Set(('прп прпп мч мчч мц мцц вмч вмц свт свтт сщмч сщмчч прмч прмчч прмц прмцц ап апп прор блж блжж блгв ' +
     'прав правв св свв равноап новомч новомчч исп сщисп еп епп архiеп архiепп архим иг игум митр патр кн кнн вел ' +
@@ -5504,6 +5514,7 @@ window.SAINTS = (function () {
     'прп свт мч мчч єп архієп сщмч мц прмч прпп прор патр вмч митр кн вмц мцц сщмчч прав ігум прмц архім прмчч блж свв ' +
     'წმ ს წ ძვ დაახლ ' +
     'рівноап блгв новомч ісп св правв блжж преп свмч препмч свмчч препмц блаж препмчч иг равноап исп архиеп архим ' +
+    'свтт апп кнн равноапп испп єпп преп свмчч препмчч еп пресв ' +
     'ehrw märt hl hieromärt mönchsmärt großmärt sel hll neumärt c ca um ок око περ ап').replace(/[iіӏ]/g, 'i').split(' '));
   const UP = /[\p{Lu}0-9«"]/u;
   /* памяти в тексте абзаца: [начало, конец) в простом тексте (без тегов) */
@@ -5798,7 +5809,7 @@ window.SAINTS = (function () {
     '2027-06-15': '1:0=~nikifor-i-konstantinopolskij;1:1=~ioann-novyj-sochavskij',
     '2027-06-16': '1:0=svv-lukillian-klavdij-ipatij-pavel-dionisij-pavla-vizantijskie;1:1=svv-lukian-belgijskij-maksian-belgijskij-iulian-belgijskij-markellin-ispanskij-saturnin-gallskij;1:2=~dimitrij-uglichskij-i-moskovskij',
     '2027-06-17': '1:0=~mitrofan-konstantinopolskij;1:1=svv-frontasij-gallskij-severin-gallskij-severian-gallskij-silan-gallskij;1:2=~konkordij-rimljanin-spoletskij;1:3=~astij-dirrahijskij;1:4=~zosima-vavilonskij-egipetskij;1:5=~david-garedzhijskij;1:6=~mefodij-peshnoshskij',
-    '2027-06-18': '1:0=~dorofej-tirskij;1:2=svv-foma-antonij-varsonofij-dometian-evfimij-iakov-zografskie;1:3=~feodor-iordanskij;1:4=~anuvij-egipetskij;1:5=~dorofej-palestinskij-avva;1:6=~konstantin-kievskij-i-vseja-rossii;1:7=~igor-v-kreshchenii-georgij-chernigovskij-i-kievskij;1:8=~feodor-jaroslavich-novgorodskij',
+    '2027-06-18': '1:0=~dorofej-tirskij;1:2=~pamvon-egipetskij;1:3=~feodor-iordanskij;1:4=~anuvij-egipetskij;1:5=~dorofej-palestinskij-avva;1:6=~konstantin-kievskij-i-vseja-rossii;1:7=~igor-v-kreshchenii-georgij-chernigovskij-i-kievskij;1:8=~feodor-jaroslavich-novgorodskij',
     '2027-06-19': '1:0=~vissarion-egipetskij;1:1=~ilarion-novyj-dalmatskij;1:2=svv-arhelaja-salernskaja-fekla-salernskaja-sosanna-susanna-salernskaja;1:3=~iona-velikopermskij;1:4=~paisij-uglichskij;1:5=~iona-klimeckij-klimeneckij',
     '2027-06-20': '2:0=~feodot-ankirskij-korchemnik;2:1=svv-markellin-rimskij-klavdij-rimskij-kirin-rimskij-antonin-rimskij;2:2=svv-markell-sisinij-kiriak-smaragd-largij-apronian-saturnin-rimskie;2:3=svv-valerija-kalerija-kiriakija-kirija-marija-kesarijskie',
     '2027-06-21': '2:0=~feodor-stratilat;2:1=~efrem-antiohijskij;2:2=~zosima-finikijskij',
@@ -5895,7 +5906,7 @@ window.SAINTS = (function () {
     '2027-09-21': '0:0=prazdnik-rozhdestvo-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;1:0=prazdnik-rozhdestvo-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;2:1=ikona-sofija-premudrost-bozhija-kievskaja',
     '2027-09-22': '1:0=svv-ioakim-bogootec-anna-mat-presvjatoj-bogorodicy;1:1=~feodosij-chernigovskij;1:2=~severian-sevastijskij-drugoj;1:3=~iosif-volockij-volokolamskij;1:4=~feofan-ispovednik-i-postnik;1:6=~nikita-konstantinopolskij;1:7=~sobor-iii-vselenskij-sobor',
     '2027-09-23': '1:0=svv-minodora-vifinskaja-mitrodora-vifinskaja-nimfodora-vifinskaja;1:2=~varipsav;1:3=~pulherija-grecheskaja;1:4=svv-petr-nikejskij-pavel-nikejskij;1:5=~pavel-pecherskij-poslushlivyj',
-    '2027-09-24': '0:0=prazdnik-rozhdestvo-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;1:0=prazdnik-rozhdestvo-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;2:0=svv-sergij-valaamskij-german-valaamskij;2:1=~feodora-aleksandrijskaja-mladshaja;2:2=svv-dimitrij-skepsijskij-gellespontijskij-evanfija-skepsijskaja-gellespontskaja-dimitrian-skepsijskij;2:3=svv-diodor-laodikijskij-sirskij-didim-laodikijskij-sirskij;2:5=~evfrosin-palestinskij',
+    '2027-09-24': '0:0=prazdnik-rozhdestvo-presvjatoj-vladychicy-nashej-bogorodicy-i-prisnodevy-marii;1:0=~siluan-afonskij;2:0=svv-sergij-valaamskij-german-valaamskij;2:1=~feodora-aleksandrijskaja-mladshaja;2:2=svv-dimitrij-skepsijskij-gellespontijskij-evanfija-skepsijskaja-gellespontskaja-dimitrian-skepsijskij;2:3=svv-diodor-laodikijskij-sirskij-didim-laodikijskij-sirskij;2:5=~evfrosin-palestinskij',
     '2027-09-25': '2:0=~avtonom-italijskij;2:1=~simeon-verhoturskij-merkushinskij;2:2=~vassian-tiksnenskij;2:3=~iulian-galatijskij;2:4=~feodor-aleksandrijskij-episkop;2:5=~kornut-nikomidijskij-ikonijskij',
     '2027-09-26': '2:0=prazdnik-pamjat-obnovlenija-osvjashchenija-hrama-voskresenija-hristova-v-ierusalime-voskresenie-slovushchee-335;2:1=~kornilij-sotnik;2:2=svv-kronid-aleksandrijskij-leontij-aleksandrijskij-serapion-aleksandrijskij;2:4=svv-makrovij-novodunskij-gordian-novodunskij;2:5=~iulian-galatijskij;2:6=svv-ilija-zotik-lukian-valerian-tomskie-kjustendzhijskie;2:7=~petr-atrojskij;2:8=~ketevana-kahetinskaja',
     '2027-09-27': '1:0=prazdnik-vozdvizhenie-chestnogo-i-zhivotvorjashchego-kresta-gospodnja;2:0=prazdnik-vozdvizhenie-chestnogo-i-zhivotvorjashchego-kresta-gospodnja;3:0=~ioann-zlatoust',
@@ -6008,30 +6019,51 @@ window.SAINTS = (function () {
     '2028-01-12': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~anisija-solunskaja-fessalonikijskaja;1:1=~gedeon-karakallskij-afonskij;1:2=~makarij-moskovskij;1:3=~zotik-siropitatel;1:4=~timon-bostrijskij;1:5=~fileter-nikomidijskij;1:6=~feodora-kesarijskaja;1:7=~feodora-konstantinopolskaja',
     '2028-01-13': '0:0=prazdnik-rozhdestvo-gospoda-boga-i-spasa-nashego-iisusa-hrista;1:0=~melanija-rimljanynja'
   };
+  /* адрес жития: «имя на Азбуке>грузинская страница» — вторая часть только в грузинском календаре */
+  function href(v, lang) {
+    const q = v.split('>');
+    return lang === 'ka' && q[1] ? (OGD + q[1] + '.htm').replace('/tveni/../', '/') : AZD + q[0];
+  }
   function table(day) {
     const raw = LINKS[day];
     if (!raw || typeof raw !== 'string') return raw || null;
-    const map = {};
-    raw.split(';').forEach(x => { const m = x.match(/^(\d+):(\d+)=(.+)$/); if (m) (map[m[1]] = map[m[1]] || {})[m[2]] = m[3].replace(/^~/, 'sv-'); });
+    const map = {}, g = OG && OG[day] ? OG[day].split('|') : [];
+    raw.split(';').forEach((x, n) => { const m = x.match(/^(\d+):(\d+)=(.+)$/); if (m) (map[m[1]] = map[m[1]] || {})[m[2]] = m[3].replace(/^~/, 'sv-') + (g[n] ? '>' + ogPath(day, g[n]) : ''); });
     return (LINKS[day] = map);
   }
-  /* Переводы календаря: абзацы и памяти идут в том же порядке, что и в русском, ссылки — на те же жития (по-русски).
-     Где перевод делит абзац иначе, чем русский текст, — номер памяти в переводе: TR_MAP[день][абзац] = { языки, {рус: перевод} }. */
+  /* Переводы календаря: абзацы и памяти идут в том же порядке, что и в русском, ссылки — на те же жития (по-русски; в грузинском —
+     на изданные грузинские, см. OG). Где перевод делит абзац иначе, чем русский текст, — номер памяти в переводе:
+     TR_MAP[язык] = «день.абзац:рус>пер,рус>пер;…» (пусто после «>» — в переводе этой памяти отдельно нет). Составлено сверкой имён и годов. */
   const TR_MAP = {
-    '2027-02-17': { 1: ['ka', { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 }] },   // «Георгія (Юрія) Всеволодовича» — по-грузински одной памятью
-    '2026-12-18': { 0: ['en ro el de fr ka', { 6: 5 }] },   // «Нектарія (1500) и Филоѳея (конецъ XV) Карейскихъ…» в переводах одной памятью
-    '2027-01-11': { 2: ['el', { 0: 0, 1: 2, 2: 3, 3: 4, 4: 5 }] }   // «Τα 14.000 (…) Άγια Νήπια» — две части
+    de: '2026-12-18.0:6>5;2027-03-09.0:1>2;2027-03-17.1:7>6;2027-04-26.1:1>2,2>3;2027-05-24.1:5>4,6>5,7>6,8>7;2027-07-14.0:0>1,1>2,2>3,4>5;2027-07-25.6:7>;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-21.1:2>3,3>4,4>5,6>7;2027-08-29.2:2>1,3>2,4>3;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3;2027-12-18.0:6>5',
+    el: '2026-12-18.0:6>5;2027-01-11.2:0>1,1>2,2>3,3>4,4>5;2027-01-17.2:5>6;2027-03-02.0:2>3,5>6;2027-03-09.0:1>2;2027-03-17.1:7>6;2027-03-24.0:5>6,6>7;2027-03-30.0:1>2,2>3;2027-04-10.1:1>2,2>3,3>4,4>5,5>6;2027-04-26.1:1>2,2>3;2027-04-30.3:6>7;2027-05-13.0:1>2,2>3,3>4;2027-05-24.1:5>4,6>5,7>6,8>7;2027-05-26.1:1>2,2>3,3>4,4>5,5>6;2027-06-16.1:2>3;2027-07-25.6:7>;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-29.2:2>1,3>2,4>3;2027-09-03.1:1>2,2>3,3>4,4>5;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3;2027-12-18.0:6>5;2028-01-11.1:0>1,1>2,2>3,3>4,4>5',
+    en: '2026-12-18.0:6>5;2027-03-09.0:1>2;2027-03-17.1:7>6;2027-04-26.1:1>2,2>3;2027-05-24.1:5>4,6>5,7>6,8>7;2027-07-25.6:7>;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-29.2:2>1,3>2,4>3;2027-09-03.1:1>2,2>3,3>4,4>5;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3;2027-12-18.0:6>5',
+    fr: '2026-12-18.0:6>5;2027-03-17.1:7>6;2027-04-26.1:1>2,2>3;2027-05-24.1:5>4,6>5,7>6,8>7;2027-07-25.6:7>;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-29.2:2>1,3>2,4>3;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3;2027-12-18.0:6>5',
+    ka: '2026-12-18.0:6>5;2027-02-17.1:2>1,3>2,4>3,5>4,6>5;2027-03-17.1:7>6;2027-04-26.1:1>2,2>3;2027-05-24.1:5>4,6>5,7>6,8>7;2027-07-25.6:7>;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-29.2:2>1,3>2,4>3;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3;2027-12-18.0:6>5',
+    ro: '2026-12-18.0:6>5;2027-01-15.1:2>3,5>6;2027-03-17.1:7>6;2027-04-26.1:1>2,2>3;2027-05-24.1:1>2;2027-08-01.4:5>4;2027-08-14.0:2>1,3>2,4>3;2027-08-26.1:2>3;2027-08-29.2:2>1,3>2,4>3;2027-09-26.2:0>1,1>2,2>3,4>5,5>6,6>7,7>8,8>9;2027-10-03.1:4>3;2027-12-18.0:6>5',
+    sr: '2027-04-02.0:1>2,2>3,3>4;2027-04-26.1:1>2,2>3;2027-05-24.1:5>4,6>5,7>6,8>7;2027-08-14.0:2>1,3>2,4>3;2027-08-26.1:2>3;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3',
+    uk: '2027-04-26.1:1>2,2>3;2027-09-06.2:3>2,4>3,5>4,6>5,7>6,8>7;2027-10-03.1:4>3'
   };
+  function shift(lang, day, pi) {
+    let t = TR_MAP[lang];
+    if (!t) return null;
+    if (typeof t === 'string') {
+      const o = {};
+      t.split(';').forEach(x => { const q = x.split(':'), m = o[q[0]] = {}; q[1].split(',').forEach(y => { const z = y.split('>'); m[z[0]] = z[1]; }); });
+      t = TR_MAP[lang] = o;
+    }
+    return t[day + '.' + pi] || null;
+  }
   /* whole — абзац-заголовок (праздник по центру): ссылка на весь его текст; lang — язык календаря */
   function linkify(html, day, pi, whole, lang) {
     const T = table(day);
     let row = T && T[pi];
     if (!row) return html;
     lang = lang || 'ru';
-    const fix = lang !== 'ru' && TR_MAP[day] && TR_MAP[day][pi];
-    if (fix && fix[0].split(' ').indexOf(lang) >= 0) {
+    const fix = !whole && shift(lang, day, pi);
+    if (fix) {
       const r2 = {};
-      Object.keys(row).forEach(k => { if (fix[1][k] != null) r2[fix[1][k]] = row[k]; else if (!(k in fix[1])) r2[k] = row[k]; });
+      Object.keys(row).forEach(k => { const j = k in fix ? fix[k] : k; if (j !== '' && !r2[j]) r2[j] = row[k]; });
       row = r2;
     }
     const p = plain(html), E = whole ? [[0, p.t.length]] : entries(p.t, lang);
@@ -6039,7 +6071,7 @@ window.SAINTS = (function () {
     const cuts = [];
     E.forEach(([a, b], k) => {
       if (!row[k]) return;
-      const w = wrap(html, p.at[a], p.at[b - 1] + 1, AZD + row[k]);
+      const w = wrap(html, p.at[a], p.at[b - 1] + 1, href(row[k], lang));
       if (w) cuts.push(w);
     });
     for (let i = cuts.length - 1; i >= 0; i--) html = html.slice(0, cuts[i][0]) + cuts[i][2] + html.slice(cuts[i][1]);
