@@ -3975,6 +3975,8 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vd-fi .im{overflow:visible}
 .vd-fi .im img[style]{width:min(100%,calc((100vh - 136px) * var(--ar)));height:auto;max-height:none;aspect-ratio:var(--ar)}
 @media (max-width:899px){.vd-fi .im img[style]{width:min(100%,calc(72vh * var(--ar)))}}
+/* иконка святых дня: размер заранее не известен — держим место 3:4; пришла ниже экрана — точный размер, на глазах — место не меняем */
+.vd-ic .im img[style]{object-fit:cover}
 .vd-on{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.2;color:var(--accent,#1C6650)}
 .vd-ow{margin:4px 0 14px;font:500 .88rem/1.4 var(--f-ui,system-ui);color:var(--fg-soft)}
 .vd-oq{margin:0 0 12px;font-family:var(--f-text);font-style:italic;font-size:clamp(1.08rem,1rem + .3vw,1.22rem);line-height:1.65;color:var(--accent,#1C6650)}
@@ -13285,7 +13287,13 @@ window.SPT_bg = function (fn, ms) {
       .replace(/[\[\]]/g, '').replace(/\s*--\s*/g, ' — ').replace(/[,;:]\s*…/g, ' …').replace(/\s+/g, ' ').trim().replace(/[,;:]$/, '').replace(/([^.!?…»])$/, '$1 …');
   }
   var FAI = { 'var': ['varsonofiy-i-ioann.7f432c3ae8.webp', 996, 1074], 'io': ['ioann-kronshtadtskiy.1a82d9d3a1.webp', 1047, 1502], 'les': ['ioann-lestvichnik.3eb440316d.webp', 996, 1331], 'sil': ['siluan-afonskiy.8d3b4214b7.webp', 1002, 1336], 'isa': ['isaak-sirin.6886664c39.webp', 996, 1851], 'kas': ['ioann-kassian.14d6751f63.webp', 996, 1373], 'ios': ['iosif-isihast.13e3f7e71e.webp', 996, 996], 'kre': ['ioann-krestyankin.d4f1e21775.webp', 996, 1501] };   /* снимки и иконы отцов: файл, ширина, высота */
+  document.addEventListener('load', function (e) {   // иконка святых дня загрузилась
+    var i = e.target; if (!i || i.nodeName !== 'IMG' || !i.naturalWidth || !i.closest('.vd-ic')) return;
+    var ar = i.naturalWidth / i.naturalHeight;
+    if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight) i.style.setProperty('--ar', ar.toFixed(4));
+  }, true);
   function dayArticle(p, D) {
+    (D.gos || []).forEach(function (g) { (g.ru || []).forEach(function (x) { x[2] = String(x[2]).replace(/([а-яё])\d+/gi, '$1'); }); });   // номер сноски, попавший в текст
     var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
     var sub = [D.old ? D.old + ' ' + DT.old : '', D.week, D.fast].filter(Boolean).map(esc).join(' · ');
     var h = '<article class="vn vday" id="vesti-' + Number(p.id) + '" data-day="' + esc(D.iso) + '" data-lbs>';
@@ -13293,7 +13301,7 @@ window.SPT_bg = function (fn, ms) {
     if (sub || p.auto || D.tr) h += '<header class="vd-top">' + (sub ? '<p class="vd-wd">' + sub + '</p>' : '')
       + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
     // 1) святые дня, тропари и кондаки — икона дня рядом
-    var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></figure></div>' : '';
+    var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic vd-fi"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="--ar:.75"></div></figure></div>' : '';
     /* тропари и новости мира на странице дня убраны (Папа 28.12) */
     h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
