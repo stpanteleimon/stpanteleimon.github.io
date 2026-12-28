@@ -70,6 +70,7 @@ h2.lg{font-size:clamp(1.25rem,1.1rem + .8vw,1.6rem);line-height:1.35}
 .res[hidden]{display:none}
 h2{font:400 clamp(1.65rem,1.3rem + 1.7vw,2.4rem)/1.2 var(--d);color:var(--gr);margin:0 0 10px;outline:0}
 .cnt{font:500 16px/1.5 var(--u);color:var(--soft);margin:0 0 16px}
+.nb{margin:34px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}
 .fl button{min-height:40px;border-radius:20px;border:1px solid var(--line);background:var(--card);padding:0 14px;font:500 15px/1.2 var(--u);color:var(--gr)}
 .fl button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
@@ -118,7 +119,7 @@ details ul{margin:10px 0 0;padding-left:1.1em}details li{margin:0 0 .4em}
 <section id="ex"><p class="k">Часто спрашивают</p><ul class="ex"></ul></section>
 <section class="res" id="res" hidden><h2 id="rh" tabindex="-1"></h2><p class="cnt" id="cnt"></p><div class="fl" id="fl" role="group" aria-label="Показать одного святого"></div><div id="ls"></div><div class="en"><button type="button" class="b2" id="mr"><i class="sp"></i><span></span></button><button type="button" class="b2" id="ag"><i class="sp"></i><span>Задать другой вопрос</span></button></div></section>
 <details><summary>Из каких книг приходят ответы</summary><ul id="bk"></ul></details>
-<p class="pr">Поиск идёт в самом телефоне: напечатанный вопрос никуда не отправляется и нигде не сохраняется. Если говорите голосом, речь в текст переводит служба Вашего телефона или браузера.</p>
+<p class="pr">Чтобы понять вопрос, страница передаёт его, без Вашего имени, искусственному интеллекту Claude. Он только указывает места в книгах и ничего не пишет от себя. У нас вопросы не сохраняются. Если говорите голосом, речь в текст переводит служба Вашего телефона или браузера.</p>
 </main>
 </div>
 <script>
@@ -228,6 +229,36 @@ var OT = (function () {
   return { load: load, find: find, text: text, gunz: gunz };
 })();
 
+/* Папа 28.12: вопрос понимает искусственный интеллект — на нашем сервере; отсюда уходит только сам вопрос и найденные места книг, обратно приходят номера мест.
+   Ни слова от него на страницу не попадает. Сервер не ответил или исчерпан предел — остаётся поиск по словам. */
+var OA = (function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbw8GeiHe-gKmS68FWwlqcJmy8rU77qDIHDe_XTDARqmdjhct2NqODonH3mpOKLEUhL4/exec', SR = /[^.!?…]+[.!?…]+["»”)\]]*\s*|[^.!?…]+$/g;
+  function call(fn, args, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms);
+    return fetch(URL_, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), signal: c ? c.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); if (!j || !j.r || !j.r.ok) { var e = new Error((j && j.r && j.r.why) || (j && j.err) || 'server'); e.why = j && j.r && j.r.why; throw e; } return j.r; }, function (e) { clearTimeout(t); throw e; });
+  }
+  function piece(x, z) {   // место для отбора: чьё, откуда и до 800 знаков — вокруг найденного предложения
+    var t = x.p.join(' ').replace(/\s+/g, ' '), h = x.a + ', ' + x.w.slice(0, 70) + ': ' + (x.q ? '«' + x.q.replace(/\s+/g, ' ').slice(0, 220) + '» — ' : '');
+    if (t.length > 640) { var S = []; x.p.forEach(function (p) { S.push.apply(S, p.match(SR) || []); }); if (z > 1 && z < 63 && S[z]) { var b = S.slice(Math.max(0, z - 1)).join(''); t = t.slice(0, 130) + ' … ' + b.slice(0, 500); } else t = t.slice(0, 640); }
+    return (h + t).slice(0, 895);
+  }
+  function find(q, step) {
+    var a = call('apiOtcyAsk', [q], 25000), base = OT.find(q);
+    return Promise.all([a, base]).then(function (v) {
+      var A = v[0], B = v[1], sc = {}, zz = {}, dz = {}, add = function (R, n, k) { R.r.slice(0, n).forEach(function (i, j) { sc[i] = (sc[i] || 0) + k / (6 + j); var d = R.d ? R.d[j] : 0; if (R.z && R.z[j] >= 0 && d > (dz[i] || 0)) { dz[i] = d; zz[i] = R.z[j]; } }); };
+      if (step) step(1); add(B, 22, 1);
+      var Q = A.s.slice(), W = [0, 1, 2].map(function () { return (function go() { var s = Q.shift(); return s ? OT.find(s).then(function (R) { add(R, 16, 1); return go(); }) : null; })(); });
+      return Promise.all(W).then(function () {
+        var I = Object.keys(sc).map(Number).sort(function (x, y) { return sc[y] - sc[x]; }).slice(0, 90); if (step) step(2);
+        return Promise.all(I.map(OT.text)).then(function (X) { return call('apiOtcyPick', [q, A.m, X.map(function (x, j) { return piece(x, zz[I[j]] == null ? -1 : zz[I[j]]); }), A.t], 55000); }).then(function (P) {
+          var f = function (n) { return I[n]; }; return { r: P.r.map(f), o: P.o.map(f), z: zz, m: B.m, n: I.length, s: A.s, c: P.c, u: P.n };
+        });
+      });
+    });
+  }
+  return { find: find, call: call };
+})();
+
 (function () {
   var $ = function (i) { return document.getElementById(i); }, VER = 'bdc14f66be', PIC = { 'Прп. Амвросий Оптинский': 'amvrosij-optinskij', 'Свт. Иоанн Златоуст': 'ioann-zlatoust', 'Прп. Силуан Афонский': 'siluan-afonskiy', 'Прп. Исаак Сирин': 'isaak-sirin', 'Прп. Иосиф Исихаст': 'iosif-isihast', 'Св. прав. Иоанн Кронштадтский': 'ioann-kronshtadtskiy', 'Прп. Иоанн Лествичник': 'ioann-lestvichnik', 'Прп. Иоанн Кассиан Римлянин': 'ioann-kassian', 'Прпп. Варсонофий и Иоанн': 'varsonofiy-i-ioann', 'Архим. Иоанн (Крестьянкин)': 'ioann-krestyankin', 'Прп. Феодор Студит': 'feodor-studit', 'Свт. Игнатий (Брянчанинов)': 'ignatij-brjanchaninov', 'Прп. Ефрем Сирин': 'efrem-sirin', 'Прп. авва Исаия': 'avva-isaija', 'Прп. Максим Исповедник': 'maksim-ispovednik', 'Прп. Нил Синайский': 'nil-sinajskij', 'Прп. Антоний Великий': 'antonij-velikij', 'Прп. Паисий Святогорец': 'paisij-svjatogorets', 'Прп. Марк Подвижник': 'mark-podvizhnik', 'Прп. авва Дорофей': 'avva-dorofej', 'Прп. Макарий Великий': 'makarij-velikij', 'Прп. Петр Дамаскин': 'petr-damaskin', 'Прп. Ефрем Катунакский': 'efrem-katunakskij', 'Прп. Симеон Новый Богослов': 'simeon-novyj-bogoslov', 'Авва Фалассий': 'falassij', 'Прп. Никита Стифат': 'nikita-stifat', 'Прп. Исихий, пресвитер Иерусалимский': 'isihij', 'Прп. Григорий Синаит': 'grigorij-sinait', 'Прпп. Каллист и Игнатий Ксанфопулы': 'ksanfopuly', 'Илия Пресвитер и Экдик': 'ilija-ekdik', 'Прп. Феодор Едесский': 'feodor-edesskij', 'Блж. Диадох Фотикийский': 'diadoh', 'Прп. Иоанн Карпафский': 'ioann-karpafskij', 'Свт. Григорий Палама': 'grigorij-palama', 'Прп. Филофей Синайский': 'filofej-sinajskij', 'Свт. Феолипт Филадельфийский': 'feolipt', 'Блж. авва Зосима Палестинский': 'zosima-palestinskij', 'Блж. патриарх Каллист': 'patriarh-kallist', 'Прп. авва Филимон': 'avva-filimon', 'Свт. Симеон Солунский': 'simeon-solunskij', 'Прп. Максим Капсокаливит': 'maksim-kavsokalivit', 'Свт. Григорий Двоеслов': 'grigorij-dvoeslov', 'Прп. Анастасий Синаит': 'anastasij-sinait', 'Свт. Амфилохий Иконийский': 'amfilohij-ikonijskij', 'Свт. Василий Великий': 'vasilij-velikij', 'Прп. Феогност': 'sobor-prepodobnyh', 'Свт. Каллист Катафигиот': 'sobor-prepodobnyh', 'Прп. Антиох Палестинский': 'sobor-prepodobnyh' };
   // «Эвергетинос»: икона того святого, из чьего жития взято место или о ком рассказ; иначе — Собор преподобных отцов
@@ -262,18 +293,20 @@ var OT = (function () {
   function ask(btn) {
     var q = $('q').value.replace(/\s+/g, ' ').trim(); if (!q) { $('st').textContent = 'Сначала напишите вопрос.'; $('q').focus(); return; }
     offL();
-    var my = ++no; $('q').blur(); document.querySelectorAll('.busy').forEach(function (b) { busy(b, false); }); busy(btn, true); $('st').textContent = 'Ищу в книгах…';
-    var sos = SOS.test(q);
-    OT.load('/sprosi/', VER).then(function () { return OT.find(sos ? 'отчаяние надежда утешение милосердие любит радость мужайся' : q); }).then(function (R) {
+    var my = ++no; $('q').blur(); document.querySelectorAll('.busy').forEach(function (b) { busy(b, false); }); busy(btn, true); var sos = SOS.test(q); $('st').textContent = sos ? 'Ищу в книгах…' : 'Вникаю в вопрос…';
+    OT.load('/sprosi/', VER).then(function () {
+      if (sos) return OT.find('отчаяние надежда утешение милосердие любит радость мужайся');
+      return OA.find(q, function (k) { if (my === no) $('st').textContent = k === 1 ? 'Ищу в книгах…' : 'Читаю найденные места, ещё немного…'; }).then(function (A) { return { r: A.r.concat(A.o), z: A.r.concat(A.o).map(function (i) { return A.z[i] == null ? -1 : A.z[i]; }), m: A.m, ai: 1, rn: A.r.length }; }, function (e) { if (window.console) console.warn('ИИ: ' + e.message); return OT.find(q).then(function (R) { R.no = 1; return R; }); });   // не ответил — поиск по словам
+    }).then(function (R) {
       if (my !== no) return;
-      cur = { q: q, all: R.r, r: R.r, m: R.m, far: !sos && R.far, nw: !sos && R.nw && R.nw.length ? R.nw[0] : '', n: 0, f: -1, sos: sos, z: {} }; R.r.forEach(function (i, k) { cur.z[i] = sos || !R.z ? -1 : R.z[k]; }); $('ls').textContent = ''; $('rh').textContent = q; $('rh').className = q.length > 130 ? 'lg' : ''; $('ex').hidden = true;
+      cur = { ai: R.ai, rn: R.rn || 0, no: R.no,  q: q, all: R.r, r: R.r, m: R.m, far: !sos && R.far, nw: !sos && R.nw && R.nw.length ? R.nw[0] : '', n: 0, f: -1, sos: sos, z: {} }; R.r.forEach(function (i, k) { cur.z[i] = sos || !R.z ? -1 : R.z[k]; }); $('ls').textContent = ''; $('rh').textContent = q; $('rh').className = q.length > 130 ? 'lg' : ''; $('ex').hidden = true;
       chips(false); head();
       if (!R.r.length) { $('res').hidden = false; $('mr').hidden = true; done(btn); return; }
       return more(true).then(function () { if (my !== no) return; $('res').hidden = false; clamp(); done(btn); });
     }).catch(function (e) { if (my !== no) return; busy(btn, false); $('st').textContent = 'Не получилось: нет связи с интернетом. Попробуйте ещё раз.'; if (window.console) console.error(e); });
   }
   function done(btn) { busy(btn, false); $('st').textContent = ''; var y = $('res').getBoundingClientRect().top + pageYOffset - 14; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('rh').focus({ preventScroll: true }); }
-  function head() { var c = {}; cur.all.forEach(function (i) { c[cur.m.F[i]] = 1; }); var n = cur.all.length, k = Object.keys(c).length; $('cnt').textContent = n && cur.nw ? 'Слова «' + cur.nw + '» в этих книгах нет. Ниже — близкое по смыслу.' : n && cur.far ? 'Прямо об этом в этих книгах, похоже, не сказано. Ниже — самые близкие места.' : n ? 'Нашлось ' + pl(n, 'место', 'места', 'мест') + (k > 1 ? ' ' : '') + (k > 1 ? 'у ' + pl(k, 'отца', 'отцов', 'отцов') : '') + '. Сначала самые близкие к вопросу' + (!cur.sos && cur.all.slice(0, 10).some(function (i) { return cur.z[i] >= 0; }) ? ', нужные слова выделены.' : '.') : 'В этих книгах прямого ответа не нашлось. Попробуйте спросить другими словами.'; }
+  function head() { var c = {}; cur.all.forEach(function (i) { c[cur.m.F[i]] = 1; }); var n = cur.all.length, k = Object.keys(c).length; $('cnt').textContent = cur.ai ? (!n ? 'В этих книгах ответа на такой вопрос не нашлось. Попробуйте спросить другими словами.' : !cur.rn ? 'Прямо об этом в этих книгах не сказано. Ниже — самое близкое по смыслу.' : 'Нашлось ' + pl(n, 'место', 'места', 'мест') + (k > 1 ? ' у ' + pl(k, 'отца', 'отцов', 'отцов') : '') + '. Сначала — прямо о том, о чём Вы спросили.') : cur.no && n ? 'Сейчас работает только простой поиск по словам, поэтому часть мест может быть не по теме.' : n && cur.nw ? 'Слова «' + cur.nw + '» в этих книгах нет. Ниже — близкое по смыслу.' : n && cur.far ? 'Прямо об этом в этих книгах, похоже, не сказано. Ниже — самые близкие места.' : n ? 'Нашлось ' + pl(n, 'место', 'места', 'мест') + (k > 1 ? ' ' : '') + (k > 1 ? 'у ' + pl(k, 'отца', 'отцов', 'отцов') : '') + '. Сначала самые близкие к вопросу' + (!cur.sos && cur.all.slice(0, 10).some(function (i) { return cur.z[i] >= 0; }) ? ', нужные слова выделены.' : '.') : 'В этих книгах прямого ответа не нашлось. Попробуйте спросить другими словами.'; }
   function chips(open) {
     var c = {}, m = cur.m; cur.all.forEach(function (i) { c[m.F[i]] = (c[m.F[i]] || 0) + 1; }); var k = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }); if (k.length < 2) { $('fl').textContent = ''; return; }
     var cut = open || k.length <= 7 ? k : k.slice(0, 5); if (cur.f >= 0 && cut.indexOf(String(cur.f)) < 0) cut = cut.concat(String(cur.f));
@@ -301,7 +334,7 @@ var OT = (function () {
     var my = no, C = cur, f = C.f, S = C.r.slice(C.n, C.n + STEP); busy($('mr'), !first);
     return Promise.all(S.map(OT.text)).then(function (X) {
       if (my !== no || C.f !== f) return; if (C.sos) X = X.filter(function (x) { return !BAD.test(x.q + ' ' + x.p.join(' ')); });
-      C.n += S.length; var d = document.createElement('div'); d.innerHTML = X.map(card).join(''); while (d.firstChild) $('ls').appendChild(d.firstChild);
+      C.n += S.length; var d = document.createElement('div'), n0 = C.n - S.length; d.innerHTML = X.map(function (x, k) { return (C.ai && f < 0 && C.rn && n0 + k === C.rn ? '<p class="k nb">Близкое по смыслу</p>' : '') + card(x); }).join(''); while (d.firstChild) $('ls').appendChild(d.firstChild);
       var l = C.r.length - C.n; $('mr').hidden = l <= 0; $('mr').querySelector('span').textContent = 'Показать ещё ' + Math.min(STEP, l) + (l > STEP ? ' из ' + l : ''); busy($('mr'), false); clamp();
       if (C.sos && !X.length && l > 0) return more(first);
     }).catch(function (e) { busy($('mr'), false); if (first) throw e; $('mr').querySelector('span').textContent = 'Нет связи. Нажмите ещё раз'; });

@@ -13786,10 +13786,11 @@ window.SPT_bg = function (fn, ms) {
   }
   /* ===== иконы святых дня (Папа 28.12): s/i/ГГГГ-ММ.json — для каждого святого нашего календаря его икона и краткое житие из книг ===== */
   var SVT = ["Претходна икона", "Следећа икона", "Прочитај житије", "Затвори", "Пуно житије"], SVM = {}, SVI = 'https://azbyka.ru/days/cache/1200x600/storage/images/';
+  function svU(p) { return (/^(https:|\/)/.test(p) ? '' : SVI) + esc(p); }   // полный адрес или свой снимок (/s/ik/) — как есть
   function svLoad(ps) {   // месяцы, нужные дням ленты, — до того, как день встанет на страницу
     var ms = {}; ps.forEach(function (p) { var d = DAYS[p.id]; if (d && d.iso) ms[d.iso.slice(0, 7)] = 1; });
     return Promise.all(Object.keys(ms).filter(function (m) { return !(m in SVM); }).map(function (m) {
-      return fetch('/s/i/' + m + '.json?v=2').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
+      return fetch('/s/i/' + m + '.json?v=3').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
     }));
   }
   function svList(D) { var a = D.sv || ((SVM[D.iso.slice(0, 7)] || {})[D.iso]); return a && a.length ? a : null; }
@@ -13803,7 +13804,7 @@ window.SPT_bg = function (fn, ms) {
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
       + (D.saints || full ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + (full ? A.map(function (x, k) { return x.w ? '' : '<span role="button" tabindex="0" class="sv-i" data-k="' + k + '">' + calHtml(x.n) + '</span>'; }).filter(Boolean).join('. ') + '.' : calHtml(D.saints)) + '</p>' : '') + '</div>'
       + '<div class="sv-m"><div class="sv-t' + (one ? '' : ' many') + '">' + sl.map(function (s, i) {
-        return '<figure class="sv-s" data-k="' + s.k + '" data-t="' + esc(s.t) + '">' + (s.im ? '<img src="' + SVI + esc(s.im[0]) + '" alt="' + esc(s.t) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" referrerpolicy="no-referrer" draggable="false" style="--ar:' + Number(s.im[1]) + '">' : '<div class="sv-e">' + (s.t ? esc(s.t) : calHtml(A[s.k].n)) + '</div>') + '</figure>';
+        return '<figure class="sv-s" data-k="' + s.k + '" data-t="' + esc(s.t) + '">' + (s.im ? '<img src="' + svU(s.im[0]) + '" alt="' + esc(s.t) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" referrerpolicy="no-referrer" draggable="false" style="--ar:' + Number(s.im[1]) + '">' : '<div class="sv-e">' + (s.t ? esc(s.t) : calHtml(A[s.k].n)) + '</div>') + '</figure>';
       }).join('') + '</div>' + (one ? '' : '<div class="sv-n"><button type="button" class="sv-b" data-d="-1" aria-label="' + esc(SVT[0]) + '" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button><span class="sv-c" aria-live="polite">1 / ' + sl.length + '</span><button type="button" class="sv-b" data-d="1" aria-label="' + esc(SVT[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button></div>') + '</div>'
       + (full ? '<div class="sv-x"><h3 class="sv-h"></h3><div class="sv-p"></div><p class="vd-src"></p><button type="button" class="btn sv-o" aria-expanded="false"><span>' + esc(SVT[2]) + '</span></button></div>' : '') + '</section>';
     return h;
