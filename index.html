@@ -3966,6 +3966,42 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vd-src{margin:10px 0 0;font:500 .86rem/1.4 var(--f-ui,system-ui)}
 .vd-src a{color:var(--accent,#1C6650)}
 .vd-feo .vn-x p{margin:0 0 12px}
+/* Папа 28.12: икона каждого святого дня — листать вбок, под ней имя и краткое житие. Высота места под иконы, имя и начало жития
+   одна для всех святых дня: пока листаешь, страница не прыгает */
+.sv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,32px);align-items:start}
+.sv-l{grid-column:1/span 6;grid-row:1;min-width:0;display:grid;gap:14px}
+.sv-x{grid-column:1/span 6;grid-row:2;min-width:0;margin-top:clamp(22px,3.4vh,38px);padding-top:clamp(20px,3vh,32px);border-top:1px solid var(--rule,#d6d0c3)}
+.sv-m{grid-column:8/span 5;grid-row:1/span 2;min-width:0;position:sticky;top:96px}
+.sv-t{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sv-t::-webkit-scrollbar{display:none}
+.sv-s{flex:0 0 100%;margin:0;aspect-ratio:3/4;max-height:min(72vh,680px);display:flex;align-items:center;justify-content:center;scroll-snap-align:center;container-type:size;padding:4px 0 16px;box-sizing:border-box}
+.sv-s img{display:block;max-width:100%;max-height:100%;width:min(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);height:auto;border-radius:4px;box-shadow:0 6px 16px rgba(30,40,35,.2);background:rgba(255,255,255,.45)}
+.sv-e{width:min(100cqw,75cqh);height:100cqh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;border:1px solid var(--rule,#d6d0c3);border-radius:4px;background:rgba(255,255,255,.5);font-family:var(--f-display);font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);line-height:1.35;color:var(--accent,#1C6650)}
+.sv-n{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:4px;min-height:48px}
+.sv-b{width:48px;height:48px;border-radius:50%;border:1px solid var(--accent,#1C6650);background:none;color:var(--accent,#1C6650);display:grid;place-items:center;cursor:pointer;padding:0}
+.sv-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-b[disabled]{opacity:.3;cursor:default}
+@media (hover:hover){.sv-b:not([disabled]):hover{background:var(--accent,#1C6650);color:#fff}}
+.sv-c{font:600 .92rem/1 var(--f-ui,system-ui);color:var(--fg-soft);min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.sv-h{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem);line-height:1.25;color:var(--accent,#1C6650);overflow-wrap:break-word}
+.sv-p{margin-top:12px;font-family:var(--f-text);font-size:clamp(1.06rem,1rem + .22vw,1.18rem);line-height:1.7;color:var(--fg);position:relative}
+.sv-p p{margin:0 0 12px}.sv-p p:last-child{margin-bottom:0}
+.sv-x:not(.on) .sv-p{height:calc(1.7em * 6);overflow:hidden}
+.sv-x:not(.on).cut .sv-p{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.sv-x .vd-src{display:none}.sv-x.on .vd-src{display:block}
+.sv-o{margin-top:14px;visibility:hidden}
+.sv-x.cut .sv-o,.sv-x.on .sv-o{visibility:visible}
+.sv-i{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:underline;text-decoration-color:rgba(28,102,80,.35);text-decoration-thickness:1px;text-underline-offset:4px}
+.sv-i.cur{text-decoration-color:var(--accent,#1C6650);text-decoration-thickness:2px}
+body.sv-on .pnav{opacity:0;pointer-events:none}
+@media (max-width:899px){
+  .sv{display:flex;flex-direction:column}
+  .sv-m{position:static;order:-2;width:100%}
+  .sv-x{order:-1;width:100%;margin-top:14px;padding-top:0;border-top:0}
+  .sv-l{margin-top:30px;padding-top:26px;border-top:1px solid var(--rule,#d6d0c3)}
+  .sv-t{margin:0 calc(var(--svp,0px) * -1);padding:0 calc(var(--svp,0px));scroll-padding:0 var(--svp,0px)}
+  .sv-t.many .sv-s{flex-basis:86%}
+}
 /* Папа 28.12: Евангелие дня крупно и под ним святые отцы */
 .vd-gx{margin:14px 0 12px;font-family:var(--f-display);font-size:clamp(1.5rem,1.1rem + 1.7vw,2.1rem);line-height:1.38;color:var(--fg);overflow-wrap:break-word}
 .vd-gr{margin:0 0 18px;font:500 .92rem/1.4 var(--f-ui,system-ui);color:var(--accent,#1C6650)}
@@ -13292,6 +13328,67 @@ window.SPT_bg = function (fn, ms) {
     var ar = i.naturalWidth / i.naturalHeight;
     if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight + 500) i.style.setProperty('--ar', ar.toFixed(4));
   }, true);
+  /* ===== иконы святых дня (Папа 28.12): s/i/ГГГГ-ММ.json — для каждого святого нашего календаря его икона и краткое житие из книг ===== */
+  var SVT = ["Предыдущая икона", "Следующая икона", "Читать житие", "Свернуть", "Полное житие"], SVM = {}, SVI = 'https://azbyka.ru/days/cache/1200x600/storage/images/';
+  function svLoad(ps) {   // месяцы, нужные дням ленты, — до того, как день встанет на страницу
+    var ms = {}; ps.forEach(function (p) { var d = DAYS[p.id]; if (d && d.iso) ms[d.iso.slice(0, 7)] = 1; });
+    return Promise.all(Object.keys(ms).filter(function (m) { return !(m in SVM); }).map(function (m) {
+      return fetch('/s/i/' + m + '.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
+    }));
+  }
+  function svList(D) { var a = D.sv || ((SVM[D.iso.slice(0, 7)] || {})[D.iso]); return a && a.length ? a : null; }
+  function svHtml(D, A) {
+    var full = lang === 'ru' || !!D.sv, sl = [], one, h, first = null;
+    A.forEach(function (x, k) { var t = x.t || ''; (x.i || [null]).forEach(function (im) { sl.push({ k: k, im: im, t: im && im[2] ? im[2] : t }); }); });
+    if (!full) sl = sl.filter(function (s) { return s.im; });
+    if (!sl.length) return '';
+    one = sl.length < 2;
+    h = '<section class="sv" data-svi="' + esc(D.iso) + '"><div class="sv-l">'
+      + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
+      + (D.saints || full ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + (full ? A.map(function (x, k) { return x.w ? '' : '<span role="button" tabindex="0" class="sv-i" data-k="' + k + '">' + calHtml(x.n) + '</span>'; }).filter(Boolean).join('. ') + '.' : calHtml(D.saints)) + '</p>' : '') + '</div>'
+      + '<div class="sv-m"><div class="sv-t' + (one ? '' : ' many') + '">' + sl.map(function (s, i) {
+        return '<figure class="sv-s" data-k="' + s.k + '" data-t="' + esc(s.t) + '">' + (s.im ? '<img src="' + SVI + esc(s.im[0]) + '" alt="' + esc(s.t) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" referrerpolicy="no-referrer" draggable="false" style="--ar:' + Number(s.im[1]) + '">' : '<div class="sv-e">' + (s.t ? esc(s.t) : calHtml(A[s.k].n)) + '</div>') + '</figure>';
+      }).join('') + '</div>' + (one ? '' : '<div class="sv-n"><button type="button" class="sv-b" data-d="-1" aria-label="' + esc(SVT[0]) + '" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button><span class="sv-c" aria-live="polite">1 / ' + sl.length + '</span><button type="button" class="sv-b" data-d="1" aria-label="' + esc(SVT[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button></div>') + '</div>'
+      + (full ? '<div class="sv-x"><h3 class="sv-h"></h3><div class="sv-p"></div><p class="vd-src"></p><button type="button" class="btn sv-o" aria-expanded="false"><span>' + esc(SVT[2]) + '</span></button></div>' : '') + '</section>';
+    return h;
+  }
+  function svShow(sec, i, D) {   // под иконой — имя и житие этого святого
+    var sl = sec.querySelectorAll('.sv-s'), s = sl[i], A = svList(D), x = s && A[+s.dataset.k], X = sec.querySelector('.sv-x'); if (!s) return;
+    sec._i = i;
+    var c = sec.querySelector('.sv-c'); if (c) c.textContent = (i + 1) + ' / ' + sl.length;
+    sec.querySelectorAll('.sv-b').forEach(function (b) { b.disabled = b.dataset.d === '-1' ? i === 0 : i === sl.length - 1; });
+    sec.querySelectorAll('.sv-i').forEach(function (b) { b.classList.toggle('cur', b.dataset.k === s.dataset.k); });
+    if (!X) return;
+    X.classList.remove('on'); var o = X.querySelector('.sv-o'); o.setAttribute('aria-expanded', 'false'); o.querySelector('span').textContent = SVT[2];
+    X.querySelector('.sv-h').innerHTML = s.dataset.t ? esc(s.dataset.t) : calHtml(x.n);
+    var P = X.querySelector('.sv-p'); P.innerHTML = (x.l || []).map(function (y) { return '<p>' + esc(y) + '</p>'; }).join('');
+    X.querySelector('.vd-src').innerHTML = (x.b && SVB[x.b] ? esc(SVB[x.b]) : '') + (x.s && !/^prazdnik/.test(x.s) ? (x.b && SVB[x.b] ? ' · ' : '') + '<a href="https://azbyka.ru/days/' + esc(x.s) + '" target="_blank" rel="noopener">' + esc(SVT[4]) + ' ↗</a>' : '');
+    X.classList.toggle('cut', P.scrollHeight > P.clientHeight + 4);
+  }
+  var SVB = { b: 'Протоиерей Иоанн Бухарев, «Жития всех святых»', d: 'Святитель Димитрий Ростовский, «Жития святых»' };
+  function svInit(root) {
+    root.querySelectorAll('.sv:not([data-on])').forEach(function (sec) {
+      sec.setAttribute('data-on', '1'); var art = sec.closest('.vday'), D = null; Object.keys(DAYS).forEach(function (k) { if (DAYS[k].iso === art.dataset.day) D = DAYS[k]; }); if (!D) return;
+      var t = sec.querySelector('.sv-t'), sl = [].slice.call(t.children), h = sec.querySelector('.sv-h'), X = sec.querySelector('.sv-x'), raf = 0;
+      if (h) {   // место под имя — по самому длинному, чтобы при листании ничего не сдвигалось
+        var fit = function () { var m = 0, cur = h.innerHTML; h.style.minHeight = ''; sl.forEach(function (s) { h.innerHTML = s.dataset.t ? esc(s.dataset.t) : calHtml(svList(D)[+s.dataset.k].n); m = Math.max(m, h.offsetHeight); }); h.innerHTML = cur; h.style.minHeight = m + 'px'; if (!X.classList.contains('on')) { var P = X.querySelector('.sv-p'); X.classList.toggle('cut', P.scrollHeight > P.clientHeight + 4); } };
+        sec._fit = fit; fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      }
+      svShow(sec, 0, D); sec._D = D;
+      t.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; var c = t.scrollLeft + t.clientWidth / 2, b = 0, d = 1e9; sl.forEach(function (s, i) { var q = Math.abs(s.offsetLeft - t.offsetLeft + s.offsetWidth / 2 - c); if (q < d) { d = q; b = i; } }); if (t.scrollLeft < 4) b = 0; else if (t.scrollLeft > t.scrollWidth - t.clientWidth - 4) b = sl.length - 1; if (b !== sec._i) svShow(sec, b, D); });
+      }, { passive: true });
+      if (sl.length > 1 && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {   // пока иконы на середине экрана, боковые стрелки разделов не мешают
+        es.forEach(function (e) { sec._v = e.isIntersecting; }); document.body.classList.toggle('sv-on', !M.hidden && !!M.querySelector('.sv') && [].some.call(M.querySelectorAll('.sv'), function (q) { return q._v; }));
+      }, { rootMargin: '-46% 0px -46% 0px' }).observe(t);
+    });
+  }
+  function svGo(sec, i) {
+    var t = sec.querySelector('.sv-t'), s = t.children[i]; if (!s) return;
+    t.scrollTo({ left: s.offsetLeft - t.offsetLeft - (t.clientWidth - s.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var svRz = 0; addEventListener('resize', function () { clearTimeout(svRz); svRz = setTimeout(function () { M.querySelectorAll('.sv[data-on]').forEach(function (s) { if (s._fit) s._fit(); }); }, 200); });
   function dayArticle(p, D) {
     (D.gos || []).forEach(function (g) { (g.ru || []).forEach(function (x) { x[2] = String(x[2]).replace(/([а-яё])\d+/gi, '$1'); }); });   // номер сноски, попавший в текст
     var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
@@ -13303,7 +13400,8 @@ window.SPT_bg = function (fn, ms) {
     // 1) святые дня, тропари и кондаки — икона дня рядом
     var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic vd-fi"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="--ar:.75"></div></figure></div>' : '';
     /* тропари и новости мира на странице дня убраны (Папа 28.12) */
-    h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
+    var SA = svList(D), SH = SA ? svHtml(D, SA) : '';
+    if (SH) h += SH; else h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
       + (D.saints ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + '</div>' + icon + '</section>';
     // 2) Евангелие дня
@@ -13350,11 +13448,11 @@ window.SPT_bg = function (fn, ms) {
   /* полные дни к постам — заранее, до того как вести встанут на страницу (страница не прыгает, когда день приходит) */
   function loadDays(ps) {
     var need = ps.filter(function (p) { return p.day && !DAYS[p.id]; });
-    if (!need.length) return Promise.resolve();
+    if (!need.length) return svLoad(ps);
     return Promise.all(need.map(function (p) {
       return fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'a=day&id=' + Number(p.id) + '&lang=' + lang, { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.ok && j.day) DAYS[p.id] = j.day; }).catch(function () { /* без дня — как обычная весть */ });
-    }));
+    })).then(function () { return svLoad(ps); });
   }
   /* весть: дата, текст, ссылка на Telegram — с одной стороны; снимки или видео — с другой (через одну — наоборот) */
   function article(p) {
@@ -13469,7 +13567,7 @@ window.SPT_bg = function (fn, ms) {
           return (had || i ? band() : '') + hd + article(p);
         }).join('');
         while (tmp.firstChild) feed.appendChild(tmp.firstChild);
-        ytTitles(feed);
+        ytTitles(feed); svInit(feed);
         if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
         if (raw.length) last = raw[raw.length - 1].id;
         more = !!(j && j.more);
@@ -13505,6 +13603,14 @@ window.SPT_bg = function (fn, ms) {
       var gl = sw.getAttribute('data-gl'); gsSet(gl);
       M.querySelectorAll('.vd-ev').forEach(function (ev) { ev.setAttribute('data-gl', gl); ev.querySelectorAll('.vd-swb').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-gl') === gl)); }); });
       return;
+    }
+    var sv = t.closest('.sv');
+    if (sv) {
+      var sb = t.closest('.sv-b'); if (sb) { svGo(sv, (sv._i || 0) + Number(sb.dataset.d)); return; }
+      var si = t.closest('.sv-i');
+      if (si) { var ks = [].slice.call(sv.querySelectorAll('.sv-s')), at = ks.findIndex(function (q) { return q.dataset.k === si.dataset.k; }); if (at >= 0) { svGo(sv, at); if (innerWidth < 900) sv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
+      var so = t.closest('.sv-o');
+      if (so) { var sx = so.closest('.sv-x'), son = !sx.classList.contains('on'); sx.classList.toggle('on', son); so.setAttribute('aria-expanded', String(son)); so.querySelector('span').textContent = son ? SVT[3] : SVT[2]; if (!son && sx.getBoundingClientRect().top < 0) sx.scrollIntoView({ block: 'center' }); return; }
     }
     var al = t.closest('.vd-all');
     if (al) {   // «Всё чтение» — открыть и свернуть
