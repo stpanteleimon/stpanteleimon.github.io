@@ -4017,6 +4017,10 @@ body.sv-on .pnav{opacity:0;pointer-events:none}
 .vd-ow{margin:4px 0 14px;font:500 .88rem/1.4 var(--f-ui,system-ui);color:var(--fg-soft)}
 .vd-oq{margin:0 0 12px;font-family:var(--f-text);font-style:italic;font-size:clamp(1.08rem,1rem + .3vw,1.22rem);line-height:1.65;color:var(--accent,#1C6650)}
 .vd-ox p{margin:0 0 12px;font-family:var(--f-text);font-size:clamp(1.08rem,1rem + .3vw,1.22rem);line-height:1.72;color:var(--fg)}
+.vd-lv{position:absolute;pointer-events:none;opacity:0;transition:opacity .5s ease;-webkit-mask-image:linear-gradient(transparent,#000 2%,#000 98%,transparent);mask-image:linear-gradient(transparent,#000 2%,#000 98%,transparent)}
+.vd-lv.on{opacity:1}
+.vd-lw{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:vdlw 1s linear infinite;pointer-events:none}
+@keyframes vdlw{to{transform:rotate(1turn)}}
 .vd-ot .vd-src{margin-top:4px;color:var(--fg-soft)}
 @media (max-width:480px){.vd-sw{border-radius:24px}.vd-swb{padding:10px 9px;font-size:.76rem;letter-spacing:-.01em}}
 @media (max-width:899px){
@@ -13759,6 +13763,19 @@ window.SPT_bg = function (fn, ms) {
       .replace(/[\[\]]/g, '').replace(/\s*--\s*/g, ' — ').replace(/[,;:]\s*…/g, ' …').replace(/\s+/g, ' ').trim().replace(/[,;:]$/, '').replace(/([^.!?…»])$/, '$1 …');
   }
   var FAI = { 'var': ['varsonofiy-i-ioann.7f432c3ae8.webp', 996, 1074], 'io': ['ioann-kronshtadtskiy.1a82d9d3a1.webp', 1047, 1502], 'les': ['ioann-lestvichnik.3eb440316d.webp', 996, 1331], 'sil': ['siluan-afonskiy.8d3b4214b7.webp', 1002, 1336], 'isa': ['isaak-sirin.6886664c39.webp', 996, 1851], 'kas': ['ioann-kassian.14d6751f63.webp', 996, 1373], 'ios': ['iosif-isihast.13e3f7e71e.webp', 996, 996], 'kre': ['ioann-krestyankin.d4f1e21775.webp', 996, 1501] };   /* снимки и иконы отцов: файл, ширина, высота */
+  /* Папа 28.12: снимок прав. Иоанна оживает, если на него нажать; ничем этого не выдаём. Видео берётся только по нажатию */
+  document.addEventListener('click', function (e) {
+    var im = e.target && e.target.closest && e.target.closest('.vd-of .im img'); if (!im || im.getAttribute('src') !== '/s/' + FAI.io[0]) return;
+    var box = im.parentNode, v = box.querySelector('.vd-lv'), w;
+    var put = function () { var W = im.offsetWidth, H = im.offsetHeight, x = im.offsetLeft, y = im.offsetTop; if (!v || !W) return; v.style.cssText = 'left:' + x + 'px;top:' + (y + H * .0058) + 'px;width:' + W + 'px;height:' + H * .9877 + 'px'; };
+    var go = function () { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (v) { if (v.paused && v.readyState > 1) go(); return; }
+    box.style.position = 'relative'; v = document.createElement('video'); v.className = 'vd-lv'; v.muted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('disablepictureinpicture', ''); v.setAttribute('disableremoteplayback', ''); v.setAttribute('aria-hidden', 'true'); v.preload = 'auto';
+    box.appendChild(v); put(); if (window.ResizeObserver) new ResizeObserver(put).observe(im); else window.addEventListener('resize', put);
+    var tm = setTimeout(function () { w = document.createElement('i'); w.className = 'vd-lw'; w.style.left = im.offsetLeft + im.offsetWidth / 2 + 'px'; w.style.top = im.offsetTop + im.offsetHeight / 2 + 'px'; box.appendChild(w); }, 450), end = function () { clearTimeout(tm); if (w) w.remove(); };
+    v.addEventListener('playing', function () { end(); v.classList.add('on'); }); v.addEventListener('error', function () { end(); v.remove(); });
+    v.src = '/s/io.7d6dee75b1.mp4'; go();
+  });
   document.addEventListener('load', function (e) {   // иконка святых дня загрузилась
     var i = e.target; if (!i || i.nodeName !== 'IMG' || !i.naturalWidth || !i.closest('.vd-ic')) return;
     var ar = i.naturalWidth / i.naturalHeight;
