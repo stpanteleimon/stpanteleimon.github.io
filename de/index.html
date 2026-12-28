@@ -3902,7 +3902,7 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-v iframe,.vst-v video{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#000}
 .vst-v video{object-fit:contain}
 .vst-v iframe.sm{width:200%;height:200%;transform:scale(.5);transform-origin:0 0}   /* старые видео с Диска: кнопки Google вдвое меньше */
-a.vst-play{text-decoration:none}
+.vst-wait{cursor:default}.vst-wait .vst-pi{display:none}
 .vst-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));color:#fff;font:600 .9rem/1.2 var(--f-ui,system-ui);letter-spacing:.04em;cursor:pointer}
 .vst-play:hover .vst-pi,.vst-play:focus-visible .vst-pi{transform:scale(1.06)}
 .vst-play .vst-sp{position:absolute;width:64px;height:64px;border-width:3px;border-color:#fff;border-right-color:transparent;top:50%;left:50%;margin:-32px 0 0 -32px}
@@ -3966,6 +3966,21 @@ a.vst-play{text-decoration:none}
 .vd-src{margin:10px 0 0;font:500 .86rem/1.4 var(--f-ui,system-ui)}
 .vd-src a{color:var(--accent,#1C6650)}
 .vd-feo .vn-x p{margin:0 0 12px}
+/* Папа 28.12: Евангелие дня крупно и под ним святые отцы */
+.vd-gx{margin:14px 0 12px;font-family:var(--f-display);font-size:clamp(1.5rem,1.1rem + 1.7vw,2.1rem);line-height:1.38;color:var(--fg);overflow-wrap:break-word}
+.vd-gr{margin:0 0 18px;font:500 .92rem/1.4 var(--f-ui,system-ui);color:var(--accent,#1C6650)}
+.vd-full{margin-top:22px}
+.vd-of{margin-top:22px}
+/* место под снимок отца занято заранее — страница не прыгает, когда он загрузится */
+.vd-fi .im{overflow:visible}
+.vd-fi .im img[style]{width:min(100%,calc((100vh - 136px) * var(--ar)));height:auto;max-height:none;aspect-ratio:var(--ar)}
+@media (max-width:899px){.vd-fi .im img[style]{width:min(100%,calc(72vh * var(--ar)))}}
+.vd-on{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.2;color:var(--accent,#1C6650)}
+.vd-ow{margin:4px 0 14px;font:500 .88rem/1.4 var(--f-ui,system-ui);color:var(--fg-soft)}
+.vd-oq{margin:0 0 12px;font-family:var(--f-text);font-style:italic;font-size:clamp(1.08rem,1rem + .3vw,1.22rem);line-height:1.65;color:var(--accent,#1C6650)}
+.vd-ox p{margin:0 0 12px;font-family:var(--f-text);font-size:clamp(1.08rem,1rem + .3vw,1.22rem);line-height:1.72;color:var(--fg)}
+.vd-ot .vd-src{margin-top:4px;color:var(--fg-soft)}
+@media (max-width:480px){.vd-sw{border-radius:24px}.vd-swb{padding:10px 9px;font-size:.76rem;letter-spacing:-.01em}}
 @media (max-width:899px){
   .vd-ev{max-width:none}
   .vd-swb{padding:10px 12px;font-size:.8rem}
@@ -4248,6 +4263,18 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
 .wz-skip{justify-self:center;border:0;background:none;padding:8px 12px;font-family:var(--f-ui);font-size:.95rem;color:var(--wz-soft);text-decoration:underline;cursor:pointer}
 @media (max-width:359px){.fxw .sform.wz .dob select{padding:12px 6px 12px 8px;background-image:none;font-size:1rem}.fxw .sform.wz{padding:16px 14px 18px}.wz-q{font-size:1.55rem}.wz-back{padding:0 14px;font-size:.92rem}.wz-go{font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){.wz-track i{transition:none}}
+
+/* Папа 26.12, 16:31: полоса с кнопками телефона внизу (Android) — наша зелёная, как и верхняя (theme-color).
+   1) где Chrome красит её сам — он берёт фон html; 2) где страница заходит под кнопки — своя полоса ровно в высоту этого места,
+   а заставка и конец страницы кончаются над ней (стрелка «вниз» и красная полоска не прячутся). Высота постоянная (max-inset) — ничего не прыгает.
+   Полоса ниже окон, меню и просмотра снимков, нажатий не ловит. На компьютере и iPhone ничего не меняется. */
+@supports not (-webkit-touch-callout:none){
+@media screen and (hover:none) and (pointer:coarse){
+  html{background:#1C6650}
+  body{min-height:100vh;min-height:100lvh;padding-bottom:env(safe-area-max-inset-bottom,0px)}
+  body::after{content:"";position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) - env(safe-area-max-inset-bottom,0px));height:env(safe-area-max-inset-bottom,0px);background:#1C6650;z-index:59;pointer-events:none}
+  .hero,.hero.sub{height:calc(var(--vh0,100svh) - env(safe-area-max-inset-bottom,0px))}
+}}
 </style>
 </head>
 <body data-tone="night" class="home-top">
@@ -4361,13 +4388,13 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
     <div class="tx wrap"><div class="ttl">
       <p class="eyebrow hin">Aus dem Leben des Klosters</p>
       <h1 class="hin" data-r="lines" tabindex="-1"><span class="ln"><span>Heute</span></span></h1>
-      <p class="lead hin">Ein Tag im Kloster: das Gedächtnis der Heiligen, das Evangelium des Tages, ein Wort des heiligen Theophan des Klausners und Nachrichten aus dem Kloster.</p><div class="v3-hb hin"><a class="btn" href="https://t.me/vestiafona" target="_blank" rel="noopener"><span class="hl">Auf Telegram folgen ↗</span></a></div>
+      <p class="lead hin">Ein Tag im Kloster: das Gedächtnis der Heiligen, das Evangelium des Tages, ein Wort der heiligen Väter und Nachrichten aus dem Kloster.</p>
     </div></div>
   </section>
   <section class="obs obs-g" data-tone="stone" aria-hidden="true"><canvas class="obd ob-vine" data-b="vine" data-c="g"></canvas></section>
-  <section class="pad vst" data-tone="stone" aria-label="Heute"><div class="wrap">
+  <section class="pad vst" data-tone="dome" aria-label="Heute"><div class="wrap">
     <div class="vst-feed"></div><p class="vst-st" role="status" hidden></p>
-    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Mehr anzeigen</span><span class="bz"></span></button><a class="btn vst-tg" href="https://t.me/vestiafona" target="_blank" rel="noopener" hidden><span class="hl">Auf Telegram folgen ↗</span></a></p>
+    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>Mehr anzeigen</span><span class="bz"></span></button></p>
   </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="Kloster" hidden>
@@ -13375,7 +13402,7 @@ window.SPT_bg = function (fn, ms) {
 })();
 
 </script>
-<script id="vst-js">/* «Вести Афона» (Папа 14.12.2026): лента новостей из Telegram-канала @vestiafona.
+<script id="vst-js">/* «Вести Афона» (Папа 14.12.2026): лента новостей.
    Папа 15.12, 12:23: «тёмный фон и листание — не то; делать как вся наша страница, в том же духе, как Крумица».
    Теперь — обычная страница сайта: большая заставка со снимками, светлый «каменный» фон, вести одна под другой
    (как разделы «Крумицы»: текст с одной стороны, снимки с другой, на телефоне — друг под другом), внизу «Показать ещё».
@@ -13383,18 +13410,18 @@ window.SPT_bg = function (fn, ms) {
    Снимки — с Google Диска (общий просмотр сайта), видео — с GitHub (помощник кладёт его как есть) — свой проигрыватель. */
 (function () {
   var M = document.querySelector('main.pg[data-pg="vesti"]'); if (!M) return;
-  var API = M.getAttribute('data-api') || '', CH = 'vestiafona';
+  var API = M.getAttribute('data-api') || '';
   var lang = (document.documentElement.lang || 'ru').slice(0, 2);
   var LL = {
-    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок', 'Смотреть в Telegram', 'Предыдущая весть', 'Следующая весть', 'из', 'Закрыть'],
-    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία', 'Δείτε στο Telegram', 'Προηγούμενο', 'Επόμενο', 'από', 'Κλείσιμο'],
-    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo', 'Watch in Telegram', 'Previous', 'Next', 'of', 'Close'],
-    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок', 'Дивитися в Telegram', 'Попередня вість', 'Наступна вість', 'з', 'Закрити'],
-    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија', 'Гледајте у Telegram-у', 'Претходна', 'Следећа', 'од', 'Затвори'],
-    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie', 'Vizionează în Telegram', 'Anterioara', 'Următoarea', 'din', 'Închide'],
-    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto', 'In Telegram ansehen', 'Vorherige', 'Nächste', 'von', 'Schließen'],
-    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'Voir dans Telegram', 'Précédente', 'Suivante', 'sur', 'Fermer'],
-    ka: ['ამბები იტვირთება…', 'ამბების ჩატვირთვა ვერ მოხერხდა.', 'სცადეთ კიდევ ერთხელ', 'ამბები ჯერ არ არის.', 'კიდევ ჩვენება', 'გაგრძელება', 'აკეცვა', 'ავტომატური თარგმანი', 'ვიდეოს ნახვა', 'Telegram-ში გახსნა', 'ფოტო', 'ნახეთ Telegram-ში', 'წინა', 'შემდეგი', '/', 'დახურვა']
+    ru: ['Загружаем вести…', 'Не удалось загрузить вести.', 'Попробовать снова', 'Пока здесь нет вестей.', 'Показать ещё', 'Читать дальше', 'Свернуть', 'Автоматический перевод', 'Смотреть видео', 'Открыть в Telegram', 'Снимок', 'Видео готовится — будет через несколько минут', 'Предыдущая весть', 'Следующая весть', 'из', 'Закрыть', 'Видео не открылось — нажмите ещё раз'],
+    el: ['Φόρτωση…', 'Δεν ήταν δυνατή η φόρτωση των νέων.', 'Δοκιμάστε ξανά', 'Δεν υπάρχουν ακόμη νέα.', 'Περισσότερα', 'Συνέχεια', 'Λιγότερα', 'Αυτόματη μετάφραση', 'Παρακολούθηση βίντεο', 'Άνοιγμα στο Telegram', 'Φωτογραφία', 'Το βίντεο ετοιμάζεται — έτοιμο σε λίγα λεπτά', 'Προηγούμενο', 'Επόμενο', 'από', 'Κλείσιμο', 'Το βίντεο δεν άνοιξε — πατήστε ξανά'],
+    en: ['Loading news…', 'Could not load the news.', 'Try again', 'No news yet.', 'Show more', 'Read more', 'Show less', 'Automatic translation', 'Watch video', 'Open in Telegram', 'Photo', 'The video is being prepared — ready in a few minutes', 'Previous', 'Next', 'of', 'Close', 'The video did not open — tap again'],
+    uk: ['Завантажуємо вісті…', 'Не вдалося завантажити вісті.', 'Спробувати знову', 'Поки що тут немає вістей.', 'Показати ще', 'Читати далі', 'Згорнути', 'Автоматичний переклад', 'Дивитися відео', 'Відкрити в Telegram', 'Знімок', 'Відео готується — буде за кілька хвилин', 'Попередня вість', 'Наступна вість', 'з', 'Закрити', 'Відео не відкрилося — натисніть ще раз'],
+    sr: ['Учитавање вести…', 'Вести нису учитане.', 'Покушајте поново', 'Још нема вести.', 'Прикажи још', 'Прочитај више', 'Скупи', 'Аутоматски превод', 'Погледај видео', 'Отвори у Telegram-у', 'Фотографија', 'Видео се припрема — биће за неколико минута', 'Претходна', 'Следећа', 'од', 'Затвори', 'Видео се није отворило — притисните поново'],
+    ro: ['Se încarcă veștile…', 'Veștile nu au putut fi încărcate.', 'Încercați din nou', 'Încă nu sunt vești.', 'Mai multe', 'Citește mai departe', 'Mai puțin', 'Traducere automată', 'Vizionează video', 'Deschide în Telegram', 'Fotografie', 'Videoclipul se pregătește — gata în câteva minute', 'Anterioara', 'Următoarea', 'din', 'Închide', 'Videoclipul nu s-a deschis — apăsați din nou'],
+    de: ['Nachrichten werden geladen…', 'Die Nachrichten konnten nicht geladen werden.', 'Erneut versuchen', 'Noch keine Nachrichten.', 'Mehr anzeigen', 'Weiterlesen', 'Weniger', 'Automatische Übersetzung', 'Video ansehen', 'In Telegram öffnen', 'Foto', 'Das Video wird vorbereitet — in wenigen Minuten bereit', 'Vorherige', 'Nächste', 'von', 'Schließen', 'Das Video ließ sich nicht öffnen — bitte erneut tippen'],
+    fr: ['Chargement des nouvelles…', 'Impossible de charger les nouvelles.', 'Réessayer', 'Pas encore de nouvelles.', 'Afficher plus', 'Lire la suite', 'Réduire', 'Traduction automatique', 'Voir la vidéo', 'Ouvrir dans Telegram', 'Photo', 'La vidéo se prépare — prête dans quelques minutes', 'Précédente', 'Suivante', 'sur', 'Fermer', 'La vidéo ne s’est pas ouverte — appuyez de nouveau'],
+    ka: ['ამბები იტვირთება…', 'ამბების ჩატვირთვა ვერ მოხერხდა.', 'სცადეთ კიდევ ერთხელ', 'ამბები ჯერ არ არის.', 'კიდევ ჩვენება', 'გაგრძელება', 'აკეცვა', 'ავტომატური თარგმანი', 'ვიდეოს ნახვა', 'Telegram-ში გახსნა', 'ფოტო', 'ვიდეო მზადდება — რამდენიმე წუთში იქნება', 'წინა', 'შემდეგი', '/', 'დახურვა', 'ვიდეო არ გაიხსნა — დააჭირეთ კიდევ ერთხელ']
   };
   var L = LL[lang] || LL.ru;
   var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), moreB = M.querySelector('.vst-more'), tgB = M.querySelector('.vst-tg');
@@ -13555,31 +13582,31 @@ window.SPT_bg = function (fn, ms) {
   var DL = {
     ru: { mon: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'], wd: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
       old: 'по ст. ст.', saints: 'Память святых', gos: 'Евангелие дня', cs: 'Церковнославянский', rus: 'Русский (синодальный)', tolk: 'Толкование блаженного Феофилакта Болгарского', open: 'Читать толкование', close: 'Свернуть толкование',
-      feo: 'Святитель Феофан Затворник — мысль на этот день', more: 'Читать полностью', az: 'На «Азбуке веры»', tr: 'Тропарь', ko: 'Кондак', gl: 'глас' },
+      feo: 'Святитель Феофан Затворник — мысль на этот день', ot: 'О том же — святые отцы', ot2: 'Слово святых отцов', all: 'Всё чтение', hide: 'Свернуть чтение', ev: { Mt: 'Евангелие от Матфея', Mk: 'Евангелие от Марка', Lk: 'Евангелие от Луки', Jn: 'Евангелие от Иоанна' }, fa: { 'sil': ['Преподобный Силуан Афонский', 'насельник нашей обители'], 'isa': ['Преподобный Исаак Сирин', '«Слова подвижнические»'], 'var': ['Преподобные Варсонофий Великий и Иоанн Пророк', 'ответы на вопросы'], 'les': ['Преподобный Иоанн Лествичник', '«Лествица»'], 'kas': ['Преподобный Иоанн Кассиан Римлянин', '«О постановлениях монастырских»'], 'io': ['Святой праведный Иоанн Кронштадтский', '«Моя жизнь во Христе»'], 'ios': ['Преподобный Иосиф Исихаст', 'афонский подвижник'], 'kre': ['Архимандрит Иоанн (Крестьянкин)', 'насельник Псково-Печерского монастыря'] }, more: 'Читать полностью', az: 'На «Азбуке веры»', tr: 'Тропарь', ko: 'Кондак', gl: 'глас' },
     el: { mon: ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'], wd: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'],
       old: 'με το παλαιό ημερολόγιο', saints: 'Μνήμη αγίων', gos: 'Το Ευαγγέλιο της ημέρας', cs: 'Εκκλησιαστικά σλαβονικά', rus: 'Ρωσικά (Συνοδική μετάφραση)', tolk: 'Ερμηνεία του μακαρίου Θεοφυλάκτου Βουλγαρίας', open: 'Ερμηνεία', close: 'Κλείσιμο',
-      feo: 'Άγιος Θεοφάνης ο Έγκλειστος — σκέψη της ημέρας', more: 'Ολόκληρο', az: 'Στο «Azbuka very»', tr: 'Απολυτίκιο', ko: 'Κοντάκιο', gl: 'ήχος' },
+      feo: 'Άγιος Θεοφάνης ο Έγκλειστος — σκέψη της ημέρας', ot: 'Για το ίδιο θέμα — οι άγιοι Πατέρες', ot2: 'Λόγος των αγίων Πατέρων', all: 'Ολόκληρο το ανάγνωσμα', hide: 'Απόκρυψη', ev: { Mt: 'Κατά Ματθαίον', Mk: 'Κατά Μάρκον', Lk: 'Κατά Λουκάν', Jn: 'Κατά Ιωάννην' }, fa: { 'sil': ['Άγιος Σιλουανός ο Αθωνίτης', 'μοναχός της μονής μας'], 'isa': ['Άγιος Ισαάκ ο Σύρος', '«Ασκητικοί λόγοι»'], 'var': ['Όσιοι Βαρσανούφιος ο Μέγας και Ιωάννης ο Προφήτης', 'αποκρίσεις σε ερωτήσεις'], 'les': ['Όσιος Ιωάννης της Κλίμακος', '«Κλίμαξ»'], 'kas': ['Όσιος Ιωάννης Κασσιανός ο Ρωμαίος', '«Περί των κοινοβίων»'], 'io': ['Άγιος Ιωάννης της Κρονστάνδης', '«Η εν Χριστώ ζωή μου»'], 'ios': ['Όσιος Ιωσήφ ο Ησυχαστής', 'ασκητής του Αγίου Όρους'], 'kre': ['Αρχιμανδρίτης Ιωάννης (Κρεστιάνκιν)', 'μοναχός της Μονής των Σπηλαίων του Πσκοφ'] }, more: 'Ολόκληρο', az: 'Στο «Azbuka very»', tr: 'Απολυτίκιο', ko: 'Κοντάκιο', gl: 'ήχος' },
     en: { mon: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       old: 'Old Style', saints: 'Saints of the day', gos: 'Gospel of the day', cs: 'Church Slavonic', rus: 'Russian (Synodal)', tolk: 'Commentary of Blessed Theophylact of Bulgaria', open: 'Read the commentary', close: 'Hide the commentary',
-      feo: 'Saint Theophan the Recluse — thought for the day', more: 'Read in full', az: 'On «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'tone' },
+      feo: 'Saint Theophan the Recluse — thought for the day', ot: 'On the same theme — the Holy Fathers', ot2: 'A word from the Holy Fathers', all: 'Full reading', hide: 'Hide the reading', ev: { Mt: 'Gospel of Matthew', Mk: 'Gospel of Mark', Lk: 'Gospel of Luke', Jn: 'Gospel of John' }, fa: { 'sil': ['Saint Silouan the Athonite', 'monk of our monastery'], 'isa': ['Saint Isaac the Syrian', '“Ascetical Homilies”'], 'var': ['Saints Barsanuphius the Great and John the Prophet', 'answers to questions'], 'les': ['Saint John Climacus', '“The Ladder”'], 'kas': ['Saint John Cassian the Roman', '“The Institutes”'], 'io': ['Saint John of Kronstadt', '“My Life in Christ”'], 'ios': ['Saint Joseph the Hesychast', 'ascetic of Mount Athos'], 'kre': ['Archimandrite John (Krestiankin)', 'monk of the Pskov Caves Monastery'] }, more: 'Read in full', az: 'On «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'tone' },
     uk: { mon: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'], wd: ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'],
       old: 'за ст. ст.', saints: 'Память святих', gos: 'Євангеліє дня', cs: 'Церковнословʼянська', rus: 'Російська (синодальний переклад)', tolk: 'Тлумачення блаженного Феофілакта Болгарського', open: 'Читати тлумачення', close: 'Згорнути тлумачення',
-      feo: 'Святитель Феофан Затворник — думка на цей день', more: 'Читати повністю', az: 'На «Азбуці віри»', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
+      feo: 'Святитель Феофан Затворник — думка на цей день', ot: 'Про те саме — святі отці', ot2: 'Слово святих отців', all: 'Усе читання', hide: 'Згорнути читання', ev: { Mt: 'Євангеліє від Матфея', Mk: 'Євангеліє від Марка', Lk: 'Євангеліє від Луки', Jn: 'Євангеліє від Іоанна' }, fa: { 'sil': ['Преподобний Силуан Афонський', 'насельник нашої обителі'], 'isa': ['Преподобний Ісаак Сирін', '«Слова подвижницькі»'], 'var': ['Преподобні Варсонофій Великий та Іоанн Пророк', 'відповіді на запитання'], 'les': ['Преподобний Іоанн Ліствичник', '«Ліствиця»'], 'kas': ['Преподобний Іоанн Касіан Римлянин', '«Про постанови монастирські»'], 'io': ['Святий праведний Іоанн Кронштадтський', '«Моє життя у Христі»'], 'ios': ['Преподобний Йосиф Ісихаст', 'афонський подвижник'], 'kre': ['Архімандрит Іоанн (Крестьянкін)', 'насельник Псково-Печерського монастиря'] }, more: 'Читати повністю', az: 'На «Азбуці віри»', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
     sr: { mon: ['јануара', 'фебруара', 'марта', 'априла', 'маја', 'јуна', 'јула', 'августа', 'септембра', 'октобра', 'новембра', 'децембра'], wd: ['недеља', 'понедељак', 'уторак', 'среда', 'четвртак', 'петак', 'субота'],
       old: 'по старом календару', saints: 'Спомен светих', gos: 'Јеванђеље дана', cs: 'Црквенословенски', rus: 'Руски (синодални превод)', tolk: 'Тумачење блаженог Теофилакта Охридског', open: 'Прочитај тумачење', close: 'Скупи тумачење',
-      feo: 'Свети Теофан Затворник — мисао за данас', more: 'Прочитај све', az: 'На „Азбуки вере“', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
+      feo: 'Свети Теофан Затворник — мисао за данас', ot: 'О истом — свети оци', ot2: 'Реч светих отаца', all: 'Цело читање', hide: 'Сакриј читање', ev: { Mt: 'Јеванђеље по Матеју', Mk: 'Јеванђеље по Марку', Lk: 'Јеванђеље по Луки', Jn: 'Јеванђеље по Јовану' }, fa: { 'sil': ['Преподобни Силуан Атонски', 'монах наше обитељи'], 'isa': ['Преподобни Исак Сирин', '„Подвижничка слова“'], 'var': ['Преподобни Варсануфије Велики и Јован Пророк', 'одговори на питања'], 'les': ['Преподобни Јован Лествичник', '„Лествица“'], 'kas': ['Преподобни Јован Касијан Римљанин', '„О манастирским уредбама“'], 'io': ['Свети праведни Јован Кронштатски', '„Мој живот у Христу“'], 'ios': ['Преподобни Јосиф Исихаста', 'светогорски подвижник'], 'kre': ['Архимандрит Јован (Крестјанкин)', 'монах Псковско-печерског манастира'] }, more: 'Прочитај све', az: 'На „Азбуки вере“', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
     ro: { mon: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'], wd: ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'],
       old: 'pe stil vechi', saints: 'Pomenirea sfinților', gos: 'Evanghelia zilei', cs: 'Slavonă bisericească', rus: 'Rusă (traducerea sinodală)', tolk: 'Tâlcuirea Fericitului Teofilact al Bulgariei', open: 'Citiți tâlcuirea', close: 'Ascundeți tâlcuirea',
-      feo: 'Sfântul Teofan Zăvorâtul — gândul zilei', more: 'Citiți tot', az: 'Pe «Azbuka very»', tr: 'Troparul', ko: 'Condacul', gl: 'glasul' },
+      feo: 'Sfântul Teofan Zăvorâtul — gândul zilei', ot: 'Despre același lucru — Sfinții Părinți', ot2: 'Cuvântul Sfinților Părinți', all: 'Toată citirea', hide: 'Ascunde citirea', ev: { Mt: 'Evanghelia după Matei', Mk: 'Evanghelia după Marcu', Lk: 'Evanghelia după Luca', Jn: 'Evanghelia după Ioan' }, fa: { 'sil': ['Sfântul Siluan Athonitul', 'viețuitor al mănăstirii noastre'], 'isa': ['Sfântul Isaac Sirul', '„Cuvinte despre nevoință”'], 'var': ['Sfinții Varsanufie cel Mare și Ioan Proorocul', 'răspunsuri la întrebări'], 'les': ['Sfântul Ioan Scărarul', '„Scara”'], 'kas': ['Sfântul Ioan Casian', '„Despre așezămintele mănăstirești”'], 'io': ['Sfântul Ioan de Kronstadt', '„Viața mea în Hristos”'], 'ios': ['Sfântul Iosif Isihastul', 'nevoitor din Sfântul Munte'], 'kre': ['Arhimandritul Ioan (Krestiankin)', 'viețuitor al Mănăstirii Peșterilor din Pskov'] }, more: 'Citiți tot', az: 'Pe «Azbuka very»', tr: 'Troparul', ko: 'Condacul', gl: 'glasul' },
     de: { mon: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'], wd: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
       old: 'nach altem Kalender', saints: 'Gedächtnis der Heiligen', gos: 'Evangelium des Tages', cs: 'Kirchenslawisch', rus: 'Russisch (Synodalübersetzung)', tolk: 'Auslegung des seligen Theophylakt von Bulgarien', open: 'Auslegung lesen', close: 'Auslegung schließen',
-      feo: 'Der heilige Theophan der Klausner — Gedanke zum Tag', more: 'Ganz lesen', az: 'Auf «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'Ton' },
+      feo: 'Der heilige Theophan der Klausner — Gedanke zum Tag', ot: 'Zum selben Thema — die heiligen Väter', ot2: 'Wort der heiligen Väter', all: 'Ganze Lesung', hide: 'Lesung einklappen', ev: { Mt: 'Evangelium nach Matthäus', Mk: 'Evangelium nach Markus', Lk: 'Evangelium nach Lukas', Jn: 'Evangelium nach Johannes' }, fa: { 'sil': ['Heiliger Siluan vom Athos', 'Mönch unseres Klosters'], 'isa': ['Heiliger Isaak der Syrer', '„Asketische Reden“'], 'var': ['Heilige Barsanuphios der Große und Johannes der Prophet', 'Antworten auf Fragen'], 'les': ['Heiliger Johannes Klimakos', '„Die Himmelsleiter“'], 'kas': ['Heiliger Johannes Cassian der Römer', '„Über die Einrichtungen der Klöster“'], 'io': ['Heiliger Johannes von Kronstadt', '„Mein Leben in Christus“'], 'ios': ['Heiliger Joseph der Hesychast', 'Asket vom Heiligen Berg'], 'kre': ['Archimandrit Johannes (Krestjankin)', 'Mönch des Pskower Höhlenklosters'] }, more: 'Ganz lesen', az: 'Auf «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'Ton' },
     fr: { mon: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], wd: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
       old: 'selon l’ancien calendrier', saints: 'Mémoire des saints', gos: 'Évangile du jour', cs: 'Slavon d’Église', rus: 'Russe (traduction synodale)', tolk: 'Commentaire du bienheureux Théophylacte de Bulgarie', open: 'Lire le commentaire', close: 'Masquer le commentaire',
-      feo: 'Saint Théophane le Reclus — pensée du jour', more: 'Lire en entier', az: 'Sur «Azbuka very»', tr: 'Tropaire', ko: 'Kondakion', gl: 'ton' },
+      feo: 'Saint Théophane le Reclus — pensée du jour', ot: 'Sur le même thème — les saints Pères', ot2: 'Parole des saints Pères', all: 'Lecture complète', hide: 'Replier la lecture', ev: { Mt: 'Évangile selon Matthieu', Mk: 'Évangile selon Marc', Lk: 'Évangile selon Luc', Jn: 'Évangile selon Jean' }, fa: { 'sil': ['Saint Silouane l’Athonite', 'moine de notre monastère'], 'isa': ['Saint Isaac le Syrien', '« Discours ascétiques »'], 'var': ['Saints Barsanuphe le Grand et Jean le Prophète', 'réponses aux questions'], 'les': ['Saint Jean Climaque', '« L’Échelle »'], 'kas': ['Saint Jean Cassien le Romain', '« Institutions cénobitiques »'], 'io': ['Saint Jean de Cronstadt', '« Ma vie en Christ »'], 'ios': ['Saint Joseph l’Hésychaste', 'ascète du Mont Athos'], 'kre': ['Archimandrite Jean (Krestiankine)', 'moine du monastère des Grottes de Pskov'] }, more: 'Lire en entier', az: 'Sur «Azbuka very»', tr: 'Tropaire', ko: 'Kondakion', gl: 'ton' },
     ka: { mon: ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'], wd: ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი'],
       old: 'ძველი სტილით', saints: 'წმიდანთა ხსენება', gos: 'დღის სახარება', cs: 'საეკლესიო სლავური', rus: 'რუსული (სინოდური თარგმანი)', tolk: 'ნეტარი თეოფილაქტე ბულგარელის განმარტება', open: 'განმარტების წაკითხვა', close: 'განმარტების აკეცვა',
-      feo: 'მღვდელმთავარი თეოფანე დაყუდებული — დღის აზრი', more: 'სრულად წაკითხვა', az: '„აზბუკა ვერის“ საიტზე', tr: 'ტროპარი', ko: 'კონდაკი', gl: 'ხმა' }
+      feo: 'მღვდელმთავარი თეოფანე დაყუდებული — დღის აზრი', ot: 'იმავე თემაზე — წმიდა მამები', ot2: 'წმიდა მამათა სიტყვა', all: 'სრული საკითხავი', hide: 'საკითხავის აკეცვა', ev: { Mt: 'მათეს სახარება', Mk: 'მარკოზის სახარება', Lk: 'ლუკას სახარება', Jn: 'იოანეს სახარება' }, fa: { 'sil': ['ღირსი სილუან ათონელი', 'ჩვენი მონასტრის ბერი'], 'isa': ['ღირსი ისააკ ასური', '„სამოღვაწეო სიტყვანი“'], 'var': ['ღირსი ბარსანოფი დიდი და იოანე წინასწარმეტყველი', 'პასუხები კითხვებზე'], 'les': ['ღირსი იოანე სინელი', '„კიბე“'], 'kas': ['ღირსი იოანე კასიანე რომაელი', '„სამონასტრო დადგენილებათა შესახებ“'], 'io': ['წმიდა მართალი იოანე კრონშტადტელი', '„ჩემი ცხოვრება ქრისტეში“'], 'ios': ['ღირსი იოსებ ისიხასტი', 'ათონელი მოღვაწე'], 'kre': ['არქიმანდრიტი იოანე (კრესტიანკინი)', 'ფსკოვ-პეჩორის მონასტრის ბერი'] }, more: 'სრულად წაკითხვა', az: '„აზბუკა ვერის“ საიტზე', tr: 'ტროპარი', ko: 'კონდაკი', gl: 'ხმა' }
   };
   var DT = DL[lang] || DL.ru, DAYS = {};
   /* разрешённые теги нашего календаря: жирный, курсив, киноварь (<s>), славянские цифры (<u>) */
@@ -13606,7 +13633,7 @@ window.SPT_bg = function (fn, ms) {
     var lastC = 0;
     return list.map(function (x) {
       var mark = (x[0] !== lastC && lastC) ? x[0] + ':' + x[1] : String(x[1]); lastC = x[0];
-      return '<span class="vd-v"><sup>' + mark + '</sup>' + esc(x[2]) + '</span>';
+      return '<span class="vd-v"><sup>' + mark + '</sup>' + esc(String(x[2]).replace(/\s*--\s*/g, ' — ')) + '</span>';
     }).join(' ');
   }
   /* Папа 16.12, 21:15: «делал большими буквами день, месяц» — каждый день ленты открывается крупной датой зелёной прописью
@@ -13620,7 +13647,13 @@ window.SPT_bg = function (fn, ms) {
     return '<header class="vd-dh" data-dh="' + esc(iso) + '"><p class="vd-date"><span>' + dd.getDate() + ' ' + esc(DT.mon[dd.getMonth()]) + '</span></p>'
       + '<p class="vd-wd">' + esc(DT.wd[dd.getDay()]) + (y !== new Date().getFullYear() ? ' · ' + y : '') + '</p></header>';
   }
-  function dayArticle(p, D, newsHtml, cap) {
+  /* главные стихи дня: подряд — вместе, через пропуск — «…»; «--» и скобки издания — обычным письмом; конец без точки — «…» */
+  function exT(v) {
+    return v.map(function (x, i) { var y = v[i - 1]; return (i && !(y[0] === x[0] && y[1] + 1 === x[1]) ? '… ' : '') + x[2]; }).join(' ')
+      .replace(/[\[\]]/g, '').replace(/\s*--\s*/g, ' — ').replace(/[,;:]\s*…/g, ' …').replace(/\s+/g, ' ').trim().replace(/[,;:]$/, '').replace(/([^.!?…»])$/, '$1 …');
+  }
+  var FAI = { 'var': ['varsonofiy-i-ioann.7f432c3ae8.webp', 996, 1074], 'io': ['ioann-kronshtadtskiy.1a82d9d3a1.webp', 1047, 1502], 'les': ['ioann-lestvichnik.3eb440316d.webp', 996, 1331], 'sil': ['siluan-afonskiy.8d3b4214b7.webp', 1002, 1336], 'isa': ['isaak-sirin.6886664c39.webp', 996, 1851], 'kas': ['ioann-kassian.14d6751f63.webp', 996, 1373], 'ios': ['iosif-isihast.13e3f7e71e.webp', 996, 996], 'kre': ['ioann-krestyankin.d4f1e21775.webp', 996, 1501] };   /* снимки и иконы отцов: файл, ширина, высота */
+  function dayArticle(p, D) {
     var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
     var sub = [D.old ? D.old + ' ' + DT.old : '', D.week, D.fast].filter(Boolean).map(esc).join(' · ');
     var h = '<article class="vn vday" id="vesti-' + Number(p.id) + '" data-day="' + esc(D.iso) + '" data-lbs>';
@@ -13629,16 +13662,19 @@ window.SPT_bg = function (fn, ms) {
       + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
     // 1) святые дня, тропари и кондаки — икона дня рядом
     var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div></figure></div>' : '';
-    var tr = (D.trop || []).map(function (b) {
-      return b.items.map(function (x) { return '<h4 class="vd-trh">' + esc(wLabel(x.w)) + ' <span>' + esc(b.to) + '</span></h4><p class="vd-tr">' + esc(x.t).replace(/\n/g, '<br>') + '</p>'; }).join('');
-    }).join('');
+    /* тропари и новости мира на странице дня убраны (Папа 28.12) */
     h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
-      + (D.saints ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + tr + '</div>' + icon + '</section>';
+      + (D.saints ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + '</div>' + icon + '</section>';
     // 2) Евангелие дня
     if (D.gos && D.gos.length) {
-      var mode = gsGet();
+      var mode = gsGet(), g0 = D.gos[0], og = (D.ot && D.ot.g) || [];
+      /* Папа 28.12: крупно — главные стихи дня, всё чтение (на двух языках, с толкованием) — по кнопке */
+      var ex = g0.ru.filter(function (x) { return og.some(function (k) { return k[0] === x[0] && x[1] >= k[1] && x[1] <= (k[2] || k[1]); }); }); if (!ex.length) ex = g0.ru.slice(0, 3);
       h += band() + '<section class="vd-ev" data-gl="' + mode + '"><p class="vs-k">' + esc(DT.gos) + '</p>'
+        + '<p class="vd-gx"' + (lang === 'ru' ? '' : ' lang="ru"') + '>' + esc(exT(ex)) + '</p>'
+        + '<p class="vd-gr">' + esc((DT.ev[g0.b] ? DT.ev[g0.b] + ', ' : '') + String(g0.ref).replace(DT.ev[g0.b] ? /^\S+\s+/ : /^$/, '')) + '</p>'
+        + '<button type="button" class="btn vd-all" aria-expanded="false"><span>' + esc(DT.all) + '</span></button><div class="vd-full" hidden>'
         + '<div class="vd-sw" role="group"><button type="button" class="vd-swb" data-gl="cs" aria-pressed="' + (mode === 'cs') + '">' + esc(DT.cs) + '</button>'
         + '<button type="button" class="vd-swb" data-gl="ru" aria-pressed="' + (mode === 'ru') + '">' + esc(DT.rus) + '</button></div>'
         + D.gos.map(function (g) {
@@ -13651,27 +13687,23 @@ window.SPT_bg = function (fn, ms) {
           + D.tolk.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('')
           + '<p class="vd-src"><a href="' + esc(D.tolk.url) + '" target="_blank" rel="noopener">' + esc(D.tolk.more ? DT.more : DT.az) + ' ↗</a></p></div></div>';
       }
-      h += '</section>';
+      h += '</div></section>';
+    }
+    // 2а) святые отцы — о том же, что и Евангелие дня (Папа 28.12): дословно из книг, у каждого — где это в книге и его снимок или икона
+    if (D.ot && D.ot.f && D.ot.f.length) {
+      h += band() + '<section class="vd-ot"><p class="vs-k">' + esc(D.gos && D.gos.length ? DT.ot : DT.ot2) + '</p>' + D.ot.f.map(function (x) {
+        var a = DT.fa[x.a] || ['', ''], im = FAI[x.a]; return '<div class="vs vd-feo vd-of' + (im ? '' : ' nof') + '"><div class="vs-t"><div><h3 class="vd-on">' + esc(a[0]) + '</h3>' + (a[1] ? '<p class="vd-ow">' + esc(a[1]) + '</p>' : '')
+          + (x.q ? '<p class="vd-oq">— ' + esc(x.q) + '</p>' : '') + '<div class="vd-ox">' + x.p.map(function (y, i) { return '<p>' + (x.q && !i ? '— ' : '') + esc(y) + '</p>'; }).join('') + '</div>'
+          + (x.w ? '<p class="vd-src">' + esc(x.w) + '</p>' : '') + '</div></div>'
+          + (im ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="/s/' + im[0] + '" alt="' + esc(a[0]) + '" loading="lazy" decoding="async" width="' + im[1] + '" height="' + im[2] + '" style="--ar:' + (im[1] / im[2]).toFixed(4) + '"></div></figure></div>' : '') + '</div>';
+      }).join('') + '</section>';
     }
     // 3) свт. Феофан — всегда с одним снимком
     if (D.feo && D.feo.p && D.feo.p.length) {
       h += band() + '<section class="vs vd-feo"><div class="vs-t"><p class="vs-k">' + esc(DT.feo) + '</p>' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
         + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
         + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
-        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002"></div></figure></div>' : '') + '</section>';
-    }
-    // 4) новости православного мира — как прежде, частями со своими снимками
-    if (newsHtml) {
-      var S = secs(p, newsHtml) || [{ f: null, h: newsHtml.replace(SECRE, '').replace(BRS, '') }];   // без снимков — одной частью
-      if (S && S.length && plain(S.map(function (x) { return x.h; }).join(''))) h += band() + S.map(function (x) {
-        var hd = secHead(x.h), f = x.f, fig = '';
-        if (f) {
-          var pid = 'vn_' + f.d; window.FIDS[pid] = f.d; window.CAPS[pid] = plain(hd.t || hd.h).slice(0, 140) || cap;
-          fig = '<div class="vs-m"><figure class="fig vn-f"><button type="button" class="zoom" data-pid="' + esc(pid) + '" aria-label="' + esc(L[10]) + '"><div class="im"><img src="' + lh(f.d, 1000) + '" srcset="' + lh(f.d, 1000) + ' 1x, ' + lh(f.d, 2000) + ' 2x" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"'
-            + (f.w && f.h ? ' width="' + f.w + '" height="' + f.h + '"' : '') + '></div></button></figure></div>';
-        }
-        return '<section class="vs' + (f ? '' : ' nof') + '"><div class="vs-t">' + hd.k + hd.t + (plain(hd.h) ? '<div class="vn-x">' + hd.h + '</div>' : '') + '</div>' + fig + '</section>';
-      }).join('');
+        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002" style="--ar:1"></div></figure></div>' : '') + '</section>';
     }
     return h + '</article>';
   }
@@ -13687,10 +13719,8 @@ window.SPT_bg = function (fn, ms) {
   /* весть: дата, текст, ссылка на Telegram — с одной стороны; снимки или видео — с другой (через одну — наоборот) */
   function article(p) {
     var cap = plain(p.html).slice(0, 140), ph = p.photos || [], vd = p.videos || [], k = ph.length;
-    if (p.day && DAYS[p.id]) {   // день из нашего календаря: свой вид; новости из поста — после него
-      var hh = clean(p.html), wi = hh.indexOf('\uD83C\uDF0D');
-      if (wi >= 0) { var pre = /<a href="[^"]*"[^>]*>(?:\u200D|&zwj;)<\/a>\s*$/.exec(hh.slice(0, wi)); if (pre) wi -= pre[0].length; }   // скрытая ссылка на снимок первой новости — вместе с ней
-      return dayArticle(p, DAYS[p.id], wi >= 0 ? hh.slice(wi) : '', cap);
+    if (p.day && DAYS[p.id]) {   // день из нашего календаря: свой вид
+      return dayArticle(p, DAYS[p.id]);
     }
     var media = '';
     if (k) {
@@ -13707,11 +13737,11 @@ window.SPT_bg = function (fn, ms) {
       var img = x.f ? '<img src="' + lh(x.f, 1000) + '"' + (x.p ? ' data-alt="' + lh(x.p, 1000) + '"' : '') : (x.p ? '<img src="' + lh(x.p, 1000) + '"' : '');
       if (img) img += ' alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">';
       var own = x.g && /^[a-z0-9-]+\/v\/\d+(\.mp4|\/i\.m3u8)$/.test(x.g);
-      var inner = '<span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(own || x.f ? L[8] : L[11] + ' ↗') + '</span>';
+      var inner = '<span class="vst-pi" aria-hidden="true"></span><span class="vst-pl">' + esc(own || x.f ? L[8] : L[11]) + '</span>';
       /* видео — с GitHub (наш проигрыватель); старые — с Google Диска; пока помощник не успел (до 10 мин) — пост в Telegram */
       var btn = own ? '<button type="button" class="vst-play" data-g="' + esc(x.g) + '">' + inner + '</button>'
         : x.f ? '<button type="button" class="vst-play" data-f="' + esc(x.f) + '">' + inner + '</button>'
-        : '<a class="vst-play" href="https://t.me/' + CH + '/' + Number(x.m) + '" target="_blank" rel="noopener">' + inner + '</a>';
+        : '<span class="vst-play vst-wait">' + inner + '</span>';   /* помощник ещё не положил видео на сайт */
       /* Папа 15.12, 14:39: видео было «дюже маленькое» (не выше экрана) — теперь крупное, как снимки: во всю свою колонку,
          высокое (с телефона) может быть выше экрана и заходить под шапку; предел — 120% высоты экрана (на низких экранах) */
       return '<figure class="fig vn-vf"><div class="vst-v" style="aspect-ratio:' + ar.toFixed(3) + ';width:min(100%,calc(120vh * ' + ar.toFixed(3) + '))">' + img + btn + '</div></figure>';
@@ -13836,6 +13866,12 @@ window.SPT_bg = function (fn, ms) {
       M.querySelectorAll('.vd-ev').forEach(function (ev) { ev.setAttribute('data-gl', gl); ev.querySelectorAll('.vd-swb').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-gl') === gl)); }); });
       return;
     }
+    var al = t.closest('.vd-all');
+    if (al) {   // «Всё чтение» — открыть и свернуть
+      var fb = al.parentNode.querySelector('.vd-full'), on = fb.hidden;
+      fb.hidden = !on; al.setAttribute('aria-expanded', String(on)); al.querySelector('span').textContent = on ? DT.hide : DT.all;
+      return;
+    }
     var tk = t.closest('.vd-tkb');
     if (tk) {
       var box = tk.parentNode.querySelector('.vd-tkx'), op = box.hidden;
@@ -13844,7 +13880,7 @@ window.SPT_bg = function (fn, ms) {
       return;
     }
     var pl = t.closest('.vst-play');
-    if (pl && !pl.classList.contains('busy')) {
+    if (pl && !pl.classList.contains('busy') && !pl.classList.contains('vst-wait')) {
       var box = pl.parentNode, f = pl.getAttribute('data-f'), g = pl.getAttribute('data-g'), y = pl.getAttribute('data-yt');
       pl.classList.add('busy'); pl.insertAdjacentHTML('afterbegin', '<span class="vst-sp" aria-hidden="true"></span>');
       if (y) { e.preventDefault(); playYt(box, y, pl); return; }
@@ -13872,10 +13908,9 @@ window.SPT_bg = function (fn, ms) {
     vd.controls = true; vd.playsInline = true; vd.preload = 'auto'; vd.setAttribute('playsinline', ''); vd.className = 'vst-vid';
     var im = box.querySelector('img'); if (im && im.complete && im.naturalWidth) vd.poster = im.currentSrc || im.src;
     var shown = false, show = function () { if (shown) return; shown = true; box.classList.add('on'); if (pl.parentNode) pl.remove(); var i2 = box.querySelector('img'); if (i2) i2.remove(); };
-    var fail = function () {   /* не вышло — открыть пост в Telegram, кнопку вернуть */
+    var fail = function () {   /* не вышло — кнопку вернуть и сказать об этом */
       if (vd.parentNode) vd.remove(); pl.classList.remove('busy'); var sp = pl.querySelector('.vst-sp'); if (sp) sp.remove();
-      var a = box.closest('.vn'), id = a && a.id.replace('vesti-', '');
-      if (id) window.open('https://t.me/' + CH + '/' + id, '_blank', 'noopener');
+      var pt = pl.querySelector('.vst-pl'); if (pt) pt.textContent = L[16];
     };
     vd.addEventListener('loadeddata', show); vd.addEventListener('playing', show);
     box.insertBefore(vd, pl);
