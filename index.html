@@ -13244,7 +13244,7 @@ window.SPT_bg = function (fn, ms) {
   };
   var DT = DL[lang] || DL.ru, DAYS = {};
   /* разрешённые теги нашего календаря: жирный, курсив, киноварь (<s>), славянские цифры (<u>) */
-  function calHtml(h) {
+  function calHtml(h) { h = String(h == null ? '' : h).replace(/\u0131\u0301/g, '\u00ed');
     var x = document.createElement('div'); x.innerHTML = h || '';
     (function walk(n) {
       Array.prototype.slice.call(n.childNodes).forEach(function (c) {
@@ -13290,7 +13290,7 @@ window.SPT_bg = function (fn, ms) {
   document.addEventListener('load', function (e) {   // иконка святых дня загрузилась
     var i = e.target; if (!i || i.nodeName !== 'IMG' || !i.naturalWidth || !i.closest('.vd-ic')) return;
     var ar = i.naturalWidth / i.naturalHeight;
-    if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight) i.style.setProperty('--ar', ar.toFixed(4));
+    if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight + 500) i.style.setProperty('--ar', ar.toFixed(4));
   }, true);
   function dayArticle(p, D) {
     (D.gos || []).forEach(function (g) { (g.ru || []).forEach(function (x) { x[2] = String(x[2]).replace(/([а-яё])\d+/gi, '$1'); }); });   // номер сноски, попавший в текст

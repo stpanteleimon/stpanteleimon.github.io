@@ -13610,7 +13610,7 @@ window.SPT_bg = function (fn, ms) {
   };
   var DT = DL[lang] || DL.ru, DAYS = {};
   /* разрешённые теги нашего календаря: жирный, курсив, киноварь (<s>), славянские цифры (<u>) */
-  function calHtml(h) {
+  function calHtml(h) { h = String(h == null ? '' : h).replace(/\u0131\u0301/g, '\u00ed');
     var x = document.createElement('div'); x.innerHTML = h || '';
     (function walk(n) {
       Array.prototype.slice.call(n.childNodes).forEach(function (c) {
@@ -13656,8 +13656,15 @@ window.SPT_bg = function (fn, ms) {
   document.addEventListener('load', function (e) {   // иконка святых дня загрузилась
     var i = e.target; if (!i || i.nodeName !== 'IMG' || !i.naturalWidth || !i.closest('.vd-ic')) return;
     var ar = i.naturalWidth / i.naturalHeight;
-    if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight) i.style.setProperty('--ar', ar.toFixed(4));
+    if (ar < .69 || ar > .82 || i.getBoundingClientRect().top > innerHeight + 500) i.style.setProperty('--ar', ar.toFixed(4));
   }, true);
+  var FW = { sil: 'Списи', isa: 'Слово', les: 'Поука' };   // «Писания», «Слово N» — своими словами: машинный перевод делал из них «Священное Писание» (28.12)
+  function fw(x) {
+    var w = String(x.w), n = w.match(/\d+/g) || [], k = w.indexOf(',');
+    if (x.a === 'sil') return FW.sil + (k > 0 ? w.slice(k) : '');
+    if ((x.a === 'isa' || x.a === 'les') && n.length) return FW[x.a] + ' ' + n.join(', ');
+    return w;
+  }
   function dayArticle(p, D) {
     (D.gos || []).forEach(function (g) { (g.ru || []).forEach(function (x) { x[2] = String(x[2]).replace(/([а-яё])\d+/gi, '$1'); }); });   // номер сноски, попавший в текст
     var dd = new Date(D.iso + 'T12:00:00Z'), wd = dd.getUTCDay(), mo = dd.getUTCMonth(), dn = dd.getUTCDate();
@@ -13700,7 +13707,7 @@ window.SPT_bg = function (fn, ms) {
       h += band() + '<section class="vd-ot"><p class="vs-k">' + esc(D.gos && D.gos.length ? DT.ot : DT.ot2) + '</p>' + D.ot.f.map(function (x) {
         var a = DT.fa[x.a] || ['', ''], im = FAI[x.a]; return '<div class="vs vd-feo vd-of' + (im ? '' : ' nof') + '"><div class="vs-t"><div><h3 class="vd-on">' + esc(a[0]) + '</h3>' + (a[1] ? '<p class="vd-ow">' + esc(a[1]) + '</p>' : '')
           + (x.q ? '<p class="vd-oq">— ' + esc(x.q) + '</p>' : '') + '<div class="vd-ox">' + x.p.map(function (y, i) { return '<p>' + (x.q && !i ? '— ' : '') + esc(y) + '</p>'; }).join('') + '</div>'
-          + (x.w ? '<p class="vd-src">' + esc(x.w) + '</p>' : '') + '</div></div>'
+          + (x.w ? '<p class="vd-src">' + esc(D.tr ? fw(x) : x.w) + '</p>' : '') + '</div></div>'
           + (im ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="/s/' + im[0] + '" alt="' + esc(a[0]) + '" loading="lazy" decoding="async" width="' + im[1] + '" height="' + im[2] + '" style="--ar:' + (im[1] / im[2]).toFixed(4) + '"></div></figure></div>' : '') + '</div>';
       }).join('') + '</section>';
     }
