@@ -4317,6 +4317,16 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
 .fxw .sform.wz .g-sign .gsi-b{justify-content:center;width:100%}
 .fxw .sform.wz .g-sign .or{margin:14px 0 0}
 /* календарь */
+/* Папа 28.12: время — кнопками, 24 часа */
+.sform .t24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wz-clk{display:grid;gap:10px;font-family:var(--f-ui);color:var(--wz-ink)}
+.wz-clk-v{margin:0;text-align:center;font-size:2.7rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--wz-acc)}
+.wz-clk-l{margin:4px 0 0;font-size:.98rem;font-weight:600}
+.wz-clk-g{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.wz-clk-g button{-webkit-appearance:none;appearance:none;margin:0;min-height:50px;padding:0;border:2px solid var(--wz-rule);border-radius:12px;background:#fff;color:var(--wz-ink);font-family:var(--f-ui);font-size:1.25rem;font-weight:500;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wz-clk-g button[aria-pressed="true"]{border-color:var(--wz-acc);background:var(--wz-acc);color:#fff;font-weight:600}
+.wz-clk-g button:focus-visible{outline:3px solid #A87B25;outline-offset:2px}
+@media (hover:hover){.wz-clk-g button:not([aria-pressed="true"]):hover{border-color:#8FB3A1}}
 .wz-cal{display:grid;gap:10px}
 .wz-cal-h{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;font-family:var(--f-ui);font-weight:600;text-align:center;font-size:1.05rem;color:var(--wz-ink)}
 .wz-cal-m{display:block}
@@ -5350,9 +5360,9 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
 <main class="pg" data-pg="privacy" data-title="Privacy policy" hidden>
   <section class="pad" data-tone="parch" aria-label="Policy" style="padding-top:clamp(120px,18vh,200px)">
     <div class="wrap" style="max-width:900px">
-      <p class="eyebrow">Version of 4 December 2026</p>
+      <p class="eyebrow">Version of 28 December 2026</p>
       <h1 class="ptl" tabindex="-1">Privacy policy</h1>
-      <div class="art priv"><h2>Who is responsible for your data</h2><p>Ιερά Μονή Αγίου Παντελεήμονος Ρωσικού — the Russian Monastery of Saint Panteleimon on Mount Athos, 63087 Dafni, Mount Athos, Greece. ΑΦΜ (tax number) 090003938, ΔΟΥ Πολυγύρου (Polygyros tax office).</p><p>Questions about personal data: palomnik@stpanteleimon.gr.</p><h2>What data we collect</h2><p>• When you register in the Pilgrims’ Registry: surname (last name) and first name in Latin letters, date of birth, country and city, faith and Church, holy orders, passport issuing country and number, e-mail and password; optionally, place of work and position, and a mobile phone.</p><p>• Details of the companions you list in a request — the same data. By listing them you confirm that they agree.</p><p>• In a request for an overnight stay: arrival date, ferry, number of people, whether we should order your diamonitirion, and your comment.</p><p>• When you sign in with Google or Mail.ru: the e-mail address and name of that account.</p><p>• For the visit counter (the GoatCounter service): which sections of the site were opened, country, browser and screen size — without your name, e-mail or cookies, and without storing personal data.</p><p>The brother of the monastery who runs the pilgrim service may also fill in the form for you, using the details you give him.</p><h2>Why</h2><p>• To consider your request for an overnight stay (philoxenia), confirm it and contact you.</p><p>• To keep the Pilgrims’ Registry, so that you do not have to fill in the form again on later visits.</p><p>• To order your diamonitirion, if you ask us to.</p><p>• For order and safety in the monastery.</p><p>We do not use your data for advertising and never sell it.</p><h2>Legal basis</h2><p>Your consent, given when you register and send a request (Art. 6(1)(a) GDPR). Information about your faith and holy orders is a special category of data; we process it on the basis of your explicit consent (Art. 9(2)(a) GDPR). You can withdraw your consent at any time; this does not affect processing carried out before the withdrawal.</p><h2>Who receives the data</h2><p>• The brother of the monastery who runs the pilgrim service, and the site administrator.</p><p>• The Pilgrims’ Bureau of Mount Athos in Ouranoupoli — only if you ask us to order your diamonitirion, and only the details needed for it.</p><p>• Google: the site runs on Google Apps Script and the data is kept in Google Sheets. Google may process data outside the EU, including in the USA, under the GDPR rules on data transfers (the EU–US Data Privacy Framework and standard contractual clauses).</p><p>• Google or Mail.ru — if you sign in with their account.</p><p>• GoatCounter, a visit-counting service: receives only anonymous information about the visit (see above).</p><p>We do not pass your data to anyone else unless the law requires it.</p><h2>How long we keep it</h2><p>Your Registry entry is kept for as long as you remain registered, so that you do not have to fill in the form again on later visits. Your requests are kept together with it. At your request we will delete your entry and requests.</p><h2>Your rights</h2><p>You may find out what data we hold about you, have it corrected or deleted, restrict or object to its processing, receive it in a portable format, and withdraw your consent. Write to palomnik@stpanteleimon.gr — we will reply within a month.</p><p>If you believe your rights have been infringed, you may lodge a complaint with the Hellenic Data Protection Authority (Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα): www.dpa.gr.</p><h2>Cookies and browser storage</h2><p>The site uses no advertising or tracking cookies. Your browser stores only what the site needs to work: your chosen language, your sign-in, and the prayer book and bell settings. The visit counter stores nothing in your browser. The site’s fonts are loaded from Google Fonts.</p><h2>Security</h2><p>Passwords are stored only as a protected hash. Only those responsible for receiving pilgrims have access to the data.</p><h2>Changes</h2><p>If this policy changes, the new version will appear on this page with a new date.</p></div>
+      <div class="art priv"><h2>Who is responsible for your data</h2><p>Ιερά Μονή Αγίου Παντελεήμονος Ρωσικού — the Russian Monastery of Saint Panteleimon on Mount Athos, 63087 Dafni, Mount Athos, Greece. ΑΦΜ (tax number) 090003938, ΔΟΥ Πολυγύρου (Polygyros tax office).</p><p>Questions about personal data: palomnik@stpanteleimon.gr.</p><h2>What data we collect</h2><p>• When you register in the Pilgrims’ Registry: surname (last name) and first name in Latin letters, date of birth, country and city, faith and Church, holy orders, passport issuing country and number, e-mail and password; optionally, place of work and position, and a mobile phone.</p><p>• Details of the companions you list in a request — the same data. By listing them you confirm that they agree.</p><p>• In a request for an overnight stay: arrival date, ferry, number of people, whether we should order your diamonitirion, and your comment.</p><p>• When you sign in with Google or Mail.ru: the e-mail address and name of that account.</p><p>• For the visit counter (the GoatCounter service): which sections of the site were opened, country, browser and screen size — without your name, e-mail or cookies, and without storing personal data.</p><p>• When you register or send a request: your IP address and a random marker of your browser.</p><p>The brother of the monastery who runs the pilgrim service may also fill in the form for you, using the details you give him.</p><h2>Why</h2><p>• To consider your request for an overnight stay (philoxenia), confirm it and contact you.</p><p>• To keep the Pilgrims’ Registry, so that you do not have to fill in the form again on later visits.</p><p>• To order your diamonitirion, if you ask us to.</p><p>• For order and safety in the monastery.</p><p>• To notice repeated requests from the same person under different e-mail addresses: this is what the IP address and the browser marker are for. The site itself never refuses anyone; every request is considered by a brother of the monastery.</p><p>We do not use your data for advertising and never sell it.</p><h2>Legal basis</h2><p>Your consent, given when you register and send a request (Art. 6(1)(a) GDPR). Information about your faith and holy orders is a special category of data; we process it on the basis of your explicit consent (Art. 9(2)(a) GDPR). You can withdraw your consent at any time; this does not affect processing carried out before the withdrawal.</p><p>We process the IP address and the browser marker on the basis of the monastery’s legitimate interest in good order when receiving pilgrims (Art. 6(1)(f) GDPR).</p><h2>Who receives the data</h2><p>• The brother of the monastery who runs the pilgrim service, and the site administrator.</p><p>• The Pilgrims’ Bureau of Mount Athos in Ouranoupoli — only if you ask us to order your diamonitirion, and only the details needed for it.</p><p>• Google: the site runs on Google Apps Script and the data is kept in Google Sheets. Google may process data outside the EU, including in the USA, under the GDPR rules on data transfers (the EU–US Data Privacy Framework and standard contractual clauses).</p><p>• Google or Mail.ru — if you sign in with their account.</p><p>• GoatCounter, a visit-counting service: receives only anonymous information about the visit (see above).</p><p>• Cloudflare or Amazon: their service page tells our site your IP address while you fill in the form or a request. They do not receive the data you enter.</p><p>We do not pass your data to anyone else unless the law requires it.</p><h2>How long we keep it</h2><p>Your Registry entry is kept for as long as you remain registered, so that you do not have to fill in the form again on later visits. Your requests are kept together with it. At your request we will delete your entry and requests.</p><p>The IP address and the browser marker are kept for 180 days.</p><h2>Your rights</h2><p>You may find out what data we hold about you, have it corrected or deleted, restrict or object to its processing, receive it in a portable format, and withdraw your consent. Write to palomnik@stpanteleimon.gr — we will reply within a month.</p><p>If you believe your rights have been infringed, you may lodge a complaint with the Hellenic Data Protection Authority (Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα): www.dpa.gr.</p><h2>Cookies and browser storage</h2><p>The site uses no advertising or tracking cookies. Your browser stores only what the site needs to work: your chosen language, your sign-in, and the prayer book and bell settings. The visit counter stores nothing in your browser. The site’s fonts are loaded from Google Fonts.</p><p>When you send the form or a request, a random marker is saved in your browser; it helps us notice repeated requests.</p><h2>Security</h2><p>Passwords are stored only as a protected hash. Only those responsible for receiving pilgrims have access to the data.</p><h2>Changes</h2><p>If this policy changes, the new version will appear on this page with a new date.</p></div>
     </div>
   </section>
 </main>
@@ -11494,15 +11504,15 @@ window.SPT_bg = function (fn, ms) {
      и код телефона — в конце списка «Другая … — вписать»: появляется строка, куда человек сам пишет страну или код.
      Значение списка «другой страны» — 'ZZ:Название' (код — 'ZZ:+248'); пустая строка — значение '' (как «не выбрано»). ===== */
   const XO_T = {
-    ru: { d: 'День', m: 'Месяц', y: 'Год', oc: 'Другая страна — вписать', ocPh: 'Впишите страну', ok: 'Другой код — вписать', okPh: 'Код страны, например +248' },
-    el: { d: 'Ημέρα', m: 'Μήνας', y: 'Έτος', oc: 'Άλλη χώρα — γράψτε τη', ocPh: 'Γράψτε τη χώρα', ok: 'Άλλος κωδικός — γράψτε τον', okPh: 'Κωδικός χώρας, π.χ. +248' },
-    en: { d: 'Day', m: 'Month', y: 'Year', oc: 'Other country — type it in', ocPh: 'Type your country', ok: 'Other code — type it in', okPh: 'Country code, e.g. +248' },
-    uk: { d: 'День', m: 'Місяць', y: 'Рік', oc: 'Інша країна — вписати', ocPh: 'Впишіть країну', ok: 'Інший код — вписати', okPh: 'Код країни, наприклад +248' },
-    sr: { d: 'Дан', m: 'Месец', y: 'Година', oc: 'Друга земља — упишите', ocPh: 'Упишите земљу', ok: 'Други позивни број — упишите', okPh: 'Позивни број земље, нпр. +248' },
-    ro: { d: 'Ziua', m: 'Luna', y: 'Anul', oc: 'Altă țară — scrieți-o', ocPh: 'Scrieți țara', ok: 'Alt prefix — scrieți-l', okPh: 'Prefixul țării, de ex. +248' },
-    de: { d: 'Tag', m: 'Monat', y: 'Jahr', oc: 'Anderes Land — selbst eintragen', ocPh: 'Land eintragen', ok: 'Andere Vorwahl — selbst eintragen', okPh: 'Ländervorwahl, z. B. +248' },
-    fr: { d: 'Jour', m: 'Mois', y: 'Année', oc: 'Autre pays — à saisir', ocPh: 'Saisissez le pays', ok: 'Autre indicatif — à saisir', okPh: 'Indicatif du pays, p. ex. +248' },
-    ka: { d: 'დღე', m: 'თვე', y: 'წელი', oc: 'სხვა ქვეყანა — ჩაწერეთ', ocPh: 'ჩაწერეთ ქვეყანა', ok: 'სხვა კოდი — ჩაწერეთ', okPh: 'ქვეყნის კოდი, მაგალითად +248' }
+    ru: { hh: 'Часы', mm: 'Минуты', d: 'День', m: 'Месяц', y: 'Год', oc: 'Другая страна — вписать', ocPh: 'Впишите страну', ok: 'Другой код — вписать', okPh: 'Код страны, например +248' },
+    el: { hh: 'Ώρα', mm: 'Λεπτά', d: 'Ημέρα', m: 'Μήνας', y: 'Έτος', oc: 'Άλλη χώρα — γράψτε τη', ocPh: 'Γράψτε τη χώρα', ok: 'Άλλος κωδικός — γράψτε τον', okPh: 'Κωδικός χώρας, π.χ. +248' },
+    en: { hh: 'Hour (24-hour clock)', mm: 'Minutes', d: 'Day', m: 'Month', y: 'Year', oc: 'Other country — type it in', ocPh: 'Type your country', ok: 'Other code — type it in', okPh: 'Country code, e.g. +248' },
+    uk: { hh: 'Години', mm: 'Хвилини', d: 'День', m: 'Місяць', y: 'Рік', oc: 'Інша країна — вписати', ocPh: 'Впишіть країну', ok: 'Інший код — вписати', okPh: 'Код країни, наприклад +248' },
+    sr: { hh: 'Сат', mm: 'Минути', d: 'Дан', m: 'Месец', y: 'Година', oc: 'Друга земља — упишите', ocPh: 'Упишите земљу', ok: 'Други позивни број — упишите', okPh: 'Позивни број земље, нпр. +248' },
+    ro: { hh: 'Ora', mm: 'Minute', d: 'Ziua', m: 'Luna', y: 'Anul', oc: 'Altă țară — scrieți-o', ocPh: 'Scrieți țara', ok: 'Alt prefix — scrieți-l', okPh: 'Prefixul țării, de ex. +248' },
+    de: { hh: 'Stunde', mm: 'Minuten', d: 'Tag', m: 'Monat', y: 'Jahr', oc: 'Anderes Land — selbst eintragen', ocPh: 'Land eintragen', ok: 'Andere Vorwahl — selbst eintragen', okPh: 'Ländervorwahl, z. B. +248' },
+    fr: { hh: 'Heure', mm: 'Minutes', d: 'Jour', m: 'Mois', y: 'Année', oc: 'Autre pays — à saisir', ocPh: 'Saisissez le pays', ok: 'Autre indicatif — à saisir', okPh: 'Indicatif du pays, p. ex. +248' },
+    ka: { hh: 'საათი', mm: 'წუთი', d: 'დღე', m: 'თვე', y: 'წელი', oc: 'სხვა ქვეყანა — ჩაწერეთ', ocPh: 'ჩაწერეთ ქვეყანა', ok: 'სხვა კოდი — ჩაწერეთ', okPh: 'ქვეყნის კოდი, მაგალითად +248' }
   };
   const xoLang = el => { const h = el && el.closest && el.closest('[lang]'); const l = String((h && h.lang) || document.documentElement.lang || 'ru').slice(0, 2).toLowerCase(); return XO_T[l] ? l : 'ru'; };
   const xoT = el => XO_T[xoLang(el)];
@@ -11563,7 +11573,7 @@ window.SPT_bg = function (fn, ms) {
     if (on) { if (box.hidden) { box.hidden = false; if (!box.value) setTimeout(() => box.focus(), 0); } }
     else if (!box.hidden) { box.hidden = true; box.value = ''; const zz = sel.querySelector('option[data-xo]'); if (zz) zz.value = ''; }
   }, true);
-  document.addEventListener('reset', e => { setTimeout(() => { $$('select', e.target).forEach(s => { if (s._xo) xoSet(s, XO_SEL.get.call(s)); }); $$('input[data-dob]', e.target).forEach(i => { i.value = XO_INP.get.call(i); }); }, 0); }, true);
+  document.addEventListener('reset', e => { $$('input[data-t24]', e.target).forEach(i => { i.value = i._t24d; }); setTimeout(() => { $$('select', e.target).forEach(s => { if (s._xo) xoSet(s, XO_SEL.get.call(s)); }); $$('input[data-dob]', e.target).forEach(i => { i.value = XO_INP.get.call(i); }); }, 0); }, true);
   /* дата рождения: три списка вместо календаря; само поле остаётся (скрытое) — его значение по-прежнему 'гггг-мм-дд' */
   const xoIsBirth = inp => /birth$/i.test(inp.name || inp.id || '');
   /* названия месяцев для списка: именительный падеж (Intl для греческого даёт родительный — «Ιανουαρίου») */
@@ -11626,10 +11636,29 @@ window.SPT_bg = function (fn, ms) {
     mirror();
     show(XO_INP.get.call(inp));
   }
-  function dobScan(root) { $$('input[type="date"]', root || document).forEach(i => { if (xoIsBirth(i)) dobInit(i); }); }
-  new MutationObserver(ms => { if (ms.some(m => Array.prototype.some.call(m.addedNodes, x => x.nodeType === 1 && (x.matches('input[type="date"]') || x.querySelector('input[type="date"]'))))) dobScan(); })
+  /* Папа 28.12: поле времени вне мастера — два списка «часы» и «минуты» (24 часа); само поле скрыто, значение по-прежнему 'чч:мм' */
+  function t24Init(inp) {
+    if (inp._t24) return; inp._t24 = 1; inp._t24d = inp.getAttribute('value') || '';
+    const T = xoT(inp), mk = (ph, n, st, from) => { const s = document.createElement('select'); s.setAttribute('aria-label', ph); s.innerHTML = '<option value="">' + esc(ph) + '</option>' + Array.from({ length: n }, (_, i) => '<option>' + xoPad(from + i * st) + '</option>').join(''); return s; };
+    const sh = mk(T.hh, 24, 1, 0), sm = mk(T.mm, 12, 5, 0), wrap = document.createElement('div');
+    wrap.className = 't24'; wrap.append(sh, sm); inp.parentNode.insertBefore(wrap, inp);
+    inp.type = 'hidden'; inp.setAttribute('data-t24', '1');
+    if (inp.id) { sh.id = inp.id + '-h'; $$('label[for="' + inp.id + '"]').forEach(l => { l.htmlFor = sh.id; }); }
+    const show = v => { const m = /^(\d\d):(\d\d)/.exec(String(v || '')); if (m && !Array.from(sm.options).some(o => o.value === m[2])) sm.add(new Option(m[2], m[2])); XO_SEL.set.call(sh, m ? m[1] : ''); XO_SEL.set.call(sm, m ? m[2] : ''); };
+    const put = e => { e.stopPropagation(); if (e.target === sh && sh.value && !sm.value) XO_SEL.set.call(sm, '00'); if (e.target === sh && !sh.value) XO_SEL.set.call(sm, '');
+      XO_INP.set.call(inp, sh.value && sm.value ? sh.value + ':' + sm.value : ''); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+    sh.addEventListener('change', put); sm.addEventListener('change', put);
+    Object.defineProperty(inp, 'value', { configurable: true, get() { return XO_INP.get.call(inp); }, set(v) { XO_INP.set.call(inp, v); show(v); } });
+    inp.focus = () => sh.focus();
+    inp._dobRelabel = () => { const T2 = xoT(inp); [[sh, T2.hh], [sm, T2.mm]].forEach(([s, ph]) => { s.options[0].textContent = ph; s.setAttribute('aria-label', ph); }); };
+    const mirror = () => { const bad = inp.getAttribute('aria-invalid'); [sh, sm].forEach(s => { if (bad == null) s.removeAttribute('aria-invalid'); else s.setAttribute('aria-invalid', bad); s.disabled = inp.disabled; }); };
+    new MutationObserver(mirror).observe(inp, { attributes: true, attributeFilter: ['aria-invalid', 'disabled'] });
+    mirror(); show(XO_INP.get.call(inp));
+  }
+  function dobScan(root) { $$('input[type="date"]', root || document).forEach(i => { if (xoIsBirth(i)) dobInit(i); }); $$('input[type="time"]', root || document).forEach(t24Init); }
+  new MutationObserver(ms => { if (ms.some(m => Array.prototype.some.call(m.addedNodes, x => x.nodeType === 1 && (x.matches('input[type="date"],input[type="time"]') || x.querySelector('input[type="date"],input[type="time"]'))))) dobScan(); })
     .observe(document.documentElement, { childList: true, subtree: true });
-  function dobRelabel() { document.querySelectorAll('input[data-dob]').forEach(i => { if (i._dobRelabel) i._dobRelabel(); }); }
+  function dobRelabel() { document.querySelectorAll('input[data-dob],input[data-t24]').forEach(i => { if (i._dobRelabel) i._dobRelabel(); }); }
   function regionName(code, inLang) {
     if (/^ZZ:/.test(String(code))) return String(code).slice(3).trim();   // вписанная страна
     try { return new Intl.DisplayNames([inLang], { type: 'region' }).of(code) || code; } catch (e) { return code; }
@@ -12300,8 +12329,30 @@ window.SPT_bg = function (fn, ms) {
     return Promise.race([p, new Promise(ok => setTimeout(() => ok(''), 8000))]);
   }
   window.SPT_powSoon = powSoon;
+  /* Папа 28.12: гиды под разными e-mail. Вместе с анкетой и заявкой уходят случайная метка браузера (одна на устройство) и IP-адрес — сервер Google его не видит,
+     его говорит служебная страница Cloudflare, а если она закрыта — Amazon. Нужны только для предупреждения службе; без них всё работает как прежде */
+  let trkP = null, trkAt = 0;
+  function trkDev() {
+    let d = '';
+    try {
+      d = String(localStorage.getItem('spt_dev') || '');
+      if (!/^[a-f0-9]{24}$/.test(d)) { d = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => (x + 256).toString(16).slice(1)).join(''); localStorage.setItem('spt_dev', d); }
+    } catch (e) { d = ''; }
+    return d;
+  }
+  function trkIp() {
+    const one = (u, re) => {
+      const ac = window.AbortController ? new AbortController() : null, tm = setTimeout(() => { if (ac) ac.abort(); }, 3000);
+      return fetch(u, { credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac ? ac.signal : undefined }).then(r => r.text()).then(t => { clearTimeout(tm); const m = re.exec(t); if (!m) throw new Error('ip'); return m[1]; });
+    };
+    return one('https://1.1.1.1/cdn-cgi/trace', /^ip=([0-9a-fA-F:.]+)$/m).catch(() => one('https://checkip.amazonaws.com/', /^\s*([\d.]+)\s*$/)).catch(() => '');
+  }
+  function trkSoon() { if (!trkP || Date.now() - trkAt > 5 * 60e3) { trkAt = Date.now(); trkP = trkIp(); } return trkP; }
+  function trkTake() { const d = trkDev(); return Promise.race([trkSoon(), new Promise(ok => setTimeout(() => ok(''), 700))]).then(ip => ({ ip, d }), () => ({ ip: '', d })); }
+  const trkOn = e => { if (e.target && e.target.closest && e.target.closest('#req-form, #reg-form')) trkSoon(); };
+  document.addEventListener('pointerdown', trkOn, { capture: true, passive: true }); document.addEventListener('focusin', trkOn, true);
   const api = {
-    register(d, pw) { return gas('apiRegister', [d, lang, pw || '']).then(r => { try { if (window.SPT_count) window.SPT_count(r && r.ok ? 'anketa-ok' : 'anketa-error', '', true); } catch (e) {} if (r && r.ok && r.mailq) gas('apiMailFlush', []).catch(() => {}); return r; }); },
+    register(d, pw) { return trkTake().then(tr => gas('apiRegister', [Object.assign({}, d, { tr }), lang, pw || ''])).then(r => { try { if (window.SPT_count) window.SPT_count(r && r.ok ? 'anketa-ok' : 'anketa-error', '', true); } catch (e) {} if (r && r.ok && r.mailq) gas('apiMailFlush', []).catch(() => {}); return r; }); },
     login(l, p) { return gas('apiLogin', [l, p]); },
     googleLogin(gt) { return gas('apiGoogleLogin', [gt]); },
     googleIdLogin(cred) { return gas('apiGoogleIdLogin', [cred]); },
@@ -12309,7 +12360,7 @@ window.SPT_bg = function (fn, ms) {
     claimOpen(ct) { return gas('apiClaimOpen', [ct]); },
     claimSend(email, pw) { return gas('apiClaimSend', [email, lang, pw || '']); },
     mailruOn() { return gas('apiMailruOn', []); },
-    submitRequest(token, request) { return gas('apiSubmitRequest', [token, request, lang]).then(r => { try { if (window.SPT_count) window.SPT_count(r && r.ok ? 'zayavka-ok' : 'zayavka-error', '', true); } catch (e) {} if (r && r.ok && r.mailq) gas('apiMailFlush', []).catch(() => {}); return r; }); },
+    submitRequest(token, request) { return trkTake().then(tr => gas('apiSubmitRequest', [token, Object.assign({}, request, { tr }), lang])).then(r => { try { if (window.SPT_count) window.SPT_count(r && r.ok ? 'zayavka-ok' : 'zayavka-error', '', true); } catch (e) {} if (r && r.ok && r.mailq) gas('apiMailFlush', []).catch(() => {}); return r; }); },
     myRequests(token) { return gas('apiMyRequests', [token]); },
     myProfile(token) { return gas('apiMyProfile', [token]); },
     remember(token) { return gas('apiRemember', [token]); },
@@ -12797,6 +12848,21 @@ window.SPT_bg = function (fn, ms) {
     };
     paint(); body.appendChild(box);
   }
+  /* Папа 28.12: время — кнопками «Часы» и «Минуты» (24 часа), без круглых часов телефона. Нажали час — минуты сразу 00, их можно поправить */
+  function wzClock(W, body, inp) {
+    const T = xoT(body.isConnected ? body : inp), cur = () => /^(\d\d):(\d\d)/.exec(inp.value || ''), m0 = cur();
+    const H = Array.from({ length: 24 }, (_, i) => xoPad(i)), M = Array.from({ length: 12 }, (_, i) => xoPad(i * 5));
+    if (m0) { if (M.indexOf(m0[2]) < 0) { M.push(m0[2]); M.sort(); } }
+    const box = wzEl('div', 'wz-clk'), out = wzEl('p', 'wz-clk-v'); out.setAttribute('aria-live', 'polite'); box.appendChild(out);
+    const row = (name, list, cls, at) => {
+      const l = wzEl('p', 'wz-clk-l', name), g = wzEl('div', 'wz-clk-g' + cls); g.setAttribute('role', 'group'); g.setAttribute('aria-label', name);
+      list.forEach(x => { const b = wzEl('button', '', x); b.type = 'button'; b.dataset.t = x; b.addEventListener('click', () => { const c = cur(); inp.value = at ? (c ? c[1] : '') + ':' + x : x + ':' + (c ? c[2] : '00'); wzFire(inp); W.E.err.hidden = true; paint(); W.nav(); }); g.appendChild(b); });
+      box.appendChild(l); box.appendChild(g); return g;
+    };
+    const gh = row(T.hh, H, '', 0), gm = row(T.mm, M, ' m', 1);
+    const paint = () => { const c = cur(); out.textContent = c ? c[1] + ':' + c[2] : '--:--'; $$('button', gh).forEach(b => b.setAttribute('aria-pressed', c && c[1] === b.dataset.t ? 'true' : 'false')); $$('button', gm).forEach(b => { b.setAttribute('aria-pressed', c && c[2] === b.dataset.t ? 'true' : 'false'); b.disabled = !c; }); };
+    paint(); body.appendChild(box);
+  }
   /* как показать ответ в «Проверке» */
   function wzDisp(W, n) {
     const c = W.ctl(n); if (!c) return '';
@@ -13148,7 +13214,7 @@ window.SPT_bg = function (fn, ms) {
         wzChoice(W, body, [{ v: 'ferry', t: wt('wzFerry'), s: wt('wzFerryS') }, { v: 'speed', t: wt('wzSpeed'), s: wt('wzSpeedS') }, { v: 'taxi', t: wt('wzTaxi'), s: wt('wzTaxiS') }], st.how, v => { st.how = v; W.auto(); }); },
       apply: () => { if (st.how && st.how !== 'taxi' && boat.value) { boat.value = ''; wzFire(boat); } },
       done: () => { if (!st.how && boat.value) st.how = 'taxi'; return !!st.how; } });
-    S.push({ id: 'boat', sec: R0, q: t('fBoat'), hint: wt('wzBoatH'), f: ['boat'], names: [], on: () => st.how === 'taxi', bad: () => (boat.value ? '' : wt('wzBoatE')) });
+    S.push({ id: 'boat', sec: R0, q: t('fBoat'), hint: wt('wzBoatH'), names: ['boat'], on: () => st.how === 'taxi', bad: () => (boat.value ? '' : wt('wzBoatE')), draw: body => wzClock(W, body, boat) });
     S.push({ id: 'who', sec: P, q: t('fWho'), f: ['who'], auto: true, radio: true, val: () => radio('who') });
     S.push({ id: 'n', sec: P, q: wt(isGuide() ? 'wzNQG' : 'wzNQ'), names: ['persons'], auto: true, on: many,
       val: () => (W.seen.n || W.picked === 'n' ? per.value : ''), bad: () => (W.seen.n || W.picked === 'n' ? '' : wt('wzPick')), done: () => true,
@@ -13765,7 +13831,7 @@ window.SPT_bg = function (fn, ms) {
   function svLoad(ps) {   // месяцы, нужные дням ленты, — до того, как день встанет на страницу
     var ms = {}; ps.forEach(function (p) { var d = DAYS[p.id]; if (d && d.iso) ms[d.iso.slice(0, 7)] = 1; });
     return Promise.all(Object.keys(ms).filter(function (m) { return !(m in SVM); }).map(function (m) {
-      return fetch('/s/i/' + m + '.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
+      return fetch('/s/i/' + m + '.json?v=2').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
     }));
   }
   function svList(D) { var a = D.sv || ((SVM[D.iso.slice(0, 7)] || {})[D.iso]); return a && a.length ? a : null; }
@@ -13794,16 +13860,16 @@ window.SPT_bg = function (fn, ms) {
     X.classList.remove('on'); var o = X.querySelector('.sv-o'); o.setAttribute('aria-expanded', 'false'); o.querySelector('span').textContent = SVT[2];
     X.querySelector('.sv-h').innerHTML = s.dataset.t ? esc(s.dataset.t) : calHtml(x.n);
     var P = X.querySelector('.sv-p'); P.innerHTML = (x.l || []).map(function (y) { return '<p>' + esc(y) + '</p>'; }).join('');
-    X.querySelector('.vd-src').innerHTML = (x.b && SVB[x.b] ? esc(SVB[x.b]) : '') + (x.s && !/^prazdnik/.test(x.s) ? (x.b && SVB[x.b] ? ' · ' : '') + '<a href="https://azbyka.ru/days/' + esc(x.s) + '" target="_blank" rel="noopener">' + esc(SVT[4]) + ' ↗</a>' : '');
+    X.querySelector('.vd-src').innerHTML = (x.b && SVB[x.b] ? esc(SVB[x.b]) : '') + (lang === 'ru' && x.s && !/^prazdnik/.test(x.s) ? (x.b && SVB[x.b] ? ' · ' : '') + '<a href="https://azbyka.ru/days/' + esc(x.s) + '" target="_blank" rel="noopener">' + esc(SVT[4]) + ' ↗</a>' : '');
     X.classList.toggle('cut', P.scrollHeight > P.clientHeight + 4);
   }
-  var SVB = { b: 'Протоиерей Иоанн Бухарев, «Жития всех святых»', d: 'Святитель Димитрий Ростовский, «Жития святых»' };
+  var SVB = { b: 'Archpriest John Bukharev, “Lives of All the Saints”', d: 'Saint Demetrius of Rostov, “Lives of the Saints”' };
   function svInit(root) {
     root.querySelectorAll('.sv:not([data-on])').forEach(function (sec) {
       sec.setAttribute('data-on', '1'); var art = sec.closest('.vday'), D = null; Object.keys(DAYS).forEach(function (k) { if (DAYS[k].iso === art.dataset.day) D = DAYS[k]; }); if (!D) return;
       var t = sec.querySelector('.sv-t'), sl = [].slice.call(t.children), h = sec.querySelector('.sv-h'), X = sec.querySelector('.sv-x'), raf = 0;
       if (h) {   // место под имя — по самому длинному, чтобы при листании ничего не сдвигалось
-        var fit = function () { var m = 0, cur = h.innerHTML; h.style.minHeight = ''; sl.forEach(function (s) { h.innerHTML = s.dataset.t ? esc(s.dataset.t) : calHtml(svList(D)[+s.dataset.k].n); m = Math.max(m, h.offsetHeight); }); h.innerHTML = cur; h.style.minHeight = m + 'px'; if (!X.classList.contains('on')) { var P = X.querySelector('.sv-p'); X.classList.toggle('cut', P.scrollHeight > P.clientHeight + 4); } };
+        var fit = function () { var m = 0, cur = h.innerHTML; h.style.minHeight = ''; sl.forEach(function (s) { h.innerHTML = s.dataset.t ? esc(s.dataset.t) : calHtml(svList(D)[+s.dataset.k].n); m = Math.max(m, Math.ceil(h.getBoundingClientRect().height)); }); h.innerHTML = cur; h.style.minHeight = m + 'px'; if (!X.classList.contains('on')) { var P = X.querySelector('.sv-p'); X.classList.toggle('cut', P.scrollHeight > P.clientHeight + 4); } };
         sec._fit = fit; fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
       }
       svShow(sec, 0, D); sec._D = D;
@@ -13811,6 +13877,7 @@ window.SPT_bg = function (fn, ms) {
         if (raf) return;
         raf = requestAnimationFrame(function () { raf = 0; var c = t.scrollLeft + t.clientWidth / 2, b = 0, d = 1e9; sl.forEach(function (s, i) { var q = Math.abs(s.offsetLeft - t.offsetLeft + s.offsetWidth / 2 - c); if (q < d) { d = q; b = i; } }); if (t.scrollLeft < 4) b = 0; else if (t.scrollLeft > t.scrollWidth - t.clientWidth - 4) b = sl.length - 1; if (b !== sec._i) svShow(sec, b, D); });
       }, { passive: true });
+      t.addEventListener('pointerdown', function () { sec._g = null; });
       if (sl.length > 1 && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {   // пока иконы на середине экрана, боковые стрелки разделов не мешают
         es.forEach(function (e) { sec._v = e.isIntersecting; }); document.body.classList.toggle('sv-on', !M.hidden && !!M.querySelector('.sv') && [].some.call(M.querySelectorAll('.sv'), function (q) { return q._v; }));
       }, { rootMargin: '-46% 0px -46% 0px' }).observe(t);
@@ -14038,7 +14105,7 @@ window.SPT_bg = function (fn, ms) {
     }
     var sv = t.closest('.sv');
     if (sv) {
-      var sb = t.closest('.sv-b'); if (sb) { svGo(sv, (sv._i || 0) + Number(sb.dataset.d)); return; }
+      var sb = t.closest('.sv-b'); if (sb) { var sn = sv.querySelectorAll('.sv-s').length, sg = Math.max(0, Math.min(sn - 1, (sv._g == null ? sv._i || 0 : sv._g) + Number(sb.dataset.d))); sv._g = sg; clearTimeout(sv._gt); sv._gt = setTimeout(function () { sv._g = null; }, 1200); svGo(sv, sg); return; }
       var si = t.closest('.sv-i');
       if (si) { var ks = [].slice.call(sv.querySelectorAll('.sv-s')), at = ks.findIndex(function (q) { return q.dataset.k === si.dataset.k; }); if (at >= 0) { svGo(sv, at); if (innerWidth < 900) sv.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
       var so = t.closest('.sv-o');
