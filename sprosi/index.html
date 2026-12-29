@@ -233,7 +233,10 @@ var OT = (function () {
    Ни слова от него на страницу не попадает. Сервер не ответил или исчерпан предел — остаётся поиск по словам. */
 var OA = (function () {
   var URL_ = 'https://script.google.com/macros/s/AKfycbw8GeiHe-gKmS68FWwlqcJmy8rU77qDIHDe_XTDARqmdjhct2NqODonH3mpOKLEUhL4/exec', SR = /[^.!?…]+[.!?…]+["»”)\]]*\s*|[^.!?…]+$/g;
-  function call(fn, args, ms) {
+  function call(fn, args, ms) {   // не ответил с первого раза (28.12 так было один раз) — спросить ещё раз; исчерпан предел или вышло время — не спрашивать
+    return one(fn, args, ms).catch(function (e) { if (e.why === 'limit' || e.why === 'empty' || e.name === 'AbortError') throw e; return new Promise(function (ok) { setTimeout(ok, 900); }).then(function () { return one(fn, args, ms); }); });
+  }
+  function one(fn, args, ms) {
     var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms);
     return fetch(URL_, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), signal: c ? c.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); if (!j || !j.r || !j.r.ok) { var e = new Error((j && j.r && j.r.why) || (j && j.err) || 'server'); e.why = j && j.r && j.r.why; throw e; } return j.r; }, function (e) { clearTimeout(t); throw e; });
   }
