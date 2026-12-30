@@ -6748,6 +6748,8 @@ window.SPT_bg = function (fn, ms) {
     cur = name; active = pages[name];
     /* счётчик посещений (Папа 27.11): какой раздел открыт и на каком языке — без cookie и без имени (GoatCounter, если включён в сборке) */
     try { if (window.SPT_count) window.SPT_count('/' + (window.LANG || 'ru') + '/' + name, TITLE[name] || name); } catch (e) { /* без счётчика */ }
+    /* Папа 30.12: сколько людей зашло, а не сколько разделов открыто — одна отметка за заход, с какого раздела и на каком языке ни начни */
+    try { if (window.SPT_count && !swap.lyudi) { swap.lyudi = 1; window.SPT_count('lyudi', 'Люди: сколько человек зашло на сайт', true); } } catch (e) { /* без счётчика */ }
     document.documentElement.classList.toggle('on-cal', name === 'calendar');   /* календарь: шапка стоит, подвала нет */
     document.body.classList.toggle('home-top', name === 'home');
     document.title = (name === 'home' ? '' : TITLE[name] + ' — ') + (XT.v2Site || 'Свято-Пантелеимонов монастырь') + (window.SITE_V2 ? '' : ' · образец') + (name === 'home' && window.__V2 && window.__V2.sub ? ' — ' + window.__V2.sub : '');
@@ -10787,7 +10789,7 @@ window.SPT_bg = function (fn, ms) {
   const atS = c => { const p = T.c_at_s.split('·').map(x => x.trim()); return c.lt ? hm(c.D) + ' — ' + p[0] + ' · ' + p[1].replace('+{m}', shC(c) + '+') : fill(T.c_at_s, { m: c.late }); };   // «ещё у причала · +30 мин»; простоял всё окно камеры — «10:28 — ещё у причала · 45+ мин»
   function lagAt(id, day, i, m) {   // сдвиг у пристани в m по расписанию (обратный рейс)
     const c = loopsC(id, day)[i]; if (!c) return 0; if (c.dly) return c.late;
-    let d = 0; for (const [t, x] of lagsC(id, day, i, c.D - c.S)) if (t <= m + 1) d = x;
+    let d = 0; for (const [t, x] of lagsC(id, day, i, c.at ? c.late : c.D - c.S)) if (t <= m + 1) d = x;
     return d >= LATE5 ? Math.round(d / 5) * 5 : 0;
   }
   function camLoop(L, dl, ymd, lagEnd) {   // → { S, E, D, A, at: ещё у причала, late: ушло позже, gone, came, out: ещё не пришло } или null
@@ -10803,7 +10805,8 @@ window.SPT_bg = function (fn, ms) {
     if (de && de.st === 'gone' && de.t) { c.D = mn(de.t); c.gone = true; }
     else if (de && de.st === 'at' && N >= S) { c.D = Math.max(S, CAM.at ? Math.min(N, mn(CAM.at) + 4) : N); c.at = true; }   // не дальше последнего кадра
     else if (de && de.st === 'late' && de.t && N >= S) { c.D = Math.max(S, mn(de.t)); c.lt = true; }   // камера смотрела 45 мин, судно так и стояло — когда ушло, не знаем
-    c.late = Math.max(0, Math.round(c.D - S));
+    // Папа 30.12: у причала — опоздание до последнего кадра, где судно видели (de.t), а не по часам
+    c.late = Math.max(0, Math.round((c.at && de.t ? Math.min(c.D, mn(de.t)) : c.D) - S));
     c.A = E + (lagEnd ? lagEnd(c.D - S) : c.D - S);
     if (ae && ae.st === 'came' && ae.t) { c.A = mn(ae.t); c.came = true; }
     else if (ae && ae.st === 'wait' && N >= c.A) { c.A = N + 2; c.out = true; }
@@ -10819,7 +10822,8 @@ window.SPT_bg = function (fn, ms) {
     for (let i = 0; i < Ls.length; i++) {
       const S = mn(Ls[i][1]), dl = i === 0 && d0 !== null ? { D: d0 } : i > 0 && prevA > S - 5 ? { D: prevA + 5, chain: 1 } : null;
       const c = camLoop(Ls[i], dl, ymd, d => { const g = lagsC(id, day, i, d); return g.length ? g[g.length - 1][1] : d; });
-      out.push(c); prevA = c ? c.A : mn(Ls[i][3]);
+      if (c && c.out && i + 1 < Ls.length && NOW.min >= mn(Ls[i + 1][1])) { c.out = false; c.A = Math.max(c.E, c.D + 5); }   // пора следующему рейсу, а прихода так и не видели — дальше по расписанию
+      out.push(c); prevA = c && !c.out ? c.A : mn(Ls[i][3]);
     }
     return out;
   }
@@ -11014,12 +11018,12 @@ window.SPT_bg = function (fn, ms) {
         return { r, d, cx, c: null, s: cx ? (o === 1 ? T.s_cx1 : T.s_cx) : lm ? fill(T.dl_s, { t: (ch ? '≈ ' : '') + hm(d + lm) }) : '', past: false, way: false, lm, ch };
       }
       const cx = bx || (r.main && stk === 'off');
-      let c = null, lm = 0, ch = false, at = false;   // at — ещё у причала (по камере): время у пристаней уже сдвинуто, время отхода — ещё нет
+      let c = null, lm = 0, ch = false, at = false, bk = null;   // at — ещё у причала (по камере): время у пристаней уже сдвинуто, время отхода — ещё нет
       if (!cx && r.cam) { c = cOf(r.v, day, r.cam); if (c && c.dly) { lm = c.late; ch = c.chain; } else if (shC(c)) { lm = shC(c); at = !c.gone; } }
-      else if (!cx && li >= 0) { const cc = loopsC(r.v, day)[li]; if (cc && cc.dly) { lm = cc.late; ch = cc.chain; } else if (cc) { lm = lagAt(r.v, day, li, d); ch = lm > 0; } }
-      const dd = at ? d : lm && c && c.gone && !c.dly ? c.D : d + lm, end = r.end + (c ? c.late : lm);
+      else if (!cx && li >= 0) { const cc = loopsC(r.v, day)[li]; if (cc && (cc.out || cc.came)) bk = cc.A; if (cc && cc.dly) { lm = cc.late; ch = cc.chain; } else if (cc) { lm = lagAt(r.v, day, li, d); ch = lm > 0; } }
+      const dd = at ? d : lm && c && c.gone && !c.dly ? c.D : d + lm, end = bk !== null ? bk : r.end + (c ? c.late : lm);   // bk — Папа 30.12: обратно «в пути», пока камера не увидела судно в Уранополисе
       // отметили «позже» — «выйдет позже — в …» до нового времени; камера: судно ещё у причала после времени по расписанию — «ещё у причала · +N мин»; ушло позже — «отход в …»
-      const s = cx ? T.s_cx : at && t < end ? atS(c) : lm && t < dd ? fill(T.dl_s, { t: (ch ? '≈ ' : '') + hm(dd) }) + ' · ' + fill(T.dep, { in: left(dd - t) }) : c && c.at ? fill(T.c_at_s, { m: c.late }) : t < dd ? fill(T.dep, { in: left(dd - t) }) : t < end ? (c && c.gone && c.late >= 2 ? fill(T.c_left_s, { t: hm(c.D) }) : T.s_way) : T.s_past;
+      const s = cx ? T.s_cx : at && t < end ? atS(c) : lm && t < dd ? fill(T.dl_s, { t: (ch ? '≈ ' : '') + hm(dd) }) + ' · ' + fill(T.dep, { in: left(dd - t) }) : c && c.at ? (c.late ? fill(T.c_at_s, { m: c.late }) : T.c_at_s.split('·')[0].trim()) : t < dd ? fill(T.dep, { in: left(dd - t) }) : t < end ? (c && c.gone && c.late >= 2 ? fill(T.c_left_s, { t: hm(c.D) }) : T.s_way) : T.s_past;
       const past = !cx && !(c && c.at) && t >= end, way = !cx && !past && !at && !(c && c.at) && t >= dd;
       return { r, d, dd, at, cx, c, s, past, way, lm, ch };
     });

@@ -265,7 +265,7 @@ window.TVK = (function () {
   const atS = c => { const p = T.c_at_s.split('·').map(x => x.trim()); return c.lt ? hm(c.D) + ' — ' + p[0] + ' · ' + p[1].replace('+{m}', shC(c) + '+') : fill(T.c_at_s, { m: c.late }); };   // «ещё у причала · +30 мин»; простоял всё окно камеры — «10:28 — ещё у причала · 45+ мин»
   function lagAt(id, day, i, m) {   // сдвиг у пристани в m по расписанию (обратный рейс)
     const c = loopsC(id, day)[i]; if (!c) return 0; if (c.dly) return c.late;
-    let d = 0; for (const [t, x] of lagsC(id, day, i, c.D - c.S)) if (t <= m + 1) d = x;
+    let d = 0; for (const [t, x] of lagsC(id, day, i, c.at ? c.late : c.D - c.S)) if (t <= m + 1) d = x;
     return d >= LATE5 ? Math.round(d / 5) * 5 : 0;
   }
   function camLoop(L, dl, ymd, lagEnd) {   // → { S, E, D, A, at: ещё у причала, late: ушло позже, gone, came, out: ещё не пришло } или null
@@ -281,7 +281,8 @@ window.TVK = (function () {
     if (de && de.st === 'gone' && de.t) { c.D = mn(de.t); c.gone = true; }
     else if (de && de.st === 'at' && N >= S) { c.D = Math.max(S, CAM.at ? Math.min(N, mn(CAM.at) + 4) : N); c.at = true; }   // не дальше последнего кадра
     else if (de && de.st === 'late' && de.t && N >= S) { c.D = Math.max(S, mn(de.t)); c.lt = true; }   // камера смотрела 45 мин, судно так и стояло — когда ушло, не знаем
-    c.late = Math.max(0, Math.round(c.D - S));
+    // Папа 30.12: у причала — опоздание до последнего кадра, где судно видели (de.t), а не по часам
+    c.late = Math.max(0, Math.round((c.at && de.t ? Math.min(c.D, mn(de.t)) : c.D) - S));
     c.A = E + (lagEnd ? lagEnd(c.D - S) : c.D - S);
     if (ae && ae.st === 'came' && ae.t) { c.A = mn(ae.t); c.came = true; }
     else if (ae && ae.st === 'wait' && N >= c.A) { c.A = N + 2; c.out = true; }
@@ -297,7 +298,8 @@ window.TVK = (function () {
     for (let i = 0; i < Ls.length; i++) {
       const S = mn(Ls[i][1]), dl = i === 0 && d0 !== null ? { D: d0 } : i > 0 && prevA > S - 5 ? { D: prevA + 5, chain: 1 } : null;
       const c = camLoop(Ls[i], dl, ymd, d => { const g = lagsC(id, day, i, d); return g.length ? g[g.length - 1][1] : d; });
-      out.push(c); prevA = c ? c.A : mn(Ls[i][3]);
+      if (c && c.out && i + 1 < Ls.length && NOW.min >= mn(Ls[i + 1][1])) { c.out = false; c.A = Math.max(c.E, c.D + 5); }   // пора следующему рейсу, а прихода так и не видели — дальше по расписанию
+      out.push(c); prevA = c && !c.out ? c.A : mn(Ls[i][3]);
     }
     return out;
   }
