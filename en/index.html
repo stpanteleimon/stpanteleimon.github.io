@@ -12854,7 +12854,7 @@ window.SPT_bg = function (fn, ms) {
      Поля, проверки, отправка и сервер — прежние. Шаги только показывают по одному полю прежней формы (остальные скрыты),
      кнопки-ответы ставят значение в прежний список или переключатель, «Зарегистрироваться» / «Отправить заявку» — прежние кнопки формы.
      Если шаги не собрались или сломались — форма сама возвращается к прежнему виду (все поля на одном экране), ничего не теряется. ===== */
-  const WZT = {"wzNext":"Next","wzBack":"Back","wzSkip":"Skip","wzDone":"Done","wzOf":"{a} of {b}","wzEdit":"Change","wzPick":"Please choose one of the answers.","wzYes":"Yes","wzNo":"No","wzRev":"Check","wzRevQ":"Check that everything is correct","wzLoginQ":"How would you like to sign in to the site?","wzLoginH":"You register only once. You will need your passport.","wzLoginMail":"With e-mail and password","wzEmailQ":"Your e-mail","wzEmailH":"The reply to your request will be sent to it.","wzPassQ":"Create a password","wzSurQ":"Your surname (last name)","wzNameQ":"Your first name","wzCountryQ":"Which country do you live in?","wzOther":"Another country — choose from the list:","wzCityQ":"Which city or town?","wzChurchQ":"Which Church do you belong to?","wzChurchOwn":"Another — type it in:","wzChurches":["Russian Orthodox Church","Church of Greece","Serbian Orthodox Church","Romanian Orthodox Church","Bulgarian Orthodox Church","Georgian Orthodox Church"],"wzDocCQ":"Which country issued your passport?","wzDqQ":"Are you a member of parliament or a diplomat?","wzDqH":"We ask because members of parliament and diplomats are entitled to a discount on the diamonitirion.","wzDkQ":"Which one are you?","wzDpQ":"Will you be able to show your official ID?","wzDpH":"The discount is given only on presentation of the ID. If you cannot show it, the special status is not marked in your form.","wzDpY":"Yes, I will","wzDpN":"No, I will not","wzSArr":"Arrival","wzSRoad":"Travel","wzSPil":"Pilgrims","wzSDiam":"Diamonitirion","wzArrQ":"When are you arriving at the monastery?","wzArrE":"Choose a day in the calendar.","wzHowQ":"How will you travel from Ouranoupoli to the monastery?","wzHowH":"Almost all pilgrims take the ferry or the scheduled speedboat. A sea taxi is something else: it is hired separately.","wzFerry":"By ferry","wzFerryS":"Scheduled service. Each pilgrim buys his own ticket.","wzSpeed":"By speedboat","wzSpeedS":"Scheduled service, faster than the ferry. A seat must be booked in advance.","wzTaxi":"By hired sea taxi","wzTaxiS":"A boat you have hired entirely for yourself or your group. Usually from €220 per boat.","wzBoatH":"If you do not know the exact time yet, give an approximate one.","wzBoatE":"Enter the departure time.","wzNQ":"How many companions are travelling with you?","wzNQG":"How many pilgrims are travelling?","wzModeQ":"How shall we enter his details?","wzModeH":"The easiest way is to photograph the passport page with the photo — the details will be filled in automatically. The photos are not stored anywhere.","wzModeHand":"Type them in","wzModeReg":"He is already registered on the site","wzCNameQ":"His surname (last name) and first name","wzCDocQ":"His passport number","wzCRevQ":"Check his details","wzCRevH":"We have filled in the country, city and Church from your own form. If his are different, press “Change”.","wzCRegH":"His details will be taken from his form in the Registry.","wzDwQ":"From which day should the diamonitirion be valid?","wzDwArr":"On the day of arrival — {d}","wzDwEarly":"Earlier — I will choose the day","wzComQ":"Would you like to add anything?","wzOtherAcc":"Wrong account? Sign in another way"};
+  const WZT = {"wzNext":"Next","wzBack":"Back","wzSkip":"Skip","wzDone":"Done","wzOf":"{a} of {b}","wzEdit":"Change","wzPick":"Please choose one of the answers.","wzYes":"Yes","wzNo":"No","wzRev":"Check","wzRevQ":"Check that everything is correct","wzLoginQ":"How would you like to sign in to the site?","wzLoginH":"You register only once. You will need your passport.","wzLoginMail":"With e-mail and password","wzEmailQ":"Your e-mail","wzEmailH":"The reply to your request will be sent to it.","wzPassQ":"Create a password","wzFioQ":"Your surname (last name) and first name","wzCountryQ":"Which country do you live in?","wzOther":"Another country — choose from the list:","wzCityQ":"Which city or town?","wzChurchQ":"Which Church do you belong to?","wzChurchOwn":"Another — type it in:","wzChurches":["Russian Orthodox Church","Church of Greece","Serbian Orthodox Church","Romanian Orthodox Church","Bulgarian Orthodox Church","Georgian Orthodox Church"],"wzDocCQ":"Which country issued your passport?","wzDqQ":"Are you a member of parliament or a diplomat?","wzDqH":"We ask because members of parliament and diplomats are entitled to a discount on the diamonitirion.","wzDkQ":"Which one are you?","wzDpQ":"Will you be able to show your official ID?","wzDpH":"The discount is given only on presentation of the ID. If you cannot show it, the special status is not marked in your form.","wzDpY":"Yes, I will","wzDpN":"No, I will not","wzSArr":"Arrival","wzSRoad":"Travel","wzSPil":"Pilgrims","wzSDiam":"Diamonitirion","wzArrQ":"When are you arriving at the monastery?","wzArrE":"Choose a day in the calendar.","wzHowQ":"How will you travel from Ouranoupoli to the monastery?","wzHowH":"Almost all pilgrims take the ferry or the scheduled speedboat. A sea taxi is something else: it is hired separately.","wzFerry":"By ferry","wzFerryS":"Scheduled service. Each pilgrim buys his own ticket.","wzSpeed":"By speedboat","wzSpeedS":"Scheduled service, faster than the ferry. A seat must be booked in advance.","wzTaxi":"By hired sea taxi","wzTaxiS":"A boat you have hired entirely for yourself or your group. Usually from €220 per boat.","wzBoatH":"If you do not know the exact time yet, give an approximate one.","wzBoatE":"Enter the departure time.","wzNQ":"How many companions are travelling with you?","wzNQG":"How many pilgrims are travelling?","wzModeQ":"How shall we enter his details?","wzModeH":"The easiest way is to photograph the passport page with the photo — the details will be filled in automatically. The photos are not stored anywhere.","wzModeHand":"Type them in","wzModeReg":"He is already registered on the site","wzCNameQ":"His surname (last name) and first name","wzCDocQ":"His passport number","wzCRevQ":"Check his details","wzCRevH":"We have filled in the country, city and Church from your own form. If his are different, press “Change”.","wzCRegH":"His details will be taken from his form in the Registry.","wzDwQ":"From which day should the diamonitirion be valid?","wzDwArr":"On the day of arrival — {d}","wzDwEarly":"Earlier — I will choose the day","wzComQ":"Would you like to add anything?","wzOtherAcc":"Wrong account? Sign in another way"};
   const wt = k => (Object.prototype.hasOwnProperty.call(WZT, k) ? WZT[k] : t(k));
   const WZ = {};
   const wzFire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -13058,8 +13058,19 @@ window.SPT_bg = function (fn, ms) {
     W.to = function (id) {
       clearTimeout(W.aT);
       if (id !== W.cur && W.cur) { W.hist.push(W.cur); if (W.hist.length > 150) W.hist.shift(); }
-      W.cur = id; W.picked = ''; W.show(true); W.scroll();
+      W.cur = id; W.picked = ''; W.show(true); W.scroll(); setTimeout(both, 90);
     };
+    /* фамилия и имя: клавиатура телефона не должна закрывать второе поле — иначе в первое опять впишут и то и другое. Сдвигаем один раз, когда она открылась */
+    const both = () => {
+      try {
+        const s = W.step(), vv = window.visualViewport, a = document.activeElement;
+        if (!W.on || !vv || !s || !s.fio || !a || s.f.every(n => W.ctl(n) !== a)) return;
+        const e = vv.offsetTop + vv.height, l = W.ctl(s.f[0]).closest('.field').getBoundingClientRect(), b = W.ctl(s.f[1]).getBoundingClientRect();
+        const d = Math.min(b.bottom + 10 - e, l.top - vv.offsetTop - 58);
+        if (d > 2) window.scrollBy({ top: Math.ceil(d), behavior: 'instant' });
+      } catch (e) { /* остаётся как есть */ }
+    };
+    if (window.visualViewport) { let bT = 0, bH = visualViewport.height; visualViewport.addEventListener('resize', () => { clearTimeout(bT); bT = setTimeout(() => { const h = visualViewport.height; if (h < bH - 120 && visualViewport.scale < 1.05) both(); bH = h; }, 90); }); }
     W.auto = function () { clearTimeout(W.aT); const id = W.cur; W.nav(); W.aT = setTimeout(() => { if (W.on && W.cur === id) W.next(); }, 190); };
     W.applyAll = function () { W.steps().forEach(s => { if (s.apply && act(s)) s.apply(); }); };
     /* перейти к первому шагу, где есть ошибка из списка er (имена полей формы); ret — куда потом вернуться */
@@ -13149,7 +13160,9 @@ window.SPT_bg = function (fn, ms) {
       if (!W.on || e.key !== 'Enter' || e.isComposing) return;
       const el = e.target, s = W.step();
       if (!el || el.tagName !== 'INPUT' || /^(checkbox|radio|button|submit|file)$/.test(el.type) || !s || s.rev === 'final') return;
-      e.preventDefault(); W.next();
+      e.preventDefault();
+      if (s.fio && el.value.trim()) { const c = W.ctl(s.f[1]); if (c && c !== el && !c.value.trim()) { c.focus(); return; } }   /* фамилия вписана — Enter ведёт в поле «Имя» */
+      W.next();
     });
     form.addEventListener('submit', e => {
       if (!W.on) return;
@@ -13232,8 +13245,8 @@ window.SPT_bg = function (fn, ms) {
       val: () => st.login, draw: body => wzChoice(W, body, [{ v: 'mail', t: wt('wzLoginMail') }], st.login, v => { st.login = v; W.auto(); }), done: () => true });
     S.push({ id: 'email', sec: A, q: wt('wzEmailQ'), hint: wt('wzEmailH'), f: ['email'], on: () => W.fOn('email') && !W.ctl('email').readOnly });
     S.push({ id: 'pass', sec: A, q: wt('wzPassQ'), hint: t('passHint'), f: ['password', 'password2'], multi: true });
-    S.push({ id: 'sur', sec: P, q: wt('wzSurQ'), hint: t('latHint'), f: ['surLat'] });
-    S.push({ id: 'name', sec: P, q: wt('wzNameQ'), hint: t('latHint'), f: ['nameLat'] });
+    /* Папа 30.12: фамилия и имя — на одном экране: в первое поле писали и то и другое, а потом ещё раз */
+    S.push({ id: 'name', sec: P, q: wt('wzFioQ'), hint: t('latHint'), f: ['surLat', 'nameLat'], multi: true, fio: true });
     S.push({ id: 'birth', sec: P, q: t('fBirth'), f: ['birth'] });
     S.push(wzCountryStep(W, 'country', { sec: P, q: wt('wzCountryQ') }));
     S.push({ id: 'city', sec: P, q: wt('wzCityQ'), f: ['city'] });
@@ -13309,7 +13322,7 @@ window.SPT_bg = function (fn, ms) {
       S.push({ id: pre + 'mode', sec, q: wt('wzModeQ'), hint: wt('wzModeH'), names: [], auto: true, extra: pp ? [pp] : [], on: () => many() && !!card() && !photo(), val: () => st[mk], bad: () => pick(mk),
         draw: body => wzChoice(W, body, [{ v: 'data', t: wt('wzModeHand') }, { v: 'reg', t: wt('wzModeReg') }], st[mk], v => { st[mk] = v; setMode(v); W.auto(); }),
         done: () => { if (!st[mk] && (mode() === 'reg' || !ppEmpty(i))) st[mk] = mode(); return !!st[mk]; } });
-      S.push(o({ id: pre + 'name', q: wt('wzCNameQ'), hint: t('latHint'), f: [pre + 'surLat', pre + 'nameLat'], multi: true, lin: () => !photo() }));
+      S.push(o({ id: pre + 'name', q: wt('wzCNameQ'), hint: t('latHint'), f: [pre + 'surLat', pre + 'nameLat'], multi: true, fio: true, lin: () => !photo() }));
       S.push(o({ id: pre + 'birth', q: t('fBirth'), f: [pre + 'birth'], lin: () => !photo() }));
       S.push(o({ id: pre + 'docNum', q: wt('wzCDocQ'), f: [pre + 'docNum'], lin: () => !photo() }));
       const sub = [

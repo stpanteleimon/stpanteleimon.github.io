@@ -12797,7 +12797,7 @@ window.SPT_bg = function (fn, ms) {
      Поля, проверки, отправка и сервер — прежние. Шаги только показывают по одному полю прежней формы (остальные скрыты),
      кнопки-ответы ставят значение в прежний список или переключатель, «Зарегистрироваться» / «Отправить заявку» — прежние кнопки формы.
      Если шаги не собрались или сломались — форма сама возвращается к прежнему виду (все поля на одном экране), ничего не теряется. ===== */
-  const WZT = {"wzNext":"Mai departe","wzBack":"Înapoi","wzSkip":"Săriți peste","wzDone":"Gata","wzOf":"{a} din {b}","wzEdit":"Modificați","wzPick":"Alegeți unul dintre răspunsuri.","wzYes":"Da","wzNo":"Nu","wzRev":"Verificare","wzRevQ":"Verificați dacă totul este corect","wzLoginQ":"Cum doriți să intrați pe site?","wzLoginH":"Înscrierea se face o singură dată. Veți avea nevoie de pașaport.","wzLoginMail":"Cu e-mail și parolă","wzEmailQ":"E-mailul dumneavoastră","wzEmailH":"Pe această adresă veți primi răspunsul la cerere.","wzPassQ":"Alegeți o parolă","wzSurQ":"Numele dumneavoastră de familie","wzNameQ":"Prenumele dumneavoastră","wzCountryQ":"În ce țară locuiți?","wzOther":"Altă țară — alegeți din listă:","wzCityQ":"În ce localitate?","wzChurchQ":"Cărei Biserici îi aparțineți?","wzChurchOwn":"Alta — scrieți-o:","wzChurches":["Biserica Ortodoxă Română","Biserica Ortodoxă Rusă","Biserica Greciei","Biserica Ortodoxă Sârbă","Biserica Ortodoxă Bulgară","Biserica Ortodoxă Georgiană"],"wzDocCQ":"Ce țară v-a eliberat pașaportul?","wzDqQ":"Sunteți parlamentar sau diplomat?","wzDqH":"Întrebăm pentru că parlamentarii și diplomații au reducere la diamonitirion.","wzDkQ":"Care dintre cele două?","wzDpQ":"Veți putea arăta legitimația?","wzDpH":"Reducerea se acordă doar pe baza legitimației. Dacă nu o puteți arăta, statutul special nu se trece în formular.","wzDpY":"Da, voi putea","wzDpN":"Nu, nu voi putea","wzSArr":"Sosirea","wzSRoad":"Drumul","wzSPil":"Pelerinii","wzSDiam":"Diamonitirion","wzArrQ":"Când sosiți la mănăstire?","wzArrE":"Alegeți o zi din calendar.","wzHowQ":"Cu ce veniți de la Ouranoupoli la mănăstire?","wzHowH":"Aproape toți pelerinii vin cu feribotul sau cu vasul rapid de linie. Taxiul pe mare este altceva: se închiriază separat.","wzFerry":"Cu feribotul","wzFerryS":"Cursă regulată, după orar. Fiecare pelerin își cumpără biletul.","wzSpeed":"Cu vasul rapid","wzSpeedS":"Cursă regulată, după orar, mai rapidă decât feribotul. Locul trebuie rezervat din timp.","wzTaxi":"Cu taxi pe mare închiriat","wzTaxiS":"O barcă pe care ați închiriat-o în întregime — doar pentru dumneavoastră sau pentru grupul dumneavoastră. De obicei de la 220 € barca.","wzBoatH":"Dacă nu știți încă ora exactă, scrieți una aproximativă.","wzBoatE":"Scrieți ora plecării.","wzNQ":"Câți însoțitori vin cu dumneavoastră?","wzNQG":"Câți pelerini vin?","wzModeQ":"Cum introducem datele lui?","wzModeH":"Cel mai simplu este să fotografiați pagina pașaportului cu fotografia — datele se completează singure. Fotografiile nu se păstrează nicăieri.","wzModeHand":"Le scriu eu","wzModeReg":"Este deja înscris pe site","wzCNameQ":"Numele și prenumele lui","wzCDocQ":"Numărul pașaportului lui","wzCRevQ":"Verificați datele lui","wzCRevH":"Țara, localitatea și Biserica le-am luat din formularul dumneavoastră. Dacă la el sunt altele, apăsați „Modificați”.","wzCRegH":"Datele lui vor fi luate din fișa lui din Registru.","wzDwQ":"Din ce zi să fie valabil diamonitirionul?","wzDwArr":"În ziua sosirii — {d}","wzDwEarly":"Mai devreme — aleg eu ziua","wzComQ":"Doriți să adăugați ceva?","wzOtherAcc":"Alt cont? Intrați altfel"};
+  const WZT = {"wzNext":"Mai departe","wzBack":"Înapoi","wzSkip":"Săriți peste","wzDone":"Gata","wzOf":"{a} din {b}","wzEdit":"Modificați","wzPick":"Alegeți unul dintre răspunsuri.","wzYes":"Da","wzNo":"Nu","wzRev":"Verificare","wzRevQ":"Verificați dacă totul este corect","wzLoginQ":"Cum doriți să intrați pe site?","wzLoginH":"Înscrierea se face o singură dată. Veți avea nevoie de pașaport.","wzLoginMail":"Cu e-mail și parolă","wzEmailQ":"E-mailul dumneavoastră","wzEmailH":"Pe această adresă veți primi răspunsul la cerere.","wzPassQ":"Alegeți o parolă","wzFioQ":"Numele și prenumele dumneavoastră","wzCountryQ":"În ce țară locuiți?","wzOther":"Altă țară — alegeți din listă:","wzCityQ":"În ce localitate?","wzChurchQ":"Cărei Biserici îi aparțineți?","wzChurchOwn":"Alta — scrieți-o:","wzChurches":["Biserica Ortodoxă Română","Biserica Ortodoxă Rusă","Biserica Greciei","Biserica Ortodoxă Sârbă","Biserica Ortodoxă Bulgară","Biserica Ortodoxă Georgiană"],"wzDocCQ":"Ce țară v-a eliberat pașaportul?","wzDqQ":"Sunteți parlamentar sau diplomat?","wzDqH":"Întrebăm pentru că parlamentarii și diplomații au reducere la diamonitirion.","wzDkQ":"Care dintre cele două?","wzDpQ":"Veți putea arăta legitimația?","wzDpH":"Reducerea se acordă doar pe baza legitimației. Dacă nu o puteți arăta, statutul special nu se trece în formular.","wzDpY":"Da, voi putea","wzDpN":"Nu, nu voi putea","wzSArr":"Sosirea","wzSRoad":"Drumul","wzSPil":"Pelerinii","wzSDiam":"Diamonitirion","wzArrQ":"Când sosiți la mănăstire?","wzArrE":"Alegeți o zi din calendar.","wzHowQ":"Cu ce veniți de la Ouranoupoli la mănăstire?","wzHowH":"Aproape toți pelerinii vin cu feribotul sau cu vasul rapid de linie. Taxiul pe mare este altceva: se închiriază separat.","wzFerry":"Cu feribotul","wzFerryS":"Cursă regulată, după orar. Fiecare pelerin își cumpără biletul.","wzSpeed":"Cu vasul rapid","wzSpeedS":"Cursă regulată, după orar, mai rapidă decât feribotul. Locul trebuie rezervat din timp.","wzTaxi":"Cu taxi pe mare închiriat","wzTaxiS":"O barcă pe care ați închiriat-o în întregime — doar pentru dumneavoastră sau pentru grupul dumneavoastră. De obicei de la 220 € barca.","wzBoatH":"Dacă nu știți încă ora exactă, scrieți una aproximativă.","wzBoatE":"Scrieți ora plecării.","wzNQ":"Câți însoțitori vin cu dumneavoastră?","wzNQG":"Câți pelerini vin?","wzModeQ":"Cum introducem datele lui?","wzModeH":"Cel mai simplu este să fotografiați pagina pașaportului cu fotografia — datele se completează singure. Fotografiile nu se păstrează nicăieri.","wzModeHand":"Le scriu eu","wzModeReg":"Este deja înscris pe site","wzCNameQ":"Numele și prenumele lui","wzCDocQ":"Numărul pașaportului lui","wzCRevQ":"Verificați datele lui","wzCRevH":"Țara, localitatea și Biserica le-am luat din formularul dumneavoastră. Dacă la el sunt altele, apăsați „Modificați”.","wzCRegH":"Datele lui vor fi luate din fișa lui din Registru.","wzDwQ":"Din ce zi să fie valabil diamonitirionul?","wzDwArr":"În ziua sosirii — {d}","wzDwEarly":"Mai devreme — aleg eu ziua","wzComQ":"Doriți să adăugați ceva?","wzOtherAcc":"Alt cont? Intrați altfel"};
   const wt = k => (Object.prototype.hasOwnProperty.call(WZT, k) ? WZT[k] : t(k));
   const WZ = {};
   const wzFire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -13001,8 +13001,19 @@ window.SPT_bg = function (fn, ms) {
     W.to = function (id) {
       clearTimeout(W.aT);
       if (id !== W.cur && W.cur) { W.hist.push(W.cur); if (W.hist.length > 150) W.hist.shift(); }
-      W.cur = id; W.picked = ''; W.show(true); W.scroll();
+      W.cur = id; W.picked = ''; W.show(true); W.scroll(); setTimeout(both, 90);
     };
+    /* фамилия и имя: клавиатура телефона не должна закрывать второе поле — иначе в первое опять впишут и то и другое. Сдвигаем один раз, когда она открылась */
+    const both = () => {
+      try {
+        const s = W.step(), vv = window.visualViewport, a = document.activeElement;
+        if (!W.on || !vv || !s || !s.fio || !a || s.f.every(n => W.ctl(n) !== a)) return;
+        const e = vv.offsetTop + vv.height, l = W.ctl(s.f[0]).closest('.field').getBoundingClientRect(), b = W.ctl(s.f[1]).getBoundingClientRect();
+        const d = Math.min(b.bottom + 10 - e, l.top - vv.offsetTop - 58);
+        if (d > 2) window.scrollBy({ top: Math.ceil(d), behavior: 'instant' });
+      } catch (e) { /* остаётся как есть */ }
+    };
+    if (window.visualViewport) { let bT = 0, bH = visualViewport.height; visualViewport.addEventListener('resize', () => { clearTimeout(bT); bT = setTimeout(() => { const h = visualViewport.height; if (h < bH - 120 && visualViewport.scale < 1.05) both(); bH = h; }, 90); }); }
     W.auto = function () { clearTimeout(W.aT); const id = W.cur; W.nav(); W.aT = setTimeout(() => { if (W.on && W.cur === id) W.next(); }, 190); };
     W.applyAll = function () { W.steps().forEach(s => { if (s.apply && act(s)) s.apply(); }); };
     /* перейти к первому шагу, где есть ошибка из списка er (имена полей формы); ret — куда потом вернуться */
@@ -13092,7 +13103,9 @@ window.SPT_bg = function (fn, ms) {
       if (!W.on || e.key !== 'Enter' || e.isComposing) return;
       const el = e.target, s = W.step();
       if (!el || el.tagName !== 'INPUT' || /^(checkbox|radio|button|submit|file)$/.test(el.type) || !s || s.rev === 'final') return;
-      e.preventDefault(); W.next();
+      e.preventDefault();
+      if (s.fio && el.value.trim()) { const c = W.ctl(s.f[1]); if (c && c !== el && !c.value.trim()) { c.focus(); return; } }   /* фамилия вписана — Enter ведёт в поле «Имя» */
+      W.next();
     });
     form.addEventListener('submit', e => {
       if (!W.on) return;
@@ -13175,8 +13188,8 @@ window.SPT_bg = function (fn, ms) {
       val: () => st.login, draw: body => wzChoice(W, body, [{ v: 'mail', t: wt('wzLoginMail') }], st.login, v => { st.login = v; W.auto(); }), done: () => true });
     S.push({ id: 'email', sec: A, q: wt('wzEmailQ'), hint: wt('wzEmailH'), f: ['email'], on: () => W.fOn('email') && !W.ctl('email').readOnly });
     S.push({ id: 'pass', sec: A, q: wt('wzPassQ'), hint: t('passHint'), f: ['password', 'password2'], multi: true });
-    S.push({ id: 'sur', sec: P, q: wt('wzSurQ'), hint: t('latHint'), f: ['surLat'] });
-    S.push({ id: 'name', sec: P, q: wt('wzNameQ'), hint: t('latHint'), f: ['nameLat'] });
+    /* Папа 30.12: фамилия и имя — на одном экране: в первое поле писали и то и другое, а потом ещё раз */
+    S.push({ id: 'name', sec: P, q: wt('wzFioQ'), hint: t('latHint'), f: ['surLat', 'nameLat'], multi: true, fio: true });
     S.push({ id: 'birth', sec: P, q: t('fBirth'), f: ['birth'] });
     S.push(wzCountryStep(W, 'country', { sec: P, q: wt('wzCountryQ') }));
     S.push({ id: 'city', sec: P, q: wt('wzCityQ'), f: ['city'] });
@@ -13252,7 +13265,7 @@ window.SPT_bg = function (fn, ms) {
       S.push({ id: pre + 'mode', sec, q: wt('wzModeQ'), hint: wt('wzModeH'), names: [], auto: true, extra: pp ? [pp] : [], on: () => many() && !!card() && !photo(), val: () => st[mk], bad: () => pick(mk),
         draw: body => wzChoice(W, body, [{ v: 'data', t: wt('wzModeHand') }, { v: 'reg', t: wt('wzModeReg') }], st[mk], v => { st[mk] = v; setMode(v); W.auto(); }),
         done: () => { if (!st[mk] && (mode() === 'reg' || !ppEmpty(i))) st[mk] = mode(); return !!st[mk]; } });
-      S.push(o({ id: pre + 'name', q: wt('wzCNameQ'), hint: t('latHint'), f: [pre + 'surLat', pre + 'nameLat'], multi: true, lin: () => !photo() }));
+      S.push(o({ id: pre + 'name', q: wt('wzCNameQ'), hint: t('latHint'), f: [pre + 'surLat', pre + 'nameLat'], multi: true, fio: true, lin: () => !photo() }));
       S.push(o({ id: pre + 'birth', q: t('fBirth'), f: [pre + 'birth'], lin: () => !photo() }));
       S.push(o({ id: pre + 'docNum', q: wt('wzCDocQ'), f: [pre + 'docNum'], lin: () => !photo() }));
       const sub = [
