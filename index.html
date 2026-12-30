@@ -4034,6 +4034,38 @@ body.sv-on .pnav{opacity:0;pointer-events:none}
   .vd-tkx{padding:16px 14px}
 }
 
+/* Папа 30.12: сначала Евангелие дня, из него — вопрос дня и слова отцов; заголовки крупные, чтобы сразу было видно, что к чему */
+.vday .vd-h{margin:0 0 8px;text-align:center;font-family:var(--f-display);font-weight:400;font-size:clamp(2.3rem,1.8rem + 2.4vw,3.5rem);line-height:1.1;color:var(--accent,#1C6650);text-wrap:balance}
+.vday .vd-hs{margin:0 0 24px;text-align:center;font:500 1rem/1.45 var(--f-ui,system-ui);color:var(--accent,#1C6650)}
+.vday .vd-ev .vd-gx{margin-top:0}
+.vd-qs{color:var(--accent,#1C6650);text-decoration:underline;text-decoration-color:#C9AF7C;text-decoration-thickness:2px;text-underline-offset:.24em}
+.vd-qe{margin:0 auto 20px;max-width:34em;text-align:center;font-family:var(--f-display);font-size:clamp(1.2rem,1.1rem + .5vw,1.45rem);line-height:1.45;color:var(--fg-soft);text-wrap:balance}
+.vd-qq{margin:0 auto 20px;max-width:18em;text-align:center;font-family:var(--f-display);font-style:italic;font-size:clamp(2rem,1.6rem + 2vw,3rem);line-height:1.18;color:var(--accent,#1C6650);text-wrap:balance}
+.vd-qw{margin:0 0 26px;text-align:center;font:500 1.08rem/1.45 var(--f-ui,system-ui);color:var(--accent,#1C6650)}
+.vd-qm{margin:30px 0 0;text-align:center}
+.vd-sp{max-width:760px;margin-left:auto;margin-right:auto}
+.vd-sn{margin:10px 0 24px;padding:18px 20px;border-radius:8px;background:rgba(255,255,255,.55);font-family:var(--f-display);font-size:clamp(1.15rem,1.08rem + .35vw,1.3rem);line-height:1.5;color:var(--fg-soft)}
+.vd-sl{list-style:none;margin:0 0 24px;padding:0}
+.vd-sl li{border-top:1px solid rgba(28,102,80,.24)}.vd-sl li:last-child{border-bottom:1px solid rgba(28,102,80,.24)}
+.vd-sl a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 4px 15px 0;font-family:var(--f-display);font-size:clamp(1.25rem,1.15rem + .45vw,1.45rem);line-height:1.35;color:var(--fg);text-decoration:none}
+.vd-sl a::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--accent,#1C6650);border-width:1.7px 1.7px 0 0;transform:rotate(45deg)}
+@media (hover:hover){.vd-sl a:hover{color:var(--accent,#1C6650)}}
+.vd-sl a.busy::after,.vd-qm a.busy::after,.vd-sf .bz2{content:"";flex:none;display:inline-block;width:18px;height:18px;margin:0;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;transform:none;animation:vdlw .8s linear infinite}
+.vd-qm a.busy::after{margin-left:10px;vertical-align:-3px}
+.vd-sf{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 20px;border:1.5px solid var(--accent,#1C6650);border-radius:32px;background:rgba(255,255,255,.7)}
+.vd-sf input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;outline:0;font-family:var(--f-display);font-size:1.25rem;color:var(--fg);-webkit-appearance:none;appearance:none;border-radius:0}
+.vd-sf input::placeholder{color:#5D776B;opacity:1}
+.vd-sf:focus-within{outline:2px solid #C9AF7C;outline-offset:2px}
+.vd-sf button{flex:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vd-sm{width:44px;height:44px;padding:9px;border-radius:50%;background:none;color:var(--accent,#1C6650)}
+.vd-sm svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.vd-sm.on{background:var(--accent,#1C6650);color:#fff}
+.vd-sg{min-width:116px;height:48px;padding:0 20px;border-radius:26px;background:var(--accent,#1C6650);color:#fff;font:600 1rem/1 var(--f-ui,system-ui)}
+.vd-sg .bz2{display:none}.vd-sg.busy .bz2{display:inline-block;vertical-align:middle}.vd-sg.busy span{display:none}
+.vd-ss{min-height:1.5em;margin:10px 0 0;text-align:center;font:500 .95rem/1.5 var(--f-ui,system-ui);color:var(--fg-soft)}
+@media (max-width:420px){.vd-sf{padding-left:16px;gap:4px}.vd-sg{min-width:0;padding:0 16px}.vd-sf input{font-size:1.12rem}}
+@media (prefers-reduced-motion:reduce){.vd-sl a.busy::after,.vd-qm a.busy::after,.vd-sf .bz2{animation-duration:2.4s}}
+
 /* Папа 16.12, 21:15: каждый день ленты — крупная дата зелёной прописью по центру, под ней день недели */
 .vd-dh{text-align:center;margin:0 auto clamp(18px,3vh,34px);padding:clamp(6px,1.4vh,14px) 16px 0}
 .vd-dh .vd-date{margin:0}
@@ -4504,7 +4536,7 @@ main[data-pg="filoxenia"].fx-in #fx-how,main[data-pg="filoxenia"].fx-in .fx-ph,m
     <div class="tx wrap"><div class="ttl">
       <p class="eyebrow hin">Из жизни обители</p>
       <h1 class="hin" data-r="lines" tabindex="-1"><span class="ln"><span>Днесь</span></span></h1>
-      <p class="lead hin">День в обители: память святых, Евангелие дня, слово святых отцов и новости монастыря.</p>
+      <p class="lead hin">День в обители: Евангелие дня, вопрос дня и слово святых отцов, память святых, новости монастыря.</p>
     </div></div>
   </section>
   <section class="obs obs-g" data-tone="stone" aria-hidden="true"><canvas class="obd ob-vine" data-b="vine" data-c="g"></canvas></section>
@@ -13416,7 +13448,7 @@ window.SPT_bg = function (fn, ms) {
       old: 'Old Style', saints: 'Saints of the day', gos: 'Gospel of the day', cs: 'Church Slavonic', rus: 'Russian (Synodal)', tolk: 'Commentary of Blessed Theophylact of Bulgaria', open: 'Read the commentary', close: 'Hide the commentary',
       feo: 'Saint Theophan the Recluse — thought for the day', ot: 'On the same theme — the Holy Fathers', ot2: 'A word from the Holy Fathers', all: 'Full reading', hide: 'Hide the reading', ev: { Mt: 'Gospel of Matthew', Mk: 'Gospel of Mark', Lk: 'Gospel of Luke', Jn: 'Gospel of John' }, fa: { 'sil': ['Saint Silouan the Athonite', 'monk of our monastery'], 'isa': ['Saint Isaac the Syrian', '“Ascetical Homilies”'], 'var': ['Saints Barsanuphius the Great and John the Prophet', 'answers to questions'], 'les': ['Saint John Climacus', '“The Ladder”'], 'kas': ['Saint John Cassian the Roman', '“The Institutes”'], 'io': ['Saint John of Kronstadt', '“My Life in Christ”'], 'ios': ['Saint Joseph the Hesychast', 'ascetic of Mount Athos'], 'kre': ['Archimandrite John (Krestiankin)', 'monk of the Pskov Caves Monastery'] }, more: 'Read in full', az: 'On «Azbuka very»', tr: 'Troparion', ko: 'Kontakion', gl: 'tone' },
     uk: { mon: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'], wd: ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'],
-      old: 'за ст. ст.', saints: 'Память святих', gos: 'Євангеліє дня', cs: 'Церковнословʼянська', rus: 'Російська (синодальний переклад)', tolk: 'Тлумачення блаженного Феофілакта Болгарського', open: 'Читати тлумачення', close: 'Згорнути тлумачення',
+      old: 'за ст. ст.', saints: 'Пам’ять святих', gos: 'Євангеліє дня', cs: 'Церковнословʼянська', rus: 'Російська (синодальний переклад)', tolk: 'Тлумачення блаженного Феофілакта Болгарського', open: 'Читати тлумачення', close: 'Згорнути тлумачення',
       feo: 'Святитель Феофан Затворник — думка на цей день', ot: 'Про те саме — святі отці', ot2: 'Слово святих отців', all: 'Усе читання', hide: 'Згорнути читання', ev: { Mt: 'Євангеліє від Матфея', Mk: 'Євангеліє від Марка', Lk: 'Євангеліє від Луки', Jn: 'Євангеліє від Іоанна' }, fa: { 'sil': ['Преподобний Силуан Афонський', 'насельник нашої обителі'], 'isa': ['Преподобний Ісаак Сирін', '«Слова подвижницькі»'], 'var': ['Преподобні Варсонофій Великий та Іоанн Пророк', 'відповіді на запитання'], 'les': ['Преподобний Іоанн Ліствичник', '«Ліствиця»'], 'kas': ['Преподобний Іоанн Касіан Римлянин', '«Про постанови монастирські»'], 'io': ['Святий праведний Іоанн Кронштадтський', '«Моє життя у Христі»'], 'ios': ['Преподобний Йосиф Ісихаст', 'афонський подвижник'], 'kre': ['Архімандрит Іоанн (Крестьянкін)', 'насельник Псково-Печерського монастиря'] }, more: 'Читати повністю', az: 'На «Азбуці віри»', tr: 'Тропар', ko: 'Кондак', gl: 'глас' },
     sr: { mon: ['јануара', 'фебруара', 'марта', 'априла', 'маја', 'јуна', 'јула', 'августа', 'септембра', 'октобра', 'новембра', 'децембра'], wd: ['недеља', 'понедељак', 'уторак', 'среда', 'четвртак', 'петак', 'субота'],
       old: 'по старом календару', saints: 'Спомен светих', gos: 'Јеванђеље дана', cs: 'Црквенословенски', rus: 'Руски (синодални превод)', tolk: 'Тумачење блаженог Теофилакта Охридског', open: 'Прочитај тумачење', close: 'Скупи тумачење',
@@ -13500,11 +13532,44 @@ window.SPT_bg = function (fn, ms) {
   /* ===== иконы святых дня (Папа 28.12): s/i/ГГГГ-ММ.json — для каждого святого нашего календаря его икона и краткое житие из книг ===== */
   var SVT = ["Предыдущая икона", "Следующая икона", "Читать житие", "Свернуть", "Полное житие"], SVM = {}, SVI = 'https://azbyka.ru/days/cache/1200x600/storage/images/';
   function svU(p) { return (/^(https:|\/)/.test(p) ? '' : SVI) + esc(p); }   // полный адрес или свой снимок (/s/ik/) — как есть
+  /* Вопрос дня (Папа 30.12): /s/q/ГГГГ-ММ.json — вопрос из Евангелия дня, строка, из которой он родился, готовый ответ и пять других вопросов. Только по-русски */
+  var SQM = {};
+  function sqDay(D) { return lang === 'ru' && D.ot && D.ot.f && D.ot.f.length ? (SQM[D.iso.slice(0, 7)] || {})[D.iso] || null : null; }
+  function vdH(t, s) { return '<h2 class="vd-h">' + esc(t) + '</h2>' + (s ? '<p class="vd-hs">' + esc(s) + '</p>' : ''); }
+  function vdTwo(s) { var m = /^(.*?)\s+[—–]\s+(.*)$/.exec(s); return m ? [m[2].charAt(0).toUpperCase() + m[2].slice(1), m[1]] : [s, '']; }   // «Святитель Феофан — мысль на этот день» → заголовок и подпись
+  function vdNew() { var x = ''; for (var k in DAYS) if (DAYS[k] && DAYS[k].iso > x) x = DAYS[k].iso; return x; }
+  function vdSprosi(Q) {
+    var sr = window.SpeechRecognition || window.webkitSpeechRecognition;
+    return '<section class="vd-sp">' + vdH('О чём ещё спрашивают') + '<p class="vd-sn">Отвечают не нынешние афонские старцы, а книги святых отцов: прп. Исаака Сирина, прп. Иоанна Лествичника, прп. Амвросия Оптинского, прп. Силуана Афонского и других. Мы только ищем в них нужные места и от себя ничего не добавляем.</p>'
+      + '<ul class="vd-sl">' + Q.m.map(function (x) { return '<li><a href="/sprosi/#q' + Number(x[0]) + '" data-go>' + esc(x[1]) + '</a></li>'; }).join('') + '</ul>'
+      + '<form class="vd-sf" action="/sprosi/" novalidate><input type="text" maxlength="600" enterkeyhint="search" autocomplete="off" aria-label="Ваш вопрос святым отцам" placeholder="А Вас что тревожит?">'
+      + (sr ? '<button type="button" class="vd-sm" aria-label="Сказать вопрос голосом" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>' : '')
+      + '<button type="submit" class="vd-sg"><span>Спросить</span><i class="bz2" aria-hidden="true"></i></button></form><p class="vd-ss" role="status"></p></section>';
+  }
+  /* свой вопрос: передаём странице вопросов внутри браузера, не в адресе; колесико крутится, пока страница открывается */
+  M.addEventListener('submit', function (e) {
+    var f = e.target.closest('.vd-sf'); if (!f) return; e.preventDefault(); var i = f.querySelector('input'), q = i.value.replace(/\s+/g, ' ').trim(), s = f.parentNode.querySelector('.vd-ss');
+    if (!q) { s.textContent = 'Сначала напишите вопрос.'; i.focus(); return; }
+    if (f._r) { try { f._r.abort(); } catch (x) { /* уже стоит */ } } try { sessionStorage.setItem('sprosi-q', q); } catch (x) { /* хранилище закрыто: человек напишет вопрос там */ }
+    s.textContent = ''; f.querySelector('.vd-sg').classList.add('busy'); location.href = '/sprosi/';
+  });
+  M.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-go]'); if (a) { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.button) a.classList.add('busy'); return; }
+    var b = e.target.closest('.vd-sm'); if (!b) return; var f = b.closest('.vd-sf'), i = f.querySelector('input'), s = f.parentNode.querySelector('.vd-ss');
+    if (f._r) { f._r.stop(); return; }
+    var r = f._r = new (window.SpeechRecognition || window.webkitSpeechRecognition)(), end = function (t) { f._r = null; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); s.textContent = t; };
+    r.lang = 'ru-RU'; r.interimResults = true; r.onresult = function (v) { var t = ''; for (var k = 0; k < v.results.length; k++) t += v.results[k][0].transcript; i.value = t.trim(); };
+    r.onerror = function (v) { r._e = v.error; }; r.onend = function () { end(r._e === 'not-allowed' ? 'Телефон не разрешил микрофон. Разрешите его в настройках или напишите вопрос.' : i.value ? 'Нажмите «Спросить».' : 'Не расслышал. Скажите ещё раз или напишите вопрос.'); };
+    try { r.start(); b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); s.textContent = 'Говорите…'; } catch (x) { end('Микрофон сейчас недоступен. Напишите вопрос.'); }
+  });
+  addEventListener('pageshow', function () { M.querySelectorAll('.vd-sp .busy,.vd-qm .busy').forEach(function (b) { b.classList.remove('busy'); }); });
   function svLoad(ps) {   // месяцы, нужные дням ленты, — до того, как день встанет на страницу
     var ms = {}; ps.forEach(function (p) { var d = DAYS[p.id]; if (d && d.iso) ms[d.iso.slice(0, 7)] = 1; });
     return Promise.all(Object.keys(ms).filter(function (m) { return !(m in SVM); }).map(function (m) {
       return fetch('/s/i/' + m + '.json?v=3').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SVM[m] = j; }).catch(function () { /* без икон — как раньше */ });
-    }));
+    }).concat(Object.keys(ms).filter(function (m) { return lang === 'ru' && !(m in SQM); }).map(function (m) {
+      return fetch('/s/q/' + m + '.json?v=1').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { SQM[m] = j; }).catch(function () { /* без вопроса — просто слова отцов */ });
+    })));
   }
   function svList(D) {   // переведённый день хранит иконы того часа, когда его перевели: убранные с тех пор не показываем
     var z = (SVM[D.iso.slice(0, 7)] || {})[D.iso], a = D.sv || z, ok = {};
@@ -13517,9 +13582,9 @@ window.SPT_bg = function (fn, ms) {
     if (!full) sl = sl.filter(function (s) { return s.im; });
     if (!sl.length) return '';
     one = sl.length < 2;
-    h = '<section class="sv" data-svi="' + esc(D.iso) + '"><div class="sv-l">'
+    h = vdH(DT.saints) + '<section class="sv" data-svi="' + esc(D.iso) + '"><div class="sv-l">'
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
-      + (D.saints || full ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + (full ? A.map(function (x, k) { return x.w ? '' : '<span role="button" tabindex="0" class="sv-i" data-k="' + k + '">' + calHtml(x.n) + '</span>'; }).filter(Boolean).join('. ') + '.' : calHtml(D.saints)) + '</p>' : '') + '</div>'
+      + (D.saints || full ? '<p class="vd-saints">' + (full ? A.map(function (x, k) { return x.w ? '' : '<span role="button" tabindex="0" class="sv-i" data-k="' + k + '">' + calHtml(x.n) + '</span>'; }).filter(Boolean).join('. ') + '.' : calHtml(D.saints)) + '</p>' : '') + '</div>'
       + '<div class="sv-m"><div class="sv-t' + (one ? '' : ' many') + '">' + sl.map(function (s, i) {
         return '<figure class="sv-s" data-k="' + s.k + '" data-t="' + esc(s.t) + '">' + (s.im ? '<img src="' + svU(s.im[0]) + '" alt="' + esc(s.t) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" referrerpolicy="no-referrer" draggable="false" style="--ar:' + Number(s.im[1]) + '">' : '<div class="sv-e">' + (s.t ? esc(s.t) : calHtml(A[s.k].n)) + '</div>') + '</figure>';
       }).join('') + '</div>' + (one ? '' : '<div class="sv-n"><button type="button" class="sv-b" data-d="-1" aria-label="' + esc(SVT[0]) + '" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button><span class="sv-c" aria-live="polite">1 / ' + sl.length + '</span><button type="button" class="sv-b" data-d="1" aria-label="' + esc(SVT[1]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button></div>') + '</div>'
@@ -13572,21 +13637,16 @@ window.SPT_bg = function (fn, ms) {
     /* крупная дата и день недели — в заголовке дня над первой вестью этого дня (dayHead); здесь — старый стиль, седмица, пост */
     if (sub || p.auto || D.tr) h += '<header class="vd-top">' + (sub ? '<p class="vd-wd">' + sub + '</p>' : '')
       + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
-    // 1) святые дня, тропари и кондаки — икона дня рядом
-    var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic vd-fi"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="--ar:.75"></div></figure></div>' : '';
-    /* тропари и новости мира на странице дня убраны (Папа 28.12) */
-    var SA = svList(D), SH = SA ? svHtml(D, SA) : '';
-    if (SH) h += SH; else h += '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
-      + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
-      + (D.saints ? '<p class="vs-k">' + esc(DT.saints) + '</p><p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + '</div>' + icon + '</section>';
+    /* порядок (Папа 30.12): Евангелие с толкованием → свт. Феофан → вопрос дня и отцы → о чём ещё спрашивают → святые дня */
+    var SQ = sqDay(D);
     // 2) Евангелие дня
     if (D.gos && D.gos.length) {
       var mode = gsGet(), g0 = D.gos[0], og = (D.ot && D.ot.g) || [];
       /* Папа 28.12: крупно — главные стихи дня, всё чтение (на двух языках, с толкованием) — по кнопке */
       var ex = g0.ru.filter(function (x) { return og.some(function (k) { return k[0] === x[0] && x[1] >= k[1] && x[1] <= (k[2] || k[1]); }); }); if (!ex.length) ex = g0.ru.slice(0, 3);
-      h += band() + '<section class="vd-ev" data-gl="' + mode + '"><p class="vs-k">' + esc(DT.gos) + '</p>'
-        + '<p class="vd-gx"' + (lang === 'ru' ? '' : ' lang="ru"') + '>' + esc(exT(ex)) + '</p>'
-        + '<p class="vd-gr">' + esc((DT.ev[g0.b] ? DT.ev[g0.b] + ', ' : '') + String(g0.ref).replace(DT.ev[g0.b] ? /^\S+\s+/ : /^$/, '')) + '</p>'
+      var gr = (DT.ev[g0.b] ? DT.ev[g0.b] + ', ' : '') + String(g0.ref).replace(DT.ev[g0.b] ? /^\S+\s+/ : /^$/, ''), gx = esc(exT(ex)); if (SQ && SQ.w) gx = gx.replace(esc(SQ.w), function (w) { return '<span class="vd-qs">' + w + '</span>'; });   // строка, из которой родился вопрос дня
+      h += '<section class="vd-ev" data-gl="' + mode + '">' + vdH(DT.gos, gr)
+        + '<p class="vd-gx"' + (lang === 'ru' ? '' : ' lang="ru"') + '>' + gx + '</p>'
         + '<button type="button" class="btn vd-all" aria-expanded="false"><span>' + esc(DT.all) + '</span></button><div class="vd-full" hidden>'
         + '<div class="vd-sw" role="group"><button type="button" class="vd-swb" data-gl="cs" aria-pressed="' + (mode === 'cs') + '">' + esc(DT.cs) + '</button>'
         + '<button type="button" class="vd-swb" data-gl="ru" aria-pressed="' + (mode === 'ru') + '">' + esc(DT.rus) + '</button></div>'
@@ -13602,22 +13662,30 @@ window.SPT_bg = function (fn, ms) {
       }
       h += '</div></section>';
     }
+    // 3) свт. Феофан — всегда с одним снимком
+    if (D.feo && D.feo.p && D.feo.p.length) {
+      var ft = vdTwo(DT.feo); h += band() + '<section class="vd-fe">' + vdH(ft[0], ft[1]) + '<div class="vs vd-feo"><div class="vs-t">' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
+        + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
+        + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
+        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002" style="--ar:1"></div></figure></div>' : '') + '</div></section>';
+    }
     // 2а) святые отцы — о том же, что и Евангелие дня (Папа 28.12): дословно из книг, у каждого — где это в книге и его снимок или икона
     if (D.ot && D.ot.f && D.ot.f.length) {
-      h += band() + '<section class="vd-ot"><p class="vs-k">' + esc(D.gos && D.gos.length ? DT.ot : DT.ot2) + '</p>' + D.ot.f.map(function (x) {
+      h += band() + '<section class="vd-ot">' + (SQ ? vdH('Вопрос дня') + '<p class="vd-qe">В Евангелии дня: «' + (/^[А-ЯЁ]/.test(SQ.w) ? '' : '…') + esc(SQ.w) + '»</p><p class="vd-qq">' + esc(SQ.q) + '</p><p class="vd-qw">Что писали об этом святые отцы</p>' : vdH.apply(null, D.gos && D.gos.length ? vdTwo(DT.ot) : [DT.ot2, ''])) + D.ot.f.map(function (x) {
         var a = DT.fa[x.a] || ['', ''], im = FAI[x.a]; return '<div class="vs vd-feo vd-of' + (im ? '' : ' nof') + '"><div class="vs-t"><div><h3 class="vd-on">' + esc(a[0]) + '</h3>' + (a[1] ? '<p class="vd-ow">' + esc(a[1]) + '</p>' : '')
           + (x.q ? '<p class="vd-oq">— ' + esc(x.q) + '</p>' : '') + '<div class="vd-ox">' + x.p.map(function (y, i) { return '<p>' + (x.q && !i ? '— ' : '') + esc(y) + '</p>'; }).join('') + '</div>'
           + (x.w ? '<p class="vd-src">' + esc(x.w) + '</p>' : '') + '</div></div>'
           + (im ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="/s/' + im[0] + '" alt="' + esc(a[0]) + '" loading="lazy" decoding="async" width="' + im[1] + '" height="' + im[2] + '" style="--ar:' + (im[1] / im[2]).toFixed(4) + '"></div></figure></div>' : '') + '</div>';
-      }).join('') + '</section>';
+      }).join('') + (SQ ? '<p class="vd-qm"><a class="btn" href="/sprosi/#q' + Number(SQ.n) + '" data-go><span>Ещё ответы святых отцов</span></a></p>' : '') + '</section>';
+      if (SQ && SQ.m && D.iso === vdNew()) h += band() + vdSprosi(SQ);   // «О чём ещё спрашивают» — один раз, у самого нового дня
     }
-    // 3) свт. Феофан — всегда с одним снимком
-    if (D.feo && D.feo.p && D.feo.p.length) {
-      h += band() + '<section class="vs vd-feo"><div class="vs-t"><p class="vs-k">' + esc(DT.feo) + '</p>' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
-        + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
-        + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
-        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002" style="--ar:1"></div></figure></div>' : '') + '</section>';
-    }
+    // 1) святые дня, тропари и кондаки — икона дня рядом
+    var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic vd-fi"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="--ar:.75"></div></figure></div>' : '';
+    /* тропари и новости мира на странице дня убраны (Папа 28.12) */
+    var SA = svList(D), SH = SA ? svHtml(D, SA) : '';
+    h += band(); if (SH) h += SH; else h += vdH(DT.saints) + '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
+      + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
+      + (D.saints ? '<p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + '</div>' + icon + '</section>';
     return h + '</article>';
   }
   /* полные дни к постам — заранее, до того как вести встанут на страницу (страница не прыгает, когда день приходит) */

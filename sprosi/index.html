@@ -33,6 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--t);o
 a{color:var(--gr);text-underline-offset:3px;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gr);outline-offset:3px}
+h2[tabindex]:focus{outline:0}
 .top{display:flex;align-items:center;gap:12px;padding:18px 0 0;font:500 14px/1.35 var(--u);text-decoration:none;color:var(--gr);width:max-content;max-width:100%}
 .top img{width:48px;height:48px;flex:none}
 h1{font:400 clamp(2.15rem,1.55rem + 3.1vw,3.4rem)/1.1 var(--d);color:var(--gr);margin:30px 0 18px;text-wrap:balance}
@@ -86,6 +87,9 @@ h3{font:400 1.45rem/1.25 var(--d);color:var(--gr);margin:0 0 4px}
 .cl{max-height:19.4em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
 mark{background:#C4E2D0;color:inherit;border-radius:3px;padding:.08em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cl{position:relative}.cl.up{-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 72%,transparent)}
+/* готовые вопросы: «Вы об этом спрашиваете?» */
+.sg{margin-top:34px;scroll-margin-top:14px}.sg h2{font-size:clamp(1.5rem,1.25rem + 1.2vw,2rem)}.sg .ex{margin-bottom:20px}.sg .b2{width:100%}
+.yq{font:400 17px/1.5 var(--t);color:var(--soft);margin:0 0 12px}
 .nx{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
 .nx span,.pv span{display:block;font:600 14px/1.4 var(--u);color:var(--gr);margin-bottom:6px}
 .pv{border-bottom:1px dashed var(--line);margin-bottom:14px;padding-bottom:12px}
@@ -117,9 +121,10 @@ details ul{margin:10px 0 0;padding-left:1.1em}details li{margin:0 0 .4em}
 <p class="st" id="st" role="status"></p>
 </form>
 <section id="ex"><p class="k">Часто спрашивают</p><ul class="ex"></ul></section>
-<section class="res" id="res" hidden><h2 id="rh" tabindex="-1"></h2><p class="cnt" id="cnt"></p><div class="fl" id="fl" role="group" aria-label="Показать одного святого"></div><div id="ls"></div><div class="en"><button type="button" class="b2" id="mr"><i class="sp"></i><span></span></button><button type="button" class="b2" id="ag"><i class="sp"></i><span>Задать другой вопрос</span></button></div></section>
+<section class="sg" id="sg" hidden><h2 id="sh" tabindex="-1">Вы об этом спрашиваете?</h2><p class="cnt">На эти вопросы ответы святых отцов уже подобраны.</p><ul class="ex" id="sl"></ul><button type="button" class="b2" id="sn"><i class="sp"></i><span>Нет, о другом. Искать в книгах</span></button></section>
+<section class="res" id="res" hidden><h2 id="rh" tabindex="-1"></h2><p class="yq" id="yq" hidden></p><p class="cnt" id="cnt"></p><div class="fl" id="fl" role="group" aria-label="Показать одного святого"></div><div id="ls"></div><div class="en"><button type="button" class="b2" id="mr"><i class="sp"></i><span></span></button><button type="button" class="b2" id="nt" hidden><i class="sp"></i><span>Это не о том. Искать в книгах</span></button><button type="button" class="b2" id="ag"><i class="sp"></i><span>Задать другой вопрос</span></button></div></section>
 <details><summary>Из каких книг приходят ответы</summary><ul id="bk"></ul></details>
-<p class="pr">Чтобы понять вопрос, страница передаёт его, без Вашего имени, искусственному интеллекту Claude. Он только указывает места в книгах и ничего не пишет от себя. У нас вопросы не сохраняются. Если говорите голосом, речь в текст переводит служба Вашего телефона или браузера.</p>
+<p class="pr">Чтобы понять вопрос, страница передаёт его, без Вашего имени, искусственному интеллекту Claude. Он только указывает места в книгах и ничего не пишет от себя. Ваш вопрос мы не сохраняем. Если готового ответа на него не было, может остаться его суть одной фразой, без имён и подробностей, чтобы следующему человеку ответить сразу. Если говорите голосом, речь в текст переводит служба Вашего телефона или браузера.</p>
 </main>
 </div>
 <script>
@@ -253,13 +258,49 @@ var OA = (function () {
       var Q = A.s.slice(), W = [0, 1, 2].map(function () { return (function go() { var s = Q.shift(); return s ? OT.find(s).then(function (R) { add(R, 16, 1); return go(); }) : null; })(); });
       return Promise.all(W).then(function () {
         var I = Object.keys(sc).map(Number).sort(function (x, y) { return sc[y] - sc[x]; }).slice(0, 90); if (step) step(2);
-        return Promise.all(I.map(OT.text)).then(function (X) { return call('apiOtcyPick', [q, A.m, X.map(function (x, j) { return piece(x, zz[I[j]] == null ? -1 : zz[I[j]]); }), A.t], 55000); }).then(function (P) {
+        return Promise.all(I.map(OT.text)).then(function (X) { return call('apiOtcyPick', [q, A.m, X.map(function (x, j) { return piece(x, zz[I[j]] == null ? -1 : zz[I[j]]); }), A.t, I.map(function (i) { return [i, zz[i] == null ? -1 : zz[i]]; })], 55000); }).then(function (P) {
           var f = function (n) { return I[n]; }; return { r: P.r.map(f), o: P.o.map(f), z: zz, m: B.m, n: I.length, s: A.s, c: P.c, u: P.n };
         });
       });
     });
   }
-  return { find: find, call: call };
+  /* какой из готовых вопросов — о том же: { a: [номера], k: 3 — тот же, 2 — подойдёт, 1 и 0 — нет }. Не ответил за 9 секунд — страница предложит похожие сама */
+  function match(q, L) { return one('apiOtcyMatch', [q, L], 9000); }
+  return { find: find, call: call, match: match };
+})();
+
+/* Запас готовых ответов (Папа 30.12): вопросы, на которые места из книг уже подобраны. z.json — вопрос и места, i.json — те же вопросы другими словами.
+   Похожий вопрос ищет сам телефон; по смыслу выбирает из похожих искусственный интеллект на нашем сервере (если отвечает). */
+var OZ = (function () {
+  var B = '/sprosi/', Z = null, I = null;
+  function js(f) { return fetch(B + f + '.json?b569676daa').then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
+  function load() { return Z || (Z = js('z').then(function (a) { var by = {}; a.forEach(function (x) { by[x[0]] = x; }); return { a: a, by: by }; }), Z.catch(function () { Z = null; }), Z); }
+  function st(w) { return w.slice(0, Math.max(3, Math.min(w.length, 6)) - (w.length > 4 ? 1 : 0)); }
+  function toks(s) { return (s.toLowerCase().replace(/ё/g, 'е').match(/[а-я]+/g) || []).map(st); }
+  function grams(t) { var g = {}, i; for (i = 0; i < t.length; i++) { g[t[i]] = (g[t[i]] || 0) + 1; if (i) { var b = t[i - 1] + '_' + t[i]; g[b] = (g[b] || 0) + 1; } } return g; }
+  function part(n, k, f) {   // длинная работа — кусками, чтобы страница не замирала
+    return new Promise(function (ok, no) { var i = 0; (function go() { try { for (var e = Math.min(n, i + k); i < e; i++) f(i); } catch (x) { no(x); return; } if (i < n) setTimeout(go, 0); else ok(); })(); });
+  }
+  function index() {   // каждый пересказ — отдельная строка; вес слова тем больше, чем оно реже
+    return I || (I = Promise.all([load(), js('i')]).then(function (v) {
+      var z = v[0], P = {}, own = [], df = {}, G = [], n = 0, idf = function (t) { return Math.log((1 + n) / (1 + (df[t] || 0))) + 1; };
+      return part(v[1].d.length, 160, function (k) { v[1].d[k].split(',').forEach(function (p) { if (!p) return; var g = grams(p.split(' ')); G.push(g); own.push(z.a[k][0]); n++; for (var t in g) df[t] = (df[t] || 0) + 1; }); }).then(function () {
+        return part(G.length, 1800, function (i) { var g = G[i], s = 0, t, w = {}; for (t in g) { w[t] = (1 + Math.log(g[t])) * idf(t); s += w[t] * w[t]; } s = Math.sqrt(s) || 1; for (t in w) (P[t] = P[t] || []).push(i, w[t] / s); G[i] = 0; });
+      }).then(function () { var voc = {}; v[1].v.split(' ').forEach(function (w, i) { voc[w] = i.toString(36); }); return { z: z, P: P, own: own, idf: idf, voc: voc, n: n }; });
+    }), I.catch(function () { I = null; }), I);
+  }
+  var MW = /монах|монаш|инок|иноч|игумен|послушан|послушник|кель[еиюя]|брати|обител|монастыр|постриг|схим|безмолв|благочинн|старш|трапез|помысл|прилог|отсеч|сестр|матушк|брат/i;
+  function near(q, k) {   // [[номер, сила]…] — самые похожие вопросы запаса; без монашеских слов вопросы монахов отходят назад
+    var lay = MW.test(q) ? 1 : .8;
+    return index().then(function (X) {
+      var g = grams(toks(q).map(function (t) { return X.voc[t] || '?'; }).filter(function (t) { return t !== '?'; })), t, w = {}, s = 0, S = {}, i;
+      for (t in g) { if (!X.P[t]) continue; w[t] = (1 + Math.log(g[t])) * X.idf(t); s += w[t] * w[t]; } s = Math.sqrt(s) || 1;
+      for (t in w) { var p = X.P[t]; for (i = 0; i < p.length; i += 2) S[p[i]] = (S[p[i]] || 0) + p[i + 1] * w[t] / s; }
+      var O = {}; for (i in S) (O[X.own[i]] = O[X.own[i]] || []).push(S[i]);
+      return Object.keys(O).map(function (n) { var a = O[n].sort(function (x, y) { return y - x; }); return [+n, (a[0] + (a[1] || 0) * .5 + (a[2] || 0) * .25) * (X.z.by[n][2] ? lay : 1)]; }).sort(function (x, y) { return y[1] - x[1]; }).slice(0, k || 60);
+    });
+  }
+  return { load: load, index: index, near: near };
 })();
 
 (function () {
@@ -273,7 +314,8 @@ var OA = (function () {
     else if ((z = /(?:^|[^а-яё])(?:авв|амм|свят|блаженн|преподобн)[а-яё]* ([А-ЯЁ][а-яё]+(?: [А-ЯЁ][а-яё]+)?)/i.exec(t.slice(0, 120)))) { for (i = 0; i < PAT.length; i++) if (new RegExp('^' + PAT[i][0].source).test(z[1])) return PAT[i][1] === 'makarij-velikij' && /Александрийск|Городск/.test(t.slice(0, 400)) ? 'makarij-aleksandrijskij' : PAT[i][1]; }
     return 'sobor-prepodobnyh';
   }
-  var EX = ['Простит ли меня Бог, если я много грешил?', 'Молюсь, а Бог будто не слышит. Почему?', 'Как не раздражаться на близких?', 'Как молиться, когда нет желания?', 'Как пережить смерть родного человека?', 'Почему Бог попускает скорби?', 'Как справиться с унынием?', 'Как простить обиду?'];
+  var EX = [[382, "Простит ли Бог, если я очень много грешил?"], [257, "Почему Бог не слышит мою молитву?"], [259, "Как молиться, когда совсем нет желания?"], [552, "Как не раздражаться на пожилых родителей?"], [818, "Умерла мама. Не могу смириться. Что делать?"], [513, "Одолевает уныние. Как с ним бороться?"], [561, "Как простить обиду, если сердце не прощает?"], [1, "Мне дали послушание, которое мне не по силам. Сказать игумену или терпеть?"]];
+  function li(x) { return '<li><button type="button" data-n="' + x[0] + '"><span>' + esc(x[1]) + '</span><i class="sp"></i></button></li>'; }
   var STEP = 10, cur = null, no = 0;
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var pl = function (n, a, b, c) { var x = n % 10, y = n % 100; return n + ' ' + (x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c); };
@@ -281,9 +323,9 @@ var OA = (function () {
   var short = function (a) { return a.replace(/^Архим\. /, 'архим. ').replace(/^(Прпп?|Свт|Блж|Св)\. /, function (m) { return m.toLowerCase(); }); };
   var busy = function (b, on) { b.classList.toggle('busy', on); b.setAttribute('aria-busy', on); };
   function warm() { OT.load('/sprosi/', VER).then(function (m) { if ($('bk').firstChild) return; var B = {}; for (var i = 0; i < m.n; i++) { var k = m.K[i]; (B[k] = B[k] || {})[m.F[i]] = 1; } $('bk').innerHTML = m.bk.map(function (b, k) { var f = Object.keys(B[k] || {}); return '<li>' + esc(b) + (b === '«Эвергетинос»' || b === '«Древний патерик»' ? '' : ' — ' + f.map(function (x) { return esc(short(m.fa[x])); }).join(', ')) + (m.md[k] ? ' (избранные места)' : '') + '</li>'; }).join(''); }).catch(function () {}); }
-  document.querySelector('details').addEventListener('toggle', warm); $('q').addEventListener('focus', warm);
-  document.querySelector('.ex').innerHTML = EX.map(function (x) { return '<li><button type="button"><span>' + esc(x) + '</span><i class="sp"></i></button></li>'; }).join('');
-  document.querySelector('.ex').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { $('q').value = b.textContent; fit(); ask(b); } });
+  document.querySelector('details').addEventListener('toggle', warm); $('q').addEventListener('focus', function () { warm(); setTimeout(function () { OZ.index().catch(function () {}); }, 600); });
+  document.querySelector('#ex .ex').innerHTML = EX.map(li).join('');
+  document.querySelector('#ex .ex').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) openZ(+b.dataset.n, '', b); });
   function fit() { var t = $('q'); t.style.height = 'auto'; t.style.height = Math.max(104, t.scrollHeight + 3) + 'px'; }
   $('q').addEventListener('input', fit);
   $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (L) stopL(); else ask($('go')); } });
@@ -293,22 +335,60 @@ var OA = (function () {
   var SOS = /(не (хочу|хочется|могу)|незачем|устал[аи]?|надоело|нет сил|сил нет|нет смысла|смысла нет)\s+(больше\s+|дальше\s+)?жить|жить (больше |дальше )?(не хо|незачем|нет сил)|покончить с (собой|жизнью)|самоуби|суицид|убить себя|(наложить|наложу) на себя|сво[де]\S* сч[её]ты|хочу (умереть|сдохнуть|исчезнуть)|лучше (бы |мне )*(умереть|не жить|не родиться)|(режу|резать|порезать|калечу|поранить) себя|навредить себе/i;
   var BAD = /самоуб|не клевещите на бога|удав|повеси|зареза|утопи|бросил(ся|ась)? (в|с) |умертви|умерщвл|бич|палк|жезл|избив|бить себя|бил себя|ударя|геенн|вечн\S* (мук|огн)|предает бесам|отвращени[юея] Бож|осужден/i;
 
-  function ask(btn) {
+  function ask(btn, all) {   // all — сразу искать в книгах заново, без готовых ответов
     var q = $('q').value.replace(/\s+/g, ' ').trim(); if (!q) { $('st').textContent = 'Сначала напишите вопрос.'; $('q').focus(); return; }
     offL();
     var my = ++no; $('q').blur(); document.querySelectorAll('.busy').forEach(function (b) { busy(b, false); }); busy(btn, true); var sos = SOS.test(q); $('st').textContent = sos ? 'Ищу в книгах…' : 'Вникаю в вопрос…';
+    if (!sos && !all) { ready(q, my, btn); return; }
     OT.load('/sprosi/', VER).then(function () {
       if (sos) return OT.find('отчаяние надежда утешение милосердие любит радость мужайся');
       return OA.find(q, function (k) { if (my === no) $('st').textContent = k === 1 ? 'Ищу в книгах…' : 'Читаю найденные места, ещё немного…'; }).then(function (A) { return { r: A.r.concat(A.o), z: A.r.concat(A.o).map(function (i) { return A.z[i] == null ? -1 : A.z[i]; }), m: A.m, ai: 1, rn: A.r.length }; }, function (e) { if (window.console) console.warn('ИИ: ' + e.message); return OT.find(q).then(function (R) { R.no = 1; return R; }); });   // не ответил — поиск по словам
     }).then(function (R) {
       if (my !== no) return;
-      cur = { ai: R.ai, rn: R.rn || 0, no: R.no,  q: q, all: R.r, r: R.r, m: R.m, far: !sos && R.far, nw: !sos && R.nw && R.nw.length ? R.nw[0] : '', n: 0, f: -1, sos: sos, z: {} }; R.r.forEach(function (i, k) { cur.z[i] = sos || !R.z ? -1 : R.z[k]; }); $('ls').textContent = ''; $('rh').textContent = q; $('rh').className = q.length > 130 ? 'lg' : ''; $('ex').hidden = true;
+      cur = { ai: R.ai, rn: R.rn || 0, no: R.no,  q: q, all: R.r, r: R.r, m: R.m, far: !sos && R.far, nw: !sos && R.nw && R.nw.length ? R.nw[0] : '', n: 0, f: -1, sos: sos, z: {} }; R.r.forEach(function (i, k) { cur.z[i] = sos || !R.z ? -1 : R.z[k]; }); $('ls').textContent = ''; $('rh').textContent = q; $('rh').className = q.length > 130 ? 'lg' : ''; $('ex').hidden = true; $('yq').hidden = $('nt').hidden = true; if (/^#q\d/.test(location.hash)) history.replaceState(null, '', location.pathname);
       chips(false); head();
       if (!R.r.length) { $('res').hidden = false; $('mr').hidden = true; done(btn); return; }
       return more(true).then(function () { if (my !== no) return; $('res').hidden = false; clamp(); done(btn); });
     }).catch(function (e) { if (my !== no) return; busy(btn, false); $('st').textContent = 'Не получилось: нет связи с интернетом. Попробуйте ещё раз.'; if (window.console) console.error(e); });
   }
-  function done(btn) { busy(btn, false); $('st').textContent = ''; var y = $('res').getBoundingClientRect().top + pageYOffset - 14; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('rh').focus({ preventScroll: true }); }
+  /* сначала — среди готовых ответов: точно такой же вопрос открываем сразу, похожие предлагаем */
+  function same(s) { return s.toLowerCase().replace(/ё/g, 'е').replace(/[^а-я0-9]+/g, ' ').trim(); }
+  function ready(q, my, btn) {
+    OZ.near(q, 100).then(function (C) {
+      return OZ.load().then(function (Z) {
+        if (my !== no) return; C = C.filter(function (c) { return Z.by[c[0]][3].length; });
+        if (!C.length || C[0][1] < .22) { ask(btn, true); return; }
+        for (var i = 0; i < Math.min(C.length, 5); i++) if (same(Z.by[C[i][0]][1]) === same(q)) { openZ(C[i][0], '', btn); return; }
+        var fall = C.slice(0, 4).map(function (c) { return c[0]; });
+        return OA.match(q, C.map(function (c) { return [c[0], Z.by[c[0]][1]]; })).then(function (P) {
+          var a = P.a.filter(function (n) { return Z.by[n] && Z.by[n][3].length; }); if (my !== no) return;
+          if (P.k < 2 || !a.length) { ask(btn, true); return; }
+          if (P.k > 2) { openZ(a[0], q, btn); return; }
+          offer(a.concat(fall.filter(function (n) { return a.indexOf(n) < 0; })).slice(0, 4), Z, btn);
+        }, function () { if (my === no) offer(fall, Z, btn); });
+      });
+    }).catch(function (e) { if (window.console) console.warn('запас: ' + e.message); if (my === no) ask(btn, true); });
+  }
+  function offer(N, Z, btn) {
+    $('sl').innerHTML = N.map(function (n) { return li([n, Z.by[n][1]]); }).join(''); $('sg').hidden = false; $('ex').hidden = true; $('res').hidden = true; busy(btn, false); $('st').textContent = ''; go('sg', 'sh');
+  }
+  $('sl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.classList.contains('busy')) openZ(+b.dataset.n, $('q').value.replace(/\s+/g, ' ').trim(), b); });
+  $('sn').addEventListener('click', function () { if (!$('sn').classList.contains('busy')) ask($('sn'), true); });
+  $('nt').addEventListener('click', function () { if (!$('nt').classList.contains('busy')) ask($('nt'), true); });
+  /* готовый ответ: места уже подобраны и лежат в z.json. asked — что спросил человек, если не слово в слово */
+  function openZ(n, asked, btn) {
+    offL(); var my = ++no; document.querySelectorAll('.busy').forEach(function (b) { busy(b, false); }); if (btn) busy(btn, true); $('st').textContent = 'Открываю ответ…';
+    return Promise.all([OZ.load(), OT.load('/sprosi/', VER)]).then(function (v) {
+      var x = v[0].by[n], z = {}, ze = {}, all; if (my !== no) return; if (!x) { $('st').textContent = ''; if (btn) busy(btn, false); return; }
+      all = x[3].concat(x[4]); all.forEach(function (r) { z[r[0]] = r.length > 1 ? r[1] : -1; if (r.length > 2) ze[r[0]] = r[2]; }); all = all.map(function (r) { return r[0]; });
+      cur = { ai: 1, zap: n, rn: x[3].length, q: x[1], all: all, r: all, m: v[1], n: 0, f: -1, z: z, ze: ze }; $('ls').textContent = ''; $('rh').textContent = x[1]; $('rh').className = x[1].length > 130 ? 'lg' : '';
+      $('yq').textContent = asked && same(asked) !== same(x[1]) ? 'Вы спросили: ' + asked : ''; $('yq').hidden = !$('yq').textContent; $('nt').hidden = !asked; $('ex').hidden = true; chips(false); head();
+      if (location.hash !== '#q' + n) history.replaceState(null, '', '#q' + n);
+      return more(true).then(function () { if (my !== no) return; $('res').hidden = false; clamp(); $('sg').hidden = true; if (btn) busy(btn, false); $('st').textContent = ''; go('res', 'rh'); });
+    }).catch(function (e) { if (my !== no) return; if (btn) busy(btn, false); $('st').textContent = 'Не получилось: нет связи с интернетом. Попробуйте ещё раз.'; if (window.console) console.error(e); });
+  }
+  function go(id, h) { var y = $(id).getBoundingClientRect().top + pageYOffset - 14; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $(h).focus({ preventScroll: true }); }
+  function done(btn) { busy(btn, false); $('sg').hidden = true; $('st').textContent = ''; var y = $('res').getBoundingClientRect().top + pageYOffset - 14; scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('rh').focus({ preventScroll: true }); }
   function head() { var c = {}; cur.all.forEach(function (i) { c[cur.m.F[i]] = 1; }); var n = cur.all.length, k = Object.keys(c).length; $('cnt').textContent = cur.ai ? (!n ? 'В этих книгах ответа на такой вопрос не нашлось. Попробуйте спросить другими словами.' : !cur.rn ? 'Прямо об этом в этих книгах не сказано. Ниже — самое близкое по смыслу.' : 'Нашлось ' + pl(n, 'место', 'места', 'мест') + (k > 1 ? ' у ' + pl(k, 'отца', 'отцов', 'отцов') : '') + '. Сначала — прямо о том, о чём Вы спросили.') : cur.no && n ? 'Сейчас работает только простой поиск по словам, поэтому часть мест может быть не по теме.' : n && cur.nw ? 'Слова «' + cur.nw + '» в этих книгах нет. Ниже — близкое по смыслу.' : n && cur.far ? 'Прямо об этом в этих книгах, похоже, не сказано. Ниже — самые близкие места.' : n ? 'Нашлось ' + pl(n, 'место', 'места', 'мест') + (k > 1 ? ' ' : '') + (k > 1 ? 'у ' + pl(k, 'отца', 'отцов', 'отцов') : '') + '. Сначала самые близкие к вопросу' + (!cur.sos && cur.all.slice(0, 10).some(function (i) { return cur.z[i] >= 0; }) ? ', нужные слова выделены.' : '.') : 'В этих книгах прямого ответа не нашлось. Попробуйте спросить другими словами.'; }
   function chips(open) {
     var c = {}, m = cur.m; cur.all.forEach(function (i) { c[m.F[i]] = (c[m.F[i]] || 0) + 1; }); var k = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }); if (k.length < 2) { $('fl').textContent = ''; return; }
@@ -317,16 +397,16 @@ var OA = (function () {
   }
   $('fl').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.className === 'mr') { chips(true); return; } cur.f = +b.dataset.f; cur.r = cur.f < 0 ? cur.all : cur.all.filter(function (i) { return cur.m.F[i] === cur.f; }); chips(cur.open); cur.n = 0; var h = $('ls').offsetHeight; $('ls').style.minHeight = h + 'px'; $('ls').textContent = ''; more(true).then(function () { $('ls').style.minHeight = ''; clamp(); }); });
   /* предложение, где сказано о том самом, — на светлой полосе; счёт предложений тот же, что при сборке книг (0–63 — ответ, 64… — вопрос) */
-  function lit(P, z) {
-    var n = 0; return P.map(function (p) { if (z < 0) return esc(p); var o = '', e = 0, m, rx = /[^.!?…]+[.!?…]+["»”)\]]*\s*|[^.!?…]+$/g; while ((m = rx.exec(p))) { if (n++ === z) { var t = m[0], a = /^\s*(\d+\.\s*)?/.exec(t)[0].length, b = t.replace(/\s+$/, '').length; o += esc(p.slice(e, m.index + a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; e = m.index + b; } } return o + esc(p.slice(e)); });
+  function lit(P, z, ze) {   // ze — последнее из светлых предложений, если их несколько
+    var n = 0; return P.map(function (p) { if (z < 0) return esc(p); var o = '', e = 0, m, rx = /[^.!?…]+[.!?…]+["»”)\]]*\s*|[^.!?…]+$/g; while ((m = rx.exec(p))) { if (n >= z && n <= (ze || z)) { var t = m[0], a = /^\s*(\d+\.\s*)?/.exec(t)[0].length, b = t.replace(/\s+$/, '').length; o += esc(p.slice(e, m.index + a)) + '<mark>' + esc(t.slice(a, b)) + '</mark>'; e = m.index + b; } n++; } return o + esc(p.slice(e)); });
   }
-  function par(x, z) { return lit(x.p, z == null || z > 62 ? -1 : z).map(function (p) { return '<p>' + p + '</p>'; }).join(''); }
+  function par(x, z, ze) { return lit(x.p, z == null || z > 62 ? -1 : z, ze).map(function (p) { return '<p>' + p + '</p>'; }).join(''); }
   /* икона пока берётся с «Азбуки» (как на «Днесь»); своя появится — убрать строку. Не открылась — буква */
   $('ls').addEventListener('error', function (e) { var i = e.target; if (i.tagName !== 'IMG') return; var d = document.createElement('div'); d.className = 'po'; d.setAttribute('aria-hidden', 'true'); d.textContent = i.closest('article').querySelector('h3').textContent.replace(/^\S+ /, '').charAt(0); i.replaceWith(d); }, true);
   function card(x) {
     var z = cur.z[x.i]; if (z == null) z = -1;
     var p = icon(x), ev = x.a === 'Эвергетинос' || x.a === 'Древний патерик', nm = ev ? '«' + x.a + '»' : full(x.a), wh = ev ? x.w : x.b + (x.w ? ', ' + (/^(Глава|Поучение|Письмо|Вопрос|Послани)/.test(x.w) || x.b === '«Эвергетинос»' ? x.w.charAt(0).toLowerCase() + x.w.slice(1) : x.w) : '');
-    return '<article data-i="' + x.i + '">' + (p ? '<img class="po" src="' + '/sprosi/p/' + p + '.webp' + '" alt="" width="72" height="96" loading="lazy">' : '<div class="po" aria-hidden="true">' + esc(x.a.replace(/^(\S+\. )+/, '').replace(/^(авва|Авва|патриарх|Старец) /, '').charAt(0)) + '</div>') + '<div><h3>' + esc(nm) + '</h3><p class="wh">' + esc(wh) + '</p></div><div class="tx cl">' + (x.q ? '<p class="q"><b>Вопрос</b>' + lit([x.q], z > 63 && z < 125 ? z - 64 : -1)[0] + '</p>' : '') + par(x, z) + '</div><div class="ac"><button type="button" class="op" aria-expanded="false" hidden><span>Читать целиком</span></button>' + (x.md || x.k == null ? '' : '<button type="button" class="ar"><span>Что написано до и после</span><i class="sp"></i></button>') + '</div></article>';
+    return '<article data-i="' + x.i + '">' + (p ? '<img class="po" src="' + '/sprosi/p/' + p + '.webp' + '" alt="" width="72" height="96" loading="lazy">' : '<div class="po" aria-hidden="true">' + esc(x.a.replace(/^(\S+\. )+/, '').replace(/^(авва|Авва|патриарх|Старец) /, '').charAt(0)) + '</div>') + '<div><h3>' + esc(nm) + '</h3><p class="wh">' + esc(wh) + '</p></div><div class="tx cl">' + (x.q ? '<p class="q"><b>Вопрос</b>' + lit([x.q], z > 63 && z < 125 ? z - 64 : -1)[0] + '</p>' : '') + par(x, z, cur.ze && cur.ze[x.i]) + '</div><div class="ac"><button type="button" class="op" aria-expanded="false" hidden><span>Читать целиком</span></button>' + (x.md || x.k == null ? '' : '<button type="button" class="ar"><span>Что написано до и после</span><i class="sp"></i></button>') + '</div></article>';
   }
   function aim(t) {   // место длинное, а нужные слова ниже видимого — показываем сразу их
     var k = t.querySelector('mark'); if (!k || !t.classList.contains('cl')) return; var y = k.offsetTop, v = t.clientHeight; if (y + Math.min(k.offsetHeight, v * .55) > v - 44) { t.scrollTop = Math.max(0, y - 36); t.classList.toggle('up', t.scrollTop > 4); }
@@ -343,7 +423,7 @@ var OA = (function () {
     }).catch(function (e) { busy($('mr'), false); if (first) throw e; $('mr').querySelector('span').textContent = 'Нет связи. Нажмите ещё раз'; });
   }
   $('mr').addEventListener('click', function () { if (!$('mr').classList.contains('busy')) more(false); });
-  $('ag').addEventListener('click', function () { $('ex').hidden = false; $('q').value = ''; fit(); scrollTo({ top: $('f').getBoundingClientRect().top + pageYOffset - 20, behavior: 'smooth' }); setTimeout(function () { $('q').focus({ preventScroll: true }); }, 450); });
+  $('ag').addEventListener('click', function () { $('ex').hidden = false; $('sg').hidden = true; if (location.hash) history.replaceState(null, '', location.pathname); $('q').value = ''; fit(); scrollTo({ top: $('f').getBoundingClientRect().top + pageYOffset - 20, behavior: 'smooth' }); setTimeout(function () { $('q').focus({ preventScroll: true }); }, 450); });
   $('ls').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var a = b.closest('article'), t = a.querySelector('.tx');
     if (b.classList.contains('op')) { var o = t.classList.toggle('cl'); if (o) aim(t); else { t.classList.remove('up'); t.style.maxHeight = ''; t.scrollTop = 0; } b.setAttribute('aria-expanded', String(!o)); b.firstChild.textContent = o ? 'Читать целиком' : 'Свернуть'; if (o && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: 'start' }); return; }
@@ -398,6 +478,10 @@ var OA = (function () {
   }
   addEventListener('resize', function () { fit(); });
   fit();
+  /* пришли с «Днесь»: #q957 — готовый ответ; свой вопрос передаётся внутри браузера, не в адресе */
+  function route() { var m = /^#q(\d+)$/.exec(location.hash); if (m && !(cur && cur.zap === +m[1])) openZ(+m[1], '', $('go')); }
+  addEventListener('hashchange', route); route();
+  try { var sq = sessionStorage.getItem('sprosi-q'); if (sq) { sessionStorage.removeItem('sprosi-q'); if (!location.hash) { $('q').value = sq.slice(0, 600); fit(); ask($('go')); } } } catch (e) { /* хранилище закрыто — человек напишет вопрос сам */ }
 })();
 </script>
 </body>
