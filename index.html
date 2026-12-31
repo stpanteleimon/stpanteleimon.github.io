@@ -2776,6 +2776,8 @@ html.kp-on #cur{opacity:0!important}
 @media (max-width:860px){.pz-map{position:relative;top:auto}}
 .pz-fig{position:relative}
 .pz-map svg{display:block;width:100%;height:auto;max-height:78vh}
+.pz-map svg.pz-bsv{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.pz-ctl button,.pz-mode button{touch-action:manipulation}
 .pz-clock{position:absolute;right:12px;top:10px;font-weight:600;font-size:.95rem;background:rgba(13,33,48,.82);padding:5px 12px;border-radius:999px;border:1px solid rgba(238,241,238,.15)}
 .pz-onw{list-style:none;margin:0;padding:10px 14px 2px;display:grid;gap:4px;font-size:.92rem;color:rgba(238,241,238,.74);min-height:calc(3 * 1.5em + 12px)}
 .pz-onw i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
@@ -10413,7 +10415,11 @@ window.SPT_bg = function (fn, ms) {
     el('path', { d: `M${cx - nx * 9},${cy - ny * 9} L${cx + nx * 10},${cy + ny * 10}`, stroke: '#EEF1EE', 'stroke-width': 1.6, 'stroke-linecap': 'round' }, g);
     el('circle', { cx: cx + nx * 10, cy: cy + ny * 10, r: 2.4, fill: '#E4C27A' }, g);
     TX(cx + nx * 17 + 4, cy + ny * 17 - 3, T.north, { 'font-size': 11.5, 'font-weight': 600, 'text-anchor': 'start' }); }
-  const boatsG = el('g', {});
+  /* Папа 31.12: на iPhone во время «Дня за минуту» не нажималась ни одна кнопка — телефон был занят перерисовкой всего раздела.
+     Суда — на отдельном слое поверх карты: карта стоит, двигаются только значки. */
+  const bsv = sv.cloneNode(false); bsv.removeAttribute('id'); bsv.removeAttribute('role'); bsv.removeAttribute('aria-label'); bsv.setAttribute('aria-hidden', 'true'); bsv.setAttribute('class', 'pz-bsv'); sv.after(bsv);
+  const boatsG = el('g', {}, bsv);
+  const SA = (e, k, v) => { v = String(v); const a = e._a || (e._a = {}); if (a[k] !== v) { a[k] = v; e.setAttribute(k, v); } };   // меняем только то, что изменилось
   const VES = [
     { id: 'fer', name: T.v_fer, full: T.n_fer, col: COL.fer, ln: LC, sc: 1.25 },
     { id: 'spd', name: T.v_spd, full: T.n_spd, col: COL.spd, ln: LC, sc: .85 },
@@ -10562,7 +10568,7 @@ window.SPT_bg = function (fn, ms) {
     for (const v of VES) {
       if (v.id === 'spd') { const sf = sofOn(ymd), nm = sf ? T.v_sof : T.v_spd; v.full = sf ? T.n_sof : T.n_spd; if (v.lab.textContent !== nm) v.lab.textContent = nm; }
       const p = bOff(v.id, ymd) ? null : place(v, t, day, st, ymd);   // не ходит (отметили в Уранополисе) — на схеме его нет
-      if (!p) { v.g.setAttribute('visibility', 'hidden'); continue; }
+      if (!p) { v._on = 0; SA(v.g, 'visibility', 'hidden'); continue; }
       let ff = Math.max(0, Math.min(v.ln.L, p.f)), [nx, ny, k, room] = trackAt(v, ff);
       const pt = v.ln.path.getPointAtLength(ff);
       let x = pt.x + nx * k, y = pt.y + ny * k;
@@ -10575,22 +10581,22 @@ window.SPT_bg = function (fn, ms) {
         x += nx * Math.min(sea, room); y += ny * Math.min(sea, room);
       }
       shown.push({ x, y });
-      v.g.setAttribute('visibility', 'visible');
-      v.g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); v._x = x; v._y = y;
-      v.hull.setAttribute('transform', `scale(${(p.dir < 0 ? -1 : 1) * v.sc},${v.sc})`);
+      v._on = 1; SA(v.g, 'visibility', 'visible');
+      SA(v.g, 'transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); v._x = x; v._y = y;
+      SA(v.hull, 'transform', `scale(${(p.dir < 0 ? -1 : 1) * v.sc},${v.sc})`);
       const right = ((v.id === 'aa' || v.id === 'maa') && x < 150) || x < 90;   // у самого левого края (Уранополис) подпись — справа, чтобы не срезалась
-      v.lab.setAttribute('x', right ? 20 : -20); v.lab.setAttribute('text-anchor', right ? 'start' : 'end');
+      v._rt = right; SA(v.lab, 'x', right ? 20 : -20); SA(v.lab, 'text-anchor', right ? 'start' : 'end');
       on.push(`<li><i style="background:${v.col}"></i><b>${esc(v.full)}</b> — ${esc(p.where)}</li>`);
     }
     // подписи судов не налезают друг на друга (Папа 07.12, 12:10: «Скоростная» и «Агия Анна» у Дафни): нижнюю — ниже на строку
     const labs = [];
-    for (const v of VES) { if (v.g.getAttribute('visibility') !== 'visible') continue; v.lab.setAttribute('y', 4); let bb; try { bb = v.lab.getBBox(); } catch (e) { continue; } labs.push({ v, x0: v._x + bb.x, x1: v._x + bb.x + bb.width, y: v._y + 4 }); }
+    for (const v of VES) { if (!v._on) continue; const wk = v.lab.textContent + (document.fonts ? document.fonts.status : ''); if (v._wk !== wk || !v._w) { try { v._w = v.lab.getBBox().width; v._wk = wk; } catch (e) { continue; } } const x0 = v._x + (v._rt ? 20 : -20 - v._w); labs.push({ v, x0, x1: x0 + v._w, y: v._y + 4 }); }   // ширину подписи меряем один раз
     labs.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labs.length; i++) for (let j = 0; j < i; j++) { const a = labs[j], b = labs[i]; if (b.x0 < a.x1 && a.x0 < b.x1 && b.y - a.y < 14) b.y = a.y + 14; }
-    for (const l of labs) l.v.lab.setAttribute('y', (l.y - l.v._y).toFixed(1));
+    for (const l of labs) SA(l.v.lab, 'y', (l.y - l.v._y).toFixed(1));
     // судов на схеме нет — подсказка вместо списка (не поверх схемы: не закрывает южные пристани)
     const ow = $('#pz-onw'), h = on.length ? on.join('') : `<li class="pz-idle">${esc(idle)}</li>`;
-    if (ow.innerHTML !== h) ow.innerHTML = h;
+    if (ow._h !== h || !ow.firstChild) { ow._h = h; ow.innerHTML = h; }
     return shown.length;
   }
 
@@ -10706,7 +10712,7 @@ window.SPT_bg = function (fn, ms) {
     const lbl = o === 0 ? fill(T.d_today, { d: dl }) : o === 1 ? fill(T.d_tmr, { d: dl }) : (document.documentElement.lang === 'ka' ? dl : dl.charAt(0).toUpperCase() + dl.slice(1));
     if ($('#pz-dlbl').textContent !== lbl) $('#pz-dlbl').textContent = lbl;
     $('#pz-dprev').disabled = o <= 0; $('#pz-dnext').disabled = o >= BMAX;
-    const di = $('#pz-date'); di.min = ymdOf(now, 0); di.max = ymdOf(now, BMAX); if (di.value !== ymdOf(now, o)) di.value = ymdOf(now, o);
+    const di = $('#pz-date'); { const a = ymdOf(now, 0), z = ymdOf(now, BMAX); if (di.min !== a) di.min = a; if (di.max !== z) di.max = z; } if (di.value !== ymdOf(now, o)) di.value = ymdOf(now, o);
     const sub = o === 0 ? (mode === 'to' ? T.b_to : T.b_from) : auto ? T.d_auto : (mode === 'to' ? T.b_to_d : T.b_from_d);
     if ($('#pz-bsub').textContent !== sub) $('#pz-bsub').textContent = sub;
     // Папа 07.12, 12:10: что сейчас важно — первым и выделено цветом судна; дальше — по времени; прошедшие — внизу, бледно
@@ -10722,7 +10728,7 @@ window.SPT_bg = function (fn, ms) {
         (s ? `<span class="s${lm && !past && !cx ? ' dl' : ''}${o === 0 && !past && !cx && t >= d - 60 ? ' go' : ''}${!past && !lm && c && (c.at || (c.gone && c.late >= 2 && t >= d)) ? ' cam' : ''}">${esc(s)}</span>` : '') + `</li>`;
     }).join('');
     const ol = $('#pz-rows');
-    if (ol.innerHTML !== h) ol.innerHTML = h;
+    if (ol._h !== h || !ol.firstChild) { ol._h = h; ol.innerHTML = h; }
   }
   const goDay = o => { BD = Math.max(0, Math.min(BMAX, o)); render(); };
   $('#pz-dprev').addEventListener('click', () => goDay(BO - 1));
@@ -10755,7 +10761,7 @@ window.SPT_bg = function (fn, ms) {
     const p = x => `<p class="pz-stl ${x.c}"><i aria-hidden="true"></i>${esc(x.t)}</p>` + (x.s ? `<p class="pz-ts">${telA(x.s.trim())}</p>` : '');
     const h = !ST ? `<p class="pz-stl ok" style="visibility:hidden"><i aria-hidden="true"></i>${esc(T.td_ok)}</p>`
       : (L.length ? L.map(p).join('') : `<p class="pz-stl ok"><i aria-hidden="true"></i>${esc(T.td_ok)}</p>`) + tmr.map(p).join('');
-    if (box.innerHTML !== h) {   // строка стала выше или ниже, а читают уже ниже неё — страница не прыгает (Safari на iPhone сам этого не держит)
+    if (box._h !== h) { box._h = h;   // строка стала выше или ниже, а читают уже ниже неё — страница не прыгает (Safari на iPhone сам этого не держит)
       const b0 = box.getBoundingClientRect(); box.innerHTML = h;
       const dh = box.getBoundingClientRect().height - b0.height;
       if (dh && b0.bottom < 0 && !(window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto'))) window.scrollBy({ top: dh, behavior: 'instant' });
@@ -10811,14 +10817,17 @@ window.SPT_bg = function (fn, ms) {
         t: (c.gone || !toUs ? T.v_fer + ': ' + (c.gone ? fill(T.c_left_s, { t: hm(c.D) }) : '+' + m) : T.c_at_lbl + ' · ' + (c.lt ? hm(c.D) + ' · ' : '') + T.c_at_s.split('·')[1].trim().replace(c.lt ? '+{m}' : '{m}', m)) + ' · ' + fill(T.x_us, { a }).replace(/\.$/, ''),
         s: c.gone || !toUs ? fill(T.c_late_more, { m }) : fill(T.c_at, { m, a }) } : null, k = (f ? f.t : '') + '|' + L;
       if (k !== (window.PZ_FERK || '|0')) { window.PZ_FERK = k; window.PZ_FER = f; window.PZ_FERL = L; if (window.SPT_ferry) setTimeout(window.SPT_ferry, 0); } }   // обратный рейс позже — и «сегодня» в шапке держим дольше
-    $('#pz-when').textContent = now.date; renderToday(now);
-    $('#pz-clock').textContent = (sim === null ? T.live + ' ' : '') + hm(t);
+    if ($('#pz-when').textContent !== now.date) $('#pz-when').textContent = now.date; renderToday(now);
+    clk((sim === null ? T.live + ' ' : '') + hm(t));
     if (sim === null) $('#pz-tm').value = Math.max(330, Math.min(1110, Math.round(t)));
     renderBoard(tt, now, stk);
     // выбран другой день на табло и включён прогон или ползунок — суда на схеме идут по расписанию того дня (воскресенье, суббота — своё)
     const bo = BO, other = sim !== null && bo > 0;   // Папа 08.12, 19:41: прогон — тот день, что на табло (и когда «завтра» выбрано само)
-    drawBoats(t, other ? dayOf((now.dow + bo) % 7) : day, other ? 'ok' : stk, t < 360 ? T.idle0 : T.idle1, ymdOf(now, other ? bo : 0));
+    RD = [other ? dayOf((now.dow + bo) % 7) : day, other ? 'ok' : stk, ymdOf(now, other ? bo : 0)];
+    drawBoats(t, RD[0], RD[1], t < 360 ? T.idle0 : T.idle1, RD[2]);
   }
+  let RD = null;   // что показывает схема: день, отметка, дата — прогону незачем считать это заново
+  const clk = s => { const c = $('#pz-clock'); if (c.textContent !== s) c.textContent = s; };
 
   /* ===== Папа 13.12, 16:54–18:39: свой маршрут — «Откуда» и «Куда» (американцы у Ксенофонта спрашивали, как добраться до скита Св. Анны).
      Время у каждой пристани — как плывёт судно на схеме: между временами расписания — по пройденному пути; везде «≈» (Папа: «это Греция»).
@@ -10936,13 +10945,13 @@ window.SPT_bg = function (fn, ms) {
     const lbl = o === 0 ? fill(T.d_today, { d: dl }) : o === 1 ? fill(T.d_tmr, { d: dl }) : (document.documentElement.lang === 'ka' ? dl : dl.charAt(0).toUpperCase() + dl.slice(1));
     if ($('#pz-dlbl').textContent !== lbl) $('#pz-dlbl').textContent = lbl;
     $('#pz-dprev').disabled = o <= 0; $('#pz-dnext').disabled = o >= BMAX;
-    const di = $('#pz-date'); di.min = ymdOf(now, 0); di.max = ymdOf(now, BMAX); if (di.value !== ymdOf(now, o)) di.value = ymdOf(now, o);
+    const di = $('#pz-date'); { const a = ymdOf(now, 0), z = ymdOf(now, BMAX); if (di.min !== a) di.min = a; if (di.max !== z) di.max = z; } if (di.value !== ymdOf(now, o)) di.value = ymdOf(now, o);
     const ab = { a: pIn(RA), b: pIn(RB) };
     const sub = same ? T.r_same : o === 0 ? fill(T.r_sub, ab) : (auto ? T.d_auto + ' ' : '') + fill(T.r_sub_d, ab);
     if ($('#pz-bsub').textContent !== sub) $('#pz-bsub').textContent = sub;
     const L = R ? (o === 0 ? R.list.filter(up) : R.list).slice(0, 6) : [];
     const h = (!same && !L.length ? `<li class="pz-rnone">${esc(T.r_none)}</li>` : '') + L.map((x, i) => routeLi(x, i === 0 && (o === 0 || auto), o, t, R.ymd, auto)).join('');
-    const ol = $('#pz-rows'); if (ol.innerHTML !== h) ol.innerHTML = h;
+    const ol = $('#pz-rows'); if (ol._h !== h || !ol.firstChild) { ol._h = h; ol.innerHTML = h; }
     const nx = $('#pz-rnext');
     if (nx) {
       const f = L[0], s = f ? fill(o === 1 && auto ? T.r_tmr1 : T.r_first, { d: hm(r5(f.d)), v: f.L.map(l => vName(l.r.v, R.ymd)).join(' → '), a: hm(r5(f.a)) }) : same ? T.r_same : T.r_none;
@@ -10968,26 +10977,39 @@ window.SPT_bg = function (fn, ms) {
   $('#pz-rsw').addEventListener('click', () => { const a = rf.value; rf.value = rt.value; rt.value = a; pickRoute(); });
   $('#pz-rnext').addEventListener('click', e => { if (e.target.closest('.pz-rmore')) $('.pz-board').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   syncSel();
-  function stopPlay() { playing = 0; playBtn.textContent = T.play; playBtn.classList.remove('on'); }
+  function stopPlay() { playing = 0; playBtn.style.minWidth = ''; playBtn.textContent = T.play; playBtn.classList.remove('on'); }
   function goLive() { stopPlay(); hold = undefined; sim = null; liveBtn.classList.add('on'); render(); }
   tm.addEventListener('input', e => { stopPlay(); hold = undefined; sim = +e.target.value; liveBtn.classList.remove('on'); render(); });
   liveBtn.addEventListener('click', goLive);
+  /* Папа 31.12: «нажимаешь паузу — не работает». Идёт прогон — кнопки отвечают на само касание, не дожидаясь, пока телефон признает его нажатием. */
+  let eat = 0;
+  playBtn.addEventListener('pointerdown', () => { eat = playing ? 1 : 0; if (playing) stopPlay(); });
+  liveBtn.addEventListener('pointerdown', () => { if (playing) { goLive(); eat = 1; } });
+  liveBtn.addEventListener('click', () => { eat = 0; });
+  let mapOn = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { mapOn = es[es.length - 1].isIntersecting; }).observe(sv);
   playBtn.addEventListener('click', () => {
+    if (eat) { eat = 0; return; }
     if (playing) { stopPlay(); return; }
     if (!hold) hold = { sim };
-    liveBtn.classList.remove('on'); playBtn.textContent = T.pause; playBtn.classList.add('on');
+    liveBtn.classList.remove('on'); playBtn.style.minWidth = playBtn.getBoundingClientRect().width + 'px'; playBtn.textContent = T.pause;   /* ширина прежняя: «Сейчас» под пальцем не съезжает */ playBtn.classList.add('on');
     if (sim === null || sim >= 1100) sim = 360;
-    let last = performance.now(); playing = 1;
+    render(); tm.value = Math.round(sim);
+    const run = playing = {};   // у каждого прогона свой знак: старый кадр новому не мешает
+    let last = performance.now(), slid = last;
+    const next = ms => setTimeout(() => requestAnimationFrame(step), ms);
     const step = now => {
-      if (!playing) return;
-      sim = Math.min(1110, sim + (now - last) / 1000 * (750 / 60)); last = now;   // Папа 07.12, 18:21: день за минуту (было 40 с — лодки слишком быстрые)
-      tm.value = Math.round(sim); render();
+      if (playing !== run) return;
+      if (!mapOn || document.hidden) { last = now; next(300); return; }   // карты не видно — прогон ждёт
+      sim = Math.min(1110, sim + Math.min(1000, Math.max(0, now - last)) / 1000 * (750 / 60)); last = now;   // Папа 07.12, 18:21: день за минуту (было 40 с — лодки слишком быстрые)
       if (sim >= 1110) {                    // день прошёл — вернуть, как было до прогона
         stopPlay(); sim = hold ? hold.sim : null; hold = undefined;
         if (sim === null) liveBtn.classList.add('on'); else tm.value = Math.round(sim);
         render(); return;
       }
-      requestAnimationFrame(step);
+      drawBoats(sim, RD[0], RD[1], sim < 360 ? T.idle0 : T.idle1, RD[2]); clk(hm(sim));   // табло и ответ — по настоящему времени, на каждом кадре им меняться незачем
+      if (now - slid > 200) { slid = now; tm.value = Math.round(sim); }
+      const t0 = performance.now(); setTimeout(() => next(Math.max(24, Math.min(250, performance.now() - t0))), 0);   // кадр дался тяжело — столько же отдыхаем: у телефона всегда есть время на нажатия
     };
     requestAnimationFrame(step);
   });

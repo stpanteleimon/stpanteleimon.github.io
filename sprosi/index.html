@@ -265,7 +265,7 @@ var OA = (function () {
     });
   }
   /* какой из готовых вопросов — о том же: { a: [номера], k: 3 — тот же, 2 — подойдёт, 1 и 0 — нет }. Не ответил за 9 секунд — страница предложит похожие сама */
-  function match(q, L) { return one('apiOtcyMatch', [q, L], 9000); }
+  function match(q, L) { return one('apiOtcyMatch', [q, L], 14000); }
   return { find: find, call: call, match: match };
 })();
 
