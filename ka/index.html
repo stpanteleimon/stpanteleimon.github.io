@@ -3837,17 +3837,12 @@ main[data-pg="filoxenia"] .sform .field > label:not(.check),main[data-pg="filoxe
 .vst-feed{display:block}
 .vst-st{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.8em;padding:40px 0;color:var(--fg-soft);font:500 1rem/1.4 var(--f-ui,system-ui);text-align:center}
 .vst-sp{display:inline-block;width:22px;height:22px;border:2.5px solid #1C6650;border-right-color:transparent;border-radius:50%;animation:bzSpin .75s linear infinite;flex:none;box-sizing:border-box}
-.vst-more-w{display:flex;justify-content:center;margin:clamp(40px,7vh,72px) 0 0}
-.vst-more[hidden]{display:none}
-.vst-more .bz:empty{display:none}
-.vst-more .bz .vst-sp{width:16px;height:16px;border-width:2px;margin-left:10px;vertical-align:-3px}
 
 /* весть */
 .vn{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
 /* между вестями — полоса-вязь во всю ширину экрана (красная на светлом / золотая на зелёном, через одну) */
 .vst .obv.vn-ob{margin:clamp(56px,9vh,112px) calc(50% - 50vw)}
 .vst .obv.vn-ob.obs-g{padding:clamp(14px,2.2vw,28px) 0}
-.vst-tg[hidden]{display:none}
 .vn-t{grid-column:1/span 5;position:sticky;top:96px;display:grid;gap:18px;min-width:0}
 .vn-m{grid-column:7/span 6;display:grid;gap:clamp(10px,1.4vw,18px);min-width:0}
 .vn.alt .vn-t{grid-column:8/span 5;grid-row:1}
@@ -4101,6 +4096,42 @@ body.sv-on .pnav{opacity:0;pointer-events:none}
 .vd-ss{min-height:1.5em;margin:10px 0 0;text-align:center;font:500 .95rem/1.5 var(--f-ui,system-ui);color:var(--fg-soft)}
 @media (max-width:420px){.vd-sf{padding-left:16px;gap:4px}.vd-sg{min-width:0;padding:0 16px}.vd-sf input{font-size:1.12rem}}
 @media (prefers-reduced-motion:reduce){.vd-sl a.busy::after,.vd-qm a.busy::after,.vd-sf .bz2{animation-duration:2.4s}}
+
+/* Папа 01.01.2027: на странице один день; прошлые — по выбору числа вверху */
+.vd-pk{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto clamp(16px,2.6vh,28px);scroll-margin-top:96px}
+.vd-pk button{font-family:var(--f-ui,system-ui);-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+.vd-pa,.vd-cm button{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:1.5px solid var(--accent,#1C6650);border-radius:50%;background:rgba(255,255,255,.55);color:var(--accent,#1C6650)}
+.vd-pa svg,.vd-cm svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vd-pk button:disabled{opacity:.32;cursor:default}
+.vd-pk button.busy{opacity:1}
+.vd-pk button.busy > svg{display:none}
+.vd-pd{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 22px;border:1.5px solid var(--accent,#1C6650);border-radius:999px;background:rgba(255,255,255,.55);color:var(--accent,#1C6650);font-size:1.05rem;font-weight:600;line-height:1.2}
+.vd-pd svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vd-pd[aria-expanded="true"]{background:var(--accent,#1C6650);color:#fff}
+@media (hover:hover){.vd-pa:not(:disabled):hover,.vd-pd:hover,.vd-cm button:not(:disabled):hover{background:var(--accent,#1C6650);color:#fff}}
+.vd-pk button:focus-visible{outline:2px solid #C9AF7C;outline-offset:2px}
+.vd-cal{position:absolute;top:calc(100% + 10px);left:50%;width:min(356px,calc(100vw - 24px));margin-left:calc(min(356px,100vw - 24px) / -2);box-sizing:border-box;padding:14px;border:1px solid rgba(28,102,80,.3);border-radius:18px;background:#F4F8F2;box-shadow:0 18px 50px rgba(16,48,31,.22);text-align:center}
+.vd-cal[hidden]{display:none}
+.vd-cm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.vd-cm button{width:44px;height:44px;border-color:transparent;background:none}
+.vd-cm b{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.15;color:var(--accent,#1C6650)}
+.vd-cm .vst-sp{width:18px;height:18px}
+.vd-cw,.vd-cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.vd-cw span{padding:4px 0;font:600 .82rem/1.3 var(--f-ui,system-ui);color:#4A6157}
+.vd-cw span:last-child,.vd-cg .su:not(.on):not(:disabled){color:#A3201A}
+.vd-cg{grid-auto-rows:44px}
+.vd-cg button{display:grid;place-items:center;width:100%;height:44px;padding:0;border:0;border-radius:12px;background:none;color:#10301F;font-size:1.12rem;font-weight:600;font-variant-numeric:tabular-nums}
+.vd-cg button:disabled{opacity:.34;font-weight:400}
+.vd-cg .td{box-shadow:inset 0 0 0 2px #C9AF7C}
+.vd-cg .on{background:var(--accent,#1C6650);color:#fff}
+.vd-cg .on .vst-sp{filter:brightness(3)}
+@media (hover:hover){.vd-cg button:not(:disabled):not(.on):hover{background:rgba(28,102,80,.13)}}
+.vd-cal .vd-td{margin-top:10px}
+.vd-td{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:8px 24px;border:1.5px solid var(--accent,#1C6650);border-radius:999px;background:rgba(255,255,255,.55);color:var(--accent,#1C6650);font:600 1.02rem/1.2 var(--f-ui,system-ui);cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.vd-td:hover{background:var(--accent,#1C6650);color:#fff}}
+.vd-tdw{margin:14px 0 0;text-align:center}
+.vd-pk .vst-sp,.vd-td .vst-sp{width:20px;height:20px}
+.vst .obv.vn-ob.vd-end{margin-bottom:0}
 
 /* Папа 16.12, 21:15: каждый день ленты — крупная дата зелёной прописью по центру, под ней день недели */
 .vd-dh{text-align:center;margin:0 auto clamp(18px,3vh,34px);padding:clamp(6px,1.4vh,14px) 16px 0}
@@ -4590,7 +4621,6 @@ html[lang="ka"] .idx h3,html[lang="ka"] .idx-c h3{white-space:normal;overflow:vi
   <section class="obs obs-g" data-tone="stone" aria-hidden="true"><canvas class="obd ob-vine" data-b="vine" data-c="g"></canvas></section>
   <section class="pad vst" data-tone="dome" aria-label="დღეს"><div class="wrap">
     <div class="vst-feed"></div><p class="vst-st" role="status" hidden></p>
-    <p class="vst-more-w"><button type="button" class="btn vst-more" hidden><span>კიდევ ჩვენება</span><span class="bz"></span></button></p>
   </div></section>
 </main>
 <main class="pg" data-pg="about" data-title="სავანე" hidden>
@@ -7306,7 +7336,7 @@ window.SPT_bg = function (fn, ms) {
       return imgs[n];
     }
     var items = list.map(function (cv) { return { cv: cv, st: 0, cur: -1, shown: -2, cw: 0 }; });
-    window.ornAdd = function (cv) { if (!items.some(function (it) { return it.cv === cv; })) items.push({ cv: cv, st: 0, cur: -1, shown: -2, cw: 0 }); };   /* «Вести»: полосы между вестями (15.12) */
+    window.ornAdd = function (cv) { items = items.filter(function (it) { return it.cv.isConnected; }); if (!items.some(function (it) { return it.cv === cv; })) items.push({ cv: cv, st: 0, cur: -1, shown: -2, cw: 0 }); };   /* «Вести»: полосы между вестями (15.12) */
     function tile(o, im, sp, W, H, al) {   /* al: 'l' / 'r' — плитка от левого / правого края (вязь по бокам от названия внизу страницы) */
       var s = H / sp.h, cl0 = sp.capL || 0, cr0 = sp.capR || 0, mw = sp.w - cl0 - cr0, tw = mw * s, x;
       o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
@@ -13780,8 +13810,8 @@ window.SPT_bg = function (fn, ms) {
     ka: ['ამბები იტვირთება…', 'ამბების ჩატვირთვა ვერ მოხერხდა.', 'სცადეთ კიდევ ერთხელ', 'ამბები ჯერ არ არის.', 'კიდევ ჩვენება', 'გაგრძელება', 'აკეცვა', 'ავტომატური თარგმანი', 'ვიდეოს ნახვა', 'Telegram-ში გახსნა', 'ფოტო', 'ვიდეო მზადდება — რამდენიმე წუთში იქნება', 'წინა', 'შემდეგი', '/', 'დახურვა', 'ვიდეო არ გაიხსნა — დააჭირეთ კიდევ ერთხელ']
   };
   var L = LL[lang] || LL.ru;
-  var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st'), moreB = M.querySelector('.vst-more'), tgB = M.querySelector('.vst-tg');
-  var started = false, busy = false, last = 0, more = false, n = 0, want = '', tries = 0, lastDay = '';
+  var feed = M.querySelector('.vst-feed'), state = M.querySelector('.vst-st');
+  var started = false, busy = false, n = 0;
   window.FIDS = window.FIDS || {}; window.CAPS = window.CAPS || {};
   function tall() { return matchMedia('(max-width: 899px)').matches; }
 
@@ -13996,7 +14026,8 @@ window.SPT_bg = function (fn, ms) {
      (как «монастырь» в подвале), под ней — день недели; у вестей внутри дня своей даты нет */
   function dayKey(p) {
     if (p.day) return String(p.day).slice(0, 10);
-    var d = new Date(p.date * 1000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var d = new Date(p.date * 1000); try { var a = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens' }).format(d); if (/^\d{4}-\d\d-\d\d$/.test(a)) return a; } catch (e) { /* по часам читателя */ }
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function dayHead(iso) {
     var dd = new Date(iso + 'T12:00:00'), y = dd.getFullYear();
@@ -14035,7 +14066,6 @@ window.SPT_bg = function (fn, ms) {
   function sqDay(D) { return lang === 'ru' && D.ot && D.ot.f && D.ot.f.length ? (SQM[D.iso.slice(0, 7)] || {})[D.iso] || null : null; }
   function vdH(t, s) { return '<h2 class="vd-h">' + esc(t) + '</h2>' + (s ? '<p class="vd-hs">' + esc(s) + '</p>' : ''); }
   function vdTwo(s) { var m = /^(.*?)\s+[—–]\s+(.*)$/.exec(s); return m ? [m[2].charAt(0).toUpperCase() + m[2].slice(1), m[1]] : [s, '']; }   // «Святитель Феофан — мысль на этот день» → заголовок и подпись
-  function vdNew() { var x = ''; for (var k in DAYS) if (DAYS[k] && DAYS[k].iso > x) x = DAYS[k].iso; return x; }
   function vdSprosi(Q) {
     var sr = window.SpeechRecognition || window.webkitSpeechRecognition;
     return '<section class="vd-sp">' + vdH('О чём ещё спрашивают') + '<p class="vd-sn">Отвечают не нынешние афонские старцы, а книги святых отцов: прп. Исаака Сирина, прп. Иоанна Лествичника, прп. Амвросия Оптинского, прп. Силуана Афонского и других. Мы только ищем в них нужные места и от себя ничего не добавляем.</p>'
@@ -14135,7 +14165,7 @@ window.SPT_bg = function (fn, ms) {
     /* крупная дата и день недели — в заголовке дня над первой вестью этого дня (dayHead); здесь — старый стиль, седмица, пост */
     if (sub || p.auto || D.tr) h += '<header class="vd-top">' + (sub ? '<p class="vd-wd">' + sub + '</p>' : '')
       + (p.auto || D.tr ? '<p class="vd-auto"><span class="vn-auto">' + esc(L[7]) + '</span></p>' : '') + '</header>';
-    /* порядок (Папа 30.12): Евангелие с толкованием → свт. Феофан → вопрос дня и отцы → о чём ещё спрашивают → святые дня */
+    /* порядок (Папа 30.12 и 01.01): Евангелие с толкованием → вопрос дня и отцы → о чём ещё спрашивают → святые дня → свт. Феофан */
     var SQ = sqDay(D);
     // 2) Евангелие дня
     if (D.gos && D.gos.length) {
@@ -14160,13 +14190,6 @@ window.SPT_bg = function (fn, ms) {
       }
       h += '</div></section>';
     }
-    // 3) свт. Феофан — всегда с одним снимком
-    if (D.feo && D.feo.p && D.feo.p.length) {
-      var ft = vdTwo(DT.feo); h += band() + '<section class="vd-fe">' + vdH(ft[0], ft[1]) + '<div class="vs vd-feo"><div class="vs-t">' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
-        + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
-        + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
-        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002" style="--ar:1"></div></figure></div>' : '') + '</div></section>';
-    }
     // 2а) святые отцы — о том же, что и Евангелие дня (Папа 28.12): дословно из книг, у каждого — где это в книге и его снимок или икона
     if (D.ot && D.ot.f && D.ot.f.length) {
       h += band() + '<section class="vd-ot">' + (SQ ? vdH('Вопрос дня') + '<p class="vd-qe">В Евангелии дня: «' + (/^[А-ЯЁ]/.test(SQ.w) ? '' : '…') + esc(SQ.w) + '»</p><p class="vd-qq">' + esc(SQ.q) + '</p><p class="vd-qw">Что писали об этом святые отцы</p>' : vdH.apply(null, D.gos && D.gos.length ? vdTwo(DT.ot) : [DT.ot2, ''])) + D.ot.f.map(function (x) {
@@ -14175,7 +14198,7 @@ window.SPT_bg = function (fn, ms) {
           + (x.w ? '<p class="vd-src">' + esc(x.w) + '</p>' : '') + '</div></div>'
           + (im ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="/s/' + im[0] + '" alt="' + esc(a[0]) + '" loading="lazy" decoding="async" width="' + im[1] + '" height="' + im[2] + '" style="--ar:' + (im[1] / im[2]).toFixed(4) + '"></div></figure></div>' : '') + '</div>';
       }).join('') + (SQ ? '<p class="vd-qm"><a class="btn" href="/sprosi/#q' + Number(SQ.n) + '" data-go><span>Ещё ответы святых отцов</span></a></p>' : '') + '</section>';
-      if (SQ && SQ.m && D.iso === vdNew()) h += band() + vdSprosi(SQ);   // «О чём ещё спрашивают» — один раз, у самого нового дня
+      if (SQ && SQ.m) h += band() + vdSprosi(SQ);
     }
     // 1) святые дня, тропари и кондаки — икона дня рядом
     var icon = D.icon ? '<div class="vs-m"><figure class="fig vn-f vd-ic vd-fi"><div class="im"><img src="' + esc(D.icon) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="--ar:.75"></div></figure></div>' : '';
@@ -14184,6 +14207,13 @@ window.SPT_bg = function (fn, ms) {
     h += band(); if (SH) h += SH; else h += vdH(DT.saints) + '<section class="vs vd-s1' + (icon ? '' : ' nof') + '"><div class="vs-t">'
       + (D.head && D.head.length ? '<div class="vd-head">' + D.head.map(function (x) { return '<p>' + calHtml(x) + '</p>'; }).join('') + '</div>' : '')
       + (D.saints ? '<p class="vd-saints">' + calHtml(D.saints) + '</p>' : '') + '</div>' + icon + '</section>';
+    // 3) свт. Феофан — в самом конце дня (Папа 01.01), всегда с одним снимком
+    if (D.feo && D.feo.p && D.feo.p.length) {
+      var ft = vdTwo(DT.feo); h += band() + '<section class="vd-fe">' + vdH(ft[0], ft[1]) + '<div class="vs vd-feo"><div class="vs-t">' + (D.feo.ref ? '<h3 class="vs-h">' + esc(D.feo.ref) + '</h3>' : '')
+        + '<div class="vn-x">' + D.feo.p.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>'
+        + (D.feo.more ? '<p class="vd-src"><a href="' + esc(D.feo.url) + '" target="_blank" rel="noopener">' + esc(DT.more) + ' ↗</a></p>' : '') + '</div>'
+        + (D.feo.icon ? '<div class="vs-m"><figure class="fig vn-f vd-fi"><div class="im"><img src="' + esc(D.feo.icon) + '" alt="" loading="lazy" decoding="async" width="1002" height="1002" style="--ar:1"></div></figure></div>' : '') + '</div></section>';
+    }
     return h + '</article>';
   }
   /* полные дни к постам — заранее, до того как вести встанут на страницу (страница не прыгает, когда день приходит) */
@@ -14287,58 +14317,179 @@ window.SPT_bg = function (fn, ms) {
   }
   /* колесико на нажатой кнопке, пока идёт загрузка (правило Папы) */
   function btnBusy(b, on) { if (!b) return; b.classList.toggle('busy', on); b.disabled = on; var z = b.querySelector('.bz'); if (z) z.innerHTML = on ? '<span class="vst-sp" aria-hidden="true"></span>' : ''; }
-  function load(before, btn) {
-    if (busy || !API) { if (!API) setState('err'); return; }
-    busy = true; btnBusy(btn, true);
-    if (!before && !feed.children.length) setState('load');
-    fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + '&n=10' + (before ? '&before=' + before : ''), { cache: 'no-cache' })
+  /* ---------- один день на странице (Папа 01.01.2027) ----------
+     «Днесь» показывает только нынешний день — самый новый, у которого есть утренний пост с Евангелием; вчерашний уходит со страницы сам,
+     и посмотреть его можно, выбрав число вверху. Посты канала берём страницами по номерам: P — полученные посты, RNG — какие номера уже
+     получены подряд, [от, до). Далёкое число не листаем с конца, а прикидываем его место по номерам — два-три запроса на любую дату */
+  var LPA = {
+    ru: ['Выбрать число', 'Предыдущий день', 'Следующий день', 'Сегодня', 'В этот день вестей не было.', 'Предыдущий месяц', 'Следующий месяц'],
+    el: ['Επιλογή ημέρας', 'Προηγούμενη ημέρα', 'Επόμενη ημέρα', 'Σήμερα', 'Δεν υπάρχουν νέα για αυτή την ημέρα.', 'Προηγούμενος μήνας', 'Επόμενος μήνας'],
+    en: ['Choose a date', 'Previous day', 'Next day', 'Today', 'No entries for this day.', 'Previous month', 'Next month'],
+    uk: ['Вибрати число', 'Попередній день', 'Наступний день', 'Сьогодні', 'Цього дня вістей не було.', 'Попередній місяць', 'Наступний місяць'],
+    sr: ['Изаберите датум', 'Претходни дан', 'Следећи дан', 'Данас', 'Тога дана није било вести.', 'Претходни месец', 'Следећи месец'],
+    ro: ['Alegeți data', 'Ziua precedentă', 'Ziua următoare', 'Astăzi', 'În această zi nu au fost vești.', 'Luna precedentă', 'Luna următoare'],
+    de: ['Datum wählen', 'Vorheriger Tag', 'Nächster Tag', 'Heute', 'An diesem Tag gab es keine Nachrichten.', 'Vorheriger Monat', 'Nächster Monat'],
+    fr: ['Choisir une date', 'Jour précédent', 'Jour suivant', 'Aujourd’hui', 'Aucune nouvelle ce jour-là.', 'Mois précédent', 'Mois suivant'],
+    ka: ['აირჩიეთ თარიღი', 'წინა დღე', 'შემდეგი დღე', 'დღეს', 'ამ დღეს ამბები არ იყო.', 'წინა თვე', 'შემდეგი თვე']
+  };
+  var LP = LPA[lang] || LPA.ru, FIRST = '2026-12-14', P = {}, RNG = [], TOP = '', cur = '', aim = '', bad = '', job = 0, chk = 0, calM = '';
+  var SP = '<span class="vst-sp" aria-hidden="true"></span>', CHL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>', CHR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>';
+  function isoN(iso) { return Math.floor(Date.parse(iso + 'T12:00:00Z') / 864e5); }
+  function isoAdd(iso, k) { return new Date((isoN(iso) + k) * 864e5 + 432e5).toISOString().slice(0, 10); }
+  function keyOf(p) { var k = dayKey(p); return TOP && k > TOP ? TOP : k; }   // снимок после полуночи, до утреннего поста, — ещё в прежнем дне
+  function pids() { return Object.keys(P).map(Number).sort(function (a, b) { return b - a; }); }
+  function newest() { var i = pids()[0]; return i ? keyOf(P[i]) : ''; }
+  function ofDay(iso) { return pids().map(function (i) { return P[i]; }).filter(function (p) { return keyOf(p) === iso; }); }
+  function cover(a, b) {
+    RNG.push([a, b]); RNG.sort(function (x, y) { return x[0] - y[0]; }); var o = [];
+    RNG.forEach(function (r) { var q = o[o.length - 1]; if (q && r[0] <= q[1]) q[1] = Math.max(q[1], r[1]); else o.push(r.slice()); }); RNG = o;
+  }
+  function known(iso) {   // все посты этого дня уже здесь?
+    return RNG.some(function (r) {
+      var up = r[1] === Infinity, dn = !r[0];
+      pids().forEach(function (i) { if (i < r[0] || i >= r[1]) return; var k = keyOf(P[i]); if (k > iso) up = true; else if (k < iso) dn = true; });
+      return up && dn;
+    });
+  }
+  function page(cnt, before) {
+    return fetch(API + (API.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang + '&n=' + cnt + (before ? '&before=' + before : ''), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) {
-        var ps = (j && j.posts) || [];
-        /* сначала шрифт для церковнославянского — чтобы вести не прыгали, когда он придёт */
-        return Promise.all([ps.some(function (p) { return CSRE.test(p.html || '') || p.day; }) ? csFont() : Promise.resolve(), loadDays(ps)]).then(function () { return j; });
-      })
-      .then(function (j) {
-        var raw = (j && j.posts) || [];
-        var ps = raw.filter(function (p) { return !document.getElementById('vesti-' + Number(p.id)); });
-        if (!before) { feed.innerHTML = ''; n = 0; bn = 0; on = 0; lastDay = ''; }
-        var had = !!feed.querySelector('.vn');
-        var tmp = document.createElement('div'); tmp.innerHTML = ps.map(function (p, i) {
-          var k = dayKey(p), hd = k !== lastDay ? dayHead(k) : ''; lastDay = k;
-          return (had || i ? band() : '') + hd + article(p);
-        }).join('');
-        while (tmp.firstChild) feed.appendChild(tmp.firstChild);
-        ytTitles(feed); svInit(feed);
-        if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
-        if (raw.length) last = raw[raw.length - 1].id;
-        more = !!(j && j.more);
-        setState(feed.children.length ? '' : 'empty');
-        if (moreB) moreB.hidden = !more;
-        if (tgB) tgB.hidden = more || !feed.querySelector('.vn');   /* лента кончилась — «Подписаться в Telegram» */
-        /* ссылка на весть (#vesti/13) — сразу к ней; если она старше — подгрузить, пока не найдётся (не больше 5 раз) */
-        if (!before) { var h = (location.hash || '').split('/')[1]; want = h && /^(\d+|d\d{4}-\d\d-\d\d)$/.test(h) ? h : ''; tries = 0; }
-        if (want) {
-          var t = want.charAt(0) === 'd' ? (feed.querySelector('[data-dh="' + want.slice(1) + '"]') || feed.querySelector('[data-day="' + want.slice(1) + '"]')) : document.getElementById('vesti-' + want);
-          if (t) { want = ''; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
-          else if (more && tries++ < 5) setTimeout(function () { load(last); }, 0); else want = '';
+        var ps = (j && j.posts) || [], lo = j && j.more && ps.length ? ps[ps.length - 1].id : 0;
+        if (!before) {   // самые новые — заново: чего в канале больше нет, того нет и здесь
+          var mx = pids()[0] || 0; RNG = RNG.map(function (r) { return [r[0], Math.min(r[1], mx + 1)]; });
+          pids().forEach(function (i) { if (i >= lo) delete P[i]; });
         }
-      })
-      .catch(function () { if (!feed.children.length) setState('err'); })
-      .then(function () { busy = false; btnBusy(btn, false); });
+        ps.forEach(function (p) { P[p.id] = p; }); cover(lo, before || Infinity);
+        if (!before) { chk = Date.now(); TOP = ''; var d = ps.filter(function (p) { return p.day; })[0]; if (d && isoN(dayKey(ps[0])) - isoN(dayKey(d)) <= 1) TOP = dayKey(d); }
+      });
   }
-  function maybe() { if (!started && !M.hidden) { started = true; load(0); } }
+  function need(iso, t) {
+    t = t || 0; if (known(iso) || t > 40) return Promise.resolve();
+    var hi = null, lo = { i: 0, n: isoN(FIRST) - 1 };
+    pids().forEach(function (i) { var k = keyOf(P[i]); if (k > iso) hi = { i: i, n: isoN(k) }; else if (k < iso && i > lo.i) lo = { i: i, n: isoN(k) }; });   // номера идут по убыванию: в hi останется самый старый из тех, что новее
+    if (!hi) return Promise.resolve();
+    var b = t > 3 ? hi.i : Math.min(hi.i, Math.ceil(lo.i + (hi.i - lo.i) * (isoN(iso) + 1 - lo.n) / Math.max(1, hi.n - lo.n)) + 25);
+    return page(50, Math.max(b, lo.i + 2)).then(function () { return need(iso, t + 1); });
+  }
+  /* ближайший день назад (k = -1) или вперёд (k = 1), в который что-то было */
+  function near(iso, k) { var nw = newest(); for (iso = isoAdd(iso, k); iso >= FIRST && iso <= nw; iso = isoAdd(iso, k)) if (!known(iso) || ofDay(iso).length) return iso; return ''; }
+  /* колесико — на нажатой кнопке, пока день грузится (правило Папы); прежний день до тех пор остаётся на месте */
+  function spin(b) { if (!b || b.classList.contains('busy')) return; b.classList.add('busy'); b._h = b.innerHTML; if (b.closest('.vd-cg')) b.innerHTML = SP; else b.insertAdjacentHTML('beforeend', SP); }
+  function unspin() { [].forEach.call(M.querySelectorAll('.vd-pk .busy, .vd-td.busy, .vst-retry.busy'), function (b) { b.classList.remove('busy'); if (b._h != null) { b.innerHTML = b._h; b._h = null; } }); }
+  function show(iso, btn, to, k) {
+    if (!iso) return Promise.resolve();
+    var me = ++job; aim = iso; spin(btn);
+    return need(iso).then(function () {
+      var ps = ofDay(iso); if (!ps.length && k) { var z = near(iso, k); if (z) return show(z, null, to, k); }
+      /* сначала шрифт для церковнославянского и полный день — чтобы страница не прыгала, когда они придут */
+      return Promise.all([ps.some(function (p) { return CSRE.test(p.html || '') || p.day; }) ? csFont() : Promise.resolve(), loadDays(ps)]).then(function () {
+        if (me !== job) return; draw(iso, ps); unspin(); calShut();
+        if (btn) mark();
+        if (to) { var t = to === 'pk' ? pk : document.getElementById(to) || pk; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
+      });
+    }).catch(function () { if (me !== job) return; unspin(); calShut(); aim = cur; bad = iso; setState('err'); });
+  }
+  function draw(iso, ps) {
+    cur = aim = iso; n = bn = on = 0;
+    var tmp = document.createElement('div');
+    tmp.innerHTML = dayHead(iso) + (ps.length ? ps.map(function (p, i) { return (i ? band() : '') + article(p); }).join('') : '<p class="vst-st">' + esc(LP[4]) + '</p>') + band();
+    tmp.lastElementChild.classList.add('vd-end');   // широкая полоса закрывает день
+    if (iso !== newest()) tmp.querySelector('.vd-dh').insertAdjacentHTML('beforeend', '<p class="vd-tdw"><button type="button" class="vd-td"><span>' + esc(LP[3]) + '</span></button></p>');
+    feed.innerHTML = ''; while (tmp.firstChild) feed.appendChild(tmp.firstChild);
+    ytTitles(feed); svInit(feed);
+    if (window.ornAdd) Array.prototype.forEach.call(feed.querySelectorAll('canvas.obd'), function (c) { window.ornAdd(c); });
+    setState(''); arrows();
+  }
+  /* в адресе — выбранное число: ссылкой можно поделиться, «назад» и смена языка открывают тот же день; нынешний день — просто #vesti */
+  function mark() {
+    var h = '#vesti' + (cur !== newest() ? '/d' + cur : ''); if (!/^#vesti(\/|$)/.test(location.hash) || location.hash === h) return;
+    try { history.replaceState(history.state, '', location.pathname + location.search + h); } catch (e) { /* без адреса */ }
+  }
+  /* выбор числа: назад — «Выбрать число» — вперёд; под кнопкой — небольшой месяц */
+  var pk = document.createElement('div'); pk.className = 'vd-pk';
+  pk.innerHTML = '<button type="button" class="vd-pa" data-k="-1" aria-label="' + esc(LP[1]) + '" disabled>' + CHL + '</button>'
+    + '<button type="button" class="vd-pd" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>' + esc(LP[0]) + '</span></button>'
+    + '<button type="button" class="vd-pa" data-k="1" aria-label="' + esc(LP[2]) + '" disabled>' + CHR + '</button><div class="vd-cal" role="dialog" aria-label="' + esc(LP[0]) + '" hidden></div>';
+  feed.parentNode.insertBefore(pk, feed); if (state) feed.parentNode.insertBefore(state, feed);   // «Загружаем…» и «Не удалось…» — у выбора числа, а не под длинным днём
+  var calB = pk.querySelector('.vd-pd'), cal = pk.querySelector('.vd-cal');
+  function arrows() { [].forEach.call(pk.querySelectorAll('.vd-pa'), function (b) { b.disabled = !near(aim || cur, +b.dataset.k); }); }
+  /* месяцы в именительном падеже и дни недели — свои, чтобы на любом телефоне были на языке страницы */
+  var LPM = {
+    ru: 'Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь|пн вт ср чт пт сб вс',
+    uk: 'Січень Лютий Березень Квітень Травень Червень Липень Серпень Вересень Жовтень Листопад Грудень|пн вт ср чт пт сб нд',
+    sr: 'Јануар Фебруар Март Април Мај Јун Јул Август Септембар Октобар Новембар Децембар|пон уто сре чет пет суб нед',
+    el: 'Ιανουάριος Φεβρουάριος Μάρτιος Απρίλιος Μάιος Ιούνιος Ιούλιος Αύγουστος Σεπτέμβριος Οκτώβριος Νοέμβριος Δεκέμβριος|Δευ Τρί Τετ Πέμ Παρ Σάβ Κυρ',
+    en: 'January February March April May June July August September October November December|Mon Tue Wed Thu Fri Sat Sun',
+    ro: 'Ianuarie Februarie Martie Aprilie Mai Iunie Iulie August Septembrie Octombrie Noiembrie Decembrie|lun mar mie joi vin sâm dum',
+    de: 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember|Mo Di Mi Do Fr Sa So',
+    fr: 'Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre|lun mar mer jeu ven sam dim',
+    ka: 'იანვარი თებერვალი მარტი აპრილი მაისი ივნისი ივლისი აგვისტო სექტემბერი ოქტომბერი ნოემბერი დეკემბერი|ორშ სამ ოთხ ხუთ პარ შაბ კვი'
+  }, LM = (LPM[lang] || LPM.ru).split('|').map(function (x) { return x.split(' '); });
+  function calDraw(wait) {
+    var nw = newest(), y = +calM.slice(0, 4), m = +calM.slice(5, 7) - 1, one = calM + '-01', sh = (new Date(one + 'T12:00:00Z').getUTCDay() + 6) % 7, c = '', i;
+    var w = LM[1].map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    for (i = 0; i < 42; i++) {   // всегда шесть строк — окошко не меняет высоту от месяца к месяцу
+      var d = isoAdd(one, i - sh); if (d.slice(0, 7) !== calM) { c += '<span></span>'; continue; }
+      var has = d >= FIRST && d <= nw && !(known(d) && !ofDay(d).length);
+      c += '<button type="button" data-d="' + d + '" class="' + (i % 7 === 6 ? 'su' : '') + (d === nw ? ' td' : '') + (d === cur ? ' on' : '') + '"' + (d === cur ? ' aria-current="date"' : '') + (has ? '' : ' disabled') + ' aria-label="' + esc(+d.slice(8) + ' ' + DT.mon[m]) + '">' + +d.slice(8) + '</button>';
+    }
+    cal.innerHTML = '<div class="vd-cm"><button type="button" data-m="-1" aria-label="' + esc(LP[5]) + '"' + (calM > FIRST.slice(0, 7) ? '' : ' disabled') + '>' + CHL + '</button><b aria-live="polite"><span>' + LM[0][m] + ' ' + y + '</span>' + (wait ? SP : '') + '</b>'
+      + '<button type="button" data-m="1" aria-label="' + esc(LP[6]) + '"' + (calM < nw.slice(0, 7) ? '' : ' disabled') + '>' + CHR + '</button></div><div class="vd-cw" aria-hidden="true">' + w + '</div><div class="vd-cg">' + c + '</div>'
+      + '<button type="button" class="vd-td"><span>' + esc(LP[3]) + '</span></button>';
+  }
+  function calGo(ym) {   // открыть месяц; если его дни ещё не получены — получить, чтобы погасить пустые
+    calM = ym; var f = ym + '-01'; if (f < FIRST) f = FIRST;
+    var ok = known(f); calDraw(!ok); if (ok) return;
+    need(f).catch(function () { /* без этого — как есть */ }).then(function () { if (!cal.hidden && calM === ym && !cal.querySelector('.busy')) calDraw(); arrows(); });
+  }
+  function calShut(foc) { if (cal.hidden) return; cal.hidden = true; calB.setAttribute('aria-expanded', 'false'); if (foc) calB.focus({ preventScroll: true }); }
+  document.addEventListener('click', function (e) {
+    if (!cal.hidden && e.target.isConnected && !e.target.closest('.vd-cal, .vd-pd')) calShut();
+    var a = e.target.closest && e.target.closest('a[href="#vesti"]'); if (a && !M.hidden && cur && cur !== newest()) show(newest()).then(mark);   // «Днесь» из «Днесь» — нынешний день
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cal.hidden) calShut(true); });
+  /* открыть страницу: #vesti — нынешний день; #vesti/d2026-12-30 — этот день; #vesti/13 — день, в который вышел пост, и сразу к нему */
+  function route() {
+    var h = (location.hash || '').split('/'), x = h[0] === '#vesti' ? h[1] || '' : '', nw = newest(), m = /^d(\d{4}-\d\d-\d\d)$/.exec(x);
+    if (!nw) { setState('empty'); return Promise.resolve(); }
+    if (m && m[1] >= FIRST && m[1] < nw) return m[1] === cur ? Promise.resolve() : show(m[1], null, 'pk');
+    if (/^\d+$/.test(x)) return (P[x] ? Promise.resolve() : page(50, +x + 1).catch(function () { /* нет такого */ })).then(function () { return P[x] ? show(keyOf(P[x]), null, 'vesti-' + x) : show(nw); });
+    return nw === cur ? Promise.resolve() : show(nw);
+  }
+  function start(btn) {
+    if (busy) return; if (!API) { setState('err'); return; }
+    busy = true; btnBusy(btn, true); if (!feed.children.length && !btn) setState('load');
+    page(10, 0).then(route).catch(function () { if (!feed.children.length) setState('err'); }).then(function () { busy = false; btnBusy(btn, false); });
+  }
+  /* вернулись на страницу (телефон держит её открытой сутками): новый день уже вышел — показать его, вчерашний убрать */
+  function fresh() {
+    if (M.hidden || document.hidden || !cur || busy || Date.now() - chk < 3e5) return;
+    var was = newest(), on0 = cur === was, sg = ofDay(was).map(function (p) { return p.id + ':' + p.edit; }).join();
+    chk = Date.now();
+    page(10, 0).then(function () {
+      var nw = newest(), up = feed.getBoundingClientRect().top > 0; arrows();
+      if (!on0 || cur !== was) return;
+      if (nw !== was) show(nw, null, up ? '' : 'pk'); else if (up && ofDay(nw).map(function (p) { return p.id + ':' + p.edit; }).join() !== sg) show(nw);
+    }).catch(function () { /* в другой раз */ });
+  }
+  document.addEventListener('visibilitychange', fresh); addEventListener('pageshow', fresh);
+  addEventListener('hashchange', function () { if (started && !M.hidden && cur && /^#vesti(\/|$)/.test(location.hash)) route(); });
+  function maybe() { if (M.hidden) { calShut(); return; } if (!started) { started = true; start(); } else if (cur) { route(); fresh(); } }
   new MutationObserver(maybe).observe(M, { attributes: true, attributeFilter: ['hidden'] });
   setTimeout(maybe, 300);
-  if (moreB) {
-    moreB.addEventListener('click', function () { if (more) load(last, moreB); });
-    /* дошли до низа ленты — следующие вести подгружаются сами */
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && more && !busy && !M.hidden) load(last, moreB); });
-    }, { rootMargin: '600px 0px' }).observe(moreB);
-  }
   M.addEventListener('click', function (e) {
     var t = e.target;
-    var r = t.closest('.vst-retry'); if (r) { load(0, r); return; }
+    var r = t.closest('.vst-retry'); if (r) { if (cur) show(bad, r); else start(r); return; }
+    var pb = t.closest('.vd-pk button, .vd-td');
+    if (pb) {
+      if (pb.classList.contains('busy')) return;
+      if (pb === calB) { if (!cal.hidden) { calShut(); return; } if (!cur) return; cal.hidden = false; calB.setAttribute('aria-expanded', 'true'); calGo(cur.slice(0, 7)); return; }
+      if (pb.dataset.m) { var cm = new Date(calM + '-15T12:00:00Z'); cm.setUTCMonth(cm.getUTCMonth() + Number(pb.dataset.m)); calGo(cm.toISOString().slice(0, 7)); return; }
+      if (pb.dataset.k) { var kk = Number(pb.dataset.k); calShut(); show(near(aim || cur, kk), pb, '', kk); return; }
+      var go = pb.dataset.d || newest(); if (go === cur && aim === cur) { calShut(); return; }
+      show(go, pb); return;
+    }
     var sw = t.closest('.vd-swb');
     if (sw) {   // церковнославянский / русский — для всех Евангелий сразу, выбор запоминается
       var gl = sw.getAttribute('data-gl'); gsSet(gl);
